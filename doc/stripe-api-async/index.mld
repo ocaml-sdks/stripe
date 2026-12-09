@@ -1,0 +1,7 @@
+{0 stripe-api-async}
+
+Send the operations of Stripe's API with Async, with Stripe's base URL, API
+version, idempotency keys, retry rules and an 80-second timeout. See
+{!Stripe_async} and the {{:https://github.com/ocaml-sdks/stripe#readme}README}.
+
+{!modules: Stripe_async}

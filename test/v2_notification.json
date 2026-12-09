@@ -1,0 +1,20 @@
+{
+  "context": "4242",
+  "created": "2025-01-01T00:00:00.000Z",
+  "id": "4242",
+  "object": "v2.core.event",
+  "reason": {
+    "type": "request",
+    "request": {
+      "id": "4242",
+      "idempotency_key": "4242"
+    }
+  },
+  "related_object": {
+    "id": "4242",
+    "type": "4242",
+    "url": "4242"
+  },
+  "type": "v2.core.account.closed",
+  "livemode": true
+}

@@ -1,0 +1,5 @@
+; Stripe's API with openapi-async.
+(library
+ (name stripe_async)
+ (public_name stripe-api-async)
+ (libraries stripe_api openapi-runtime openapi-runtime.runner openapi-async async_kernel))

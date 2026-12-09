@@ -1,0 +1,99 @@
+== list, with a range and expand
+GET https://api.stripe.com/v1/customers?created%5Bgte%5D=1700000000&expand%5B0%5D=data.default_source&limit=3
+  Authorization: Bearer (the key)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+== get
+GET https://api.stripe.com/v1/customers/cus_1%2Fx
+  Authorization: Bearer (the key)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+== create, nested and large
+POST https://api.stripe.com/v1/customers
+  Authorization: Bearer (the key)
+  Content-Type: application/x-www-form-urlencoded
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  body: address%5Bcity%5D=Paris&address%5Bcountry%5D=FR&balance=123456789012&email=a%2Bb%40example.com&metadata%5Bnote%5D=a%26b%3Dc&metadata%5Border%5D=6735&preferred_locales%5B0%5D=fr&preferred_locales%5B1%5D=en
+== update, metadata and address unset
+POST https://api.stripe.com/v1/customers/cus_1
+  Authorization: Bearer (the key)
+  Content-Type: application/x-www-form-urlencoded
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  body: address=&metadata=
+== a price, with amounts in a map
+POST https://api.stripe.com/v1/prices
+  Authorization: Bearer (the key)
+  Content-Type: application/x-www-form-urlencoded
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  body: currency=usd&currency_options%5Beur%5D%5Bunit_amount%5D=92000000&product=prod_1&recurring%5Binterval%5D=month&unit_amount=100000000
+== a checkout session, a list of objects
+POST https://api.stripe.com/v1/checkout/sessions
+  Authorization: Bearer (the key)
+  Content-Type: application/x-www-form-urlencoded
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  body: line_items%5B0%5D%5Bprice%5D=price_1&line_items%5B0%5D%5Bquantity%5D=2&line_items%5B1%5D%5Bprice%5D=price_2&line_items%5B1%5D%5Bquantity%5D=1&mode=payment&success_url=https%3A%2F%2Fexample.com%2Fok
+== a delete
+DELETE https://api.stripe.com/v1/customers/cus_1
+  Authorization: Bearer (the key)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+== a file, to files.stripe.com
+POST https://files.stripe.com/v1/files
+  Authorization: Bearer (the key)
+  Content-Type: multipart/form-data
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  part: Content-Disposition: form-data; name="file_link_data[create]"
+  part: Content-Disposition: form-data; name="purpose"
+  part: Content-Disposition: form-data; name="file"; filename="a.png"
+  part: Content-Type: image/png
+== a quote's PDF, from files.stripe.com
+GET https://files.stripe.com/v1/quotes/qt_1/pdf
+  Authorization: Bearer (the key)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+== v2: a list
+GET https://api.stripe.com/v2/core/accounts?closed=true&limit=2
+  Authorization: Bearer (the key)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+== v2: a JSON body
+POST https://api.stripe.com/v2/core/accounts
+  Authorization: Bearer (the key)
+  Content-Type: application/json
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  body: {"contact_email":"a@example.com","display_name":"Shop"}
+== v2: an amount in a JSON body
+POST https://api.stripe.com/v2/money_management/outbound_payments
+  Authorization: Bearer (the key)
+  Content-Type: application/json
+  Idempotency-Key: (36 characters)
+  Stripe-Version: 2026-11-18.endive
+  User-Agent: test ocaml-openapi/dev (OCaml 5.4.0)
+  idempotent: true
+  body: {"amount":{"currency":"usd","value":123456789012},"from":{"currency":"usd","financial_account":"fa_1"},"to":{"recipient":"acct_1"}}
+== keys
+two calls, two keys: true
+the caller's key kept: mine

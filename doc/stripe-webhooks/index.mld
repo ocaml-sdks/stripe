@@ -1,0 +1,10 @@
+{0 stripe-webhooks}
+
+Check that a webhook's request comes from Stripe, and decode the event
+it carries: {!Stripe_webhooks.event} for v1's events, a case of
+{!Stripe_webhooks.Event.t} for each type with the object it is about,
+and {!Stripe_webhooks.notification} for v2's thin events, whose whole
+event {!Stripe_webhooks.Thin_event.get} fetches. See the
+{{:https://github.com/ocaml-sdks/stripe#webhooks}README}.
+
+{!modules: Stripe_webhooks Stripe_webhooks.Event Stripe_webhooks.Thin_event}

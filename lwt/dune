@@ -1,0 +1,5 @@
+; Stripe's API with openapi-lwt (a virtual library): link with openapi-lwt-curl, openapi-lwt-cohttp, or openapi-lwt-js (fetch, for js_of_ocaml / wasm_of_ocaml).
+(library
+ (name stripe_lwt)
+ (public_name stripe-api-lwt)
+ (libraries stripe_api openapi-runtime openapi-runtime.runner openapi-lwt lwt))

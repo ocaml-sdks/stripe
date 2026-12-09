@@ -1,0 +1,5 @@
+; Stripe's API with openapi-eio.
+(library
+ (name stripe_eio)
+ (public_name stripe-api-eio)
+ (libraries stripe_api openapi-runtime openapi-runtime.runner openapi-eio eio))

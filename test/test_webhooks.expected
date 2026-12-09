@@ -1,0 +1,24 @@
+== Signatures
+signature as Python's: true
+of {}: true
+good: ok
+upper case, spaces, v0 and two v1: ok
+other secret: refused, no v1 signature matches the body and the secret
+other body: refused, no v1 signature matches the body and the secret
+too old: refused, the signature is 301 seconds old, more than the tolerance (300 s)
+old, without tolerance: ok
+no timestamp: refused, the signature has no timestamp (t=)
+no v1: refused, the signature has no v1 signature
+empty: refused, the signature has no timestamp (t=)
+== Events (v1)
+plan.created (stripe-mock): evt_123 plan.created, plan price_1PgafmB7WZ01zgkW6dKueIc5, 2000 usd every month
+customer.created: evt_1 customer.created, customer cus_123, balance 0
+customer.created, not a customer: invalid
+another version: invalid, the message names it: true
+unknown type: evt_1 something.new, other: something.new
+not JSON: not JSON
+unsigned: signature refused
+== Events (v2)
+notification: 4242, v2.core.account.closed
+  about: 4242 4242, 4242
+event: 4242 v2.core.account.closed

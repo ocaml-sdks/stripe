@@ -1,0 +1,4 @@
+; A check against stripe-mock, Stripe's mock server: run.sh starts it.
+(executable
+ (name mock_check)
+ (libraries stripe_api stripe_lwt openapi-lwt-curl openapi-runtime openapi-runtime.runner lwt lwt.unix))

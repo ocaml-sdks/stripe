@@ -1,0 +1,5 @@
+; Stripe's front end of openapi-gen: its profile, the library, and the
+; webhooks' events. Run by gen/gen-api.sh; not installed.
+(executable
+ (name stripe_gen)
+ (libraries openapi-gen yojson str))

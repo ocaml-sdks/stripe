@@ -1,0 +1,3 @@
+(documentation
+ (package stripe-api)
+ (mld_files index))

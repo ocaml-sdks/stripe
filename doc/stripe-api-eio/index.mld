@@ -1,0 +1,7 @@
+{0 stripe-api-eio}
+
+Send the operations of Stripe's API with Eio, with Stripe's base URL, API
+version, idempotency keys, retry rules and an 80-second timeout. See
+{!Stripe_eio} and the {{:https://github.com/ocaml-sdks/stripe#readme}README}.
+
+{!modules: Stripe_eio}

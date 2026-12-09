@@ -1,0 +1,14 @@
+; Offline tests, without the network: the webhooks' signatures and events
+; (stripe-webhooks), and the requests that operations make (the wire).
+(test
+ (name test_webhooks)
+ (modules test_webhooks)
+ (package stripe-webhooks)
+ (libraries stripe_webhooks stripe_api)
+ (deps plan_created.json customer.json v2_notification.json v2_account_closed.json))
+
+(test
+ (name test_wire)
+ (modules test_wire)
+ (package stripe-api)
+ (libraries stripe_api openapi-runtime openapi-runtime.runner))
