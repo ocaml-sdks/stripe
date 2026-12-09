@@ -22,6 +22,10 @@ let show ?(body = true) name op =
       | "authorization" -> Printf.printf "  %s: %s\n" k (if v = "Bearer sk_test_123" then "Bearer (the key)" else "?!")
       | "idempotency-key" -> Printf.printf "  %s: (%d characters)\n" k (String.length v)
       | "content-type" when String.starts_with ~prefix:"multipart/form-data" v -> Printf.printf "  %s: multipart/form-data\n" k
+      | "user-agent" ->
+          (* The runtime's and OCaml's versions vary: their place only. *)
+          Printf.printf "  %s: %s\n" k
+            (if String.starts_with ~prefix:"test ocaml-openapi/" v then "test ocaml-openapi/(version) (OCaml (version))" else v)
       | _ -> Printf.printf "  %s: %s\n" k v)
     (List.sort compare r.headers);
   Printf.printf "  idempotent: %b\n" idempotent;
