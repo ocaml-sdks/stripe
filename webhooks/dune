@@ -4,4 +4,4 @@
 (library
  (name stripe_webhooks)
  (public_name stripe-webhooks)
- (libraries stripe_api openapi-runtime jsont digestif eqaf))
+ (libraries stripe_api openapi-runtime jsont))

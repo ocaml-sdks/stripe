@@ -16,8 +16,6 @@ depends: [
   "stripe-api" {= version}
   "openapi-runtime" {>= "0.1.0"}
   "jsont" {>= "0.4.0"}
-  "digestif" {>= "1.2.0"}
-  "eqaf" {>= "0.9"}
   "odoc" {with-doc}
 ]
 build: [

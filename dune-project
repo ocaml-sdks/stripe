@@ -20,7 +20,7 @@
  (synopsis "Check and decode the webhooks of Stripe's API")
  (description "The check of the Stripe-Signature header of Stripe's webhooks (HMAC-SHA256, with a tolerance on the time), and the decoders of their events: v1's, one case per type of event with its object, and v2's thin events, their notification and the whole event, one case per type.")
  (tags (stripe webhooks))
- (depends (ocaml (>= 4.14)) dune (stripe-api (= :version)) (openapi-runtime (>= 0.1.0)) (jsont (>= 0.4.0)) (digestif (>= 1.2.0)) (eqaf (>= 0.9))))
+ (depends (ocaml (>= 4.14)) dune (stripe-api (= :version)) (openapi-runtime (>= 0.1.0)) (jsont (>= 0.4.0))))
 
 (package
  (name stripe-api-lwt)

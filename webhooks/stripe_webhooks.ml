@@ -3,7 +3,7 @@ module Thin_event = Thin_event
 
 let default_tolerance = 300.
 let api_version = Event.api_version
-let hmac ~secret s = Digestif.SHA256.(to_hex (hmac_string ~key:secret s))
+let hmac ~secret s = Openapi_runtime.Sha256.(to_hex (hmac ~key:secret s))
 (* Times are floats: an int does not hold them with wasm_of_ocaml (31
    bits). The signed text has the header's time as written. *)
 let signature ~secret ~timestamp body =
@@ -28,9 +28,9 @@ let verify ~secret ?(tolerance = default_tolerance) ~now ~signature body =
       | [] -> Error "the signature has no v1 signature"
       | v1s ->
           let expected = hmac ~secret (t ^ "." ^ body) in
-          (* Eqaf compares in a time that does not depend on where the
-             strings differ. *)
-          if not (List.exists (Eqaf.equal expected) v1s) then Error "no v1 signature matches the body and the secret"
+          (* Compared in a time that does not depend on where the strings
+             differ. *)
+          if not (List.exists (Openapi_runtime.Sha256.equal expected) v1s) then Error "no v1 signature matches the body and the secret"
           else
             let t = Float.of_string t in
             if t < now -. tolerance then

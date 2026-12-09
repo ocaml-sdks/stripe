@@ -10,7 +10,7 @@ on:
 # openapi-gen is not released yet: pinned at a commit, bumped with the
 # code that needs it, so that its pushes do not break this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#20f5737b3666cde370f19cf50b67878a55708f35
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#6411ac172bdfab7714b2bbac26ea8a5854cd5208
   PACKAGES: ./stripe-api.opam ./stripe-webhooks.opam ./stripe-api-lwt.opam ./stripe-api-eio.opam ./stripe-api-async.opam
 
 jobs:
