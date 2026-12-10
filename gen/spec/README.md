@@ -6,7 +6,7 @@
 commit that `VERSION` names. It is the variant that Stripe generates its
 own SDKs from: it has the v1 and v2 APIs, the schemas of the events
 (`x-stripeEvent`) and Stripe's names for v2's methods
-(`x-stripeOperations`). It leaves out 53 operations that the public
+(`x-stripeOperations`). It leaves out a few dozen operations that the public
 variant, `openapi.spec3.json`, has: most are older paths of operations
 that it has under another path (`/v1/accounts/{account}/people` for
 `persons`, `/v1/customers/{customer}/cards` for `sources`,

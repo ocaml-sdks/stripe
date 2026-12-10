@@ -3,13 +3,13 @@
 This repository lets you use [Stripe's API](https://docs.stripe.com/api)
 from OCaml:
 
-- **Every operation**, all 653 of them, in modules such as
+- **Every operation**, in modules such as
   `Stripe_api.Customers`, `Stripe_api.Payment_intents` and
   `Stripe_api.Checkout`, with the newer v2 API in `Stripe_api.V2_core`
   and its siblings. They are generated from Stripe's OpenAPI
   specification, with its documentation.
 - **Webhooks**: the check of Stripe's signature, and a type for each of
-  the 606 kinds of event.
+  its hundreds of kinds of event.
 
 One client sends the requests, with Lwt, Eio or Async, natively or, with
 Lwt, in JavaScript and WebAssembly. It retries failed requests as

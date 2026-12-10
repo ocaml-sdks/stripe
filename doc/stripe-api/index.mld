@@ -1,6 +1,6 @@
 {0 stripe-api}
 
-Bindings for the whole of Stripe's API: all 653 operations, v1 and v2,
+Bindings for the whole of Stripe's API: every operation, v1 and v2,
 generated from Stripe's OpenAPI specification. A function describes a
 request and decodes its response; a runner sends it:
 {{:https://ocaml-sdks.github.io/stripe/stripe-api-lwt/index.html}stripe-api-lwt},
