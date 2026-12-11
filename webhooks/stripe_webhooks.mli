@@ -28,7 +28,13 @@ val default_tolerance : float
     refused, so that a request recorded by someone else cannot be
     replayed later. *)
 
-val verify : secret:string -> ?tolerance:float -> now:float -> signature:string -> string -> (unit, string) result
+val verify :
+  secret:string ->
+  ?tolerance:float ->
+  now:float ->
+  signature:string ->
+  string ->
+  (unit, string) result
 (** [verify ~secret ~now ~signature body] checks the value [signature] of a
     request's [Stripe-Signature] header, [t=TIME,v1=HEX,...], against its
     body [body] and the endpoint's secret: one of its [v1] signatures must
