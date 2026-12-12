@@ -148,18 +148,20 @@ payment, the retry cannot make it twice: Stripe answers with the first
 attempt's result. Requests are retried as Stripe's SDKs retry them:
 when Stripe says to in its `Stripe-Should-Retry` header, and otherwise
 after a network error, a 409 or a 5xx. Rate limits, 429s, are retried
-too. Each attempt may take 80 seconds; `Client.make ~timeout` or the
-`~timeout` of one call changes that.
+too. Each attempt may take 80 seconds; `Client.make ~timeout` changes
+that, and `Client.with_ ~timeout` gives a copy of a client another
+timeout for some calls.
 
 ### Connected accounts
 
 With Stripe Connect, a platform acts on behalf of the accounts it
-manages by naming one in the `Stripe-Account` header. Every call takes
-extra headers:
+manages by naming one in the `Stripe-Account` header. `Client.with_`
+gives a copy of a client that sends it, with the client's credentials
+and other settings:
 
 ```ocaml
 let connected_balance client account =
-  Stripe_lwt.run client ~headers:[ ("Stripe-Account", account) ] (S.Balance.get ())
+  Stripe_lwt.run (Stripe_lwt.Client.with_ ~headers:[ ("Stripe-Account", account) ] client) (S.Balance.get ())
 ```
 
 ### Webhooks
