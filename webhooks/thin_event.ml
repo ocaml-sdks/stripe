@@ -5,12 +5,32 @@ type t =
     Stripe_api.V1_account_application_authorized.t
   | `V1_account_application_deauthorized of
     Stripe_api.V1_account_application_deauthorized.t
+  | `V1_account_business_type_changed of
+    Stripe_api.V1_account_business_type_changed.t
+  | `V1_account_details_submitted of Stripe_api.V1_account_details_submitted.t
   | `V1_account_external_account_created of
     Stripe_api.V1_account_external_account_created.t
+  | `V1_account_external_account_default_for_currency_changed of
+    Stripe_api.V1_account_external_account_default_for_currency_changed.t
   | `V1_account_external_account_deleted of
     Stripe_api.V1_account_external_account_deleted.t
+  | `V1_account_external_account_errored of
+    Stripe_api.V1_account_external_account_errored.t
+  | `V1_account_external_account_payout_method_added of
+    Stripe_api.V1_account_external_account_payout_method_added.t
+  | `V1_account_external_account_payout_method_removed of
+    Stripe_api.V1_account_external_account_payout_method_removed.t
+  | `V1_account_external_account_tokenized_account_number_deactivated of
+    Stripe_api.V1_account_external_account_tokenized_account_number_deactivated
+    .t
   | `V1_account_external_account_updated of
     Stripe_api.V1_account_external_account_updated.t
+  | `V1_account_external_account_verification_failed of
+    Stripe_api.V1_account_external_account_verification_failed.t
+  | `V1_account_requirements_changed of
+    Stripe_api.V1_account_requirements_changed.t
+  | `V1_account_tos_acceptance_changed of
+    Stripe_api.V1_account_tos_acceptance_changed.t
   | `V1_account_updated of Stripe_api.V1_account_updated.t
   | `V1_application_fee_created of Stripe_api.V1_application_fee_created.t
   | `V1_application_fee_refund_updated of
@@ -23,8 +43,12 @@ type t =
     Stripe_api.V1_billing_credit_balance_transaction_created.t
   | `V1_billing_credit_grant_created of
     Stripe_api.V1_billing_credit_grant_created.t
+  | `V1_billing_credit_grant_expires_at_changed of
+    Stripe_api.V1_billing_credit_grant_expires_at_changed.t
   | `V1_billing_credit_grant_updated of
     Stripe_api.V1_billing_credit_grant_updated.t
+  | `V1_billing_credit_grant_voided of
+    Stripe_api.V1_billing_credit_grant_voided.t
   | `V1_billing_meter_created of Stripe_api.V1_billing_meter_created.t
   | `V1_billing_meter_deactivated of Stripe_api.V1_billing_meter_deactivated.t
   | `V1_billing_meter_error_report_triggered of
@@ -35,24 +59,71 @@ type t =
   | `V1_billing_meter_updated of Stripe_api.V1_billing_meter_updated.t
   | `V1_billing_portal_configuration_created of
     Stripe_api.V1_billing_portal_configuration_created.t
+  | `V1_billing_portal_configuration_deactivated of
+    Stripe_api.V1_billing_portal_configuration_deactivated.t
+  | `V1_billing_portal_configuration_features_changed of
+    Stripe_api.V1_billing_portal_configuration_features_changed.t
+  | `V1_billing_portal_configuration_reactivated of
+    Stripe_api.V1_billing_portal_configuration_reactivated.t
   | `V1_billing_portal_configuration_updated of
     Stripe_api.V1_billing_portal_configuration_updated.t
   | `V1_billing_portal_session_created of
     Stripe_api.V1_billing_portal_session_created.t
+  | `V1_capability_active of Stripe_api.V1_capability_active.t
+  | `V1_capability_inactive of Stripe_api.V1_capability_inactive.t
+  | `V1_capability_requirements_changed of
+    Stripe_api.V1_capability_requirements_changed.t
+  | `V1_capability_unrequested of Stripe_api.V1_capability_unrequested.t
   | `V1_capability_updated of Stripe_api.V1_capability_updated.t
   | `V1_cash_balance_funds_available of
     Stripe_api.V1_cash_balance_funds_available.t
+  | `V1_charge_balance_transaction_created of
+    Stripe_api.V1_charge_balance_transaction_created.t
   | `V1_charge_captured of Stripe_api.V1_charge_captured.t
+  | `V1_charge_dispute_appeal_needs_response of
+    Stripe_api.V1_charge_dispute_appeal_needs_response.t
+  | `V1_charge_dispute_appeal_under_review of
+    Stripe_api.V1_charge_dispute_appeal_under_review.t
   | `V1_charge_dispute_closed of Stripe_api.V1_charge_dispute_closed.t
   | `V1_charge_dispute_created of Stripe_api.V1_charge_dispute_created.t
+  | `V1_charge_dispute_enhanced_eligibility_changed of
+    Stripe_api.V1_charge_dispute_enhanced_eligibility_changed.t
+  | `V1_charge_dispute_evidence_due_by_changed of
+    Stripe_api.V1_charge_dispute_evidence_due_by_changed.t
   | `V1_charge_dispute_funds_reinstated of
     Stripe_api.V1_charge_dispute_funds_reinstated.t
   | `V1_charge_dispute_funds_withdrawn of
     Stripe_api.V1_charge_dispute_funds_withdrawn.t
+  | `V1_charge_dispute_lost of Stripe_api.V1_charge_dispute_lost.t
+  | `V1_charge_dispute_needs_response of
+    Stripe_api.V1_charge_dispute_needs_response.t
+  | `V1_charge_dispute_prevented of Stripe_api.V1_charge_dispute_prevented.t
+  | `V1_charge_dispute_smart_disputes_available of
+    Stripe_api.V1_charge_dispute_smart_disputes_available.t
+  | `V1_charge_dispute_smart_disputes_requires_evidence of
+    Stripe_api.V1_charge_dispute_smart_disputes_requires_evidence.t
+  | `V1_charge_dispute_smart_disputes_unavailable of
+    Stripe_api.V1_charge_dispute_smart_disputes_unavailable.t
+  | `V1_charge_dispute_under_review of
+    Stripe_api.V1_charge_dispute_under_review.t
   | `V1_charge_dispute_updated of Stripe_api.V1_charge_dispute_updated.t
+  | `V1_charge_dispute_warning_closed of
+    Stripe_api.V1_charge_dispute_warning_closed.t
+  | `V1_charge_dispute_warning_needs_response of
+    Stripe_api.V1_charge_dispute_warning_needs_response.t
+  | `V1_charge_dispute_warning_under_review of
+    Stripe_api.V1_charge_dispute_warning_under_review.t
+  | `V1_charge_dispute_won of Stripe_api.V1_charge_dispute_won.t
+  | `V1_charge_disputed of Stripe_api.V1_charge_disputed.t
   | `V1_charge_expired of Stripe_api.V1_charge_expired.t
   | `V1_charge_failed of Stripe_api.V1_charge_failed.t
+  | `V1_charge_fraud_details_updated of
+    Stripe_api.V1_charge_fraud_details_updated.t
   | `V1_charge_pending of Stripe_api.V1_charge_pending.t
+  | `V1_charge_reauthorization_failed of
+    Stripe_api.V1_charge_reauthorization_failed.t
+  | `V1_charge_reauthorization_succeeded of
+    Stripe_api.V1_charge_reauthorization_succeeded.t
   | `V1_charge_refund_updated of Stripe_api.V1_charge_refund_updated.t
   | `V1_charge_refunded of Stripe_api.V1_charge_refunded.t
   | `V1_charge_succeeded of Stripe_api.V1_charge_succeeded.t
@@ -62,6 +133,7 @@ type t =
   | `V1_checkout_session_async_payment_succeeded of
     Stripe_api.V1_checkout_session_async_payment_succeeded.t
   | `V1_checkout_session_completed of Stripe_api.V1_checkout_session_completed.t
+  | `V1_checkout_session_created of Stripe_api.V1_checkout_session_created.t
   | `V1_checkout_session_expired of Stripe_api.V1_checkout_session_expired.t
   | `V1_climate_order_canceled of Stripe_api.V1_climate_order_canceled.t
   | `V1_climate_order_created of Stripe_api.V1_climate_order_created.t
@@ -78,13 +150,32 @@ type t =
   | `V1_credit_note_created of Stripe_api.V1_credit_note_created.t
   | `V1_credit_note_updated of Stripe_api.V1_credit_note_updated.t
   | `V1_credit_note_voided of Stripe_api.V1_credit_note_voided.t
+  | `V1_customer_address_changed of Stripe_api.V1_customer_address_changed.t
   | `V1_customer_created of Stripe_api.V1_customer_created.t
+  | `V1_customer_default_source_changed of
+    Stripe_api.V1_customer_default_source_changed.t
   | `V1_customer_deleted of Stripe_api.V1_customer_deleted.t
+  | `V1_customer_delinquent of Stripe_api.V1_customer_delinquent.t
   | `V1_customer_discount_created of Stripe_api.V1_customer_discount_created.t
   | `V1_customer_discount_deleted of Stripe_api.V1_customer_discount_deleted.t
   | `V1_customer_discount_source_changed of
     Stripe_api.V1_customer_discount_source_changed.t
   | `V1_customer_discount_updated of Stripe_api.V1_customer_discount_updated.t
+  | `V1_customer_invoice_settings_changed of
+    Stripe_api.V1_customer_invoice_settings_changed.t
+  | `V1_customer_no_longer_delinquent of
+    Stripe_api.V1_customer_no_longer_delinquent.t
+  | `V1_customer_no_longer_tax_exempt of
+    Stripe_api.V1_customer_no_longer_tax_exempt.t
+  | `V1_customer_source_errored of Stripe_api.V1_customer_source_errored.t
+  | `V1_customer_source_expiration_changed of
+    Stripe_api.V1_customer_source_expiration_changed.t
+  | `V1_customer_source_tokenized_account_number_deactivated of
+    Stripe_api.V1_customer_source_tokenized_account_number_deactivated.t
+  | `V1_customer_source_validated of Stripe_api.V1_customer_source_validated.t
+  | `V1_customer_source_verification_failed of
+    Stripe_api.V1_customer_source_verification_failed.t
+  | `V1_customer_source_verified of Stripe_api.V1_customer_source_verified.t
   | `V1_customer_subscription_active of
     Stripe_api.V1_customer_subscription_active.t
   | `V1_customer_subscription_cancel_at_changed of
@@ -119,6 +210,8 @@ type t =
     Stripe_api.V1_customer_subscription_pending_update_expired.t
   | `V1_customer_subscription_resumed of
     Stripe_api.V1_customer_subscription_resumed.t
+  | `V1_customer_subscription_trial_end_changed of
+    Stripe_api.V1_customer_subscription_trial_end_changed.t
   | `V1_customer_subscription_trial_will_end of
     Stripe_api.V1_customer_subscription_trial_will_end.t
   | `V1_customer_subscription_trialing of
@@ -127,9 +220,16 @@ type t =
     Stripe_api.V1_customer_subscription_unpaid.t
   | `V1_customer_subscription_updated of
     Stripe_api.V1_customer_subscription_updated.t
+  | `V1_customer_tax_exempt of Stripe_api.V1_customer_tax_exempt.t
+  | `V1_customer_tax_exempt_reverse of
+    Stripe_api.V1_customer_tax_exempt_reverse.t
   | `V1_customer_tax_id_created of Stripe_api.V1_customer_tax_id_created.t
   | `V1_customer_tax_id_deleted of Stripe_api.V1_customer_tax_id_deleted.t
+  | `V1_customer_tax_id_unavailable of
+    Stripe_api.V1_customer_tax_id_unavailable.t
+  | `V1_customer_tax_id_unverified of Stripe_api.V1_customer_tax_id_unverified.t
   | `V1_customer_tax_id_updated of Stripe_api.V1_customer_tax_id_updated.t
+  | `V1_customer_tax_id_verified of Stripe_api.V1_customer_tax_id_verified.t
   | `V1_customer_updated of Stripe_api.V1_customer_updated.t
   | `V1_customer_cash_balance_transaction_created of
     Stripe_api.V1_customer_cash_balance_transaction_created.t
@@ -244,41 +344,116 @@ type t =
   | `V1_invoiceitem_discount_added of Stripe_api.V1_invoiceitem_discount_added.t
   | `V1_invoiceitem_discount_removed of
     Stripe_api.V1_invoiceitem_discount_removed.t
+  | `V1_issuing_authorization_closed of
+    Stripe_api.V1_issuing_authorization_closed.t
   | `V1_issuing_authorization_created of
     Stripe_api.V1_issuing_authorization_created.t
+  | `V1_issuing_authorization_expired of
+    Stripe_api.V1_issuing_authorization_expired.t
   | `V1_issuing_authorization_request of
     Stripe_api.V1_issuing_authorization_request.t
+  | `V1_issuing_authorization_reversed of
+    Stripe_api.V1_issuing_authorization_reversed.t
   | `V1_issuing_authorization_updated of
     Stripe_api.V1_issuing_authorization_updated.t
+  | `V1_issuing_card_activated of Stripe_api.V1_issuing_card_activated.t
+  | `V1_issuing_card_canceled of Stripe_api.V1_issuing_card_canceled.t
+  | `V1_issuing_card_card_delivered of
+    Stripe_api.V1_issuing_card_card_delivered.t
+  | `V1_issuing_card_card_delivery_failed of
+    Stripe_api.V1_issuing_card_card_delivery_failed.t
+  | `V1_issuing_card_card_returned of Stripe_api.V1_issuing_card_card_returned.t
+  | `V1_issuing_card_card_shipped of Stripe_api.V1_issuing_card_card_shipped.t
   | `V1_issuing_card_created of Stripe_api.V1_issuing_card_created.t
+  | `V1_issuing_card_deactivated of Stripe_api.V1_issuing_card_deactivated.t
+  | `V1_issuing_card_offline_pin_active of
+    Stripe_api.V1_issuing_card_offline_pin_active.t
+  | `V1_issuing_card_offline_pin_blocked of
+    Stripe_api.V1_issuing_card_offline_pin_blocked.t
+  | `V1_issuing_card_offline_pin_updating of
+    Stripe_api.V1_issuing_card_offline_pin_updating.t
+  | `V1_issuing_card_online_pin_active of
+    Stripe_api.V1_issuing_card_online_pin_active.t
+  | `V1_issuing_card_online_pin_blocked of
+    Stripe_api.V1_issuing_card_online_pin_blocked.t
+  | `V1_issuing_card_replaced of Stripe_api.V1_issuing_card_replaced.t
   | `V1_issuing_card_updated of Stripe_api.V1_issuing_card_updated.t
+  | `V1_issuing_cardholder_activated of
+    Stripe_api.V1_issuing_cardholder_activated.t
+  | `V1_issuing_cardholder_billing_address_changed of
+    Stripe_api.V1_issuing_cardholder_billing_address_changed.t
+  | `V1_issuing_cardholder_blocked of Stripe_api.V1_issuing_cardholder_blocked.t
   | `V1_issuing_cardholder_created of Stripe_api.V1_issuing_cardholder_created.t
+  | `V1_issuing_cardholder_deactivated of
+    Stripe_api.V1_issuing_cardholder_deactivated.t
+  | `V1_issuing_cardholder_requirements_changed of
+    Stripe_api.V1_issuing_cardholder_requirements_changed.t
+  | `V1_issuing_cardholder_spending_controls_changed of
+    Stripe_api.V1_issuing_cardholder_spending_controls_changed.t
   | `V1_issuing_cardholder_updated of Stripe_api.V1_issuing_cardholder_updated.t
   | `V1_issuing_dispute_closed of Stripe_api.V1_issuing_dispute_closed.t
   | `V1_issuing_dispute_created of Stripe_api.V1_issuing_dispute_created.t
+  | `V1_issuing_dispute_expired of Stripe_api.V1_issuing_dispute_expired.t
   | `V1_issuing_dispute_funds_reinstated of
     Stripe_api.V1_issuing_dispute_funds_reinstated.t
   | `V1_issuing_dispute_funds_rescinded of
     Stripe_api.V1_issuing_dispute_funds_rescinded.t
+  | `V1_issuing_dispute_lost of Stripe_api.V1_issuing_dispute_lost.t
   | `V1_issuing_dispute_submitted of Stripe_api.V1_issuing_dispute_submitted.t
   | `V1_issuing_dispute_updated of Stripe_api.V1_issuing_dispute_updated.t
+  | `V1_issuing_dispute_won of Stripe_api.V1_issuing_dispute_won.t
   | `V1_issuing_personalization_design_activated of
     Stripe_api.V1_issuing_personalization_design_activated.t
+  | `V1_issuing_personalization_design_created of
+    Stripe_api.V1_issuing_personalization_design_created.t
   | `V1_issuing_personalization_design_deactivated of
     Stripe_api.V1_issuing_personalization_design_deactivated.t
   | `V1_issuing_personalization_design_rejected of
     Stripe_api.V1_issuing_personalization_design_rejected.t
   | `V1_issuing_personalization_design_updated of
     Stripe_api.V1_issuing_personalization_design_updated.t
+  | `V1_issuing_token_activated of Stripe_api.V1_issuing_token_activated.t
   | `V1_issuing_token_created of Stripe_api.V1_issuing_token_created.t
+  | `V1_issuing_token_deleted of Stripe_api.V1_issuing_token_deleted.t
+  | `V1_issuing_token_migrated of Stripe_api.V1_issuing_token_migrated.t
+  | `V1_issuing_token_suspended of Stripe_api.V1_issuing_token_suspended.t
   | `V1_issuing_token_updated of Stripe_api.V1_issuing_token_updated.t
   | `V1_issuing_transaction_created of
     Stripe_api.V1_issuing_transaction_created.t
+  | `V1_issuing_transaction_dispute_linked of
+    Stripe_api.V1_issuing_transaction_dispute_linked.t
   | `V1_issuing_transaction_purchase_details_receipt_updated of
     Stripe_api.V1_issuing_transaction_purchase_details_receipt_updated.t
   | `V1_issuing_transaction_updated of
     Stripe_api.V1_issuing_transaction_updated.t
+  | `V1_mandate_active of Stripe_api.V1_mandate_active.t
+  | `V1_mandate_inactive of Stripe_api.V1_mandate_inactive.t
+  | `V1_mandate_pending of Stripe_api.V1_mandate_pending.t
   | `V1_mandate_updated of Stripe_api.V1_mandate_updated.t
+  | `V1_payment_attempt_record_entry_anomalous_guaranteed of
+    Stripe_api.V1_payment_attempt_record_entry_anomalous_guaranteed.t
+  | `V1_payment_attempt_record_entry_authenticated of
+    Stripe_api.V1_payment_attempt_record_entry_authenticated.t
+  | `V1_payment_attempt_record_entry_authorized of
+    Stripe_api.V1_payment_attempt_record_entry_authorized.t
+  | `V1_payment_attempt_record_entry_canceled of
+    Stripe_api.V1_payment_attempt_record_entry_canceled.t
+  | `V1_payment_attempt_record_entry_capture_initiated of
+    Stripe_api.V1_payment_attempt_record_entry_capture_initiated.t
+  | `V1_payment_attempt_record_entry_capture_settled of
+    Stripe_api.V1_payment_attempt_record_entry_capture_settled.t
+  | `V1_payment_attempt_record_entry_failed of
+    Stripe_api.V1_payment_attempt_record_entry_failed.t
+  | `V1_payment_attempt_record_entry_guaranteed of
+    Stripe_api.V1_payment_attempt_record_entry_guaranteed.t
+  | `V1_payment_attempt_record_entry_initiated of
+    Stripe_api.V1_payment_attempt_record_entry_initiated.t
+  | `V1_payment_attempt_record_entry_refund_failed of
+    Stripe_api.V1_payment_attempt_record_entry_refund_failed.t
+  | `V1_payment_attempt_record_entry_refund_initiated of
+    Stripe_api.V1_payment_attempt_record_entry_refund_initiated.t
+  | `V1_payment_attempt_record_entry_refunded of
+    Stripe_api.V1_payment_attempt_record_entry_refunded.t
   | `V1_payment_intent_amount_capturable_updated of
     Stripe_api.V1_payment_intent_amount_capturable_updated.t
   | `V1_payment_intent_canceled of Stripe_api.V1_payment_intent_canceled.t
@@ -290,23 +465,39 @@ type t =
   | `V1_payment_intent_processing of Stripe_api.V1_payment_intent_processing.t
   | `V1_payment_intent_requires_action of
     Stripe_api.V1_payment_intent_requires_action.t
+  | `V1_payment_intent_requires_capture of
+    Stripe_api.V1_payment_intent_requires_capture.t
+  | `V1_payment_intent_requires_reauthorization of
+    Stripe_api.V1_payment_intent_requires_reauthorization.t
   | `V1_payment_intent_succeeded of Stripe_api.V1_payment_intent_succeeded.t
+  | `V1_payment_link_activated of Stripe_api.V1_payment_link_activated.t
   | `V1_payment_link_created of Stripe_api.V1_payment_link_created.t
+  | `V1_payment_link_deactivated of Stripe_api.V1_payment_link_deactivated.t
   | `V1_payment_link_updated of Stripe_api.V1_payment_link_updated.t
+  | `V1_payment_method_allow_redisplay_changed of
+    Stripe_api.V1_payment_method_allow_redisplay_changed.t
   | `V1_payment_method_attached of Stripe_api.V1_payment_method_attached.t
   | `V1_payment_method_automatically_updated of
     Stripe_api.V1_payment_method_automatically_updated.t
+  | `V1_payment_method_created of Stripe_api.V1_payment_method_created.t
   | `V1_payment_method_detached of Stripe_api.V1_payment_method_detached.t
   | `V1_payment_method_updated of Stripe_api.V1_payment_method_updated.t
   | `V1_payout_canceled of Stripe_api.V1_payout_canceled.t
   | `V1_payout_created of Stripe_api.V1_payout_created.t
   | `V1_payout_failed of Stripe_api.V1_payout_failed.t
+  | `V1_payout_in_transit of Stripe_api.V1_payout_in_transit.t
   | `V1_payout_paid of Stripe_api.V1_payout_paid.t
   | `V1_payout_reconciliation_completed of
     Stripe_api.V1_payout_reconciliation_completed.t
   | `V1_payout_updated of Stripe_api.V1_payout_updated.t
+  | `V1_person_address_changed of Stripe_api.V1_person_address_changed.t
   | `V1_person_created of Stripe_api.V1_person_created.t
   | `V1_person_deleted of Stripe_api.V1_person_deleted.t
+  | `V1_person_id_number_changed of Stripe_api.V1_person_id_number_changed.t
+  | `V1_person_relationship_changed of
+    Stripe_api.V1_person_relationship_changed.t
+  | `V1_person_requirements_changed of
+    Stripe_api.V1_person_requirements_changed.t
   | `V1_person_updated of Stripe_api.V1_person_updated.t
   | `V1_plan_created of Stripe_api.V1_plan_created.t
   | `V1_plan_deleted of Stripe_api.V1_plan_deleted.t
@@ -334,28 +525,57 @@ type t =
   | `V1_quote_canceled of Stripe_api.V1_quote_canceled.t
   | `V1_quote_created of Stripe_api.V1_quote_created.t
   | `V1_quote_finalized of Stripe_api.V1_quote_finalized.t
+  | `V1_radar_early_fraud_warning_actionable_changed of
+    Stripe_api.V1_radar_early_fraud_warning_actionable_changed.t
   | `V1_radar_early_fraud_warning_created of
     Stripe_api.V1_radar_early_fraud_warning_created.t
   | `V1_radar_early_fraud_warning_updated of
     Stripe_api.V1_radar_early_fraud_warning_updated.t
+  | `V1_refund_canceled of Stripe_api.V1_refund_canceled.t
   | `V1_refund_created of Stripe_api.V1_refund_created.t
   | `V1_refund_failed of Stripe_api.V1_refund_failed.t
+  | `V1_refund_pending of Stripe_api.V1_refund_pending.t
+  | `V1_refund_requires_action of Stripe_api.V1_refund_requires_action.t
+  | `V1_refund_succeeded of Stripe_api.V1_refund_succeeded.t
   | `V1_refund_updated of Stripe_api.V1_refund_updated.t
+  | `V1_reporting_report_type_data_available of
+    Stripe_api.V1_reporting_report_type_data_available.t
+  | `V1_reserve_hold_release_schedule_changed of
+    Stripe_api.V1_reserve_hold_release_schedule_changed.t
+  | `V1_reserve_plan_percent_changed of
+    Stripe_api.V1_reserve_plan_percent_changed.t
+  | `V1_review_approved of Stripe_api.V1_review_approved.t
   | `V1_review_closed of Stripe_api.V1_review_closed.t
   | `V1_review_opened of Stripe_api.V1_review_opened.t
   | `V1_setup_intent_canceled of Stripe_api.V1_setup_intent_canceled.t
   | `V1_setup_intent_created of Stripe_api.V1_setup_intent_created.t
+  | `V1_setup_intent_processing of Stripe_api.V1_setup_intent_processing.t
   | `V1_setup_intent_requires_action of
     Stripe_api.V1_setup_intent_requires_action.t
+  | `V1_setup_intent_requires_confirmation of
+    Stripe_api.V1_setup_intent_requires_confirmation.t
+  | `V1_setup_intent_requires_payment_method of
+    Stripe_api.V1_setup_intent_requires_payment_method.t
   | `V1_setup_intent_setup_failed of Stripe_api.V1_setup_intent_setup_failed.t
   | `V1_setup_intent_succeeded of Stripe_api.V1_setup_intent_succeeded.t
   | `V1_sigma_scheduled_query_run_created of
     Stripe_api.V1_sigma_scheduled_query_run_created.t
   | `V1_source_canceled of Stripe_api.V1_source_canceled.t
   | `V1_source_chargeable of Stripe_api.V1_source_chargeable.t
+  | `V1_source_consumed of Stripe_api.V1_source_consumed.t
   | `V1_source_failed of Stripe_api.V1_source_failed.t
+  | `V1_source_mandate_notification_pending of
+    Stripe_api.V1_source_mandate_notification_pending.t
+  | `V1_source_mandate_notification_submitted of
+    Stripe_api.V1_source_mandate_notification_submitted.t
+  | `V1_source_mandate_revoked of Stripe_api.V1_source_mandate_revoked.t
+  | `V1_source_pending of Stripe_api.V1_source_pending.t
   | `V1_source_refund_attributes_required of
     Stripe_api.V1_source_refund_attributes_required.t
+  | `V1_source_transaction_failed of Stripe_api.V1_source_transaction_failed.t
+  | `V1_source_transaction_pending of Stripe_api.V1_source_transaction_pending.t
+  | `V1_source_transaction_succeeded of
+    Stripe_api.V1_source_transaction_succeeded.t
   | `V1_subscription_schedule_aborted of
     Stripe_api.V1_subscription_schedule_aborted.t
   | `V1_subscription_schedule_canceled of
@@ -374,14 +594,20 @@ type t =
     Stripe_api.V1_subscription_schedule_phase_end_date_changed.t
   | `V1_subscription_schedule_phase_removed of
     Stripe_api.V1_subscription_schedule_phase_removed.t
+  | `V1_subscription_schedule_phase_started of
+    Stripe_api.V1_subscription_schedule_phase_started.t
   | `V1_subscription_schedule_phase_trial_end_changed of
     Stripe_api.V1_subscription_schedule_phase_trial_end_changed.t
   | `V1_subscription_schedule_released of
     Stripe_api.V1_subscription_schedule_released.t
   | `V1_subscription_schedule_updated of
     Stripe_api.V1_subscription_schedule_updated.t
+  | `V1_tax_settings_active of Stripe_api.V1_tax_settings_active.t
+  | `V1_tax_settings_pending of Stripe_api.V1_tax_settings_pending.t
   | `V1_tax_settings_updated of Stripe_api.V1_tax_settings_updated.t
+  | `V1_tax_rate_activated of Stripe_api.V1_tax_rate_activated.t
   | `V1_tax_rate_created of Stripe_api.V1_tax_rate_created.t
+  | `V1_tax_rate_deactivated of Stripe_api.V1_tax_rate_deactivated.t
   | `V1_tax_rate_updated of Stripe_api.V1_tax_rate_updated.t
   | `V1_terminal_reader_action_failed of
     Stripe_api.V1_terminal_reader_action_failed.t
@@ -407,6 +633,10 @@ type t =
   | `V1_transfer_created of Stripe_api.V1_transfer_created.t
   | `V1_transfer_reversed of Stripe_api.V1_transfer_reversed.t
   | `V1_transfer_updated of Stripe_api.V1_transfer_updated.t
+  | `V1_treasury_received_debit_failed of
+    Stripe_api.V1_treasury_received_debit_failed.t
+  | `V1_treasury_received_debit_succeeded of
+    Stripe_api.V1_treasury_received_debit_succeeded.t
   | `V2_commerce_product_catalog_imports_failed of
     Stripe_api.V2_commerce_product_catalog_imports_failed.t
   | `V2_commerce_product_catalog_imports_processing of
@@ -416,7 +646,9 @@ type t =
   | `V2_commerce_product_catalog_imports_succeeded_with_errors of
     Stripe_api.V2_commerce_product_catalog_imports_succeeded_with_errors.t
   | `V2_core_account_closed of Stripe_api.V2_core_account_closed.t
+  | `V2_core_account_connected of Stripe_api.V2_core_account_connected.t
   | `V2_core_account_created of Stripe_api.V2_core_account_created.t
+  | `V2_core_account_disconnected of Stripe_api.V2_core_account_disconnected.t
   | `V2_core_account_updated of Stripe_api.V2_core_account_updated.t
   | `V2_core_account_configuration_customer_capability_status_updated of
     Stripe_api.V2_core_account_configuration_customer_capability_status_updated
@@ -530,6 +762,12 @@ type t =
     Stripe_api.V2_money_management_transaction_created.t
   | `V2_money_management_transaction_updated of
     Stripe_api.V2_money_management_transaction_updated.t
+  | `V2_signals_account_evaluation_complete of
+    Stripe_api.V2_signals_account_evaluation_complete.t
+  | `V2_signals_account_signal_fraudulent_merchant_ready of
+    Stripe_api.V2_signals_account_signal_fraudulent_merchant_ready.t
+  | `V2_signals_account_signal_fraudulent_website_ready of
+    Stripe_api.V2_signals_account_signal_fraudulent_website_ready.t
   | `Other of string * Jsont.json ]
 
 type error =
@@ -579,15 +817,57 @@ let jsont =
       | "v1.account.application.deauthorized" ->
           `V1_account_application_deauthorized
             (dec Stripe_api.V1_account_application_deauthorized.jsont json)
+      | "v1.account.business_type_changed" ->
+          `V1_account_business_type_changed
+            (dec Stripe_api.V1_account_business_type_changed.jsont json)
+      | "v1.account.details_submitted" ->
+          `V1_account_details_submitted
+            (dec Stripe_api.V1_account_details_submitted.jsont json)
       | "v1.account.external_account.created" ->
           `V1_account_external_account_created
             (dec Stripe_api.V1_account_external_account_created.jsont json)
+      | "v1.account.external_account.default_for_currency_changed" ->
+          `V1_account_external_account_default_for_currency_changed
+            (dec
+               Stripe_api
+               .V1_account_external_account_default_for_currency_changed
+               .jsont json)
       | "v1.account.external_account.deleted" ->
           `V1_account_external_account_deleted
             (dec Stripe_api.V1_account_external_account_deleted.jsont json)
+      | "v1.account.external_account.errored" ->
+          `V1_account_external_account_errored
+            (dec Stripe_api.V1_account_external_account_errored.jsont json)
+      | "v1.account.external_account.payout_method_added" ->
+          `V1_account_external_account_payout_method_added
+            (dec
+               Stripe_api.V1_account_external_account_payout_method_added.jsont
+               json)
+      | "v1.account.external_account.payout_method_removed" ->
+          `V1_account_external_account_payout_method_removed
+            (dec
+               Stripe_api.V1_account_external_account_payout_method_removed
+               .jsont json)
+      | "v1.account.external_account.tokenized_account_number_deactivated" ->
+          `V1_account_external_account_tokenized_account_number_deactivated
+            (dec
+               Stripe_api
+               .V1_account_external_account_tokenized_account_number_deactivated
+               .jsont json)
       | "v1.account.external_account.updated" ->
           `V1_account_external_account_updated
             (dec Stripe_api.V1_account_external_account_updated.jsont json)
+      | "v1.account.external_account.verification_failed" ->
+          `V1_account_external_account_verification_failed
+            (dec
+               Stripe_api.V1_account_external_account_verification_failed.jsont
+               json)
+      | "v1.account.requirements_changed" ->
+          `V1_account_requirements_changed
+            (dec Stripe_api.V1_account_requirements_changed.jsont json)
+      | "v1.account.tos_acceptance_changed" ->
+          `V1_account_tos_acceptance_changed
+            (dec Stripe_api.V1_account_tos_acceptance_changed.jsont json)
       | "v1.account.updated" ->
           `V1_account_updated (dec Stripe_api.V1_account_updated.jsont json)
       | "v1.application_fee.created" ->
@@ -614,9 +894,16 @@ let jsont =
       | "v1.billing.credit_grant.created" ->
           `V1_billing_credit_grant_created
             (dec Stripe_api.V1_billing_credit_grant_created.jsont json)
+      | "v1.billing.credit_grant.expires_at_changed" ->
+          `V1_billing_credit_grant_expires_at_changed
+            (dec Stripe_api.V1_billing_credit_grant_expires_at_changed.jsont
+               json)
       | "v1.billing.credit_grant.updated" ->
           `V1_billing_credit_grant_updated
             (dec Stripe_api.V1_billing_credit_grant_updated.jsont json)
+      | "v1.billing.credit_grant.voided" ->
+          `V1_billing_credit_grant_voided
+            (dec Stripe_api.V1_billing_credit_grant_voided.jsont json)
       | "v1.billing.meter.created" ->
           `V1_billing_meter_created
             (dec Stripe_api.V1_billing_meter_created.jsont json)
@@ -638,41 +925,129 @@ let jsont =
       | "v1.billing_portal.configuration.created" ->
           `V1_billing_portal_configuration_created
             (dec Stripe_api.V1_billing_portal_configuration_created.jsont json)
+      | "v1.billing_portal.configuration.deactivated" ->
+          `V1_billing_portal_configuration_deactivated
+            (dec Stripe_api.V1_billing_portal_configuration_deactivated.jsont
+               json)
+      | "v1.billing_portal.configuration.features_changed" ->
+          `V1_billing_portal_configuration_features_changed
+            (dec
+               Stripe_api.V1_billing_portal_configuration_features_changed.jsont
+               json)
+      | "v1.billing_portal.configuration.reactivated" ->
+          `V1_billing_portal_configuration_reactivated
+            (dec Stripe_api.V1_billing_portal_configuration_reactivated.jsont
+               json)
       | "v1.billing_portal.configuration.updated" ->
           `V1_billing_portal_configuration_updated
             (dec Stripe_api.V1_billing_portal_configuration_updated.jsont json)
       | "v1.billing_portal.session.created" ->
           `V1_billing_portal_session_created
             (dec Stripe_api.V1_billing_portal_session_created.jsont json)
+      | "v1.capability.active" ->
+          `V1_capability_active (dec Stripe_api.V1_capability_active.jsont json)
+      | "v1.capability.inactive" ->
+          `V1_capability_inactive
+            (dec Stripe_api.V1_capability_inactive.jsont json)
+      | "v1.capability.requirements_changed" ->
+          `V1_capability_requirements_changed
+            (dec Stripe_api.V1_capability_requirements_changed.jsont json)
+      | "v1.capability.unrequested" ->
+          `V1_capability_unrequested
+            (dec Stripe_api.V1_capability_unrequested.jsont json)
       | "v1.capability.updated" ->
           `V1_capability_updated
             (dec Stripe_api.V1_capability_updated.jsont json)
       | "v1.cash_balance.funds_available" ->
           `V1_cash_balance_funds_available
             (dec Stripe_api.V1_cash_balance_funds_available.jsont json)
+      | "v1.charge.balance_transaction_created" ->
+          `V1_charge_balance_transaction_created
+            (dec Stripe_api.V1_charge_balance_transaction_created.jsont json)
       | "v1.charge.captured" ->
           `V1_charge_captured (dec Stripe_api.V1_charge_captured.jsont json)
+      | "v1.charge.dispute.appeal_needs_response" ->
+          `V1_charge_dispute_appeal_needs_response
+            (dec Stripe_api.V1_charge_dispute_appeal_needs_response.jsont json)
+      | "v1.charge.dispute.appeal_under_review" ->
+          `V1_charge_dispute_appeal_under_review
+            (dec Stripe_api.V1_charge_dispute_appeal_under_review.jsont json)
       | "v1.charge.dispute.closed" ->
           `V1_charge_dispute_closed
             (dec Stripe_api.V1_charge_dispute_closed.jsont json)
       | "v1.charge.dispute.created" ->
           `V1_charge_dispute_created
             (dec Stripe_api.V1_charge_dispute_created.jsont json)
+      | "v1.charge.dispute.enhanced_eligibility_changed" ->
+          `V1_charge_dispute_enhanced_eligibility_changed
+            (dec Stripe_api.V1_charge_dispute_enhanced_eligibility_changed.jsont
+               json)
+      | "v1.charge.dispute.evidence_due_by_changed" ->
+          `V1_charge_dispute_evidence_due_by_changed
+            (dec Stripe_api.V1_charge_dispute_evidence_due_by_changed.jsont json)
       | "v1.charge.dispute.funds_reinstated" ->
           `V1_charge_dispute_funds_reinstated
             (dec Stripe_api.V1_charge_dispute_funds_reinstated.jsont json)
       | "v1.charge.dispute.funds_withdrawn" ->
           `V1_charge_dispute_funds_withdrawn
             (dec Stripe_api.V1_charge_dispute_funds_withdrawn.jsont json)
+      | "v1.charge.dispute.lost" ->
+          `V1_charge_dispute_lost
+            (dec Stripe_api.V1_charge_dispute_lost.jsont json)
+      | "v1.charge.dispute.needs_response" ->
+          `V1_charge_dispute_needs_response
+            (dec Stripe_api.V1_charge_dispute_needs_response.jsont json)
+      | "v1.charge.dispute.prevented" ->
+          `V1_charge_dispute_prevented
+            (dec Stripe_api.V1_charge_dispute_prevented.jsont json)
+      | "v1.charge.dispute.smart_disputes_available" ->
+          `V1_charge_dispute_smart_disputes_available
+            (dec Stripe_api.V1_charge_dispute_smart_disputes_available.jsont
+               json)
+      | "v1.charge.dispute.smart_disputes_requires_evidence" ->
+          `V1_charge_dispute_smart_disputes_requires_evidence
+            (dec
+               Stripe_api.V1_charge_dispute_smart_disputes_requires_evidence
+               .jsont json)
+      | "v1.charge.dispute.smart_disputes_unavailable" ->
+          `V1_charge_dispute_smart_disputes_unavailable
+            (dec Stripe_api.V1_charge_dispute_smart_disputes_unavailable.jsont
+               json)
+      | "v1.charge.dispute.under_review" ->
+          `V1_charge_dispute_under_review
+            (dec Stripe_api.V1_charge_dispute_under_review.jsont json)
       | "v1.charge.dispute.updated" ->
           `V1_charge_dispute_updated
             (dec Stripe_api.V1_charge_dispute_updated.jsont json)
+      | "v1.charge.dispute.warning_closed" ->
+          `V1_charge_dispute_warning_closed
+            (dec Stripe_api.V1_charge_dispute_warning_closed.jsont json)
+      | "v1.charge.dispute.warning_needs_response" ->
+          `V1_charge_dispute_warning_needs_response
+            (dec Stripe_api.V1_charge_dispute_warning_needs_response.jsont json)
+      | "v1.charge.dispute.warning_under_review" ->
+          `V1_charge_dispute_warning_under_review
+            (dec Stripe_api.V1_charge_dispute_warning_under_review.jsont json)
+      | "v1.charge.dispute.won" ->
+          `V1_charge_dispute_won
+            (dec Stripe_api.V1_charge_dispute_won.jsont json)
+      | "v1.charge.disputed" ->
+          `V1_charge_disputed (dec Stripe_api.V1_charge_disputed.jsont json)
       | "v1.charge.expired" ->
           `V1_charge_expired (dec Stripe_api.V1_charge_expired.jsont json)
       | "v1.charge.failed" ->
           `V1_charge_failed (dec Stripe_api.V1_charge_failed.jsont json)
+      | "v1.charge.fraud_details_updated" ->
+          `V1_charge_fraud_details_updated
+            (dec Stripe_api.V1_charge_fraud_details_updated.jsont json)
       | "v1.charge.pending" ->
           `V1_charge_pending (dec Stripe_api.V1_charge_pending.jsont json)
+      | "v1.charge.reauthorization_failed" ->
+          `V1_charge_reauthorization_failed
+            (dec Stripe_api.V1_charge_reauthorization_failed.jsont json)
+      | "v1.charge.reauthorization_succeeded" ->
+          `V1_charge_reauthorization_succeeded
+            (dec Stripe_api.V1_charge_reauthorization_succeeded.jsont json)
       | "v1.charge.refund.updated" ->
           `V1_charge_refund_updated
             (dec Stripe_api.V1_charge_refund_updated.jsont json)
@@ -692,6 +1067,9 @@ let jsont =
       | "v1.checkout.session.completed" ->
           `V1_checkout_session_completed
             (dec Stripe_api.V1_checkout_session_completed.jsont json)
+      | "v1.checkout.session.created" ->
+          `V1_checkout_session_created
+            (dec Stripe_api.V1_checkout_session_created.jsont json)
       | "v1.checkout.session.expired" ->
           `V1_checkout_session_expired
             (dec Stripe_api.V1_checkout_session_expired.jsont json)
@@ -731,10 +1109,19 @@ let jsont =
       | "v1.credit_note.voided" ->
           `V1_credit_note_voided
             (dec Stripe_api.V1_credit_note_voided.jsont json)
+      | "v1.customer.address_changed" ->
+          `V1_customer_address_changed
+            (dec Stripe_api.V1_customer_address_changed.jsont json)
       | "v1.customer.created" ->
           `V1_customer_created (dec Stripe_api.V1_customer_created.jsont json)
+      | "v1.customer.default_source_changed" ->
+          `V1_customer_default_source_changed
+            (dec Stripe_api.V1_customer_default_source_changed.jsont json)
       | "v1.customer.deleted" ->
           `V1_customer_deleted (dec Stripe_api.V1_customer_deleted.jsont json)
+      | "v1.customer.delinquent" ->
+          `V1_customer_delinquent
+            (dec Stripe_api.V1_customer_delinquent.jsont json)
       | "v1.customer.discount.created" ->
           `V1_customer_discount_created
             (dec Stripe_api.V1_customer_discount_created.jsont json)
@@ -747,6 +1134,36 @@ let jsont =
       | "v1.customer.discount.updated" ->
           `V1_customer_discount_updated
             (dec Stripe_api.V1_customer_discount_updated.jsont json)
+      | "v1.customer.invoice_settings_changed" ->
+          `V1_customer_invoice_settings_changed
+            (dec Stripe_api.V1_customer_invoice_settings_changed.jsont json)
+      | "v1.customer.no_longer_delinquent" ->
+          `V1_customer_no_longer_delinquent
+            (dec Stripe_api.V1_customer_no_longer_delinquent.jsont json)
+      | "v1.customer.no_longer_tax_exempt" ->
+          `V1_customer_no_longer_tax_exempt
+            (dec Stripe_api.V1_customer_no_longer_tax_exempt.jsont json)
+      | "v1.customer.source.errored" ->
+          `V1_customer_source_errored
+            (dec Stripe_api.V1_customer_source_errored.jsont json)
+      | "v1.customer.source.expiration_changed" ->
+          `V1_customer_source_expiration_changed
+            (dec Stripe_api.V1_customer_source_expiration_changed.jsont json)
+      | "v1.customer.source.tokenized_account_number_deactivated" ->
+          `V1_customer_source_tokenized_account_number_deactivated
+            (dec
+               Stripe_api
+               .V1_customer_source_tokenized_account_number_deactivated
+               .jsont json)
+      | "v1.customer.source.validated" ->
+          `V1_customer_source_validated
+            (dec Stripe_api.V1_customer_source_validated.jsont json)
+      | "v1.customer.source.verification_failed" ->
+          `V1_customer_source_verification_failed
+            (dec Stripe_api.V1_customer_source_verification_failed.jsont json)
+      | "v1.customer.source.verified" ->
+          `V1_customer_source_verified
+            (dec Stripe_api.V1_customer_source_verified.jsont json)
       | "v1.customer.subscription.active" ->
           `V1_customer_subscription_active
             (dec Stripe_api.V1_customer_subscription_active.jsont json)
@@ -811,6 +1228,10 @@ let jsont =
       | "v1.customer.subscription.resumed" ->
           `V1_customer_subscription_resumed
             (dec Stripe_api.V1_customer_subscription_resumed.jsont json)
+      | "v1.customer.subscription.trial_end_changed" ->
+          `V1_customer_subscription_trial_end_changed
+            (dec Stripe_api.V1_customer_subscription_trial_end_changed.jsont
+               json)
       | "v1.customer.subscription.trial_will_end" ->
           `V1_customer_subscription_trial_will_end
             (dec Stripe_api.V1_customer_subscription_trial_will_end.jsont json)
@@ -823,15 +1244,30 @@ let jsont =
       | "v1.customer.subscription.updated" ->
           `V1_customer_subscription_updated
             (dec Stripe_api.V1_customer_subscription_updated.jsont json)
+      | "v1.customer.tax_exempt" ->
+          `V1_customer_tax_exempt
+            (dec Stripe_api.V1_customer_tax_exempt.jsont json)
+      | "v1.customer.tax_exempt_reverse" ->
+          `V1_customer_tax_exempt_reverse
+            (dec Stripe_api.V1_customer_tax_exempt_reverse.jsont json)
       | "v1.customer.tax_id.created" ->
           `V1_customer_tax_id_created
             (dec Stripe_api.V1_customer_tax_id_created.jsont json)
       | "v1.customer.tax_id.deleted" ->
           `V1_customer_tax_id_deleted
             (dec Stripe_api.V1_customer_tax_id_deleted.jsont json)
+      | "v1.customer.tax_id.unavailable" ->
+          `V1_customer_tax_id_unavailable
+            (dec Stripe_api.V1_customer_tax_id_unavailable.jsont json)
+      | "v1.customer.tax_id.unverified" ->
+          `V1_customer_tax_id_unverified
+            (dec Stripe_api.V1_customer_tax_id_unverified.jsont json)
       | "v1.customer.tax_id.updated" ->
           `V1_customer_tax_id_updated
             (dec Stripe_api.V1_customer_tax_id_updated.jsont json)
+      | "v1.customer.tax_id.verified" ->
+          `V1_customer_tax_id_verified
+            (dec Stripe_api.V1_customer_tax_id_verified.jsont json)
       | "v1.customer.updated" ->
           `V1_customer_updated (dec Stripe_api.V1_customer_updated.jsont json)
       | "v1.customer_cash_balance_transaction.created" ->
@@ -1084,24 +1520,94 @@ let jsont =
       | "v1.invoiceitem.discount_removed" ->
           `V1_invoiceitem_discount_removed
             (dec Stripe_api.V1_invoiceitem_discount_removed.jsont json)
+      | "v1.issuing_authorization.closed" ->
+          `V1_issuing_authorization_closed
+            (dec Stripe_api.V1_issuing_authorization_closed.jsont json)
       | "v1.issuing_authorization.created" ->
           `V1_issuing_authorization_created
             (dec Stripe_api.V1_issuing_authorization_created.jsont json)
+      | "v1.issuing_authorization.expired" ->
+          `V1_issuing_authorization_expired
+            (dec Stripe_api.V1_issuing_authorization_expired.jsont json)
       | "v1.issuing_authorization.request" ->
           `V1_issuing_authorization_request
             (dec Stripe_api.V1_issuing_authorization_request.jsont json)
+      | "v1.issuing_authorization.reversed" ->
+          `V1_issuing_authorization_reversed
+            (dec Stripe_api.V1_issuing_authorization_reversed.jsont json)
       | "v1.issuing_authorization.updated" ->
           `V1_issuing_authorization_updated
             (dec Stripe_api.V1_issuing_authorization_updated.jsont json)
+      | "v1.issuing_card.activated" ->
+          `V1_issuing_card_activated
+            (dec Stripe_api.V1_issuing_card_activated.jsont json)
+      | "v1.issuing_card.canceled" ->
+          `V1_issuing_card_canceled
+            (dec Stripe_api.V1_issuing_card_canceled.jsont json)
+      | "v1.issuing_card.card_delivered" ->
+          `V1_issuing_card_card_delivered
+            (dec Stripe_api.V1_issuing_card_card_delivered.jsont json)
+      | "v1.issuing_card.card_delivery_failed" ->
+          `V1_issuing_card_card_delivery_failed
+            (dec Stripe_api.V1_issuing_card_card_delivery_failed.jsont json)
+      | "v1.issuing_card.card_returned" ->
+          `V1_issuing_card_card_returned
+            (dec Stripe_api.V1_issuing_card_card_returned.jsont json)
+      | "v1.issuing_card.card_shipped" ->
+          `V1_issuing_card_card_shipped
+            (dec Stripe_api.V1_issuing_card_card_shipped.jsont json)
       | "v1.issuing_card.created" ->
           `V1_issuing_card_created
             (dec Stripe_api.V1_issuing_card_created.jsont json)
+      | "v1.issuing_card.deactivated" ->
+          `V1_issuing_card_deactivated
+            (dec Stripe_api.V1_issuing_card_deactivated.jsont json)
+      | "v1.issuing_card.offline_pin_active" ->
+          `V1_issuing_card_offline_pin_active
+            (dec Stripe_api.V1_issuing_card_offline_pin_active.jsont json)
+      | "v1.issuing_card.offline_pin_blocked" ->
+          `V1_issuing_card_offline_pin_blocked
+            (dec Stripe_api.V1_issuing_card_offline_pin_blocked.jsont json)
+      | "v1.issuing_card.offline_pin_updating" ->
+          `V1_issuing_card_offline_pin_updating
+            (dec Stripe_api.V1_issuing_card_offline_pin_updating.jsont json)
+      | "v1.issuing_card.online_pin_active" ->
+          `V1_issuing_card_online_pin_active
+            (dec Stripe_api.V1_issuing_card_online_pin_active.jsont json)
+      | "v1.issuing_card.online_pin_blocked" ->
+          `V1_issuing_card_online_pin_blocked
+            (dec Stripe_api.V1_issuing_card_online_pin_blocked.jsont json)
+      | "v1.issuing_card.replaced" ->
+          `V1_issuing_card_replaced
+            (dec Stripe_api.V1_issuing_card_replaced.jsont json)
       | "v1.issuing_card.updated" ->
           `V1_issuing_card_updated
             (dec Stripe_api.V1_issuing_card_updated.jsont json)
+      | "v1.issuing_cardholder.activated" ->
+          `V1_issuing_cardholder_activated
+            (dec Stripe_api.V1_issuing_cardholder_activated.jsont json)
+      | "v1.issuing_cardholder.billing_address_changed" ->
+          `V1_issuing_cardholder_billing_address_changed
+            (dec Stripe_api.V1_issuing_cardholder_billing_address_changed.jsont
+               json)
+      | "v1.issuing_cardholder.blocked" ->
+          `V1_issuing_cardholder_blocked
+            (dec Stripe_api.V1_issuing_cardholder_blocked.jsont json)
       | "v1.issuing_cardholder.created" ->
           `V1_issuing_cardholder_created
             (dec Stripe_api.V1_issuing_cardholder_created.jsont json)
+      | "v1.issuing_cardholder.deactivated" ->
+          `V1_issuing_cardholder_deactivated
+            (dec Stripe_api.V1_issuing_cardholder_deactivated.jsont json)
+      | "v1.issuing_cardholder.requirements_changed" ->
+          `V1_issuing_cardholder_requirements_changed
+            (dec Stripe_api.V1_issuing_cardholder_requirements_changed.jsont
+               json)
+      | "v1.issuing_cardholder.spending_controls_changed" ->
+          `V1_issuing_cardholder_spending_controls_changed
+            (dec
+               Stripe_api.V1_issuing_cardholder_spending_controls_changed.jsont
+               json)
       | "v1.issuing_cardholder.updated" ->
           `V1_issuing_cardholder_updated
             (dec Stripe_api.V1_issuing_cardholder_updated.jsont json)
@@ -1111,22 +1617,34 @@ let jsont =
       | "v1.issuing_dispute.created" ->
           `V1_issuing_dispute_created
             (dec Stripe_api.V1_issuing_dispute_created.jsont json)
+      | "v1.issuing_dispute.expired" ->
+          `V1_issuing_dispute_expired
+            (dec Stripe_api.V1_issuing_dispute_expired.jsont json)
       | "v1.issuing_dispute.funds_reinstated" ->
           `V1_issuing_dispute_funds_reinstated
             (dec Stripe_api.V1_issuing_dispute_funds_reinstated.jsont json)
       | "v1.issuing_dispute.funds_rescinded" ->
           `V1_issuing_dispute_funds_rescinded
             (dec Stripe_api.V1_issuing_dispute_funds_rescinded.jsont json)
+      | "v1.issuing_dispute.lost" ->
+          `V1_issuing_dispute_lost
+            (dec Stripe_api.V1_issuing_dispute_lost.jsont json)
       | "v1.issuing_dispute.submitted" ->
           `V1_issuing_dispute_submitted
             (dec Stripe_api.V1_issuing_dispute_submitted.jsont json)
       | "v1.issuing_dispute.updated" ->
           `V1_issuing_dispute_updated
             (dec Stripe_api.V1_issuing_dispute_updated.jsont json)
+      | "v1.issuing_dispute.won" ->
+          `V1_issuing_dispute_won
+            (dec Stripe_api.V1_issuing_dispute_won.jsont json)
       | "v1.issuing_personalization_design.activated" ->
           `V1_issuing_personalization_design_activated
             (dec Stripe_api.V1_issuing_personalization_design_activated.jsont
                json)
+      | "v1.issuing_personalization_design.created" ->
+          `V1_issuing_personalization_design_created
+            (dec Stripe_api.V1_issuing_personalization_design_created.jsont json)
       | "v1.issuing_personalization_design.deactivated" ->
           `V1_issuing_personalization_design_deactivated
             (dec Stripe_api.V1_issuing_personalization_design_deactivated.jsont
@@ -1138,15 +1656,30 @@ let jsont =
       | "v1.issuing_personalization_design.updated" ->
           `V1_issuing_personalization_design_updated
             (dec Stripe_api.V1_issuing_personalization_design_updated.jsont json)
+      | "v1.issuing_token.activated" ->
+          `V1_issuing_token_activated
+            (dec Stripe_api.V1_issuing_token_activated.jsont json)
       | "v1.issuing_token.created" ->
           `V1_issuing_token_created
             (dec Stripe_api.V1_issuing_token_created.jsont json)
+      | "v1.issuing_token.deleted" ->
+          `V1_issuing_token_deleted
+            (dec Stripe_api.V1_issuing_token_deleted.jsont json)
+      | "v1.issuing_token.migrated" ->
+          `V1_issuing_token_migrated
+            (dec Stripe_api.V1_issuing_token_migrated.jsont json)
+      | "v1.issuing_token.suspended" ->
+          `V1_issuing_token_suspended
+            (dec Stripe_api.V1_issuing_token_suspended.jsont json)
       | "v1.issuing_token.updated" ->
           `V1_issuing_token_updated
             (dec Stripe_api.V1_issuing_token_updated.jsont json)
       | "v1.issuing_transaction.created" ->
           `V1_issuing_transaction_created
             (dec Stripe_api.V1_issuing_transaction_created.jsont json)
+      | "v1.issuing_transaction.dispute_linked" ->
+          `V1_issuing_transaction_dispute_linked
+            (dec Stripe_api.V1_issuing_transaction_dispute_linked.jsont json)
       | "v1.issuing_transaction.purchase_details_receipt_updated" ->
           `V1_issuing_transaction_purchase_details_receipt_updated
             (dec
@@ -1156,8 +1689,62 @@ let jsont =
       | "v1.issuing_transaction.updated" ->
           `V1_issuing_transaction_updated
             (dec Stripe_api.V1_issuing_transaction_updated.jsont json)
+      | "v1.mandate.active" ->
+          `V1_mandate_active (dec Stripe_api.V1_mandate_active.jsont json)
+      | "v1.mandate.inactive" ->
+          `V1_mandate_inactive (dec Stripe_api.V1_mandate_inactive.jsont json)
+      | "v1.mandate.pending" ->
+          `V1_mandate_pending (dec Stripe_api.V1_mandate_pending.jsont json)
       | "v1.mandate.updated" ->
           `V1_mandate_updated (dec Stripe_api.V1_mandate_updated.jsont json)
+      | "v1.payment_attempt_record_entry.anomalous_guaranteed" ->
+          `V1_payment_attempt_record_entry_anomalous_guaranteed
+            (dec
+               Stripe_api.V1_payment_attempt_record_entry_anomalous_guaranteed
+               .jsont json)
+      | "v1.payment_attempt_record_entry.authenticated" ->
+          `V1_payment_attempt_record_entry_authenticated
+            (dec Stripe_api.V1_payment_attempt_record_entry_authenticated.jsont
+               json)
+      | "v1.payment_attempt_record_entry.authorized" ->
+          `V1_payment_attempt_record_entry_authorized
+            (dec Stripe_api.V1_payment_attempt_record_entry_authorized.jsont
+               json)
+      | "v1.payment_attempt_record_entry.canceled" ->
+          `V1_payment_attempt_record_entry_canceled
+            (dec Stripe_api.V1_payment_attempt_record_entry_canceled.jsont json)
+      | "v1.payment_attempt_record_entry.capture_initiated" ->
+          `V1_payment_attempt_record_entry_capture_initiated
+            (dec
+               Stripe_api.V1_payment_attempt_record_entry_capture_initiated
+               .jsont json)
+      | "v1.payment_attempt_record_entry.capture_settled" ->
+          `V1_payment_attempt_record_entry_capture_settled
+            (dec
+               Stripe_api.V1_payment_attempt_record_entry_capture_settled.jsont
+               json)
+      | "v1.payment_attempt_record_entry.failed" ->
+          `V1_payment_attempt_record_entry_failed
+            (dec Stripe_api.V1_payment_attempt_record_entry_failed.jsont json)
+      | "v1.payment_attempt_record_entry.guaranteed" ->
+          `V1_payment_attempt_record_entry_guaranteed
+            (dec Stripe_api.V1_payment_attempt_record_entry_guaranteed.jsont
+               json)
+      | "v1.payment_attempt_record_entry.initiated" ->
+          `V1_payment_attempt_record_entry_initiated
+            (dec Stripe_api.V1_payment_attempt_record_entry_initiated.jsont json)
+      | "v1.payment_attempt_record_entry.refund_failed" ->
+          `V1_payment_attempt_record_entry_refund_failed
+            (dec Stripe_api.V1_payment_attempt_record_entry_refund_failed.jsont
+               json)
+      | "v1.payment_attempt_record_entry.refund_initiated" ->
+          `V1_payment_attempt_record_entry_refund_initiated
+            (dec
+               Stripe_api.V1_payment_attempt_record_entry_refund_initiated.jsont
+               json)
+      | "v1.payment_attempt_record_entry.refunded" ->
+          `V1_payment_attempt_record_entry_refunded
+            (dec Stripe_api.V1_payment_attempt_record_entry_refunded.jsont json)
       | "v1.payment_intent.amount_capturable_updated" ->
           `V1_payment_intent_amount_capturable_updated
             (dec Stripe_api.V1_payment_intent_amount_capturable_updated.jsont
@@ -1180,21 +1767,40 @@ let jsont =
       | "v1.payment_intent.requires_action" ->
           `V1_payment_intent_requires_action
             (dec Stripe_api.V1_payment_intent_requires_action.jsont json)
+      | "v1.payment_intent.requires_capture" ->
+          `V1_payment_intent_requires_capture
+            (dec Stripe_api.V1_payment_intent_requires_capture.jsont json)
+      | "v1.payment_intent.requires_reauthorization" ->
+          `V1_payment_intent_requires_reauthorization
+            (dec Stripe_api.V1_payment_intent_requires_reauthorization.jsont
+               json)
       | "v1.payment_intent.succeeded" ->
           `V1_payment_intent_succeeded
             (dec Stripe_api.V1_payment_intent_succeeded.jsont json)
+      | "v1.payment_link.activated" ->
+          `V1_payment_link_activated
+            (dec Stripe_api.V1_payment_link_activated.jsont json)
       | "v1.payment_link.created" ->
           `V1_payment_link_created
             (dec Stripe_api.V1_payment_link_created.jsont json)
+      | "v1.payment_link.deactivated" ->
+          `V1_payment_link_deactivated
+            (dec Stripe_api.V1_payment_link_deactivated.jsont json)
       | "v1.payment_link.updated" ->
           `V1_payment_link_updated
             (dec Stripe_api.V1_payment_link_updated.jsont json)
+      | "v1.payment_method.allow_redisplay_changed" ->
+          `V1_payment_method_allow_redisplay_changed
+            (dec Stripe_api.V1_payment_method_allow_redisplay_changed.jsont json)
       | "v1.payment_method.attached" ->
           `V1_payment_method_attached
             (dec Stripe_api.V1_payment_method_attached.jsont json)
       | "v1.payment_method.automatically_updated" ->
           `V1_payment_method_automatically_updated
             (dec Stripe_api.V1_payment_method_automatically_updated.jsont json)
+      | "v1.payment_method.created" ->
+          `V1_payment_method_created
+            (dec Stripe_api.V1_payment_method_created.jsont json)
       | "v1.payment_method.detached" ->
           `V1_payment_method_detached
             (dec Stripe_api.V1_payment_method_detached.jsont json)
@@ -1207,6 +1813,8 @@ let jsont =
           `V1_payout_created (dec Stripe_api.V1_payout_created.jsont json)
       | "v1.payout.failed" ->
           `V1_payout_failed (dec Stripe_api.V1_payout_failed.jsont json)
+      | "v1.payout.in_transit" ->
+          `V1_payout_in_transit (dec Stripe_api.V1_payout_in_transit.jsont json)
       | "v1.payout.paid" ->
           `V1_payout_paid (dec Stripe_api.V1_payout_paid.jsont json)
       | "v1.payout.reconciliation_completed" ->
@@ -1214,10 +1822,22 @@ let jsont =
             (dec Stripe_api.V1_payout_reconciliation_completed.jsont json)
       | "v1.payout.updated" ->
           `V1_payout_updated (dec Stripe_api.V1_payout_updated.jsont json)
+      | "v1.person.address_changed" ->
+          `V1_person_address_changed
+            (dec Stripe_api.V1_person_address_changed.jsont json)
       | "v1.person.created" ->
           `V1_person_created (dec Stripe_api.V1_person_created.jsont json)
       | "v1.person.deleted" ->
           `V1_person_deleted (dec Stripe_api.V1_person_deleted.jsont json)
+      | "v1.person.id_number_changed" ->
+          `V1_person_id_number_changed
+            (dec Stripe_api.V1_person_id_number_changed.jsont json)
+      | "v1.person.relationship_changed" ->
+          `V1_person_relationship_changed
+            (dec Stripe_api.V1_person_relationship_changed.jsont json)
+      | "v1.person.requirements_changed" ->
+          `V1_person_requirements_changed
+            (dec Stripe_api.V1_person_requirements_changed.jsont json)
       | "v1.person.updated" ->
           `V1_person_updated (dec Stripe_api.V1_person_updated.jsont json)
       | "v1.plan.created" ->
@@ -1276,18 +1896,43 @@ let jsont =
           `V1_quote_created (dec Stripe_api.V1_quote_created.jsont json)
       | "v1.quote.finalized" ->
           `V1_quote_finalized (dec Stripe_api.V1_quote_finalized.jsont json)
+      | "v1.radar.early_fraud_warning.actionable_changed" ->
+          `V1_radar_early_fraud_warning_actionable_changed
+            (dec
+               Stripe_api.V1_radar_early_fraud_warning_actionable_changed.jsont
+               json)
       | "v1.radar.early_fraud_warning.created" ->
           `V1_radar_early_fraud_warning_created
             (dec Stripe_api.V1_radar_early_fraud_warning_created.jsont json)
       | "v1.radar.early_fraud_warning.updated" ->
           `V1_radar_early_fraud_warning_updated
             (dec Stripe_api.V1_radar_early_fraud_warning_updated.jsont json)
+      | "v1.refund.canceled" ->
+          `V1_refund_canceled (dec Stripe_api.V1_refund_canceled.jsont json)
       | "v1.refund.created" ->
           `V1_refund_created (dec Stripe_api.V1_refund_created.jsont json)
       | "v1.refund.failed" ->
           `V1_refund_failed (dec Stripe_api.V1_refund_failed.jsont json)
+      | "v1.refund.pending" ->
+          `V1_refund_pending (dec Stripe_api.V1_refund_pending.jsont json)
+      | "v1.refund.requires_action" ->
+          `V1_refund_requires_action
+            (dec Stripe_api.V1_refund_requires_action.jsont json)
+      | "v1.refund.succeeded" ->
+          `V1_refund_succeeded (dec Stripe_api.V1_refund_succeeded.jsont json)
       | "v1.refund.updated" ->
           `V1_refund_updated (dec Stripe_api.V1_refund_updated.jsont json)
+      | "v1.reporting.report_type.data_available" ->
+          `V1_reporting_report_type_data_available
+            (dec Stripe_api.V1_reporting_report_type_data_available.jsont json)
+      | "v1.reserve.hold.release_schedule_changed" ->
+          `V1_reserve_hold_release_schedule_changed
+            (dec Stripe_api.V1_reserve_hold_release_schedule_changed.jsont json)
+      | "v1.reserve.plan.percent_changed" ->
+          `V1_reserve_plan_percent_changed
+            (dec Stripe_api.V1_reserve_plan_percent_changed.jsont json)
+      | "v1.review.approved" ->
+          `V1_review_approved (dec Stripe_api.V1_review_approved.jsont json)
       | "v1.review.closed" ->
           `V1_review_closed (dec Stripe_api.V1_review_closed.jsont json)
       | "v1.review.opened" ->
@@ -1298,9 +1943,18 @@ let jsont =
       | "v1.setup_intent.created" ->
           `V1_setup_intent_created
             (dec Stripe_api.V1_setup_intent_created.jsont json)
+      | "v1.setup_intent.processing" ->
+          `V1_setup_intent_processing
+            (dec Stripe_api.V1_setup_intent_processing.jsont json)
       | "v1.setup_intent.requires_action" ->
           `V1_setup_intent_requires_action
             (dec Stripe_api.V1_setup_intent_requires_action.jsont json)
+      | "v1.setup_intent.requires_confirmation" ->
+          `V1_setup_intent_requires_confirmation
+            (dec Stripe_api.V1_setup_intent_requires_confirmation.jsont json)
+      | "v1.setup_intent.requires_payment_method" ->
+          `V1_setup_intent_requires_payment_method
+            (dec Stripe_api.V1_setup_intent_requires_payment_method.jsont json)
       | "v1.setup_intent.setup_failed" ->
           `V1_setup_intent_setup_failed
             (dec Stripe_api.V1_setup_intent_setup_failed.jsont json)
@@ -1314,11 +1968,33 @@ let jsont =
           `V1_source_canceled (dec Stripe_api.V1_source_canceled.jsont json)
       | "v1.source.chargeable" ->
           `V1_source_chargeable (dec Stripe_api.V1_source_chargeable.jsont json)
+      | "v1.source.consumed" ->
+          `V1_source_consumed (dec Stripe_api.V1_source_consumed.jsont json)
       | "v1.source.failed" ->
           `V1_source_failed (dec Stripe_api.V1_source_failed.jsont json)
+      | "v1.source.mandate_notification.pending" ->
+          `V1_source_mandate_notification_pending
+            (dec Stripe_api.V1_source_mandate_notification_pending.jsont json)
+      | "v1.source.mandate_notification.submitted" ->
+          `V1_source_mandate_notification_submitted
+            (dec Stripe_api.V1_source_mandate_notification_submitted.jsont json)
+      | "v1.source.mandate_revoked" ->
+          `V1_source_mandate_revoked
+            (dec Stripe_api.V1_source_mandate_revoked.jsont json)
+      | "v1.source.pending" ->
+          `V1_source_pending (dec Stripe_api.V1_source_pending.jsont json)
       | "v1.source.refund_attributes_required" ->
           `V1_source_refund_attributes_required
             (dec Stripe_api.V1_source_refund_attributes_required.jsont json)
+      | "v1.source.transaction.failed" ->
+          `V1_source_transaction_failed
+            (dec Stripe_api.V1_source_transaction_failed.jsont json)
+      | "v1.source.transaction.pending" ->
+          `V1_source_transaction_pending
+            (dec Stripe_api.V1_source_transaction_pending.jsont json)
+      | "v1.source.transaction.succeeded" ->
+          `V1_source_transaction_succeeded
+            (dec Stripe_api.V1_source_transaction_succeeded.jsont json)
       | "v1.subscription_schedule.aborted" ->
           `V1_subscription_schedule_aborted
             (dec Stripe_api.V1_subscription_schedule_aborted.jsont json)
@@ -1351,6 +2027,9 @@ let jsont =
       | "v1.subscription_schedule.phase_removed" ->
           `V1_subscription_schedule_phase_removed
             (dec Stripe_api.V1_subscription_schedule_phase_removed.jsont json)
+      | "v1.subscription_schedule.phase_started" ->
+          `V1_subscription_schedule_phase_started
+            (dec Stripe_api.V1_subscription_schedule_phase_started.jsont json)
       | "v1.subscription_schedule.phase_trial_end_changed" ->
           `V1_subscription_schedule_phase_trial_end_changed
             (dec
@@ -1362,11 +2041,23 @@ let jsont =
       | "v1.subscription_schedule.updated" ->
           `V1_subscription_schedule_updated
             (dec Stripe_api.V1_subscription_schedule_updated.jsont json)
+      | "v1.tax.settings.active" ->
+          `V1_tax_settings_active
+            (dec Stripe_api.V1_tax_settings_active.jsont json)
+      | "v1.tax.settings.pending" ->
+          `V1_tax_settings_pending
+            (dec Stripe_api.V1_tax_settings_pending.jsont json)
       | "v1.tax.settings.updated" ->
           `V1_tax_settings_updated
             (dec Stripe_api.V1_tax_settings_updated.jsont json)
+      | "v1.tax_rate.activated" ->
+          `V1_tax_rate_activated
+            (dec Stripe_api.V1_tax_rate_activated.jsont json)
       | "v1.tax_rate.created" ->
           `V1_tax_rate_created (dec Stripe_api.V1_tax_rate_created.jsont json)
+      | "v1.tax_rate.deactivated" ->
+          `V1_tax_rate_deactivated
+            (dec Stripe_api.V1_tax_rate_deactivated.jsont json)
       | "v1.tax_rate.updated" ->
           `V1_tax_rate_updated (dec Stripe_api.V1_tax_rate_updated.jsont json)
       | "v1.terminal.reader.action_failed" ->
@@ -1410,6 +2101,12 @@ let jsont =
           `V1_transfer_reversed (dec Stripe_api.V1_transfer_reversed.jsont json)
       | "v1.transfer.updated" ->
           `V1_transfer_updated (dec Stripe_api.V1_transfer_updated.jsont json)
+      | "v1.treasury.received_debit.failed" ->
+          `V1_treasury_received_debit_failed
+            (dec Stripe_api.V1_treasury_received_debit_failed.jsont json)
+      | "v1.treasury.received_debit.succeeded" ->
+          `V1_treasury_received_debit_succeeded
+            (dec Stripe_api.V1_treasury_received_debit_succeeded.jsont json)
       | "v2.commerce.product_catalog.imports.failed" ->
           `V2_commerce_product_catalog_imports_failed
             (dec Stripe_api.V2_commerce_product_catalog_imports_failed.jsont
@@ -1431,9 +2128,15 @@ let jsont =
       | "v2.core.account.closed" ->
           `V2_core_account_closed
             (dec Stripe_api.V2_core_account_closed.jsont json)
+      | "v2.core.account.connected" ->
+          `V2_core_account_connected
+            (dec Stripe_api.V2_core_account_connected.jsont json)
       | "v2.core.account.created" ->
           `V2_core_account_created
             (dec Stripe_api.V2_core_account_created.jsont json)
+      | "v2.core.account.disconnected" ->
+          `V2_core_account_disconnected
+            (dec Stripe_api.V2_core_account_disconnected.jsont json)
       | "v2.core.account.updated" ->
           `V2_core_account_updated
             (dec Stripe_api.V2_core_account_updated.jsont json)
@@ -1655,18 +2358,57 @@ let jsont =
       | "v2.money_management.transaction.updated" ->
           `V2_money_management_transaction_updated
             (dec Stripe_api.V2_money_management_transaction_updated.jsont json)
+      | "v2.signals.account_evaluation.complete" ->
+          `V2_signals_account_evaluation_complete
+            (dec Stripe_api.V2_signals_account_evaluation_complete.jsont json)
+      | "v2.signals.account_signal.fraudulent_merchant_ready" ->
+          `V2_signals_account_signal_fraudulent_merchant_ready
+            (dec
+               Stripe_api.V2_signals_account_signal_fraudulent_merchant_ready
+               .jsont json)
+      | "v2.signals.account_signal.fraudulent_website_ready" ->
+          `V2_signals_account_signal_fraudulent_website_ready
+            (dec
+               Stripe_api.V2_signals_account_signal_fraudulent_website_ready
+               .jsont json)
       | t -> `Other (t, json))
     ~enc:(function
       | `V1_account_application_authorized v ->
           enc Stripe_api.V1_account_application_authorized.jsont v
       | `V1_account_application_deauthorized v ->
           enc Stripe_api.V1_account_application_deauthorized.jsont v
+      | `V1_account_business_type_changed v ->
+          enc Stripe_api.V1_account_business_type_changed.jsont v
+      | `V1_account_details_submitted v ->
+          enc Stripe_api.V1_account_details_submitted.jsont v
       | `V1_account_external_account_created v ->
           enc Stripe_api.V1_account_external_account_created.jsont v
+      | `V1_account_external_account_default_for_currency_changed v ->
+          enc
+            Stripe_api.V1_account_external_account_default_for_currency_changed
+            .jsont v
       | `V1_account_external_account_deleted v ->
           enc Stripe_api.V1_account_external_account_deleted.jsont v
+      | `V1_account_external_account_errored v ->
+          enc Stripe_api.V1_account_external_account_errored.jsont v
+      | `V1_account_external_account_payout_method_added v ->
+          enc Stripe_api.V1_account_external_account_payout_method_added.jsont v
+      | `V1_account_external_account_payout_method_removed v ->
+          enc Stripe_api.V1_account_external_account_payout_method_removed.jsont
+            v
+      | `V1_account_external_account_tokenized_account_number_deactivated v ->
+          enc
+            Stripe_api
+            .V1_account_external_account_tokenized_account_number_deactivated
+            .jsont v
       | `V1_account_external_account_updated v ->
           enc Stripe_api.V1_account_external_account_updated.jsont v
+      | `V1_account_external_account_verification_failed v ->
+          enc Stripe_api.V1_account_external_account_verification_failed.jsont v
+      | `V1_account_requirements_changed v ->
+          enc Stripe_api.V1_account_requirements_changed.jsont v
+      | `V1_account_tos_acceptance_changed v ->
+          enc Stripe_api.V1_account_tos_acceptance_changed.jsont v
       | `V1_account_updated v -> enc Stripe_api.V1_account_updated.jsont v
       | `V1_application_fee_created v ->
           enc Stripe_api.V1_application_fee_created.jsont v
@@ -1683,8 +2425,12 @@ let jsont =
           enc Stripe_api.V1_billing_credit_balance_transaction_created.jsont v
       | `V1_billing_credit_grant_created v ->
           enc Stripe_api.V1_billing_credit_grant_created.jsont v
+      | `V1_billing_credit_grant_expires_at_changed v ->
+          enc Stripe_api.V1_billing_credit_grant_expires_at_changed.jsont v
       | `V1_billing_credit_grant_updated v ->
           enc Stripe_api.V1_billing_credit_grant_updated.jsont v
+      | `V1_billing_credit_grant_voided v ->
+          enc Stripe_api.V1_billing_credit_grant_voided.jsont v
       | `V1_billing_meter_created v ->
           enc Stripe_api.V1_billing_meter_created.jsont v
       | `V1_billing_meter_deactivated v ->
@@ -1699,27 +2445,81 @@ let jsont =
           enc Stripe_api.V1_billing_meter_updated.jsont v
       | `V1_billing_portal_configuration_created v ->
           enc Stripe_api.V1_billing_portal_configuration_created.jsont v
+      | `V1_billing_portal_configuration_deactivated v ->
+          enc Stripe_api.V1_billing_portal_configuration_deactivated.jsont v
+      | `V1_billing_portal_configuration_features_changed v ->
+          enc Stripe_api.V1_billing_portal_configuration_features_changed.jsont
+            v
+      | `V1_billing_portal_configuration_reactivated v ->
+          enc Stripe_api.V1_billing_portal_configuration_reactivated.jsont v
       | `V1_billing_portal_configuration_updated v ->
           enc Stripe_api.V1_billing_portal_configuration_updated.jsont v
       | `V1_billing_portal_session_created v ->
           enc Stripe_api.V1_billing_portal_session_created.jsont v
+      | `V1_capability_active v -> enc Stripe_api.V1_capability_active.jsont v
+      | `V1_capability_inactive v ->
+          enc Stripe_api.V1_capability_inactive.jsont v
+      | `V1_capability_requirements_changed v ->
+          enc Stripe_api.V1_capability_requirements_changed.jsont v
+      | `V1_capability_unrequested v ->
+          enc Stripe_api.V1_capability_unrequested.jsont v
       | `V1_capability_updated v -> enc Stripe_api.V1_capability_updated.jsont v
       | `V1_cash_balance_funds_available v ->
           enc Stripe_api.V1_cash_balance_funds_available.jsont v
+      | `V1_charge_balance_transaction_created v ->
+          enc Stripe_api.V1_charge_balance_transaction_created.jsont v
       | `V1_charge_captured v -> enc Stripe_api.V1_charge_captured.jsont v
+      | `V1_charge_dispute_appeal_needs_response v ->
+          enc Stripe_api.V1_charge_dispute_appeal_needs_response.jsont v
+      | `V1_charge_dispute_appeal_under_review v ->
+          enc Stripe_api.V1_charge_dispute_appeal_under_review.jsont v
       | `V1_charge_dispute_closed v ->
           enc Stripe_api.V1_charge_dispute_closed.jsont v
       | `V1_charge_dispute_created v ->
           enc Stripe_api.V1_charge_dispute_created.jsont v
+      | `V1_charge_dispute_enhanced_eligibility_changed v ->
+          enc Stripe_api.V1_charge_dispute_enhanced_eligibility_changed.jsont v
+      | `V1_charge_dispute_evidence_due_by_changed v ->
+          enc Stripe_api.V1_charge_dispute_evidence_due_by_changed.jsont v
       | `V1_charge_dispute_funds_reinstated v ->
           enc Stripe_api.V1_charge_dispute_funds_reinstated.jsont v
       | `V1_charge_dispute_funds_withdrawn v ->
           enc Stripe_api.V1_charge_dispute_funds_withdrawn.jsont v
+      | `V1_charge_dispute_lost v ->
+          enc Stripe_api.V1_charge_dispute_lost.jsont v
+      | `V1_charge_dispute_needs_response v ->
+          enc Stripe_api.V1_charge_dispute_needs_response.jsont v
+      | `V1_charge_dispute_prevented v ->
+          enc Stripe_api.V1_charge_dispute_prevented.jsont v
+      | `V1_charge_dispute_smart_disputes_available v ->
+          enc Stripe_api.V1_charge_dispute_smart_disputes_available.jsont v
+      | `V1_charge_dispute_smart_disputes_requires_evidence v ->
+          enc
+            Stripe_api.V1_charge_dispute_smart_disputes_requires_evidence.jsont
+            v
+      | `V1_charge_dispute_smart_disputes_unavailable v ->
+          enc Stripe_api.V1_charge_dispute_smart_disputes_unavailable.jsont v
+      | `V1_charge_dispute_under_review v ->
+          enc Stripe_api.V1_charge_dispute_under_review.jsont v
       | `V1_charge_dispute_updated v ->
           enc Stripe_api.V1_charge_dispute_updated.jsont v
+      | `V1_charge_dispute_warning_closed v ->
+          enc Stripe_api.V1_charge_dispute_warning_closed.jsont v
+      | `V1_charge_dispute_warning_needs_response v ->
+          enc Stripe_api.V1_charge_dispute_warning_needs_response.jsont v
+      | `V1_charge_dispute_warning_under_review v ->
+          enc Stripe_api.V1_charge_dispute_warning_under_review.jsont v
+      | `V1_charge_dispute_won v -> enc Stripe_api.V1_charge_dispute_won.jsont v
+      | `V1_charge_disputed v -> enc Stripe_api.V1_charge_disputed.jsont v
       | `V1_charge_expired v -> enc Stripe_api.V1_charge_expired.jsont v
       | `V1_charge_failed v -> enc Stripe_api.V1_charge_failed.jsont v
+      | `V1_charge_fraud_details_updated v ->
+          enc Stripe_api.V1_charge_fraud_details_updated.jsont v
       | `V1_charge_pending v -> enc Stripe_api.V1_charge_pending.jsont v
+      | `V1_charge_reauthorization_failed v ->
+          enc Stripe_api.V1_charge_reauthorization_failed.jsont v
+      | `V1_charge_reauthorization_succeeded v ->
+          enc Stripe_api.V1_charge_reauthorization_succeeded.jsont v
       | `V1_charge_refund_updated v ->
           enc Stripe_api.V1_charge_refund_updated.jsont v
       | `V1_charge_refunded v -> enc Stripe_api.V1_charge_refunded.jsont v
@@ -1731,6 +2531,8 @@ let jsont =
           enc Stripe_api.V1_checkout_session_async_payment_succeeded.jsont v
       | `V1_checkout_session_completed v ->
           enc Stripe_api.V1_checkout_session_completed.jsont v
+      | `V1_checkout_session_created v ->
+          enc Stripe_api.V1_checkout_session_created.jsont v
       | `V1_checkout_session_expired v ->
           enc Stripe_api.V1_checkout_session_expired.jsont v
       | `V1_climate_order_canceled v ->
@@ -1755,8 +2557,14 @@ let jsont =
       | `V1_credit_note_updated v ->
           enc Stripe_api.V1_credit_note_updated.jsont v
       | `V1_credit_note_voided v -> enc Stripe_api.V1_credit_note_voided.jsont v
+      | `V1_customer_address_changed v ->
+          enc Stripe_api.V1_customer_address_changed.jsont v
       | `V1_customer_created v -> enc Stripe_api.V1_customer_created.jsont v
+      | `V1_customer_default_source_changed v ->
+          enc Stripe_api.V1_customer_default_source_changed.jsont v
       | `V1_customer_deleted v -> enc Stripe_api.V1_customer_deleted.jsont v
+      | `V1_customer_delinquent v ->
+          enc Stripe_api.V1_customer_delinquent.jsont v
       | `V1_customer_discount_created v ->
           enc Stripe_api.V1_customer_discount_created.jsont v
       | `V1_customer_discount_deleted v ->
@@ -1765,6 +2573,26 @@ let jsont =
           enc Stripe_api.V1_customer_discount_source_changed.jsont v
       | `V1_customer_discount_updated v ->
           enc Stripe_api.V1_customer_discount_updated.jsont v
+      | `V1_customer_invoice_settings_changed v ->
+          enc Stripe_api.V1_customer_invoice_settings_changed.jsont v
+      | `V1_customer_no_longer_delinquent v ->
+          enc Stripe_api.V1_customer_no_longer_delinquent.jsont v
+      | `V1_customer_no_longer_tax_exempt v ->
+          enc Stripe_api.V1_customer_no_longer_tax_exempt.jsont v
+      | `V1_customer_source_errored v ->
+          enc Stripe_api.V1_customer_source_errored.jsont v
+      | `V1_customer_source_expiration_changed v ->
+          enc Stripe_api.V1_customer_source_expiration_changed.jsont v
+      | `V1_customer_source_tokenized_account_number_deactivated v ->
+          enc
+            Stripe_api.V1_customer_source_tokenized_account_number_deactivated
+            .jsont v
+      | `V1_customer_source_validated v ->
+          enc Stripe_api.V1_customer_source_validated.jsont v
+      | `V1_customer_source_verification_failed v ->
+          enc Stripe_api.V1_customer_source_verification_failed.jsont v
+      | `V1_customer_source_verified v ->
+          enc Stripe_api.V1_customer_source_verified.jsont v
       | `V1_customer_subscription_active v ->
           enc Stripe_api.V1_customer_subscription_active.jsont v
       | `V1_customer_subscription_cancel_at_changed v ->
@@ -1801,6 +2629,8 @@ let jsont =
           enc Stripe_api.V1_customer_subscription_pending_update_expired.jsont v
       | `V1_customer_subscription_resumed v ->
           enc Stripe_api.V1_customer_subscription_resumed.jsont v
+      | `V1_customer_subscription_trial_end_changed v ->
+          enc Stripe_api.V1_customer_subscription_trial_end_changed.jsont v
       | `V1_customer_subscription_trial_will_end v ->
           enc Stripe_api.V1_customer_subscription_trial_will_end.jsont v
       | `V1_customer_subscription_trialing v ->
@@ -1809,12 +2639,22 @@ let jsont =
           enc Stripe_api.V1_customer_subscription_unpaid.jsont v
       | `V1_customer_subscription_updated v ->
           enc Stripe_api.V1_customer_subscription_updated.jsont v
+      | `V1_customer_tax_exempt v ->
+          enc Stripe_api.V1_customer_tax_exempt.jsont v
+      | `V1_customer_tax_exempt_reverse v ->
+          enc Stripe_api.V1_customer_tax_exempt_reverse.jsont v
       | `V1_customer_tax_id_created v ->
           enc Stripe_api.V1_customer_tax_id_created.jsont v
       | `V1_customer_tax_id_deleted v ->
           enc Stripe_api.V1_customer_tax_id_deleted.jsont v
+      | `V1_customer_tax_id_unavailable v ->
+          enc Stripe_api.V1_customer_tax_id_unavailable.jsont v
+      | `V1_customer_tax_id_unverified v ->
+          enc Stripe_api.V1_customer_tax_id_unverified.jsont v
       | `V1_customer_tax_id_updated v ->
           enc Stripe_api.V1_customer_tax_id_updated.jsont v
+      | `V1_customer_tax_id_verified v ->
+          enc Stripe_api.V1_customer_tax_id_verified.jsont v
       | `V1_customer_updated v -> enc Stripe_api.V1_customer_updated.jsont v
       | `V1_customer_cash_balance_transaction_created v ->
           enc Stripe_api.V1_customer_cash_balance_transaction_created.jsont v
@@ -1992,53 +2832,146 @@ let jsont =
           enc Stripe_api.V1_invoiceitem_discount_added.jsont v
       | `V1_invoiceitem_discount_removed v ->
           enc Stripe_api.V1_invoiceitem_discount_removed.jsont v
+      | `V1_issuing_authorization_closed v ->
+          enc Stripe_api.V1_issuing_authorization_closed.jsont v
       | `V1_issuing_authorization_created v ->
           enc Stripe_api.V1_issuing_authorization_created.jsont v
+      | `V1_issuing_authorization_expired v ->
+          enc Stripe_api.V1_issuing_authorization_expired.jsont v
       | `V1_issuing_authorization_request v ->
           enc Stripe_api.V1_issuing_authorization_request.jsont v
+      | `V1_issuing_authorization_reversed v ->
+          enc Stripe_api.V1_issuing_authorization_reversed.jsont v
       | `V1_issuing_authorization_updated v ->
           enc Stripe_api.V1_issuing_authorization_updated.jsont v
+      | `V1_issuing_card_activated v ->
+          enc Stripe_api.V1_issuing_card_activated.jsont v
+      | `V1_issuing_card_canceled v ->
+          enc Stripe_api.V1_issuing_card_canceled.jsont v
+      | `V1_issuing_card_card_delivered v ->
+          enc Stripe_api.V1_issuing_card_card_delivered.jsont v
+      | `V1_issuing_card_card_delivery_failed v ->
+          enc Stripe_api.V1_issuing_card_card_delivery_failed.jsont v
+      | `V1_issuing_card_card_returned v ->
+          enc Stripe_api.V1_issuing_card_card_returned.jsont v
+      | `V1_issuing_card_card_shipped v ->
+          enc Stripe_api.V1_issuing_card_card_shipped.jsont v
       | `V1_issuing_card_created v ->
           enc Stripe_api.V1_issuing_card_created.jsont v
+      | `V1_issuing_card_deactivated v ->
+          enc Stripe_api.V1_issuing_card_deactivated.jsont v
+      | `V1_issuing_card_offline_pin_active v ->
+          enc Stripe_api.V1_issuing_card_offline_pin_active.jsont v
+      | `V1_issuing_card_offline_pin_blocked v ->
+          enc Stripe_api.V1_issuing_card_offline_pin_blocked.jsont v
+      | `V1_issuing_card_offline_pin_updating v ->
+          enc Stripe_api.V1_issuing_card_offline_pin_updating.jsont v
+      | `V1_issuing_card_online_pin_active v ->
+          enc Stripe_api.V1_issuing_card_online_pin_active.jsont v
+      | `V1_issuing_card_online_pin_blocked v ->
+          enc Stripe_api.V1_issuing_card_online_pin_blocked.jsont v
+      | `V1_issuing_card_replaced v ->
+          enc Stripe_api.V1_issuing_card_replaced.jsont v
       | `V1_issuing_card_updated v ->
           enc Stripe_api.V1_issuing_card_updated.jsont v
+      | `V1_issuing_cardholder_activated v ->
+          enc Stripe_api.V1_issuing_cardholder_activated.jsont v
+      | `V1_issuing_cardholder_billing_address_changed v ->
+          enc Stripe_api.V1_issuing_cardholder_billing_address_changed.jsont v
+      | `V1_issuing_cardholder_blocked v ->
+          enc Stripe_api.V1_issuing_cardholder_blocked.jsont v
       | `V1_issuing_cardholder_created v ->
           enc Stripe_api.V1_issuing_cardholder_created.jsont v
+      | `V1_issuing_cardholder_deactivated v ->
+          enc Stripe_api.V1_issuing_cardholder_deactivated.jsont v
+      | `V1_issuing_cardholder_requirements_changed v ->
+          enc Stripe_api.V1_issuing_cardholder_requirements_changed.jsont v
+      | `V1_issuing_cardholder_spending_controls_changed v ->
+          enc Stripe_api.V1_issuing_cardholder_spending_controls_changed.jsont v
       | `V1_issuing_cardholder_updated v ->
           enc Stripe_api.V1_issuing_cardholder_updated.jsont v
       | `V1_issuing_dispute_closed v ->
           enc Stripe_api.V1_issuing_dispute_closed.jsont v
       | `V1_issuing_dispute_created v ->
           enc Stripe_api.V1_issuing_dispute_created.jsont v
+      | `V1_issuing_dispute_expired v ->
+          enc Stripe_api.V1_issuing_dispute_expired.jsont v
       | `V1_issuing_dispute_funds_reinstated v ->
           enc Stripe_api.V1_issuing_dispute_funds_reinstated.jsont v
       | `V1_issuing_dispute_funds_rescinded v ->
           enc Stripe_api.V1_issuing_dispute_funds_rescinded.jsont v
+      | `V1_issuing_dispute_lost v ->
+          enc Stripe_api.V1_issuing_dispute_lost.jsont v
       | `V1_issuing_dispute_submitted v ->
           enc Stripe_api.V1_issuing_dispute_submitted.jsont v
       | `V1_issuing_dispute_updated v ->
           enc Stripe_api.V1_issuing_dispute_updated.jsont v
+      | `V1_issuing_dispute_won v ->
+          enc Stripe_api.V1_issuing_dispute_won.jsont v
       | `V1_issuing_personalization_design_activated v ->
           enc Stripe_api.V1_issuing_personalization_design_activated.jsont v
+      | `V1_issuing_personalization_design_created v ->
+          enc Stripe_api.V1_issuing_personalization_design_created.jsont v
       | `V1_issuing_personalization_design_deactivated v ->
           enc Stripe_api.V1_issuing_personalization_design_deactivated.jsont v
       | `V1_issuing_personalization_design_rejected v ->
           enc Stripe_api.V1_issuing_personalization_design_rejected.jsont v
       | `V1_issuing_personalization_design_updated v ->
           enc Stripe_api.V1_issuing_personalization_design_updated.jsont v
+      | `V1_issuing_token_activated v ->
+          enc Stripe_api.V1_issuing_token_activated.jsont v
       | `V1_issuing_token_created v ->
           enc Stripe_api.V1_issuing_token_created.jsont v
+      | `V1_issuing_token_deleted v ->
+          enc Stripe_api.V1_issuing_token_deleted.jsont v
+      | `V1_issuing_token_migrated v ->
+          enc Stripe_api.V1_issuing_token_migrated.jsont v
+      | `V1_issuing_token_suspended v ->
+          enc Stripe_api.V1_issuing_token_suspended.jsont v
       | `V1_issuing_token_updated v ->
           enc Stripe_api.V1_issuing_token_updated.jsont v
       | `V1_issuing_transaction_created v ->
           enc Stripe_api.V1_issuing_transaction_created.jsont v
+      | `V1_issuing_transaction_dispute_linked v ->
+          enc Stripe_api.V1_issuing_transaction_dispute_linked.jsont v
       | `V1_issuing_transaction_purchase_details_receipt_updated v ->
           enc
             Stripe_api.V1_issuing_transaction_purchase_details_receipt_updated
             .jsont v
       | `V1_issuing_transaction_updated v ->
           enc Stripe_api.V1_issuing_transaction_updated.jsont v
+      | `V1_mandate_active v -> enc Stripe_api.V1_mandate_active.jsont v
+      | `V1_mandate_inactive v -> enc Stripe_api.V1_mandate_inactive.jsont v
+      | `V1_mandate_pending v -> enc Stripe_api.V1_mandate_pending.jsont v
       | `V1_mandate_updated v -> enc Stripe_api.V1_mandate_updated.jsont v
+      | `V1_payment_attempt_record_entry_anomalous_guaranteed v ->
+          enc
+            Stripe_api.V1_payment_attempt_record_entry_anomalous_guaranteed
+            .jsont v
+      | `V1_payment_attempt_record_entry_authenticated v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_authenticated.jsont v
+      | `V1_payment_attempt_record_entry_authorized v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_authorized.jsont v
+      | `V1_payment_attempt_record_entry_canceled v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_canceled.jsont v
+      | `V1_payment_attempt_record_entry_capture_initiated v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_capture_initiated.jsont
+            v
+      | `V1_payment_attempt_record_entry_capture_settled v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_capture_settled.jsont v
+      | `V1_payment_attempt_record_entry_failed v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_failed.jsont v
+      | `V1_payment_attempt_record_entry_guaranteed v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_guaranteed.jsont v
+      | `V1_payment_attempt_record_entry_initiated v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_initiated.jsont v
+      | `V1_payment_attempt_record_entry_refund_failed v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_refund_failed.jsont v
+      | `V1_payment_attempt_record_entry_refund_initiated v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_refund_initiated.jsont
+            v
+      | `V1_payment_attempt_record_entry_refunded v ->
+          enc Stripe_api.V1_payment_attempt_record_entry_refunded.jsont v
       | `V1_payment_intent_amount_capturable_updated v ->
           enc Stripe_api.V1_payment_intent_amount_capturable_updated.jsont v
       | `V1_payment_intent_canceled v ->
@@ -2053,16 +2986,28 @@ let jsont =
           enc Stripe_api.V1_payment_intent_processing.jsont v
       | `V1_payment_intent_requires_action v ->
           enc Stripe_api.V1_payment_intent_requires_action.jsont v
+      | `V1_payment_intent_requires_capture v ->
+          enc Stripe_api.V1_payment_intent_requires_capture.jsont v
+      | `V1_payment_intent_requires_reauthorization v ->
+          enc Stripe_api.V1_payment_intent_requires_reauthorization.jsont v
       | `V1_payment_intent_succeeded v ->
           enc Stripe_api.V1_payment_intent_succeeded.jsont v
+      | `V1_payment_link_activated v ->
+          enc Stripe_api.V1_payment_link_activated.jsont v
       | `V1_payment_link_created v ->
           enc Stripe_api.V1_payment_link_created.jsont v
+      | `V1_payment_link_deactivated v ->
+          enc Stripe_api.V1_payment_link_deactivated.jsont v
       | `V1_payment_link_updated v ->
           enc Stripe_api.V1_payment_link_updated.jsont v
+      | `V1_payment_method_allow_redisplay_changed v ->
+          enc Stripe_api.V1_payment_method_allow_redisplay_changed.jsont v
       | `V1_payment_method_attached v ->
           enc Stripe_api.V1_payment_method_attached.jsont v
       | `V1_payment_method_automatically_updated v ->
           enc Stripe_api.V1_payment_method_automatically_updated.jsont v
+      | `V1_payment_method_created v ->
+          enc Stripe_api.V1_payment_method_created.jsont v
       | `V1_payment_method_detached v ->
           enc Stripe_api.V1_payment_method_detached.jsont v
       | `V1_payment_method_updated v ->
@@ -2070,12 +3015,21 @@ let jsont =
       | `V1_payout_canceled v -> enc Stripe_api.V1_payout_canceled.jsont v
       | `V1_payout_created v -> enc Stripe_api.V1_payout_created.jsont v
       | `V1_payout_failed v -> enc Stripe_api.V1_payout_failed.jsont v
+      | `V1_payout_in_transit v -> enc Stripe_api.V1_payout_in_transit.jsont v
       | `V1_payout_paid v -> enc Stripe_api.V1_payout_paid.jsont v
       | `V1_payout_reconciliation_completed v ->
           enc Stripe_api.V1_payout_reconciliation_completed.jsont v
       | `V1_payout_updated v -> enc Stripe_api.V1_payout_updated.jsont v
+      | `V1_person_address_changed v ->
+          enc Stripe_api.V1_person_address_changed.jsont v
       | `V1_person_created v -> enc Stripe_api.V1_person_created.jsont v
       | `V1_person_deleted v -> enc Stripe_api.V1_person_deleted.jsont v
+      | `V1_person_id_number_changed v ->
+          enc Stripe_api.V1_person_id_number_changed.jsont v
+      | `V1_person_relationship_changed v ->
+          enc Stripe_api.V1_person_relationship_changed.jsont v
+      | `V1_person_requirements_changed v ->
+          enc Stripe_api.V1_person_requirements_changed.jsont v
       | `V1_person_updated v -> enc Stripe_api.V1_person_updated.jsont v
       | `V1_plan_created v -> enc Stripe_api.V1_plan_created.jsont v
       | `V1_plan_deleted v -> enc Stripe_api.V1_plan_deleted.jsont v
@@ -2109,21 +3063,41 @@ let jsont =
       | `V1_quote_canceled v -> enc Stripe_api.V1_quote_canceled.jsont v
       | `V1_quote_created v -> enc Stripe_api.V1_quote_created.jsont v
       | `V1_quote_finalized v -> enc Stripe_api.V1_quote_finalized.jsont v
+      | `V1_radar_early_fraud_warning_actionable_changed v ->
+          enc Stripe_api.V1_radar_early_fraud_warning_actionable_changed.jsont v
       | `V1_radar_early_fraud_warning_created v ->
           enc Stripe_api.V1_radar_early_fraud_warning_created.jsont v
       | `V1_radar_early_fraud_warning_updated v ->
           enc Stripe_api.V1_radar_early_fraud_warning_updated.jsont v
+      | `V1_refund_canceled v -> enc Stripe_api.V1_refund_canceled.jsont v
       | `V1_refund_created v -> enc Stripe_api.V1_refund_created.jsont v
       | `V1_refund_failed v -> enc Stripe_api.V1_refund_failed.jsont v
+      | `V1_refund_pending v -> enc Stripe_api.V1_refund_pending.jsont v
+      | `V1_refund_requires_action v ->
+          enc Stripe_api.V1_refund_requires_action.jsont v
+      | `V1_refund_succeeded v -> enc Stripe_api.V1_refund_succeeded.jsont v
       | `V1_refund_updated v -> enc Stripe_api.V1_refund_updated.jsont v
+      | `V1_reporting_report_type_data_available v ->
+          enc Stripe_api.V1_reporting_report_type_data_available.jsont v
+      | `V1_reserve_hold_release_schedule_changed v ->
+          enc Stripe_api.V1_reserve_hold_release_schedule_changed.jsont v
+      | `V1_reserve_plan_percent_changed v ->
+          enc Stripe_api.V1_reserve_plan_percent_changed.jsont v
+      | `V1_review_approved v -> enc Stripe_api.V1_review_approved.jsont v
       | `V1_review_closed v -> enc Stripe_api.V1_review_closed.jsont v
       | `V1_review_opened v -> enc Stripe_api.V1_review_opened.jsont v
       | `V1_setup_intent_canceled v ->
           enc Stripe_api.V1_setup_intent_canceled.jsont v
       | `V1_setup_intent_created v ->
           enc Stripe_api.V1_setup_intent_created.jsont v
+      | `V1_setup_intent_processing v ->
+          enc Stripe_api.V1_setup_intent_processing.jsont v
       | `V1_setup_intent_requires_action v ->
           enc Stripe_api.V1_setup_intent_requires_action.jsont v
+      | `V1_setup_intent_requires_confirmation v ->
+          enc Stripe_api.V1_setup_intent_requires_confirmation.jsont v
+      | `V1_setup_intent_requires_payment_method v ->
+          enc Stripe_api.V1_setup_intent_requires_payment_method.jsont v
       | `V1_setup_intent_setup_failed v ->
           enc Stripe_api.V1_setup_intent_setup_failed.jsont v
       | `V1_setup_intent_succeeded v ->
@@ -2132,9 +3106,23 @@ let jsont =
           enc Stripe_api.V1_sigma_scheduled_query_run_created.jsont v
       | `V1_source_canceled v -> enc Stripe_api.V1_source_canceled.jsont v
       | `V1_source_chargeable v -> enc Stripe_api.V1_source_chargeable.jsont v
+      | `V1_source_consumed v -> enc Stripe_api.V1_source_consumed.jsont v
       | `V1_source_failed v -> enc Stripe_api.V1_source_failed.jsont v
+      | `V1_source_mandate_notification_pending v ->
+          enc Stripe_api.V1_source_mandate_notification_pending.jsont v
+      | `V1_source_mandate_notification_submitted v ->
+          enc Stripe_api.V1_source_mandate_notification_submitted.jsont v
+      | `V1_source_mandate_revoked v ->
+          enc Stripe_api.V1_source_mandate_revoked.jsont v
+      | `V1_source_pending v -> enc Stripe_api.V1_source_pending.jsont v
       | `V1_source_refund_attributes_required v ->
           enc Stripe_api.V1_source_refund_attributes_required.jsont v
+      | `V1_source_transaction_failed v ->
+          enc Stripe_api.V1_source_transaction_failed.jsont v
+      | `V1_source_transaction_pending v ->
+          enc Stripe_api.V1_source_transaction_pending.jsont v
+      | `V1_source_transaction_succeeded v ->
+          enc Stripe_api.V1_source_transaction_succeeded.jsont v
       | `V1_subscription_schedule_aborted v ->
           enc Stripe_api.V1_subscription_schedule_aborted.jsont v
       | `V1_subscription_schedule_canceled v ->
@@ -2155,6 +3143,8 @@ let jsont =
           enc Stripe_api.V1_subscription_schedule_phase_end_date_changed.jsont v
       | `V1_subscription_schedule_phase_removed v ->
           enc Stripe_api.V1_subscription_schedule_phase_removed.jsont v
+      | `V1_subscription_schedule_phase_started v ->
+          enc Stripe_api.V1_subscription_schedule_phase_started.jsont v
       | `V1_subscription_schedule_phase_trial_end_changed v ->
           enc Stripe_api.V1_subscription_schedule_phase_trial_end_changed.jsont
             v
@@ -2162,9 +3152,16 @@ let jsont =
           enc Stripe_api.V1_subscription_schedule_released.jsont v
       | `V1_subscription_schedule_updated v ->
           enc Stripe_api.V1_subscription_schedule_updated.jsont v
+      | `V1_tax_settings_active v ->
+          enc Stripe_api.V1_tax_settings_active.jsont v
+      | `V1_tax_settings_pending v ->
+          enc Stripe_api.V1_tax_settings_pending.jsont v
       | `V1_tax_settings_updated v ->
           enc Stripe_api.V1_tax_settings_updated.jsont v
+      | `V1_tax_rate_activated v -> enc Stripe_api.V1_tax_rate_activated.jsont v
       | `V1_tax_rate_created v -> enc Stripe_api.V1_tax_rate_created.jsont v
+      | `V1_tax_rate_deactivated v ->
+          enc Stripe_api.V1_tax_rate_deactivated.jsont v
       | `V1_tax_rate_updated v -> enc Stripe_api.V1_tax_rate_updated.jsont v
       | `V1_terminal_reader_action_failed v ->
           enc Stripe_api.V1_terminal_reader_action_failed.jsont v
@@ -2190,6 +3187,10 @@ let jsont =
       | `V1_transfer_created v -> enc Stripe_api.V1_transfer_created.jsont v
       | `V1_transfer_reversed v -> enc Stripe_api.V1_transfer_reversed.jsont v
       | `V1_transfer_updated v -> enc Stripe_api.V1_transfer_updated.jsont v
+      | `V1_treasury_received_debit_failed v ->
+          enc Stripe_api.V1_treasury_received_debit_failed.jsont v
+      | `V1_treasury_received_debit_succeeded v ->
+          enc Stripe_api.V1_treasury_received_debit_succeeded.jsont v
       | `V2_commerce_product_catalog_imports_failed v ->
           enc Stripe_api.V2_commerce_product_catalog_imports_failed.jsont v
       | `V2_commerce_product_catalog_imports_processing v ->
@@ -2202,8 +3203,12 @@ let jsont =
             .jsont v
       | `V2_core_account_closed v ->
           enc Stripe_api.V2_core_account_closed.jsont v
+      | `V2_core_account_connected v ->
+          enc Stripe_api.V2_core_account_connected.jsont v
       | `V2_core_account_created v ->
           enc Stripe_api.V2_core_account_created.jsont v
+      | `V2_core_account_disconnected v ->
+          enc Stripe_api.V2_core_account_disconnected.jsont v
       | `V2_core_account_updated v ->
           enc Stripe_api.V2_core_account_updated.jsont v
       | `V2_core_account_configuration_customer_capability_status_updated v ->
@@ -2342,6 +3347,16 @@ let jsont =
           enc Stripe_api.V2_money_management_transaction_created.jsont v
       | `V2_money_management_transaction_updated v ->
           enc Stripe_api.V2_money_management_transaction_updated.jsont v
+      | `V2_signals_account_evaluation_complete v ->
+          enc Stripe_api.V2_signals_account_evaluation_complete.jsont v
+      | `V2_signals_account_signal_fraudulent_merchant_ready v ->
+          enc
+            Stripe_api.V2_signals_account_signal_fraudulent_merchant_ready.jsont
+            v
+      | `V2_signals_account_signal_fraudulent_website_ready v ->
+          enc
+            Stripe_api.V2_signals_account_signal_fraudulent_website_ready.jsont
+            v
       | `Other (_, json) -> json)
     Jsont.json
 
@@ -2357,12 +3372,28 @@ let type_ = function
   | `V1_account_application_authorized _ -> "v1.account.application.authorized"
   | `V1_account_application_deauthorized _ ->
       "v1.account.application.deauthorized"
+  | `V1_account_business_type_changed _ -> "v1.account.business_type_changed"
+  | `V1_account_details_submitted _ -> "v1.account.details_submitted"
   | `V1_account_external_account_created _ ->
       "v1.account.external_account.created"
+  | `V1_account_external_account_default_for_currency_changed _ ->
+      "v1.account.external_account.default_for_currency_changed"
   | `V1_account_external_account_deleted _ ->
       "v1.account.external_account.deleted"
+  | `V1_account_external_account_errored _ ->
+      "v1.account.external_account.errored"
+  | `V1_account_external_account_payout_method_added _ ->
+      "v1.account.external_account.payout_method_added"
+  | `V1_account_external_account_payout_method_removed _ ->
+      "v1.account.external_account.payout_method_removed"
+  | `V1_account_external_account_tokenized_account_number_deactivated _ ->
+      "v1.account.external_account.tokenized_account_number_deactivated"
   | `V1_account_external_account_updated _ ->
       "v1.account.external_account.updated"
+  | `V1_account_external_account_verification_failed _ ->
+      "v1.account.external_account.verification_failed"
+  | `V1_account_requirements_changed _ -> "v1.account.requirements_changed"
+  | `V1_account_tos_acceptance_changed _ -> "v1.account.tos_acceptance_changed"
   | `V1_account_updated _ -> "v1.account.updated"
   | `V1_application_fee_created _ -> "v1.application_fee.created"
   | `V1_application_fee_refund_updated _ -> "v1.application_fee.refund.updated"
@@ -2373,7 +3404,10 @@ let type_ = function
   | `V1_billing_credit_balance_transaction_created _ ->
       "v1.billing.credit_balance_transaction.created"
   | `V1_billing_credit_grant_created _ -> "v1.billing.credit_grant.created"
+  | `V1_billing_credit_grant_expires_at_changed _ ->
+      "v1.billing.credit_grant.expires_at_changed"
   | `V1_billing_credit_grant_updated _ -> "v1.billing.credit_grant.updated"
+  | `V1_billing_credit_grant_voided _ -> "v1.billing.credit_grant.voided"
   | `V1_billing_meter_created _ -> "v1.billing.meter.created"
   | `V1_billing_meter_deactivated _ -> "v1.billing.meter.deactivated"
   | `V1_billing_meter_error_report_triggered _ ->
@@ -2383,21 +3417,63 @@ let type_ = function
   | `V1_billing_meter_updated _ -> "v1.billing.meter.updated"
   | `V1_billing_portal_configuration_created _ ->
       "v1.billing_portal.configuration.created"
+  | `V1_billing_portal_configuration_deactivated _ ->
+      "v1.billing_portal.configuration.deactivated"
+  | `V1_billing_portal_configuration_features_changed _ ->
+      "v1.billing_portal.configuration.features_changed"
+  | `V1_billing_portal_configuration_reactivated _ ->
+      "v1.billing_portal.configuration.reactivated"
   | `V1_billing_portal_configuration_updated _ ->
       "v1.billing_portal.configuration.updated"
   | `V1_billing_portal_session_created _ -> "v1.billing_portal.session.created"
+  | `V1_capability_active _ -> "v1.capability.active"
+  | `V1_capability_inactive _ -> "v1.capability.inactive"
+  | `V1_capability_requirements_changed _ ->
+      "v1.capability.requirements_changed"
+  | `V1_capability_unrequested _ -> "v1.capability.unrequested"
   | `V1_capability_updated _ -> "v1.capability.updated"
   | `V1_cash_balance_funds_available _ -> "v1.cash_balance.funds_available"
+  | `V1_charge_balance_transaction_created _ ->
+      "v1.charge.balance_transaction_created"
   | `V1_charge_captured _ -> "v1.charge.captured"
+  | `V1_charge_dispute_appeal_needs_response _ ->
+      "v1.charge.dispute.appeal_needs_response"
+  | `V1_charge_dispute_appeal_under_review _ ->
+      "v1.charge.dispute.appeal_under_review"
   | `V1_charge_dispute_closed _ -> "v1.charge.dispute.closed"
   | `V1_charge_dispute_created _ -> "v1.charge.dispute.created"
+  | `V1_charge_dispute_enhanced_eligibility_changed _ ->
+      "v1.charge.dispute.enhanced_eligibility_changed"
+  | `V1_charge_dispute_evidence_due_by_changed _ ->
+      "v1.charge.dispute.evidence_due_by_changed"
   | `V1_charge_dispute_funds_reinstated _ ->
       "v1.charge.dispute.funds_reinstated"
   | `V1_charge_dispute_funds_withdrawn _ -> "v1.charge.dispute.funds_withdrawn"
+  | `V1_charge_dispute_lost _ -> "v1.charge.dispute.lost"
+  | `V1_charge_dispute_needs_response _ -> "v1.charge.dispute.needs_response"
+  | `V1_charge_dispute_prevented _ -> "v1.charge.dispute.prevented"
+  | `V1_charge_dispute_smart_disputes_available _ ->
+      "v1.charge.dispute.smart_disputes_available"
+  | `V1_charge_dispute_smart_disputes_requires_evidence _ ->
+      "v1.charge.dispute.smart_disputes_requires_evidence"
+  | `V1_charge_dispute_smart_disputes_unavailable _ ->
+      "v1.charge.dispute.smart_disputes_unavailable"
+  | `V1_charge_dispute_under_review _ -> "v1.charge.dispute.under_review"
   | `V1_charge_dispute_updated _ -> "v1.charge.dispute.updated"
+  | `V1_charge_dispute_warning_closed _ -> "v1.charge.dispute.warning_closed"
+  | `V1_charge_dispute_warning_needs_response _ ->
+      "v1.charge.dispute.warning_needs_response"
+  | `V1_charge_dispute_warning_under_review _ ->
+      "v1.charge.dispute.warning_under_review"
+  | `V1_charge_dispute_won _ -> "v1.charge.dispute.won"
+  | `V1_charge_disputed _ -> "v1.charge.disputed"
   | `V1_charge_expired _ -> "v1.charge.expired"
   | `V1_charge_failed _ -> "v1.charge.failed"
+  | `V1_charge_fraud_details_updated _ -> "v1.charge.fraud_details_updated"
   | `V1_charge_pending _ -> "v1.charge.pending"
+  | `V1_charge_reauthorization_failed _ -> "v1.charge.reauthorization_failed"
+  | `V1_charge_reauthorization_succeeded _ ->
+      "v1.charge.reauthorization_succeeded"
   | `V1_charge_refund_updated _ -> "v1.charge.refund.updated"
   | `V1_charge_refunded _ -> "v1.charge.refunded"
   | `V1_charge_succeeded _ -> "v1.charge.succeeded"
@@ -2407,6 +3483,7 @@ let type_ = function
   | `V1_checkout_session_async_payment_succeeded _ ->
       "v1.checkout.session.async_payment_succeeded"
   | `V1_checkout_session_completed _ -> "v1.checkout.session.completed"
+  | `V1_checkout_session_created _ -> "v1.checkout.session.created"
   | `V1_checkout_session_expired _ -> "v1.checkout.session.expired"
   | `V1_climate_order_canceled _ -> "v1.climate.order.canceled"
   | `V1_climate_order_created _ -> "v1.climate.order.created"
@@ -2423,13 +3500,30 @@ let type_ = function
   | `V1_credit_note_created _ -> "v1.credit_note.created"
   | `V1_credit_note_updated _ -> "v1.credit_note.updated"
   | `V1_credit_note_voided _ -> "v1.credit_note.voided"
+  | `V1_customer_address_changed _ -> "v1.customer.address_changed"
   | `V1_customer_created _ -> "v1.customer.created"
+  | `V1_customer_default_source_changed _ ->
+      "v1.customer.default_source_changed"
   | `V1_customer_deleted _ -> "v1.customer.deleted"
+  | `V1_customer_delinquent _ -> "v1.customer.delinquent"
   | `V1_customer_discount_created _ -> "v1.customer.discount.created"
   | `V1_customer_discount_deleted _ -> "v1.customer.discount.deleted"
   | `V1_customer_discount_source_changed _ ->
       "v1.customer.discount.source_changed"
   | `V1_customer_discount_updated _ -> "v1.customer.discount.updated"
+  | `V1_customer_invoice_settings_changed _ ->
+      "v1.customer.invoice_settings_changed"
+  | `V1_customer_no_longer_delinquent _ -> "v1.customer.no_longer_delinquent"
+  | `V1_customer_no_longer_tax_exempt _ -> "v1.customer.no_longer_tax_exempt"
+  | `V1_customer_source_errored _ -> "v1.customer.source.errored"
+  | `V1_customer_source_expiration_changed _ ->
+      "v1.customer.source.expiration_changed"
+  | `V1_customer_source_tokenized_account_number_deactivated _ ->
+      "v1.customer.source.tokenized_account_number_deactivated"
+  | `V1_customer_source_validated _ -> "v1.customer.source.validated"
+  | `V1_customer_source_verification_failed _ ->
+      "v1.customer.source.verification_failed"
+  | `V1_customer_source_verified _ -> "v1.customer.source.verified"
   | `V1_customer_subscription_active _ -> "v1.customer.subscription.active"
   | `V1_customer_subscription_cancel_at_changed _ ->
       "v1.customer.subscription.cancel_at_changed"
@@ -2458,14 +3552,21 @@ let type_ = function
   | `V1_customer_subscription_pending_update_expired _ ->
       "v1.customer.subscription.pending_update_expired"
   | `V1_customer_subscription_resumed _ -> "v1.customer.subscription.resumed"
+  | `V1_customer_subscription_trial_end_changed _ ->
+      "v1.customer.subscription.trial_end_changed"
   | `V1_customer_subscription_trial_will_end _ ->
       "v1.customer.subscription.trial_will_end"
   | `V1_customer_subscription_trialing _ -> "v1.customer.subscription.trialing"
   | `V1_customer_subscription_unpaid _ -> "v1.customer.subscription.unpaid"
   | `V1_customer_subscription_updated _ -> "v1.customer.subscription.updated"
+  | `V1_customer_tax_exempt _ -> "v1.customer.tax_exempt"
+  | `V1_customer_tax_exempt_reverse _ -> "v1.customer.tax_exempt_reverse"
   | `V1_customer_tax_id_created _ -> "v1.customer.tax_id.created"
   | `V1_customer_tax_id_deleted _ -> "v1.customer.tax_id.deleted"
+  | `V1_customer_tax_id_unavailable _ -> "v1.customer.tax_id.unavailable"
+  | `V1_customer_tax_id_unverified _ -> "v1.customer.tax_id.unverified"
   | `V1_customer_tax_id_updated _ -> "v1.customer.tax_id.updated"
+  | `V1_customer_tax_id_verified _ -> "v1.customer.tax_id.verified"
   | `V1_customer_updated _ -> "v1.customer.updated"
   | `V1_customer_cash_balance_transaction_created _ ->
       "v1.customer_cash_balance_transaction.created"
@@ -2568,36 +3669,104 @@ let type_ = function
   | `V1_invoiceitem_deleted _ -> "v1.invoiceitem.deleted"
   | `V1_invoiceitem_discount_added _ -> "v1.invoiceitem.discount_added"
   | `V1_invoiceitem_discount_removed _ -> "v1.invoiceitem.discount_removed"
+  | `V1_issuing_authorization_closed _ -> "v1.issuing_authorization.closed"
   | `V1_issuing_authorization_created _ -> "v1.issuing_authorization.created"
+  | `V1_issuing_authorization_expired _ -> "v1.issuing_authorization.expired"
   | `V1_issuing_authorization_request _ -> "v1.issuing_authorization.request"
+  | `V1_issuing_authorization_reversed _ -> "v1.issuing_authorization.reversed"
   | `V1_issuing_authorization_updated _ -> "v1.issuing_authorization.updated"
+  | `V1_issuing_card_activated _ -> "v1.issuing_card.activated"
+  | `V1_issuing_card_canceled _ -> "v1.issuing_card.canceled"
+  | `V1_issuing_card_card_delivered _ -> "v1.issuing_card.card_delivered"
+  | `V1_issuing_card_card_delivery_failed _ ->
+      "v1.issuing_card.card_delivery_failed"
+  | `V1_issuing_card_card_returned _ -> "v1.issuing_card.card_returned"
+  | `V1_issuing_card_card_shipped _ -> "v1.issuing_card.card_shipped"
   | `V1_issuing_card_created _ -> "v1.issuing_card.created"
+  | `V1_issuing_card_deactivated _ -> "v1.issuing_card.deactivated"
+  | `V1_issuing_card_offline_pin_active _ ->
+      "v1.issuing_card.offline_pin_active"
+  | `V1_issuing_card_offline_pin_blocked _ ->
+      "v1.issuing_card.offline_pin_blocked"
+  | `V1_issuing_card_offline_pin_updating _ ->
+      "v1.issuing_card.offline_pin_updating"
+  | `V1_issuing_card_online_pin_active _ -> "v1.issuing_card.online_pin_active"
+  | `V1_issuing_card_online_pin_blocked _ ->
+      "v1.issuing_card.online_pin_blocked"
+  | `V1_issuing_card_replaced _ -> "v1.issuing_card.replaced"
   | `V1_issuing_card_updated _ -> "v1.issuing_card.updated"
+  | `V1_issuing_cardholder_activated _ -> "v1.issuing_cardholder.activated"
+  | `V1_issuing_cardholder_billing_address_changed _ ->
+      "v1.issuing_cardholder.billing_address_changed"
+  | `V1_issuing_cardholder_blocked _ -> "v1.issuing_cardholder.blocked"
   | `V1_issuing_cardholder_created _ -> "v1.issuing_cardholder.created"
+  | `V1_issuing_cardholder_deactivated _ -> "v1.issuing_cardholder.deactivated"
+  | `V1_issuing_cardholder_requirements_changed _ ->
+      "v1.issuing_cardholder.requirements_changed"
+  | `V1_issuing_cardholder_spending_controls_changed _ ->
+      "v1.issuing_cardholder.spending_controls_changed"
   | `V1_issuing_cardholder_updated _ -> "v1.issuing_cardholder.updated"
   | `V1_issuing_dispute_closed _ -> "v1.issuing_dispute.closed"
   | `V1_issuing_dispute_created _ -> "v1.issuing_dispute.created"
+  | `V1_issuing_dispute_expired _ -> "v1.issuing_dispute.expired"
   | `V1_issuing_dispute_funds_reinstated _ ->
       "v1.issuing_dispute.funds_reinstated"
   | `V1_issuing_dispute_funds_rescinded _ ->
       "v1.issuing_dispute.funds_rescinded"
+  | `V1_issuing_dispute_lost _ -> "v1.issuing_dispute.lost"
   | `V1_issuing_dispute_submitted _ -> "v1.issuing_dispute.submitted"
   | `V1_issuing_dispute_updated _ -> "v1.issuing_dispute.updated"
+  | `V1_issuing_dispute_won _ -> "v1.issuing_dispute.won"
   | `V1_issuing_personalization_design_activated _ ->
       "v1.issuing_personalization_design.activated"
+  | `V1_issuing_personalization_design_created _ ->
+      "v1.issuing_personalization_design.created"
   | `V1_issuing_personalization_design_deactivated _ ->
       "v1.issuing_personalization_design.deactivated"
   | `V1_issuing_personalization_design_rejected _ ->
       "v1.issuing_personalization_design.rejected"
   | `V1_issuing_personalization_design_updated _ ->
       "v1.issuing_personalization_design.updated"
+  | `V1_issuing_token_activated _ -> "v1.issuing_token.activated"
   | `V1_issuing_token_created _ -> "v1.issuing_token.created"
+  | `V1_issuing_token_deleted _ -> "v1.issuing_token.deleted"
+  | `V1_issuing_token_migrated _ -> "v1.issuing_token.migrated"
+  | `V1_issuing_token_suspended _ -> "v1.issuing_token.suspended"
   | `V1_issuing_token_updated _ -> "v1.issuing_token.updated"
   | `V1_issuing_transaction_created _ -> "v1.issuing_transaction.created"
+  | `V1_issuing_transaction_dispute_linked _ ->
+      "v1.issuing_transaction.dispute_linked"
   | `V1_issuing_transaction_purchase_details_receipt_updated _ ->
       "v1.issuing_transaction.purchase_details_receipt_updated"
   | `V1_issuing_transaction_updated _ -> "v1.issuing_transaction.updated"
+  | `V1_mandate_active _ -> "v1.mandate.active"
+  | `V1_mandate_inactive _ -> "v1.mandate.inactive"
+  | `V1_mandate_pending _ -> "v1.mandate.pending"
   | `V1_mandate_updated _ -> "v1.mandate.updated"
+  | `V1_payment_attempt_record_entry_anomalous_guaranteed _ ->
+      "v1.payment_attempt_record_entry.anomalous_guaranteed"
+  | `V1_payment_attempt_record_entry_authenticated _ ->
+      "v1.payment_attempt_record_entry.authenticated"
+  | `V1_payment_attempt_record_entry_authorized _ ->
+      "v1.payment_attempt_record_entry.authorized"
+  | `V1_payment_attempt_record_entry_canceled _ ->
+      "v1.payment_attempt_record_entry.canceled"
+  | `V1_payment_attempt_record_entry_capture_initiated _ ->
+      "v1.payment_attempt_record_entry.capture_initiated"
+  | `V1_payment_attempt_record_entry_capture_settled _ ->
+      "v1.payment_attempt_record_entry.capture_settled"
+  | `V1_payment_attempt_record_entry_failed _ ->
+      "v1.payment_attempt_record_entry.failed"
+  | `V1_payment_attempt_record_entry_guaranteed _ ->
+      "v1.payment_attempt_record_entry.guaranteed"
+  | `V1_payment_attempt_record_entry_initiated _ ->
+      "v1.payment_attempt_record_entry.initiated"
+  | `V1_payment_attempt_record_entry_refund_failed _ ->
+      "v1.payment_attempt_record_entry.refund_failed"
+  | `V1_payment_attempt_record_entry_refund_initiated _ ->
+      "v1.payment_attempt_record_entry.refund_initiated"
+  | `V1_payment_attempt_record_entry_refunded _ ->
+      "v1.payment_attempt_record_entry.refunded"
   | `V1_payment_intent_amount_capturable_updated _ ->
       "v1.payment_intent.amount_capturable_updated"
   | `V1_payment_intent_canceled _ -> "v1.payment_intent.canceled"
@@ -2607,23 +3776,37 @@ let type_ = function
   | `V1_payment_intent_payment_failed _ -> "v1.payment_intent.payment_failed"
   | `V1_payment_intent_processing _ -> "v1.payment_intent.processing"
   | `V1_payment_intent_requires_action _ -> "v1.payment_intent.requires_action"
+  | `V1_payment_intent_requires_capture _ ->
+      "v1.payment_intent.requires_capture"
+  | `V1_payment_intent_requires_reauthorization _ ->
+      "v1.payment_intent.requires_reauthorization"
   | `V1_payment_intent_succeeded _ -> "v1.payment_intent.succeeded"
+  | `V1_payment_link_activated _ -> "v1.payment_link.activated"
   | `V1_payment_link_created _ -> "v1.payment_link.created"
+  | `V1_payment_link_deactivated _ -> "v1.payment_link.deactivated"
   | `V1_payment_link_updated _ -> "v1.payment_link.updated"
+  | `V1_payment_method_allow_redisplay_changed _ ->
+      "v1.payment_method.allow_redisplay_changed"
   | `V1_payment_method_attached _ -> "v1.payment_method.attached"
   | `V1_payment_method_automatically_updated _ ->
       "v1.payment_method.automatically_updated"
+  | `V1_payment_method_created _ -> "v1.payment_method.created"
   | `V1_payment_method_detached _ -> "v1.payment_method.detached"
   | `V1_payment_method_updated _ -> "v1.payment_method.updated"
   | `V1_payout_canceled _ -> "v1.payout.canceled"
   | `V1_payout_created _ -> "v1.payout.created"
   | `V1_payout_failed _ -> "v1.payout.failed"
+  | `V1_payout_in_transit _ -> "v1.payout.in_transit"
   | `V1_payout_paid _ -> "v1.payout.paid"
   | `V1_payout_reconciliation_completed _ ->
       "v1.payout.reconciliation_completed"
   | `V1_payout_updated _ -> "v1.payout.updated"
+  | `V1_person_address_changed _ -> "v1.person.address_changed"
   | `V1_person_created _ -> "v1.person.created"
   | `V1_person_deleted _ -> "v1.person.deleted"
+  | `V1_person_id_number_changed _ -> "v1.person.id_number_changed"
+  | `V1_person_relationship_changed _ -> "v1.person.relationship_changed"
+  | `V1_person_requirements_changed _ -> "v1.person.requirements_changed"
   | `V1_person_updated _ -> "v1.person.updated"
   | `V1_plan_created _ -> "v1.plan.created"
   | `V1_plan_deleted _ -> "v1.plan.deleted"
@@ -2649,27 +3832,54 @@ let type_ = function
   | `V1_quote_canceled _ -> "v1.quote.canceled"
   | `V1_quote_created _ -> "v1.quote.created"
   | `V1_quote_finalized _ -> "v1.quote.finalized"
+  | `V1_radar_early_fraud_warning_actionable_changed _ ->
+      "v1.radar.early_fraud_warning.actionable_changed"
   | `V1_radar_early_fraud_warning_created _ ->
       "v1.radar.early_fraud_warning.created"
   | `V1_radar_early_fraud_warning_updated _ ->
       "v1.radar.early_fraud_warning.updated"
+  | `V1_refund_canceled _ -> "v1.refund.canceled"
   | `V1_refund_created _ -> "v1.refund.created"
   | `V1_refund_failed _ -> "v1.refund.failed"
+  | `V1_refund_pending _ -> "v1.refund.pending"
+  | `V1_refund_requires_action _ -> "v1.refund.requires_action"
+  | `V1_refund_succeeded _ -> "v1.refund.succeeded"
   | `V1_refund_updated _ -> "v1.refund.updated"
+  | `V1_reporting_report_type_data_available _ ->
+      "v1.reporting.report_type.data_available"
+  | `V1_reserve_hold_release_schedule_changed _ ->
+      "v1.reserve.hold.release_schedule_changed"
+  | `V1_reserve_plan_percent_changed _ -> "v1.reserve.plan.percent_changed"
+  | `V1_review_approved _ -> "v1.review.approved"
   | `V1_review_closed _ -> "v1.review.closed"
   | `V1_review_opened _ -> "v1.review.opened"
   | `V1_setup_intent_canceled _ -> "v1.setup_intent.canceled"
   | `V1_setup_intent_created _ -> "v1.setup_intent.created"
+  | `V1_setup_intent_processing _ -> "v1.setup_intent.processing"
   | `V1_setup_intent_requires_action _ -> "v1.setup_intent.requires_action"
+  | `V1_setup_intent_requires_confirmation _ ->
+      "v1.setup_intent.requires_confirmation"
+  | `V1_setup_intent_requires_payment_method _ ->
+      "v1.setup_intent.requires_payment_method"
   | `V1_setup_intent_setup_failed _ -> "v1.setup_intent.setup_failed"
   | `V1_setup_intent_succeeded _ -> "v1.setup_intent.succeeded"
   | `V1_sigma_scheduled_query_run_created _ ->
       "v1.sigma.scheduled_query_run.created"
   | `V1_source_canceled _ -> "v1.source.canceled"
   | `V1_source_chargeable _ -> "v1.source.chargeable"
+  | `V1_source_consumed _ -> "v1.source.consumed"
   | `V1_source_failed _ -> "v1.source.failed"
+  | `V1_source_mandate_notification_pending _ ->
+      "v1.source.mandate_notification.pending"
+  | `V1_source_mandate_notification_submitted _ ->
+      "v1.source.mandate_notification.submitted"
+  | `V1_source_mandate_revoked _ -> "v1.source.mandate_revoked"
+  | `V1_source_pending _ -> "v1.source.pending"
   | `V1_source_refund_attributes_required _ ->
       "v1.source.refund_attributes_required"
+  | `V1_source_transaction_failed _ -> "v1.source.transaction.failed"
+  | `V1_source_transaction_pending _ -> "v1.source.transaction.pending"
+  | `V1_source_transaction_succeeded _ -> "v1.source.transaction.succeeded"
   | `V1_subscription_schedule_aborted _ -> "v1.subscription_schedule.aborted"
   | `V1_subscription_schedule_canceled _ -> "v1.subscription_schedule.canceled"
   | `V1_subscription_schedule_completed _ ->
@@ -2684,12 +3894,18 @@ let type_ = function
       "v1.subscription_schedule.phase_end_date_changed"
   | `V1_subscription_schedule_phase_removed _ ->
       "v1.subscription_schedule.phase_removed"
+  | `V1_subscription_schedule_phase_started _ ->
+      "v1.subscription_schedule.phase_started"
   | `V1_subscription_schedule_phase_trial_end_changed _ ->
       "v1.subscription_schedule.phase_trial_end_changed"
   | `V1_subscription_schedule_released _ -> "v1.subscription_schedule.released"
   | `V1_subscription_schedule_updated _ -> "v1.subscription_schedule.updated"
+  | `V1_tax_settings_active _ -> "v1.tax.settings.active"
+  | `V1_tax_settings_pending _ -> "v1.tax.settings.pending"
   | `V1_tax_settings_updated _ -> "v1.tax.settings.updated"
+  | `V1_tax_rate_activated _ -> "v1.tax_rate.activated"
   | `V1_tax_rate_created _ -> "v1.tax_rate.created"
+  | `V1_tax_rate_deactivated _ -> "v1.tax_rate.deactivated"
   | `V1_tax_rate_updated _ -> "v1.tax_rate.updated"
   | `V1_terminal_reader_action_failed _ -> "v1.terminal.reader.action_failed"
   | `V1_terminal_reader_action_succeeded _ ->
@@ -2712,6 +3928,9 @@ let type_ = function
   | `V1_transfer_created _ -> "v1.transfer.created"
   | `V1_transfer_reversed _ -> "v1.transfer.reversed"
   | `V1_transfer_updated _ -> "v1.transfer.updated"
+  | `V1_treasury_received_debit_failed _ -> "v1.treasury.received_debit.failed"
+  | `V1_treasury_received_debit_succeeded _ ->
+      "v1.treasury.received_debit.succeeded"
   | `V2_commerce_product_catalog_imports_failed _ ->
       "v2.commerce.product_catalog.imports.failed"
   | `V2_commerce_product_catalog_imports_processing _ ->
@@ -2721,7 +3940,9 @@ let type_ = function
   | `V2_commerce_product_catalog_imports_succeeded_with_errors _ ->
       "v2.commerce.product_catalog.imports.succeeded_with_errors"
   | `V2_core_account_closed _ -> "v2.core.account.closed"
+  | `V2_core_account_connected _ -> "v2.core.account.connected"
   | `V2_core_account_created _ -> "v2.core.account.created"
+  | `V2_core_account_disconnected _ -> "v2.core.account.disconnected"
   | `V2_core_account_updated _ -> "v2.core.account.updated"
   | `V2_core_account_configuration_customer_capability_status_updated _ ->
       "v2.core.account[configuration.customer].capability_status_updated"
@@ -2822,4 +4043,10 @@ let type_ = function
       "v2.money_management.transaction.created"
   | `V2_money_management_transaction_updated _ ->
       "v2.money_management.transaction.updated"
+  | `V2_signals_account_evaluation_complete _ ->
+      "v2.signals.account_evaluation.complete"
+  | `V2_signals_account_signal_fraudulent_merchant_ready _ ->
+      "v2.signals.account_signal.fraudulent_merchant_ready"
+  | `V2_signals_account_signal_fraudulent_website_ready _ ->
+      "v2.signals.account_signal.fraudulent_website_ready"
   | `Other (t, _) -> t

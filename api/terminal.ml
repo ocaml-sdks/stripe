@@ -230,6 +230,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -350,7 +353,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -370,9 +373,9 @@ module Application_fee_refunds = Schemas_20d14b1e_13.Application_fee_refunds
 module Automatic_tax = Schemas_20d14b1e_13.Automatic_tax
 
 module Automatic_tax_disabled_reason =
-  Schemas_20d14b1e_11.Automatic_tax_disabled_reason
+  Schemas_20d14b1e_12.Automatic_tax_disabled_reason
 
-module Automatic_tax_status = Schemas_20d14b1e_11.Automatic_tax_status
+module Automatic_tax_status = Schemas_20d14b1e_12.Automatic_tax_status
 module Balance_transaction = Schemas_20d14b1e_13.Balance_transaction
 
 module Balance_transaction_balance_type =
@@ -389,11 +392,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -650,7 +653,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -791,8 +794,11 @@ module Deleted_tax_id = Schemas_20d14b1e_11.Deleted_tax_id
 module Deleted_terminal_configuration =
   Schemas_terminal.Deleted_terminal_configuration
 
+module Deleted_terminal_device_deploy_group =
+  Schemas_terminal.Deleted_terminal_device_deploy_group
+
 module Deleted_terminal_location = Schemas_terminal.Deleted_terminal_location
-module Deleted_terminal_reader = Schemas_terminal.Deleted_terminal_reader
+module Deleted_terminal_reader = Schemas_e3c2d5c4.Deleted_terminal_reader
 
 module Destination_details_unimplemented =
   Schemas_20d14b1e_3.Destination_details_unimplemented
@@ -871,6 +877,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -930,7 +939,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -998,12 +1007,12 @@ module Invoice_account_tax_ids_item =
   Schemas_20d14b1e_13.Invoice_account_tax_ids_item
 
 module Invoice_application = Schemas_20d14b1e_11.Invoice_application
-module Invoice_billing_reason = Schemas_20d14b1e_11.Invoice_billing_reason
-module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
+module Invoice_billing_reason = Schemas_20d14b1e_12.Invoice_billing_reason
+module Invoice_collection_method = Schemas_20d14b1e_12.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1177,7 +1186,7 @@ module Invoices_payments_invoice_payment_status_transitions =
   Schemas_20d14b1e_12.Invoices_payments_invoice_payment_status_transitions
 
 module Invoices_resource_confirmation_secret =
-  Schemas_20d14b1e_11.Invoices_resource_confirmation_secret
+  Schemas_20d14b1e_12.Invoices_resource_confirmation_secret
 
 module Invoices_resource_from_invoice =
   Schemas_20d14b1e_13.Invoices_resource_from_invoice
@@ -1189,7 +1198,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1815,7 +1824,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2251,13 +2260,13 @@ module Payment_intent_next_action_konbini =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini
 
 module Payment_intent_next_action_konbini_familymart =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_familymart
 
 module Payment_intent_next_action_konbini_lawson =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2402,6 +2411,9 @@ module Payment_intent_payment_method_options_us_bank_account_transaction_purpose
   Schemas_20d14b1e_9
   .Payment_intent_payment_method_options_us_bank_account_transaction_purpose
 
+module Payment_intent_payment_method_options_vipps =
+  Schemas_20d14b1e_9.Payment_intent_payment_method_options_vipps
+
 module Payment_intent_payment_record =
   Schemas_20d14b1e_13.Payment_intent_payment_record
 
@@ -2460,7 +2472,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2598,7 +2610,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2883,8 +2895,14 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
   Schemas_20d14b1e_10
   .Payment_method_details_payment_record_us_bank_account_account_type
 
+module Payment_method_details_payment_record_vipps =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_vipps
+
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
+
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
 
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
@@ -2955,11 +2973,17 @@ module Payment_method_details_us_bank_account =
 module Payment_method_details_us_bank_account_mandate =
   Schemas_20d14b1e_13.Payment_method_details_us_bank_account_mandate
 
+module Payment_method_details_vipps =
+  Schemas_20d14b1e_7.Payment_method_details_vipps
+
 module Payment_method_details_wechat =
   Schemas_20d14b1e_7.Payment_method_details_wechat
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3047,7 +3071,7 @@ module Payment_method_options_card_mandate_options_interval =
   Schemas_20d14b1e_8.Payment_method_options_card_mandate_options_interval
 
 module Payment_method_options_card_present =
-  Schemas_20d14b1e_8.Payment_method_options_card_present
+  Schemas_20d14b1e_9.Payment_method_options_card_present
 
 module Payment_method_options_card_present_capture_method =
   Schemas_20d14b1e_8.Payment_method_options_card_present_capture_method
@@ -3060,10 +3084,10 @@ module Payment_method_options_card_present_routing_requested_priority =
   .Payment_method_options_card_present_routing_requested_priority
 
 module Payment_method_options_cashapp =
-  Schemas_20d14b1e_8.Payment_method_options_cashapp
+  Schemas_20d14b1e_9.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3114,7 +3138,7 @@ module Payment_method_options_mandate_options_pix =
   Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix
 
 module Payment_method_options_mandate_options_upi =
-  Schemas_20d14b1e_10.Payment_method_options_mandate_options_upi
+  Schemas_20d14b1e_11.Payment_method_options_mandate_options_upi
 
 module Payment_method_options_mb_way =
   Schemas_20d14b1e_9.Payment_method_options_mb_way
@@ -3191,6 +3215,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3247,7 +3274,9 @@ module Payment_method_us_bank_account_blocked_reason =
 module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
+module Payment_method_vipps = Schemas_20d14b1e_11.Payment_method_vipps
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3258,6 +3287,16 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3354,22 +3393,22 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3399,7 +3438,7 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
 
 module
@@ -3440,6 +3479,11 @@ module
   Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card =
   Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card
+
+module
+  Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card
 
 module Payments_primitives_payment_records_resource_processor_details =
   Schemas_20d14b1e_10
@@ -3830,7 +3874,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3904,18 +3948,18 @@ module Setup_intent_payment_method_options_pix =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_pix
 
 module Setup_intent_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_sepa_debit
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_sepa_debit
 
 module Setup_intent_payment_method_options_upi =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_upi
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_upi
 
 module Setup_intent_payment_method_options_us_bank_account =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_us_bank_account
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_us_bank_account
 
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -4004,7 +4048,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4017,7 +4061,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4050,26 +4094,26 @@ module Subscription_payment_method_options_mandate_options_blik =
   Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_blik
 
 module Subscription_payment_method_options_mandate_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_mandate_options_pix
 
 module Subscription_payment_method_options_mandate_options_pix_payment_schedule =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscription_payment_method_options_mandate_options_pix_payment_schedule
 
 module Subscription_payment_method_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_pix
 
 module Subscription_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_sepa_debit
+  Schemas_20d14b1e_13.Subscription_payment_method_options_sepa_debit
 
 module Subscription_payment_method_options_upi =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_upi
+  Schemas_20d14b1e_13.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4078,7 +4122,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4296,6 +4340,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4313,17 +4366,24 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
+
+module Subscriptions_resource_payment_settings_payment_method_types_item =
+  Schemas_20d14b1e_13
+  .Subscriptions_resource_payment_settings_payment_method_types_item
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4332,7 +4392,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4345,7 +4405,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4383,7 +4443,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Terminal_configuration = Schemas_terminal.Terminal_configuration
 
@@ -4436,6 +4496,80 @@ module Terminal_configuration_configuration_resource_wifi_config_type =
   .Terminal_configuration_configuration_resource_wifi_config_type
 
 module Terminal_connection_token = Schemas_terminal.Terminal_connection_token
+module Terminal_deploy_plan = Schemas_terminal.Terminal_deploy_plan
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration
+
+module Terminal_deploy_plan_deploy_plan_resource_installation_status =
+  Schemas_terminal.Terminal_deploy_plan_deploy_plan_resource_installation_status
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2 =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type
+
+module Terminal_deploy_plan_deploy_plan_resource_progress =
+  Schemas_terminal.Terminal_deploy_plan_deploy_plan_resource_progress
+
+module Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info =
+  Schemas_terminal.Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info
+
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_uninstallation_status
+
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress
+
+module Terminal_deploy_plan_status =
+  Schemas_terminal.Terminal_deploy_plan_status
+
+module Terminal_device_asset = Schemas_terminal.Terminal_device_asset
+
+module Terminal_device_asset_device_asset_resource_android_apk =
+  Schemas_terminal.Terminal_device_asset_device_asset_resource_android_apk
+
+module Terminal_device_asset_status =
+  Schemas_terminal.Terminal_device_asset_status
+
+module Terminal_device_asset_version =
+  Schemas_8d56feb3.Terminal_device_asset_version
+
+module Terminal_device_asset_version_device_asset_version_resource_android_apk =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_android_apk
+
+module Terminal_device_asset_version_device_asset_version_resource_app_review =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_app_review
+
+module
+  Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+
+module Terminal_device_asset_version_status =
+  Schemas_8d56feb3.Terminal_device_asset_version_status
+
+module Terminal_device_deploy_group =
+  Schemas_8d56feb3.Terminal_device_deploy_group
+
+module Terminal_device_deploy_group_compatible_device_types_item =
+  Schemas_8d56feb3.Terminal_device_deploy_group_compatible_device_types_item
+
+module Terminal_device_deploy_group_current_device_asset_versions_item =
+  Schemas_8d56feb3
+  .Terminal_device_deploy_group_current_device_asset_versions_item
+
 module Terminal_location = Schemas_8d56feb3.Terminal_location
 module Terminal_onboarding_link = Schemas_terminal.Terminal_onboarding_link
 
@@ -4445,7 +4579,16 @@ module Terminal_onboarding_link_apple_terms_and_conditions =
 module Terminal_onboarding_link_link_options =
   Schemas_terminal.Terminal_onboarding_link_link_options
 
+module Terminal_preferred_device_assets_v2 =
+  Schemas_8d56feb3.Terminal_preferred_device_assets_v2
+
+module Terminal_preferred_device_assets_v2_resource_android_apk =
+  Schemas_8d56feb3.Terminal_preferred_device_assets_v2_resource_android_apk
+
 module Terminal_reader = Schemas_8d56feb3.Terminal_reader
+
+module Terminal_reader_device_deploy_group =
+  Schemas_8d56feb3.Terminal_reader_device_deploy_group
 
 module Terminal_reader_device_type =
   Schemas_8d56feb3.Terminal_reader_device_type
@@ -4483,6 +4626,13 @@ module Terminal_reader_reader_resource_confirm_payment_intent_action =
 
 module Terminal_reader_reader_resource_custom_text =
   Schemas_8d56feb3.Terminal_reader_reader_resource_custom_text
+
+module Terminal_reader_reader_resource_deployment_details =
+  Schemas_8d56feb3.Terminal_reader_reader_resource_deployment_details
+
+module Terminal_reader_reader_resource_deployment_details_completion_status =
+  Schemas_8d56feb3
+  .Terminal_reader_reader_resource_deployment_details_completion_status
 
 module Terminal_reader_reader_resource_email =
   Schemas_8d56feb3.Terminal_reader_reader_resource_email
@@ -4561,6 +4711,9 @@ module Terminal_reader_reader_resource_set_reader_display_action =
 module Terminal_reader_reader_resource_signature =
   Schemas_8d56feb3.Terminal_reader_reader_resource_signature
 
+module Terminal_reader_reader_resource_software =
+  Schemas_8d56feb3.Terminal_reader_reader_resource_software
+
 module Terminal_reader_reader_resource_text =
   Schemas_8d56feb3.Terminal_reader_reader_resource_text
 
@@ -4605,7 +4758,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -4658,6 +4811,8 @@ module Us_bank_account_networks = Schemas_20d14b1e_11.Us_bank_account_networks
 
 module Us_bank_account_networks_supported_item =
   Schemas_20d14b1e_11.Us_bank_account_networks_supported_item
+
+module Vipps_internal_card = Schemas_20d14b1e_7.Vipps_internal_card
 
 module Get_configuration_response = struct
   type t =
@@ -4717,6 +4872,81 @@ end
 
 module Update_configuration_response = Get_configuration_response
 
+module List_deploy_plans_status_item = struct
+  type t =
+    | Active
+    | Canceled
+    | Completed
+    | Paused
+    | Submitted
+    | Other of string
+
+  let of_string = function
+    | "active" -> Active
+    | "canceled" -> Canceled
+    | "completed" -> Completed
+    | "paused" -> Paused
+    | "submitted" -> Submitted
+    | s -> Other s
+
+  let to_string = function
+    | Active -> "active"
+    | Canceled -> "canceled"
+    | Completed -> "completed"
+    | Paused -> "paused"
+    | Submitted -> "submitted"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_deploy_plans_status_item" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module List_device_deploy_groups_device_type = struct
+  type t =
+    | Stripe_s700
+    | Stripe_s700_devkit
+    | Stripe_s710
+    | Stripe_s710_devkit
+    | Stripe_t600
+    | Stripe_t600_devkit
+    | Verifone_ux700
+    | Verifone_ux700_devkit
+    | Verifone_v660p
+    | Verifone_v660p_devkit
+    | Other of string
+
+  let of_string = function
+    | "stripe_s700" -> Stripe_s700
+    | "stripe_s700_devkit" -> Stripe_s700_devkit
+    | "stripe_s710" -> Stripe_s710
+    | "stripe_s710_devkit" -> Stripe_s710_devkit
+    | "stripe_t600" -> Stripe_t600
+    | "stripe_t600_devkit" -> Stripe_t600_devkit
+    | "verifone_ux700" -> Verifone_ux700
+    | "verifone_ux700_devkit" -> Verifone_ux700_devkit
+    | "verifone_v660p" -> Verifone_v660p
+    | "verifone_v660p_devkit" -> Verifone_v660p_devkit
+    | s -> Other s
+
+  let to_string = function
+    | Stripe_s700 -> "stripe_s700"
+    | Stripe_s700_devkit -> "stripe_s700_devkit"
+    | Stripe_s710 -> "stripe_s710"
+    | Stripe_s710_devkit -> "stripe_s710_devkit"
+    | Stripe_t600 -> "stripe_t600"
+    | Stripe_t600_devkit -> "stripe_t600_devkit"
+    | Verifone_ux700 -> "verifone_ux700"
+    | Verifone_ux700_devkit -> "verifone_ux700_devkit"
+    | Verifone_v660p -> "verifone_v660p"
+    | Verifone_v660p_devkit -> "verifone_v660p_devkit"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_device_deploy_groups_device_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Get_location_response = struct
   type t =
     | Terminal_location of Terminal_location.t
@@ -4735,6 +4965,8 @@ module Get_location_response = struct
                    "address_kana";
                    "address_kanji";
                    "configuration_overrides";
+                   "device_deploy_group_details";
+                   "device_deploy_groups";
                    "display_name";
                    "display_name_kana";
                    "display_name_kanji";
@@ -4772,6 +5004,65 @@ module Get_location_response = struct
 end
 
 module Update_location_response = Get_location_response
+
+module List_readers_deployment_details_completion_statuses_item = struct
+  type t =
+    | Deferred_battery_insufficient
+    | Deferred_user
+    | Failed_download
+    | Failed_install
+    | Failed_unknown
+    | Pending
+    | Served
+    | Success
+    | Other of string
+
+  let of_string = function
+    | "deferred_battery_insufficient" -> Deferred_battery_insufficient
+    | "deferred_user" -> Deferred_user
+    | "failed_download" -> Failed_download
+    | "failed_install" -> Failed_install
+    | "failed_unknown" -> Failed_unknown
+    | "pending" -> Pending
+    | "served" -> Served
+    | "success" -> Success
+    | s -> Other s
+
+  let to_string = function
+    | Deferred_battery_insufficient -> "deferred_battery_insufficient"
+    | Deferred_user -> "deferred_user"
+    | Failed_download -> "failed_download"
+    | Failed_install -> "failed_install"
+    | Failed_unknown -> "failed_unknown"
+    | Pending -> "pending"
+    | Served -> "served"
+    | Success -> "success"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_readers_deployment_details_completion_statuses_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_readers_deployment_details = struct
+  type t = {
+    completion_statuses :
+      List_readers_deployment_details_completion_statuses_item.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_readers_deployment_details"
+      (fun completion_statuses -> { completion_statuses })
+    |> Jsont.Object.mem "completion_statuses"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               List_readers_deployment_details_completion_statuses_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.completion_statuses)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~completion_statuses () = { completion_statuses }
+end
 
 module List_readers_device_type = struct
   type t =
@@ -4899,32 +5190,40 @@ module Get_reader_response = struct
             (Openapi_runtime.Untagged.Object
                ( [
                    "action";
+                   "deployment_details";
+                   "device_deploy_group";
                    "device_sw_version";
                    "device_type";
                    "id";
                    "ip_address";
                    "label";
+                   "last_reported_at";
                    "last_seen_at";
                    "livemode";
                    "location";
                    "metadata";
                    "object";
                    "serial_number";
+                   "software";
                    "status";
                  ],
                  [
                    "action";
+                   "deployment_details";
+                   "device_deploy_group";
                    "device_sw_version";
                    "device_type";
                    "id";
                    "ip_address";
                    "label";
+                   "last_reported_at";
                    "last_seen_at";
                    "livemode";
                    "location";
                    "metadata";
                    "object";
                    "serial_number";
+                   "software";
                    "status";
                  ] ))
             Terminal_reader.jsont
@@ -4950,6 +5249,13 @@ end
 
 module Update_reader_response = Get_reader_response
 module Cancel_action_reader_response = Get_reader_response
+module Create_collect_input_response = Get_reader_response
+module Collect_payment_method_reader_response = Get_reader_response
+module Confirm_payment_intent_reader_response = Get_reader_response
+module Process_payment_intent_reader_response = Get_reader_response
+module Process_setup_intent_reader_response = Get_reader_response
+module Refund_payment_reader_response = Get_reader_response
+module Set_reader_display_reader_response = Get_reader_response
 
 module Create_configuration_body_bbpos_wisepad3 = struct
   type t = { splashscreen : string option }
@@ -6961,6 +7267,360 @@ module Create_connection_token_body = struct
   let make ?expand ?location () = { expand; location }
 end
 
+module Create_deploy_plan_body_mandatory_update_configuration_deferred = struct
+  type t = { mandatory_at : Ptime.t option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Create_deploy_plan_body_mandatory_update_configuration_deferred"
+      (fun mandatory_at -> { mandatory_at })
+    |> Jsont.Object.mem "mandatory_at"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mandatory_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mandatory_at () = { mandatory_at }
+end
+
+module Create_deploy_plan_body_mandatory_update_configuration_immediate = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Create_deploy_plan_body_mandatory_update_configuration_never = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Create_deploy_plan_body_mandatory_update_configuration_type = struct
+  type t = Deferred | Immediate | Never | Other of string
+
+  let of_string = function
+    | "deferred" -> Deferred
+    | "immediate" -> Immediate
+    | "never" -> Never
+    | s -> Other s
+
+  let to_string = function
+    | Deferred -> "deferred"
+    | Immediate -> "immediate"
+    | Never -> "never"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"Create_deploy_plan_body_mandatory_update_configuration_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_deploy_plan_body_mandatory_update_configuration = struct
+  type t = {
+    deferred :
+      Create_deploy_plan_body_mandatory_update_configuration_deferred.t option;
+    immediate :
+      Create_deploy_plan_body_mandatory_update_configuration_immediate.t option;
+    never :
+      Create_deploy_plan_body_mandatory_update_configuration_never.t option;
+    type_ : Create_deploy_plan_body_mandatory_update_configuration_type.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Create_deploy_plan_body_mandatory_update_configuration"
+      (fun deferred immediate never type_ ->
+        { deferred; immediate; never; type_ })
+    |> Jsont.Object.mem "deferred"
+         (Jsont.option
+            Create_deploy_plan_body_mandatory_update_configuration_deferred
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deferred)
+    |> Jsont.Object.mem "immediate"
+         (Jsont.option
+            Create_deploy_plan_body_mandatory_update_configuration_immediate
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.immediate)
+    |> Jsont.Object.mem "never"
+         (Jsont.option
+            Create_deploy_plan_body_mandatory_update_configuration_never.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.never)
+    |> Jsont.Object.mem "type"
+         Create_deploy_plan_body_mandatory_update_configuration_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deferred ?immediate ?never ~type_ () =
+    { deferred; immediate; never; type_ }
+end
+
+module Create_deploy_plan_body_preferred_device_assets_android_apk = struct
+  type t = { default_launch_app : string option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Create_deploy_plan_body_preferred_device_assets_android_apk"
+      (fun default_launch_app -> { default_launch_app })
+    |> Jsont.Object.mem "default_launch_app" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_launch_app)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_launch_app () = { default_launch_app }
+end
+
+module Create_deploy_plan_body_preferred_device_assets = struct
+  type t = {
+    android_apk : Create_deploy_plan_body_preferred_device_assets_android_apk.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_deploy_plan_body_preferred_device_assets"
+      (fun android_apk -> { android_apk })
+    |> Jsont.Object.mem "android_apk"
+         Create_deploy_plan_body_preferred_device_assets_android_apk.jsont
+         ~enc:(fun (r : t) -> r.android_apk)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~android_apk () = { android_apk }
+end
+
+module Create_deploy_plan_body = struct
+  type t = {
+    description : string option;
+    device_asset_versions_to_install : string list option;
+    device_assets_to_uninstall : string list option;
+    device_deploy_group : string;
+    expand : string list option;
+    mandatory_update_configuration :
+      Create_deploy_plan_body_mandatory_update_configuration.t;
+    name : string option;
+    preferred_device_assets :
+      Create_deploy_plan_body_preferred_device_assets.t option;
+    rollout_percentages : int64 list option;
+  }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.description with
+        | Some v -> [ ("description", v) ]
+        | None -> []);
+        Openapi_runtime.Query.opt_deep "device_asset_versions_to_install"
+          (Jsont.list Jsont.string) r.device_asset_versions_to_install;
+        Openapi_runtime.Query.opt_deep "device_assets_to_uninstall"
+          (Jsont.list Jsont.string) r.device_assets_to_uninstall;
+        [ ("device_deploy_group", r.device_deploy_group) ];
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+        Openapi_runtime.Query.deep "mandatory_update_configuration"
+          Create_deploy_plan_body_mandatory_update_configuration.jsont
+          r.mandatory_update_configuration;
+        (match r.name with Some v -> [ ("name", v) ] | None -> []);
+        Openapi_runtime.Query.opt_deep "preferred_device_assets"
+          Create_deploy_plan_body_preferred_device_assets.jsont
+          r.preferred_device_assets;
+        Openapi_runtime.Query.opt_deep "rollout_percentages"
+          (Jsont.list Openapi_runtime.int64)
+          r.rollout_percentages;
+      ]
+
+  let make ?description ?device_asset_versions_to_install
+      ?device_assets_to_uninstall ~device_deploy_group ?expand
+      ~mandatory_update_configuration ?name ?preferred_device_assets
+      ?rollout_percentages () =
+    {
+      description;
+      device_asset_versions_to_install;
+      device_assets_to_uninstall;
+      device_deploy_group;
+      expand;
+      mandatory_update_configuration;
+      name;
+      preferred_device_assets;
+      rollout_percentages;
+    }
+end
+
+module Activate_deploy_plan_body = struct
+  type t = { expand : string list option }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+      ]
+
+  let make ?expand () = { expand }
+end
+
+module Advance_deploy_plan_body = struct
+  type t = { expand : string list option; target_rollout_percentage : int }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+        [
+          ( "target_rollout_percentage",
+            Stdlib.string_of_int r.target_rollout_percentage );
+        ];
+      ]
+
+  let make ?expand ~target_rollout_percentage () =
+    { expand; target_rollout_percentage }
+end
+
+module Create_device_asset_version_body_app_review = struct
+  type t = { instructions : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_device_asset_version_body_app_review"
+      (fun instructions -> { instructions })
+    |> Jsont.Object.mem "instructions" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.instructions)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?instructions () = { instructions }
+end
+
+module Create_device_asset_version_body = struct
+  type t = {
+    app_review : Create_device_asset_version_body_app_review.t option;
+    compatible_device_types : List_device_deploy_groups_device_type.t list;
+    device_asset : string;
+    expand : string list option;
+    file : string;
+  }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.opt_deep "app_review"
+          Create_device_asset_version_body_app_review.jsont r.app_review;
+        Openapi_runtime.Query.deep "compatible_device_types"
+          (Jsont.list List_device_deploy_groups_device_type.jsont)
+          r.compatible_device_types;
+        [ ("device_asset", r.device_asset) ];
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+        [ ("file", r.file) ];
+      ]
+
+  let make ?app_review ~compatible_device_types ~device_asset ?expand ~file () =
+    { app_review; compatible_device_types; device_asset; expand; file }
+end
+
+module Update_device_asset_version_body = struct
+  type t = {
+    app_review : Create_device_asset_version_body_app_review.t option;
+    expand : string list option;
+  }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.opt_deep "app_review"
+          Create_device_asset_version_body_app_review.jsont r.app_review;
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+      ]
+
+  let make ?app_review ?expand () = { app_review; expand }
+end
+
+module Create_device_asset_body_android_apk = struct
+  type t = { package_name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_device_asset_body_android_apk"
+      (fun package_name -> { package_name })
+    |> Jsont.Object.mem "package_name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.package_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~package_name () = { package_name }
+end
+
+module Create_device_asset_body = struct
+  type t = {
+    android_apk : Create_device_asset_body_android_apk.t option;
+    expand : string list option;
+    name : string;
+    type_ : string;
+  }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.opt_deep "android_apk"
+          Create_device_asset_body_android_apk.jsont r.android_apk;
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+        [ ("name", r.name) ];
+        [ ("type", r.type_) ];
+      ]
+
+  let make ?android_apk ?expand ~name () =
+    { android_apk; expand; name; type_ = "android_apk" }
+end
+
+module Create_device_deploy_group_body = struct
+  type t = {
+    compatible_device_types : List_device_deploy_groups_device_type.t list;
+    expand : string list option;
+    is_default : bool option;
+    name : string;
+  }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.deep "compatible_device_types"
+          (Jsont.list List_device_deploy_groups_device_type.jsont)
+          r.compatible_device_types;
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+        (match r.is_default with
+        | Some v -> [ ("is_default", Stdlib.string_of_bool v) ]
+        | None -> []);
+        [ ("name", r.name) ];
+      ]
+
+  let make ~compatible_device_types ?expand ?is_default ~name () =
+    { compatible_device_types; expand; is_default; name }
+end
+
+module Update_device_deploy_group_body = struct
+  type t = {
+    compatible_device_types :
+      List_device_deploy_groups_device_type.t list option;
+    expand : string list option;
+    name : string option;
+  }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [
+        Openapi_runtime.Query.opt_deep "compatible_device_types"
+          (Jsont.list List_device_deploy_groups_device_type.jsont)
+          r.compatible_device_types;
+        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+          r.expand;
+        (match r.name with Some v -> [ ("name", v) ] | None -> []);
+      ]
+
+  let make ?compatible_device_types ?expand ?name () =
+    { compatible_device_types; expand; name }
+end
+
 module Create_location_body_address = struct
   type t = {
     city : string option;
@@ -7207,12 +7867,36 @@ module Update_location_body_address = struct
     { city; country; line1; line2; postal_code; state }
 end
 
+module Update_location_body_device_deploy_groups = struct
+  type t = List of string list | Empty | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
+            Jsont.string (fun _ -> Empty);
+        ]
+    in
+    let enc = function
+      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Update_location_body_device_deploy_groups" ~dec ~enc
+      Jsont.json
+end
+
 module Update_location_body = struct
   type t = {
     address : Update_location_body_address.t option;
     address_kana : Create_location_body_address_kana.t option;
     address_kanji : Create_location_body_address_kanji.t option;
     configuration_overrides : string option;
+    device_deploy_groups : Update_location_body_device_deploy_groups.t option;
     display_name : string option;
     display_name_kana : string option;
     display_name_kanji : string option;
@@ -7233,6 +7917,8 @@ module Update_location_body = struct
         (match r.configuration_overrides with
         | Some v -> [ ("configuration_overrides", v) ]
         | None -> []);
+        Openapi_runtime.Query.opt_deep "device_deploy_groups"
+          Update_location_body_device_deploy_groups.jsont r.device_deploy_groups;
         (match r.display_name with
         | Some v -> [ ("display_name", v) ]
         | None -> []);
@@ -7250,13 +7936,14 @@ module Update_location_body = struct
       ]
 
   let make ?address ?address_kana ?address_kanji ?configuration_overrides
-      ?display_name ?display_name_kana ?display_name_kanji ?expand ?metadata
-      ?phone () =
+      ?device_deploy_groups ?display_name ?display_name_kana ?display_name_kanji
+      ?expand ?metadata ?phone () =
     {
       address;
       address_kana;
       address_kanji;
       configuration_overrides;
+      device_deploy_groups;
       display_name;
       display_name_kana;
       display_name_kanji;
@@ -7382,19 +8069,6 @@ module Update_reader_body = struct
       ]
 
   let make ?expand ?label ?metadata () = { expand; label; metadata }
-end
-
-module Cancel_action_reader_body = struct
-  type t = { expand : string list option }
-
-  let to_form (r : t) =
-    Stdlib.List.concat
-      [
-        Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
-          r.expand;
-      ]
-
-  let make ?expand () = { expand }
 end
 
 module Create_collect_input_body_inputs_item_custom_text = struct
@@ -8099,12 +8773,348 @@ let create_connection_token ~body () =
       (Openapi_runtime.Form_body (Create_connection_token_body.to_form body))
     ~response:(Openapi_runtime.Json Terminal_connection_token.jsont) ()
 
-let list_locations ?ending_before ?expand ?limit ?starting_after () =
+let list_deploy_plans ?device_deploy_group ?ending_before ?expand ?limit
+    ?starting_after ?status () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/deploy_plans" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "device_deploy_group" Stdlib.Fun.id
+             device_deploy_group;
+           Openapi_runtime.Query.opt "ending_before" Stdlib.Fun.id ending_before;
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "starting_after" Stdlib.Fun.id
+             starting_after;
+           Openapi_runtime.Query.opt_deep "status"
+             (Jsont.list List_deploy_plans_status_item.jsont)
+             status;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "starting_after";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"id"
+            ~more:"has_more" ~in_last_item:true Terminal_deploy_plan.jsont))
+    ()
+
+let create_deploy_plan ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/deploy_plans" ])
+    ~body:(Openapi_runtime.Form_body (Create_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_deploy_plan.jsont) ()
+
+let get_deploy_plan ~deploy_plan ?expand () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/deploy_plans/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id deploy_plan);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+         ])
+    ~response:(Openapi_runtime.Json Terminal_deploy_plan.jsont) ()
+
+let activate_deploy_plan ~deploy_plan ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/deploy_plans/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id deploy_plan);
+           "/activate";
+         ])
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_deploy_plan.jsont) ()
+
+let advance_deploy_plan ~deploy_plan ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/deploy_plans/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id deploy_plan);
+           "/advance";
+         ])
+    ~body:(Openapi_runtime.Form_body (Advance_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_deploy_plan.jsont) ()
+
+let pause_deploy_plan ~deploy_plan ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/deploy_plans/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id deploy_plan);
+           "/pause";
+         ])
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_deploy_plan.jsont) ()
+
+let list_device_asset_versions ~device_asset ?ending_before ?expand ?limit
+    ?starting_after () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/device_asset_versions" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("device_asset", Stdlib.Fun.id device_asset) ];
+           Openapi_runtime.Query.opt "ending_before" Stdlib.Fun.id ending_before;
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "starting_after" Stdlib.Fun.id
+             starting_after;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "starting_after";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"id"
+            ~more:"has_more" ~in_last_item:true
+            Terminal_device_asset_version.jsont))
+    ()
+
+let create_device_asset_version ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/device_asset_versions" ])
+    ~body:
+      (Openapi_runtime.Form_body (Create_device_asset_version_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset_version.jsont) ()
+
+let get_device_asset_version ~device_asset_version ?expand () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_asset_versions/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset_version);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+         ])
+    ~response:(Openapi_runtime.Json Terminal_device_asset_version.jsont) ()
+
+let update_device_asset_version ~device_asset_version ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_asset_versions/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset_version);
+         ])
+    ~body:
+      (Openapi_runtime.Form_body (Update_device_asset_version_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset_version.jsont) ()
+
+let archive_device_asset_version ~device_asset_version ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_asset_versions/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset_version);
+           "/archive";
+         ])
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset_version.jsont) ()
+
+let unarchive_device_asset_version ~device_asset_version ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_asset_versions/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset_version);
+           "/unarchive";
+         ])
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset_version.jsont) ()
+
+let list_device_assets ?ending_before ?expand ?limit ?starting_after ?type_ () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/device_assets" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "ending_before" Stdlib.Fun.id ending_before;
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "starting_after" Stdlib.Fun.id
+             starting_after;
+           Openapi_runtime.Query.opt "type" Stdlib.Fun.id type_;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "starting_after";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"id"
+            ~more:"has_more" ~in_last_item:true Terminal_device_asset.jsont))
+    ()
+
+let create_device_asset ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/device_assets" ])
+    ~body:(Openapi_runtime.Form_body (Create_device_asset_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset.jsont) ()
+
+let get_device_asset ~device_asset ?expand () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_assets/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+         ])
+    ~response:(Openapi_runtime.Json Terminal_device_asset.jsont) ()
+
+let archive_device_asset ~device_asset ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_assets/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset);
+           "/archive";
+         ])
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset.jsont) ()
+
+let unarchive_device_asset ~device_asset ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_assets/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_asset);
+           "/unarchive";
+         ])
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_asset.jsont) ()
+
+let list_device_deploy_groups ?device_type ?ending_before ?expand ?is_default
+    ?limit ?starting_after () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/device_deploy_groups" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "device_type"
+             List_device_deploy_groups_device_type.to_string device_type;
+           Openapi_runtime.Query.opt "ending_before" Stdlib.Fun.id ending_before;
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+           Openapi_runtime.Query.opt "is_default" Stdlib.string_of_bool
+             is_default;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "starting_after" Stdlib.Fun.id
+             starting_after;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "starting_after";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"id"
+            ~more:"has_more" ~in_last_item:true
+            Terminal_device_deploy_group.jsont))
+    ()
+
+let create_device_deploy_group ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/v1/terminal/device_deploy_groups" ])
+    ~body:
+      (Openapi_runtime.Form_body (Create_device_deploy_group_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_deploy_group.jsont) ()
+
+let get_device_deploy_group ~device_deploy_group ?expand () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_deploy_groups/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_deploy_group);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
+             expand;
+         ])
+    ~response:(Openapi_runtime.Json Terminal_device_deploy_group.jsont) ()
+
+let update_device_deploy_group ~device_deploy_group ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_deploy_groups/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_deploy_group);
+         ])
+    ~body:
+      (Openapi_runtime.Form_body (Update_device_deploy_group_body.to_form body))
+    ~response:(Openapi_runtime.Json Terminal_device_deploy_group.jsont) ()
+
+let delete_device_deploy_group ~device_deploy_group () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/terminal/device_deploy_groups/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id device_deploy_group);
+         ])
+    ~response:(Openapi_runtime.Json Deleted_terminal_device_deploy_group.jsont)
+    ()
+
+let list_locations ?device_deploy_group ?ending_before ?expand ?limit
+    ?starting_after () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/terminal/locations" ])
     ~query:
       (Stdlib.List.concat
          [
+           Openapi_runtime.Query.opt "device_deploy_group" Stdlib.Fun.id
+             device_deploy_group;
            Openapi_runtime.Query.opt "ending_before" Stdlib.Fun.id ending_before;
            Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
              expand;
@@ -8175,13 +9185,18 @@ let create_onboarding_link ~body () =
     ~body:(Openapi_runtime.Form_body (Create_onboarding_link_body.to_form body))
     ~response:(Openapi_runtime.Json Terminal_onboarding_link.jsont) ()
 
-let list_readers ?device_type ?ending_before ?expand ?limit ?location
-    ?serial_number ?starting_after ?status () =
+let list_readers ?deployment_details ?device_deploy_group ?device_type
+    ?ending_before ?expand ?limit ?location ?serial_number ?starting_after
+    ?status () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/terminal/readers" ])
     ~query:
       (Stdlib.List.concat
          [
+           Openapi_runtime.Query.opt_deep "deployment_details"
+             List_readers_deployment_details.jsont deployment_details;
+           Openapi_runtime.Query.opt "device_deploy_group" Stdlib.Fun.id
+             device_deploy_group;
            Openapi_runtime.Query.opt "device_type"
              List_readers_device_type.to_string device_type;
            Openapi_runtime.Query.opt "ending_before" Stdlib.Fun.id ending_before;
@@ -8261,7 +9276,7 @@ let cancel_action_reader ~reader ~body () =
            Openapi_runtime.path_segment (Stdlib.Fun.id reader);
            "/cancel_action";
          ])
-    ~body:(Openapi_runtime.Form_body (Cancel_action_reader_body.to_form body))
+    ~body:(Openapi_runtime.Form_body (Activate_deploy_plan_body.to_form body))
     ~response:(Openapi_runtime.Json Cancel_action_reader_response.jsont) ()
 
 let create_collect_input ~reader ~body () =
@@ -8274,7 +9289,7 @@ let create_collect_input ~reader ~body () =
            "/collect_inputs";
          ])
     ~body:(Openapi_runtime.Form_body (Create_collect_input_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:(Openapi_runtime.Json Create_collect_input_response.jsont) ()
 
 let collect_payment_method_reader ~reader ~body () =
   Openapi_runtime.make ~meth:`POST
@@ -8288,7 +9303,8 @@ let collect_payment_method_reader ~reader ~body () =
     ~body:
       (Openapi_runtime.Form_body
          (Collect_payment_method_reader_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:
+      (Openapi_runtime.Json Collect_payment_method_reader_response.jsont) ()
 
 let confirm_payment_intent_reader ~reader ~body () =
   Openapi_runtime.make ~meth:`POST
@@ -8302,7 +9318,8 @@ let confirm_payment_intent_reader ~reader ~body () =
     ~body:
       (Openapi_runtime.Form_body
          (Confirm_payment_intent_reader_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:
+      (Openapi_runtime.Json Confirm_payment_intent_reader_response.jsont) ()
 
 let process_payment_intent_reader ~reader ~body () =
   Openapi_runtime.make ~meth:`POST
@@ -8316,7 +9333,8 @@ let process_payment_intent_reader ~reader ~body () =
     ~body:
       (Openapi_runtime.Form_body
          (Process_payment_intent_reader_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:
+      (Openapi_runtime.Json Process_payment_intent_reader_response.jsont) ()
 
 let process_setup_intent_reader ~reader ~body () =
   Openapi_runtime.make ~meth:`POST
@@ -8329,7 +9347,8 @@ let process_setup_intent_reader ~reader ~body () =
          ])
     ~body:
       (Openapi_runtime.Form_body (Process_setup_intent_reader_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:(Openapi_runtime.Json Process_setup_intent_reader_response.jsont)
+    ()
 
 let refund_payment_reader ~reader ~body () =
   Openapi_runtime.make ~meth:`POST
@@ -8341,7 +9360,7 @@ let refund_payment_reader ~reader ~body () =
            "/refund_payment";
          ])
     ~body:(Openapi_runtime.Form_body (Refund_payment_reader_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:(Openapi_runtime.Json Refund_payment_reader_response.jsont) ()
 
 let set_reader_display_reader ~reader ~body () =
   Openapi_runtime.make ~meth:`POST
@@ -8354,4 +9373,4 @@ let set_reader_display_reader ~reader ~body () =
          ])
     ~body:
       (Openapi_runtime.Form_body (Set_reader_display_reader_body.to_form body))
-    ~response:(Openapi_runtime.Json Terminal_reader.jsont) ()
+    ~response:(Openapi_runtime.Json Set_reader_display_reader_response.jsont) ()

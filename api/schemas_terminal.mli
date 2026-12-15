@@ -20,6 +20,24 @@ Always ["terminal.configuration"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** @canonical Stripe_api.Deleted_terminal_device_deploy_group *)
+module Deleted_terminal_device_deploy_group : sig
+  type t = {
+    deleted : bool;  (** Always true for a deleted object *)
+    id : string;  (** Unique identifier for the object. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["terminal.device_deploy_group"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : deleted:bool -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Stripe_api.Deleted_terminal_location *)
 module Deleted_terminal_location : sig
   type t = {
@@ -35,33 +53,6 @@ Always ["terminal.location"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make : deleted:bool -> id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Stripe_api.Deleted_terminal_reader *)
-module Deleted_terminal_reader : sig
-  type t = {
-    deleted : bool;  (** Always true for a deleted object *)
-    device_type : Schemas_8d56feb3.Terminal_reader_device_type.t;
-        (** Device type of the reader. *)
-    id : string;  (** Unique identifier for the object. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value.
-
-Always ["terminal.reader"]: [make] sets it. *)
-    serial_number : string;  (** Serial number of the reader. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    deleted:bool ->
-    device_type:Schemas_8d56feb3.Terminal_reader_device_type.t ->
-    id:string ->
-    serial_number:string ->
-    unit ->
-    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -324,7 +315,7 @@ end
 module Terminal_configuration_configuration_resource_enterprise_peap_wifi : sig
   type t = {
     ca_certificate_file : string option;
-        (** A File ID representing a PEM file containing the server certificate *)
+        (** A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update. *)
     password : string;  (** Password for connecting to the WiFi network *)
     ssid : string;  (** Name of the WiFi network *)
     username : string;  (** Username for connecting to the WiFi network *)
@@ -460,7 +451,7 @@ module Terminal_configuration : sig
     is_account_default : bool option;
         (** Whether this Configuration is the default for your account *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     name : string option;
         (** String indicating the name of the Configuration object, set by the user *)
     object_ : string;
@@ -584,6 +575,379 @@ Always ["terminal.connection_token"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Rollout state info
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info *)
+module Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info : sig
+  type t = {
+    completed_at : Ptime.t option;
+        (** Time at which the rollout stage completed. Measured in seconds since the Unix epoch. *)
+    connected_device_count : int;
+        (** Total number of devices in deploy group checking for updates since this stage was activated *)
+    cumulative_served_device_count : int;
+        (** Total number of devices served for this deploy plan *)
+    rollout_percent : int;  (** Percent value of stage from rollout plan *)
+    served_device_count : int;
+        (** Total number of devices in deploy group served updates from this deploy plan since the stage was activated *)
+    started_at : Ptime.t option;
+        (** Time at which the rollout stage started. Measured in seconds since the Unix epoch. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?completed_at:Ptime.t ->
+    connected_device_count:int ->
+    cumulative_served_device_count:int ->
+    rollout_percent:int ->
+    served_device_count:int ->
+    ?started_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [progress] member of {!Stripe_api.Terminal_deploy_plan_deploy_plan_resource_installation_status.t}.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_progress *)
+module Terminal_deploy_plan_deploy_plan_resource_progress : sig
+  type t = {
+    applied : int;
+        (** The number of devices on which the asset version was successfully installed. *)
+    error : int;
+        (** The number of devices on which the asset version failed to install. *)
+    pending : int;
+        (** The number of devices that have not yet checked the Terminal backend for updates. *)
+    served : int;
+        (** The number of devices to which the asset version has been served. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : applied:int -> error:int -> pending:int -> served:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Installation status for an asset version in the deploy plan.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_installation_status *)
+module Terminal_deploy_plan_deploy_plan_resource_installation_status : sig
+  type t = {
+    device_asset_version : string;
+        (** Device asset version id this status associated to *)
+    progress : Terminal_deploy_plan_deploy_plan_resource_progress.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    device_asset_version:string ->
+    progress:Terminal_deploy_plan_deploy_plan_resource_progress.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Configuration for updates that become mandatory at a specified future time.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration *)
+module
+  Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration : sig
+  type t = {
+    mandatory_at : Ptime.t option;
+        (** A timestamp (measured in seconds since the Unix epoch) representing when the updates should be enforced. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?mandatory_at:Ptime.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The type of mandatory update configuration.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type *)
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type : sig
+  type t =
+    | Deferred
+    | Immediate
+    | Never
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Mandatory update configuration for a deploy plan.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2 *)
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2 : sig
+  type t = {
+    deferred :
+      Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration
+      .t
+      option;
+        (** Configuration for updates that become mandatory at a specified future time. *)
+    immediate : Jsont.json option;
+        (** Configuration for updates that become mandatory immediately. *)
+    never : Jsont.json option;
+        (** Configuration for updates that never become mandatory. *)
+    type_ :
+      Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type
+      .t;
+        (** The type of mandatory update configuration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?deferred:
+      Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration
+      .t ->
+    ?immediate:Jsont.json ->
+    ?never:Jsont.json ->
+    type_:
+      Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The current status of the deploy plan.
+
+@canonical Stripe_api.Terminal_deploy_plan_status *)
+module Terminal_deploy_plan_status : sig
+  type t =
+    | Active
+    | Canceled
+    | Completed
+    | Paused
+    | Submitted
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [progress] member of {!Stripe_api.Terminal_deploy_plan_deploy_plan_resource_uninstallation_status.t}.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress *)
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress : sig
+  type t = {
+    applied : int;
+        (** The number of devices on which the asset was successfully uninstalled. *)
+    error : int;
+        (** The number of devices on which the asset failed to uninstall. *)
+    pending : int;
+        (** The number of devices that have not yet checked the Terminal backend for the asset uninstallation request. *)
+    served : int;
+        (** The number of devices to which the asset uninstallation request has been served. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : applied:int -> error:int -> pending:int -> served:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Uninstallation status for an asset in the deploy plan.
+
+@canonical Stripe_api.Terminal_deploy_plan_deploy_plan_resource_uninstallation_status *)
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status : sig
+  type t = {
+    device_asset : string;  (** Device asset id this status associated to *)
+    progress :
+      Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    device_asset:string ->
+    progress:
+      Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A DeployPlan includes deployment instructions and to-be-deployed assets for a given deploy group.
+
+@canonical Stripe_api.Terminal_deploy_plan *)
+module Terminal_deploy_plan : sig
+  type t = {
+    activated_rollout_stages :
+      Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.t list;
+        (** List of activated rollout stages and device counts. For non-progressive plans, [rollout_percent] defaults to [100] and device counts default to [0]. [0] means the count is unavailable, not that no devices checked for or received updates. To see device counts by stage for your next deployment, create a new plan with progressive rollout. *)
+    created : Ptime.t option;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    current_rollout_stage :
+      Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.t;
+        (** Rollout state info *)
+    description : string option;
+        (** Detailed explanation about changes brought by this deploy plan *)
+    device_asset_versions_to_install : string list;
+        (** A list of IDs of DeviceAssetVersion objects to install. *)
+    device_assets_to_uninstall : string list;
+        (** A list of IDs of DeviceAsset objects to uninstall. Any version of this asset will be uninstalled. *)
+    device_deploy_group : string;
+        (** The ID of DeviceDeployGroup this deploy plan points to *)
+    id : string;  (** Unique identifier for the object. *)
+    install_deploy_statuses :
+      Terminal_deploy_plan_deploy_plan_resource_installation_status.t list;
+        (** Aggregate installation status for each DeviceAssetVersion in this deploy plan. Defaults to an empty array when stats are unavailable. *)
+    livemode : bool;
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
+    mandatory_update_configuration :
+      Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2
+      .t;
+        (** Mandatory update configuration for a deploy plan. *)
+    name : string;
+        (** Brief explanation about changes brought by this deploy plan *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["terminal.deploy_plan"]: [make] sets it. *)
+    preferred_device_assets :
+      Schemas_8d56feb3.Terminal_preferred_device_assets_v2.t;
+        (** Preferred device assets to use for the deployment *)
+    rollout_percentages : int64 list;
+        (** List of stages in percentages which deploy plan should follow *)
+    status : Terminal_deploy_plan_status.t;
+        (** The current status of the deploy plan. *)
+    total_device_count : int;
+        (** Total device count affected by this deploy plan. Defaults to 0 when stats are unavailable. *)
+    uninstall_deploy_statuses :
+      Terminal_deploy_plan_deploy_plan_resource_uninstallation_status.t list;
+        (** Aggregate uninstallation status for each DeviceAsset in this deploy plan. Defaults to an empty array when stats are unavailable. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    activated_rollout_stages:
+      Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.t list ->
+    ?created:Ptime.t ->
+    current_rollout_stage:
+      Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.t ->
+    ?description:string ->
+    device_asset_versions_to_install:string list ->
+    device_assets_to_uninstall:string list ->
+    device_deploy_group:string ->
+    id:string ->
+    install_deploy_statuses:
+      Terminal_deploy_plan_deploy_plan_resource_installation_status.t list ->
+    livemode:bool ->
+    mandatory_update_configuration:
+      Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2
+      .t ->
+    name:string ->
+    preferred_device_assets:
+      Schemas_8d56feb3.Terminal_preferred_device_assets_v2.t ->
+    rollout_percentages:int64 list ->
+    status:Terminal_deploy_plan_status.t ->
+    total_device_count:int ->
+    uninstall_deploy_statuses:
+      Terminal_deploy_plan_deploy_plan_resource_uninstallation_status.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [android_apk] member of {!Stripe_api.Terminal_device_asset.t}.
+
+@canonical Stripe_api.Terminal_device_asset_device_asset_resource_android_apk *)
+module Terminal_device_asset_device_asset_resource_android_apk : sig
+  type t = { package_name : string  (** Package name of this Android APK *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : package_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Status of this device asset
+
+@canonical Stripe_api.Terminal_device_asset_status *)
+module Terminal_device_asset_status : sig
+  type t =
+    | Active
+    | Archived
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A DeviceAsset includes metadata to define an asset class for a device.
+
+@canonical Stripe_api.Terminal_device_asset *)
+module Terminal_device_asset : sig
+  type t = {
+    android_apk :
+      Terminal_device_asset_device_asset_resource_android_apk.t option;
+    created : Ptime.t option;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    id : string;  (** Unique identifier for the object. *)
+    livemode : bool;
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
+    name : string;  (** Name of this device asset *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["terminal.device_asset"]: [make] sets it. *)
+    status : Terminal_device_asset_status.t;  (** Status of this device asset *)
+    type_ : string;
+        (** Type of this device asset
+
+Always ["android_apk"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?android_apk:Terminal_device_asset_device_asset_resource_android_apk.t ->
+    ?created:Ptime.t ->
+    id:string ->
+    livemode:bool ->
+    name:string ->
+    status:Terminal_device_asset_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Options associated with the Apple Terms and Conditions link type.
 
 @canonical Stripe_api.Terminal_onboarding_link_apple_terms_and_conditions *)
@@ -639,7 +1003,7 @@ Always ["apple_terms_and_conditions"]: [make] sets it. *)
     on_behalf_of : string option;
         (** Stripe account ID to generate the link for. *)
     redirect_url : string;
-        (** The link passed back to the user for their onboarding. *)
+        (** The link passed back to the user for their onboarding. This URL expires 30 minutes after creation. If it expires, create a new onboarding link. *)
   }
 
   val jsont : t Jsont.t

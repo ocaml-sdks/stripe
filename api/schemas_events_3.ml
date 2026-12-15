@@ -273,6 +273,7 @@ end
 
 module Reserve_plan = struct
   type t = {
+    collection_threshold : int option;
     created : Ptime.t option;
     created_by : Reserve_plan_created_by.t;
     currency : string option;
@@ -293,6 +294,7 @@ module Reserve_plan = struct
   let jsont =
     Jsont.Object.map ~kind:"Reserve_plan"
       (fun
+        collection_threshold
         created
         created_by
         currency
@@ -310,6 +312,7 @@ module Reserve_plan = struct
         type_
       ->
         {
+          collection_threshold;
           created;
           created_by;
           currency;
@@ -326,6 +329,9 @@ module Reserve_plan = struct
           status;
           type_;
         })
+    |> Jsont.Object.mem "collection_threshold" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.collection_threshold)
     |> Jsont.Object.mem "created"
          (Openapi_runtime.optional Openapi_runtime.unix_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -370,10 +376,11 @@ module Reserve_plan = struct
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created ~created_by ?currency ~destination ?disabled_at
-      ?fixed_release ~id ~livemode ?manual_release ?metadata ~percent
-      ?rolling_release ~status ~type_ () =
+  let make ?collection_threshold ?created ~created_by ?currency ~destination
+      ?disabled_at ?fixed_release ~id ~livemode ?manual_release ?metadata
+      ~percent ?rolling_release ~status ~type_ () =
     {
+      collection_threshold;
       created;
       created_by;
       currency;
@@ -408,6 +415,7 @@ module Reserve_hold_reserve_plan = struct
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
                ( [
+                   "collection_threshold";
                    "created";
                    "created_by";
                    "currency";
@@ -939,6 +947,7 @@ module Reserve_release_reserve_plan = struct
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
                ( [
+                   "collection_threshold";
                    "created";
                    "created_by";
                    "currency";
@@ -1780,6 +1789,34 @@ module Tax_rate_updated = struct
   let make ~object_ () = { object_ }
 end
 
+module Terminal_device_asset_version_app_review_approved = struct
+  type t = { object_ : Schemas_8d56feb3.Terminal_device_asset_version.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_device_asset_version_app_review_approved"
+      (fun object_ -> { object_ })
+    |> Jsont.Object.mem "object"
+         Schemas_8d56feb3.Terminal_device_asset_version.jsont
+         ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~object_ () = { object_ }
+end
+
+module Terminal_device_asset_version_app_review_rejected = struct
+  type t = { object_ : Schemas_8d56feb3.Terminal_device_asset_version.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_device_asset_version_app_review_rejected"
+      (fun object_ -> { object_ })
+    |> Jsont.Object.mem "object"
+         Schemas_8d56feb3.Terminal_device_asset_version.jsont
+         ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~object_ () = { object_ }
+end
+
 module Terminal_reader_action_failed = struct
   type t = { object_ : Schemas_8d56feb3.Terminal_reader.t }
 
@@ -1812,6 +1849,45 @@ module Terminal_reader_action_updated = struct
   let jsont =
     Jsont.Object.map ~kind:"Terminal_reader_action_updated" (fun object_ ->
         { object_ })
+    |> Jsont.Object.mem "object" Schemas_8d56feb3.Terminal_reader.jsont
+         ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~object_ () = { object_ }
+end
+
+module Terminal_reader_deployment_deferred = struct
+  type t = { object_ : Schemas_8d56feb3.Terminal_reader.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_reader_deployment_deferred" (fun object_ ->
+        { object_ })
+    |> Jsont.Object.mem "object" Schemas_8d56feb3.Terminal_reader.jsont
+         ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~object_ () = { object_ }
+end
+
+module Terminal_reader_deployment_failed = struct
+  type t = { object_ : Schemas_8d56feb3.Terminal_reader.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_reader_deployment_failed" (fun object_ ->
+        { object_ })
+    |> Jsont.Object.mem "object" Schemas_8d56feb3.Terminal_reader.jsont
+         ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~object_ () = { object_ }
+end
+
+module Terminal_reader_deployment_succeeded = struct
+  type t = { object_ : Schemas_8d56feb3.Terminal_reader.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_reader_deployment_succeeded"
+      (fun object_ -> { object_ })
     |> Jsont.Object.mem "object" Schemas_8d56feb3.Terminal_reader.jsont
          ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2143,76 +2219,6 @@ module Treasury_debit_reversal_initial_credit_granted = struct
       (fun object_ -> { object_ })
     |> Jsont.Object.mem "object" Schemas_f5e5f9ab.Treasury_debit_reversal.jsont
          ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~object_ () = { object_ }
-end
-
-module Treasury_financial_account_closed = struct
-  type t = { object_ : Schemas_f1e8d4d9.Treasury_financial_account.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_account_closed" (fun object_ ->
-        { object_ })
-    |> Jsont.Object.mem "object"
-         Schemas_f1e8d4d9.Treasury_financial_account.jsont ~enc:(fun (r : t) ->
-           r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~object_ () = { object_ }
-end
-
-module Treasury_financial_account_created = struct
-  type t = { object_ : Schemas_f1e8d4d9.Treasury_financial_account.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_account_created" (fun object_ ->
-        { object_ })
-    |> Jsont.Object.mem "object"
-         Schemas_f1e8d4d9.Treasury_financial_account.jsont ~enc:(fun (r : t) ->
-           r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~object_ () = { object_ }
-end
-
-module Treasury_financial_account_features_status_updated = struct
-  type t = { object_ : Schemas_f1e8d4d9.Treasury_financial_account.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_account_features_status_updated"
-      (fun object_ -> { object_ })
-    |> Jsont.Object.mem "object"
-         Schemas_f1e8d4d9.Treasury_financial_account.jsont ~enc:(fun (r : t) ->
-           r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~object_ () = { object_ }
-end
-
-module Treasury_inbound_transfer_canceled = struct
-  type t = { object_ : Schemas_f5e5f9ab.Treasury_inbound_transfer.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Treasury_inbound_transfer_canceled" (fun object_ ->
-        { object_ })
-    |> Jsont.Object.mem "object"
-         Schemas_f5e5f9ab.Treasury_inbound_transfer.jsont ~enc:(fun (r : t) ->
-           r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~object_ () = { object_ }
-end
-
-module Treasury_inbound_transfer_created = struct
-  type t = { object_ : Schemas_f5e5f9ab.Treasury_inbound_transfer.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Treasury_inbound_transfer_created" (fun object_ ->
-        { object_ })
-    |> Jsont.Object.mem "object"
-         Schemas_f5e5f9ab.Treasury_inbound_transfer.jsont ~enc:(fun (r : t) ->
-           r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~object_ () = { object_ }

@@ -1198,6 +1198,7 @@ module V2_money_management_inbound_transfer = struct
     from : V2_money_management_inbound_transfer_from.t;
     id : string;
     livemode : bool;
+    metadata : string Openapi_runtime.String_map.t option;
     object_ : string;
     to_ : V2_money_management_inbound_transfer_to.t;
     transfer_history :
@@ -1213,6 +1214,7 @@ module V2_money_management_inbound_transfer = struct
         from
         id
         livemode
+        metadata
         object_
         to_
         transfer_history
@@ -1224,6 +1226,7 @@ module V2_money_management_inbound_transfer = struct
           from;
           id;
           livemode;
+          metadata;
           object_;
           to_;
           transfer_history;
@@ -1243,6 +1246,10 @@ module V2_money_management_inbound_transfer = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
+    |> Jsont.Object.mem "metadata"
+         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.mem "to" V2_money_management_inbound_transfer_to.jsont
@@ -1255,7 +1262,7 @@ module V2_money_management_inbound_transfer = struct
          ~enc:(fun (r : t) -> r.transfer_history)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~amount ?created ~description ~from ~id ~livemode ~to_
+  let make ~amount ?created ~description ~from ~id ~livemode ?metadata ~to_
       ~transfer_history () =
     {
       amount;
@@ -1264,6 +1271,7 @@ module V2_money_management_inbound_transfer = struct
       from;
       id;
       livemode;
+      metadata;
       object_ = "v2.money_management.inbound_transfer";
       to_;
       transfer_history;
@@ -1713,7 +1721,15 @@ end
 module
   V2_money_management_payout_intent_to_payout_method_options_bank_account_preferred_networks_item =
 struct
-  type t = Ach | Fedwire | Fps | Rtp | Sepa | Swift | Other of string
+  type t =
+    | Ach
+    | Fedwire
+    | Fps
+    | Rtp
+    | Sepa
+    | Sepa_instant
+    | Swift
+    | Other of string
 
   let of_string = function
     | "ach" -> Ach
@@ -1721,6 +1737,7 @@ struct
     | "fps" -> Fps
     | "rtp" -> Rtp
     | "sepa" -> Sepa
+    | "sepa_instant" -> Sepa_instant
     | "swift" -> Swift
     | s -> Other s
 
@@ -1730,6 +1747,7 @@ struct
     | Fps -> "fps"
     | Rtp -> "rtp"
     | Sepa -> "sepa"
+    | Sepa_instant -> "sepa_instant"
     | Swift -> "swift"
     | Other s -> s
 
@@ -2578,7 +2596,16 @@ end
 module
   V2_money_management_payout_intent_estimated_fees_item_network_fee_details_network =
 struct
-  type t = Ach | Fedwire | Fps | Local | Rtp | Sepa | Swift | Other of string
+  type t =
+    | Ach
+    | Fedwire
+    | Fps
+    | Local
+    | Rtp
+    | Sepa
+    | Sepa_instant
+    | Swift
+    | Other of string
 
   let of_string = function
     | "ach" -> Ach
@@ -2587,6 +2614,7 @@ struct
     | "local" -> Local
     | "rtp" -> Rtp
     | "sepa" -> Sepa
+    | "sepa_instant" -> Sepa_instant
     | "swift" -> Swift
     | s -> Other s
 
@@ -2597,6 +2625,7 @@ struct
     | Local -> "local"
     | Rtp -> "rtp"
     | Sepa -> "sepa"
+    | Sepa_instant -> "sepa_instant"
     | Swift -> "swift"
     | Other s -> s
 
@@ -3085,6 +3114,7 @@ struct
     | Recalled
     | Recipient_capability_not_active
     | Review_rejected
+    | Transaction_limit_exceeded
     | Unknown_failure
     | Other of string
 
@@ -3120,6 +3150,7 @@ struct
     | "recalled" -> Recalled
     | "recipient_capability_not_active" -> Recipient_capability_not_active
     | "review_rejected" -> Review_rejected
+    | "transaction_limit_exceeded" -> Transaction_limit_exceeded
     | "unknown_failure" -> Unknown_failure
     | s -> Other s
 
@@ -3155,6 +3186,7 @@ struct
     | Recalled -> "recalled"
     | Recipient_capability_not_active -> "recipient_capability_not_active"
     | Review_rejected -> "review_rejected"
+    | Transaction_limit_exceeded -> "transaction_limit_exceeded"
     | Unknown_failure -> "unknown_failure"
     | Other s -> s
 
@@ -3167,6 +3199,7 @@ end
 
 module V2_money_management_payout_intent_next_action_handle_failure = struct
   type t = {
+    failure_message : string option;
     failure_reason :
       V2_money_management_payout_intent_next_action_handle_failure_failure_reason
       .t;
@@ -3175,11 +3208,16 @@ module V2_money_management_payout_intent_next_action_handle_failure = struct
   let jsont =
     Jsont.Object.map
       ~kind:"V2_money_management_payout_intent_next_action_handle_failure"
-      (fun failure_reason -> { failure_reason })
+      (fun failure_message failure_reason ->
+        { failure_message; failure_reason })
+    |> Jsont.Object.mem "failure_message" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failure_message)
     |> Jsont.Object.mem "failure_reason"
          V2_money_management_payout_intent_next_action_handle_failure_failure_reason
          .jsont ~enc:(fun (r : t) -> r.failure_reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~failure_reason () = { failure_reason }
+  let make ?failure_message ~failure_reason () =
+    { failure_message; failure_reason }
 end

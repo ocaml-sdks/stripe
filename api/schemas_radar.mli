@@ -38,6 +38,66 @@ Always ["radar.value_list_item"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The name verification result.
+
+@canonical Stripe_api.Insights_resources_payment_evaluation_name_verification_outcome *)
+module Insights_resources_payment_evaluation_name_verification_outcome : sig
+  type t =
+    | Fail
+    | Not_provided
+    | Partial_match
+    | Pass
+    | Unavailable
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [name_verification] member of {!Stripe_api.Insights_resources_payment_evaluation_additional_details.t}.
+
+@canonical Stripe_api.Insights_resources_payment_evaluation_name_verification *)
+module Insights_resources_payment_evaluation_name_verification : sig
+  type t = {
+    outcome : Insights_resources_payment_evaluation_name_verification_outcome.t;
+        (** The name verification result. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    outcome:Insights_resources_payment_evaluation_name_verification_outcome.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [additional_details] member of {!Stripe_api.Radar_payment_evaluation.t}.
+
+@canonical Stripe_api.Insights_resources_payment_evaluation_additional_details *)
+module Insights_resources_payment_evaluation_additional_details : sig
+  type t = {
+    name_verification :
+      Insights_resources_payment_evaluation_name_verification.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?name_verification:Insights_resources_payment_evaluation_name_verification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Client device metadata attached to this payment evaluation.
 
 @canonical Stripe_api.Insights_resources_payment_evaluation_client_device_metadata *)
@@ -1018,6 +1078,10 @@ end
 @canonical Stripe_api.Insights_resources_payment_evaluation_signals *)
 module Insights_resources_payment_evaluation_signals : sig
   type t = {
+    bot : Insights_resources_payment_evaluation_signal_v2.t option;
+        (** The likelihood that a bot, agent, or automated process is responsible for this [PaymentEvaluation]. *)
+    card_testing : Insights_resources_payment_evaluation_signal_v2.t option;
+        (** The likelihood that this [PaymentEvaluation] is part of a card testing attack. *)
     early_fraud_warning :
       Insights_resources_payment_evaluation_signal_v2.t option;
         (** The likelihood that this [PaymentEvaluation] results in an early fraud warning. *)
@@ -1032,6 +1096,8 @@ module Insights_resources_payment_evaluation_signals : sig
   (** JSON codec. *)
 
   val make :
+    ?bot:Insights_resources_payment_evaluation_signal_v2.t ->
+    ?card_testing:Insights_resources_payment_evaluation_signal_v2.t ->
     ?early_fraud_warning:Insights_resources_payment_evaluation_signal_v2.t ->
     ?fraudulent_dispute:Insights_resources_payment_evaluation_signal_v2.t ->
     fraudulent_payment:Insights_resources_payment_evaluation_signal_v2.t ->
@@ -1045,6 +1111,8 @@ end
 @canonical Stripe_api.Radar_payment_evaluation *)
 module Radar_payment_evaluation : sig
   type t = {
+    additional_details :
+      Insights_resources_payment_evaluation_additional_details.t option;
     client_device_metadata_details :
       Insights_resources_payment_evaluation_client_device_metadata.t option;
         (** Client device metadata attached to this payment evaluation. *)
@@ -1057,7 +1125,7 @@ module Radar_payment_evaluation : sig
         (** Event information associated with the payment evaluation, such as refunds, dispute, early fraud warnings, or user interventions. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -1079,6 +1147,8 @@ Always ["radar.payment_evaluation"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
+    ?additional_details:
+      Insights_resources_payment_evaluation_additional_details.t ->
     ?client_device_metadata_details:
       Insights_resources_payment_evaluation_client_device_metadata.t ->
     ?created_at:Ptime.t ->
@@ -1138,7 +1208,7 @@ module Radar_value_list_item : sig
         (** The name or email address of the user who added this item to the value list. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -1208,7 +1278,7 @@ module Radar_value_list : sig
     list_items : Radar_value_list_list_items.t;
         (** List of items contained within this value list. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     name : string;  (** The name of the value list. *)

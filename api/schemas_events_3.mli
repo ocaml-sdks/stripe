@@ -46,7 +46,7 @@ module Reporting_report_run_failed : sig
     object_ : Schemas_13292edd.Reporting_report_run.t;
         (** The Report Run object represents an instance of a report type generated with specific run parameters. Once the object is created, Stripe begins processing the report. When the report has finished running, it will give you a reference to a file where you can retrieve your results. For an overview, see {{:https://docs.stripe.com/reporting/statements/api} API Access to Reports}.
 
-Note that certain report types can only be run based on your live-mode data (not test-mode data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
+Certain report types can only be run based on your live-mode data (not sandbox data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
   }
 
   val jsont : t Jsont.t
@@ -64,7 +64,7 @@ module Reporting_report_run_succeeded : sig
     object_ : Schemas_13292edd.Reporting_report_run.t;
         (** The Report Run object represents an instance of a report type generated with specific run parameters. Once the object is created, Stripe begins processing the report. When the report has finished running, it will give you a reference to a file where you can retrieve your results. For an overview, see {{:https://docs.stripe.com/reporting/statements/api} API Access to Reports}.
 
-Note that certain report types can only be run based on your live-mode data (not test-mode data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
+Certain report types can only be run based on your live-mode data (not sandbox data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
   }
 
   val jsont : t Jsont.t
@@ -82,7 +82,7 @@ module Reporting_report_type_updated : sig
     object_ : Schemas_13292edd.Reporting_report_type.t;
         (** The Report Type resource corresponds to a particular type of report, such as the "Activity summary" or "Itemized payouts" reports. These objects are identified by an ID belonging to a set of enumerated values. See {{:https://docs.stripe.com/reporting/statements/api} API Access to Reports documentation} for those Report Type IDs, along with required and optional parameters.
 
-Note that certain report types can only be run based on your live-mode data (not test-mode data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
+Certain report types can only be run based on your live-mode data (not sandbox data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
   }
 
   val jsont : t Jsont.t
@@ -298,6 +298,8 @@ end
 @canonical Stripe_api.Reserve_plan *)
 module Reserve_plan : sig
   type t = {
+    collection_threshold : int option;
+        (** The amount, in the smallest unit of the plan's currency, at or above which the plan pauses collection. Stripe compares the threshold with the amount in the plan's destination balance in that currency. The plan stays [active] and resumes collection when the balance falls below the threshold. Omitted if no threshold is set. The plan may briefly collect above the threshold while the collection status update propagates. *)
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
     created_by : Reserve_plan_created_by.t;
@@ -311,7 +313,7 @@ module Reserve_plan : sig
     fixed_release : Reserves_reserve_plans_resources_fixed_release.t option;
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     manual_release : Reserves_reserve_plans_resources_manual_release.t option;
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
@@ -330,6 +332,7 @@ Always ["reserve.plan"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
+    ?collection_threshold:int ->
     ?created:Ptime.t ->
     created_by:Reserve_plan_created_by.t ->
     ?currency:string ->
@@ -418,7 +421,7 @@ module Reserve_hold : sig
     is_releasable : bool option;
         (** Whether there are any funds available to release on this ReserveHold. Note that if the ReserveHold is in the process of being released, this could be false, even though the funds haven't been fully released yet. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -741,7 +744,7 @@ module Reserve_release : sig
         (** The balance destination to which the released funds are sent. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -1098,7 +1101,7 @@ module Source_mandate_notification_2 : sig
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -1386,6 +1389,40 @@ Related guide: {{:https://docs.stripe.com/billing/taxes/tax-rates} Tax rates} *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Occurs whenever a device asset version has been reviewed and approved.
+
+@canonical Stripe_api.Terminal_device_asset_version_app_review_approved *)
+module Terminal_device_asset_version_app_review_approved : sig
+  type t = {
+    object_ : Schemas_8d56feb3.Terminal_device_asset_version.t;
+        (** A DeviceAssetVersion defines a unique version of a DeviceAsset. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    object_:Schemas_8d56feb3.Terminal_device_asset_version.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a device asset version has been reviewed and rejected.
+
+@canonical Stripe_api.Terminal_device_asset_version_app_review_rejected *)
+module Terminal_device_asset_version_app_review_rejected : sig
+  type t = {
+    object_ : Schemas_8d56feb3.Terminal_device_asset_version.t;
+        (** A DeviceAssetVersion defines a unique version of a DeviceAsset. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    object_:Schemas_8d56feb3.Terminal_device_asset_version.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Occurs whenever an action sent to a Terminal reader failed.
 
 @canonical Stripe_api.Terminal_reader_action_failed *)
@@ -1440,13 +1477,67 @@ Related guide: {{:https://docs.stripe.com/terminal/payments/connect-reader} Conn
   (** A {!type-t}, from its fields. *)
 end
 
+(** Occurs whenever a reader's asset deployment has deferred
+
+@canonical Stripe_api.Terminal_reader_deployment_deferred *)
+module Terminal_reader_deployment_deferred : sig
+  type t = {
+    object_ : Schemas_8d56feb3.Terminal_reader.t;
+        (** A Reader represents a physical device for accepting payment details.
+
+Related guide: {{:https://docs.stripe.com/terminal/payments/connect-reader} Connecting to a reader} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : object_:Schemas_8d56feb3.Terminal_reader.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a reader's asset deployment has failed.
+
+@canonical Stripe_api.Terminal_reader_deployment_failed *)
+module Terminal_reader_deployment_failed : sig
+  type t = {
+    object_ : Schemas_8d56feb3.Terminal_reader.t;
+        (** A Reader represents a physical device for accepting payment details.
+
+Related guide: {{:https://docs.stripe.com/terminal/payments/connect-reader} Connecting to a reader} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : object_:Schemas_8d56feb3.Terminal_reader.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a reader's asset deployment has succeeded.
+
+@canonical Stripe_api.Terminal_reader_deployment_succeeded *)
+module Terminal_reader_deployment_succeeded : sig
+  type t = {
+    object_ : Schemas_8d56feb3.Terminal_reader.t;
+        (** A Reader represents a physical device for accepting payment details.
+
+Related guide: {{:https://docs.stripe.com/terminal/payments/connect-reader} Connecting to a reader} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : object_:Schemas_8d56feb3.Terminal_reader.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Occurs whenever a test clock starts advancing.
 
 @canonical Stripe_api.Test_helpers_test_clock_advancing *)
 module Test_helpers_test_clock_advancing : sig
   type t = {
     object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t;
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
   }
 
   val jsont : t Jsont.t
@@ -1462,7 +1553,7 @@ end
 module Test_helpers_test_clock_created : sig
   type t = {
     object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t;
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
   }
 
   val jsont : t Jsont.t
@@ -1478,7 +1569,7 @@ end
 module Test_helpers_test_clock_deleted : sig
   type t = {
     object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t;
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
   }
 
   val jsont : t Jsont.t
@@ -1494,7 +1585,7 @@ end
 module Test_helpers_test_clock_internal_failure : sig
   type t = {
     object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t;
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
   }
 
   val jsont : t Jsont.t
@@ -1510,7 +1601,7 @@ end
 module Test_helpers_test_clock_ready : sig
   type t = {
     object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t;
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
   }
 
   val jsont : t Jsont.t
@@ -1890,99 +1981,5 @@ You can reverse some {{:https://docs.stripe.com/api#received_debits} ReceivedDeb
   (** JSON codec. *)
 
   val make : object_:Schemas_f5e5f9ab.Treasury_debit_reversal.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever the status of the FinancialAccount becomes closed.
-
-@canonical Stripe_api.Treasury_financial_account_closed *)
-module Treasury_financial_account_closed : sig
-  type t = {
-    object_ : Schemas_f1e8d4d9.Treasury_financial_account.t;
-        (** Legacy FinancialAccounts are part of the v1 version of Treasury for platforms and do not support many of the features introduced in {{:https://docs.stripe.com/treasury/connect} Treasury for platforms v2}. Use {{:https://docs.stripe.com/api/v2/money-management/financial-accounts} Financial Accounts} instead of building a new v1 integration.
-
-Stripe Treasury for Platforms provides users with a container for money called a FinancialAccount that is separate from their Payments balance. FinancialAccounts serve as the source and destination of Treasury for Platform’s money movement APIs. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : object_:Schemas_f1e8d4d9.Treasury_financial_account.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a new FinancialAccount is created.
-
-@canonical Stripe_api.Treasury_financial_account_created *)
-module Treasury_financial_account_created : sig
-  type t = {
-    object_ : Schemas_f1e8d4d9.Treasury_financial_account.t;
-        (** Legacy FinancialAccounts are part of the v1 version of Treasury for platforms and do not support many of the features introduced in {{:https://docs.stripe.com/treasury/connect} Treasury for platforms v2}. Use {{:https://docs.stripe.com/api/v2/money-management/financial-accounts} Financial Accounts} instead of building a new v1 integration.
-
-Stripe Treasury for Platforms provides users with a container for money called a FinancialAccount that is separate from their Payments balance. FinancialAccounts serve as the source and destination of Treasury for Platform’s money movement APIs. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : object_:Schemas_f1e8d4d9.Treasury_financial_account.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever the statuses of any features within an existing FinancialAccount are updated.
-
-@canonical Stripe_api.Treasury_financial_account_features_status_updated *)
-module Treasury_financial_account_features_status_updated : sig
-  type t = {
-    object_ : Schemas_f1e8d4d9.Treasury_financial_account.t;
-        (** Legacy FinancialAccounts are part of the v1 version of Treasury for platforms and do not support many of the features introduced in {{:https://docs.stripe.com/treasury/connect} Treasury for platforms v2}. Use {{:https://docs.stripe.com/api/v2/money-management/financial-accounts} Financial Accounts} instead of building a new v1 integration.
-
-Stripe Treasury for Platforms provides users with a container for money called a FinancialAccount that is separate from their Payments balance. FinancialAccounts serve as the source and destination of Treasury for Platform’s money movement APIs. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : object_:Schemas_f1e8d4d9.Treasury_financial_account.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever an InboundTransfer is canceled.
-
-@canonical Stripe_api.Treasury_inbound_transfer_canceled *)
-module Treasury_inbound_transfer_canceled : sig
-  type t = {
-    object_ : Schemas_f5e5f9ab.Treasury_inbound_transfer.t;
-        (** Legacy InboundTransfers are part of the v1 version of Treasury for platforms and do not support many of the features introduced in {{:https://docs.stripe.com/treasury/connect} Treasury for platforms v2}. Use {{:https://docs.stripe.com/api/v2/money-management/inbound-transfers} Inbound Transfers} instead of building a new v1 integration.
-
-Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/into/inbound-transfers} InboundTransfers} to add funds to your {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount} via a PaymentMethod that is owned by you. The funds will be transferred via an ACH debit.
-
-Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/into/inbound-transfers} Moving money with Treasury using InboundTransfer objects} *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : object_:Schemas_f5e5f9ab.Treasury_inbound_transfer.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever an InboundTransfer is created.
-
-@canonical Stripe_api.Treasury_inbound_transfer_created *)
-module Treasury_inbound_transfer_created : sig
-  type t = {
-    object_ : Schemas_f5e5f9ab.Treasury_inbound_transfer.t;
-        (** Legacy InboundTransfers are part of the v1 version of Treasury for platforms and do not support many of the features introduced in {{:https://docs.stripe.com/treasury/connect} Treasury for platforms v2}. Use {{:https://docs.stripe.com/api/v2/money-management/inbound-transfers} Inbound Transfers} instead of building a new v1 integration.
-
-Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/into/inbound-transfers} InboundTransfers} to add funds to your {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount} via a PaymentMethod that is owned by you. The funds will be transferred via an ACH debit.
-
-Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/into/inbound-transfers} Moving money with Treasury using InboundTransfer objects} *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : object_:Schemas_f5e5f9ab.Treasury_inbound_transfer.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

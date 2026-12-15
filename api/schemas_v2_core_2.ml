@@ -2,6 +2,42 @@
 
 [@@@warning "-30"]
 
+module V2_core_account_configuration_recipient_capabilities_bank_accounts_fps =
+struct
+  type t = {
+    status :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status
+      .t;
+    status_details :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "V2_core_account_configuration_recipient_capabilities_bank_accounts_fps"
+      (fun status status_details -> { status; status_details })
+    |> Jsont.Object.mem "status"
+         Schemas_v2_core
+         .V2_core_account_configuration_recipient_capabilities_cards_status
+         .jsont ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status_details"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Schemas_v2_core
+               .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.status_details)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status ~status_details () = { status; status_details }
+end
+
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_local =
 struct
   type t = {
@@ -110,6 +146,43 @@ struct
   let make ~status ~status_details () = { status; status_details }
 end
 
+module
+  V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant =
+struct
+  type t = {
+    status :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status
+      .t;
+    status_details :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant"
+      (fun status status_details -> { status; status_details })
+    |> Jsont.Object.mem "status"
+         Schemas_v2_core
+         .V2_core_account_configuration_recipient_capabilities_cards_status
+         .jsont ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status_details"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Schemas_v2_core
+               .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.status_details)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status ~status_details () = { status; status_details }
+end
+
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_swift =
 struct
   type t = {
@@ -160,9 +233,7 @@ struct
       .t
       option;
     fps :
-      Schemas_v2_core
-      .V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
-      .t
+      V2_core_account_configuration_recipient_capabilities_bank_accounts_fps.t
       option;
     local :
       V2_core_account_configuration_recipient_capabilities_bank_accounts_local.t
@@ -173,6 +244,10 @@ struct
     sepa :
       V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa.t
       option;
+    sepa_instant :
+      V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t
+      option;
     swift :
       V2_core_account_configuration_recipient_capabilities_bank_accounts_swift.t
       option;
@@ -181,8 +256,8 @@ struct
   let jsont =
     Jsont.Object.map
       ~kind:"V2_core_account_configuration_recipient_capabilities_bank_accounts"
-      (fun ach fedwire fps local rtp sepa swift ->
-        { ach; fedwire; fps; local; rtp; sepa; swift })
+      (fun ach fedwire fps local rtp sepa sepa_instant swift ->
+        { ach; fedwire; fps; local; rtp; sepa; sepa_instant; swift })
     |> Jsont.Object.mem "ach"
          (Jsont.option
             Schemas_v2_core
@@ -199,8 +274,7 @@ struct
          ~enc:(fun (r : t) -> r.fedwire)
     |> Jsont.Object.mem "fps"
          (Jsont.option
-            Schemas_v2_core
-            .V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
+            V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fps)
@@ -222,6 +296,12 @@ struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sepa)
+    |> Jsont.Object.mem "sepa_instant"
+         (Jsont.option
+            V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sepa_instant)
     |> Jsont.Object.mem "swift"
          (Jsont.option
             V2_core_account_configuration_recipient_capabilities_bank_accounts_swift
@@ -230,8 +310,8 @@ struct
          ~enc:(fun (r : t) -> r.swift)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ach ?fedwire ?fps ?local ?rtp ?sepa ?swift () =
-    { ach; fedwire; fps; local; rtp; sepa; swift }
+  let make ?ach ?fedwire ?fps ?local ?rtp ?sepa ?sepa_instant ?swift () =
+    { ach; fedwire; fps; local; rtp; sepa; sepa_instant; swift }
 end
 
 module V2_core_account_configuration_recipient_capabilities_cards = struct
@@ -744,6 +824,18 @@ module V2_core_account_defaults_profile = struct
     { business_url; doing_business_as; product_description }
 end
 
+module V2_core_account_defaults_responsibilities_application_controller = struct
+  type t = Other_2 | Self | Other of string
+
+  let of_string = function "other" -> Other_2 | "self" -> Self | s -> Other s
+  let to_string = function Other_2 -> "other" | Self -> "self" | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"V2_core_account_defaults_responsibilities_application_controller"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module V2_core_account_defaults_responsibilities_fees_collector = struct
   type t =
     | Application
@@ -810,6 +902,8 @@ end
 
 module V2_core_account_defaults_responsibilities = struct
   type t = {
+    application_controller :
+      V2_core_account_defaults_responsibilities_application_controller.t option;
     fees_collector :
       V2_core_account_defaults_responsibilities_fees_collector.t option;
     losses_collector :
@@ -820,8 +914,24 @@ module V2_core_account_defaults_responsibilities = struct
 
   let jsont =
     Jsont.Object.map ~kind:"V2_core_account_defaults_responsibilities"
-      (fun fees_collector losses_collector requirements_collector ->
-        { fees_collector; losses_collector; requirements_collector })
+      (fun
+        application_controller
+        fees_collector
+        losses_collector
+        requirements_collector
+      ->
+        {
+          application_controller;
+          fees_collector;
+          losses_collector;
+          requirements_collector;
+        })
+    |> Jsont.Object.mem "application_controller"
+         (Jsont.option
+            V2_core_account_defaults_responsibilities_application_controller
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.application_controller)
     |> Jsont.Object.mem "fees_collector"
          (Jsont.option
             V2_core_account_defaults_responsibilities_fees_collector.jsont)
@@ -837,8 +947,14 @@ module V2_core_account_defaults_responsibilities = struct
          ~enc:(fun (r : t) -> r.requirements_collector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?fees_collector ?losses_collector ~requirements_collector () =
-    { fees_collector; losses_collector; requirements_collector }
+  let make ?application_controller ?fees_collector ?losses_collector
+      ~requirements_collector () =
+    {
+      application_controller;
+      fees_collector;
+      losses_collector;
+      requirements_collector;
+    }
 end
 
 module V2_core_account_defaults = struct
@@ -1496,6 +1612,7 @@ struct
     | Bank_accounts_local
     | Bank_accounts_rtp
     | Bank_accounts_sepa
+    | Bank_accounts_sepa_instant
     | Bank_accounts_swift
     | Bank_accounts_wire
     | Billie_payments
@@ -1542,6 +1659,7 @@ struct
     | Swish_payments
     | Twint_payments
     | Us_bank_transfer_payments
+    | Wero_payments
     | Zip_payments
     | Other of string
 
@@ -1562,6 +1680,7 @@ struct
     | "bank_accounts.local" -> Bank_accounts_local
     | "bank_accounts.rtp" -> Bank_accounts_rtp
     | "bank_accounts.sepa" -> Bank_accounts_sepa
+    | "bank_accounts.sepa_instant" -> Bank_accounts_sepa_instant
     | "bank_accounts.swift" -> Bank_accounts_swift
     | "bank_accounts.wire" -> Bank_accounts_wire
     | "billie_payments" -> Billie_payments
@@ -1609,6 +1728,7 @@ struct
     | "swish_payments" -> Swish_payments
     | "twint_payments" -> Twint_payments
     | "us_bank_transfer_payments" -> Us_bank_transfer_payments
+    | "wero_payments" -> Wero_payments
     | "zip_payments" -> Zip_payments
     | s -> Other s
 
@@ -1629,6 +1749,7 @@ struct
     | Bank_accounts_local -> "bank_accounts.local"
     | Bank_accounts_rtp -> "bank_accounts.rtp"
     | Bank_accounts_sepa -> "bank_accounts.sepa"
+    | Bank_accounts_sepa_instant -> "bank_accounts.sepa_instant"
     | Bank_accounts_swift -> "bank_accounts.swift"
     | Bank_accounts_wire -> "bank_accounts.wire"
     | Billie_payments -> "billie_payments"
@@ -1676,6 +1797,7 @@ struct
     | Swish_payments -> "swish_payments"
     | Twint_payments -> "twint_payments"
     | Us_bank_transfer_payments -> "us_bank_transfer_payments"
+    | Wero_payments -> "wero_payments"
     | Zip_payments -> "zip_payments"
     | Other s -> s
 
@@ -4191,6 +4313,7 @@ module V2_core_account_person_id_numbers_item_type = struct
     | Pl_pesel
     | Pt_nif
     | Ro_cnp
+    | Rs_jmbg
     | Sa_tin
     | Se_pin
     | Sg_fin
@@ -4271,6 +4394,7 @@ module V2_core_account_person_id_numbers_item_type = struct
     | "pl_pesel" -> Pl_pesel
     | "pt_nif" -> Pt_nif
     | "ro_cnp" -> Ro_cnp
+    | "rs_jmbg" -> Rs_jmbg
     | "sa_tin" -> Sa_tin
     | "se_pin" -> Se_pin
     | "sg_fin" -> Sg_fin
@@ -4351,6 +4475,7 @@ module V2_core_account_person_id_numbers_item_type = struct
     | Pl_pesel -> "pl_pesel"
     | Pt_nif -> "pt_nif"
     | Ro_cnp -> "ro_cnp"
+    | Rs_jmbg -> "rs_jmbg"
     | Sa_tin -> "sa_tin"
     | Se_pin -> "se_pin"
     | Sg_fin -> "sg_fin"
@@ -4383,107 +4508,4 @@ module V2_core_account_person_id_numbers_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~type_ () = { type_ }
-end
-
-module V2_core_account_identity_individual_legal_gender = struct
-  type t = Female | Male | Other of string
-
-  let of_string = function "female" -> Female | "male" -> Male | s -> Other s
-  let to_string = function Female -> "female" | Male -> "male" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"V2_core_account_identity_individual_legal_gender"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module V2_core_account_identity_individual_political_exposure = struct
-  type t = Existing | None | Other of string
-
-  let of_string = function
-    | "existing" -> Existing
-    | "none" -> None
-    | s -> Other s
-
-  let to_string = function
-    | Existing -> "existing"
-    | None -> "none"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"V2_core_account_identity_individual_political_exposure"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module V2_core_account_identity_individual_relationship = struct
-  type t = {
-    authorizer : bool option;
-    director : bool option;
-    executive : bool option;
-    legal_guardian : bool option;
-    owner : bool option;
-    percent_ownership : string option;
-    representative : bool option;
-    title : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"V2_core_account_identity_individual_relationship"
-      (fun
-        authorizer
-        director
-        executive
-        legal_guardian
-        owner
-        percent_ownership
-        representative
-        title
-      ->
-        {
-          authorizer;
-          director;
-          executive;
-          legal_guardian;
-          owner;
-          percent_ownership;
-          representative;
-          title;
-        })
-    |> Jsont.Object.mem "authorizer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorizer)
-    |> Jsont.Object.mem "director" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.director)
-    |> Jsont.Object.mem "executive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.executive)
-    |> Jsont.Object.mem "legal_guardian" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legal_guardian)
-    |> Jsont.Object.mem "owner" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "percent_ownership" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percent_ownership)
-    |> Jsont.Object.mem "representative" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.representative)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?authorizer ?director ?executive ?legal_guardian ?owner
-      ?percent_ownership ?representative ?title () =
-    {
-      authorizer;
-      director;
-      executive;
-      legal_guardian;
-      owner;
-      percent_ownership;
-      representative;
-      title;
-    }
 end

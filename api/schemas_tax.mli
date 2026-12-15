@@ -9,7 +9,7 @@ module
   Tax_product_resource_tax_association_transaction_attempts_resource_committed : sig
   type t = {
     transaction : string;
-        (** The {{:https://docs.stripe.com/api/tax/transaction/object} Tax Transaction} *)
+        (** The {{:https://docs.stripe.com/api/tax/transactions/object} Tax Transaction} *)
   }
 
   val jsont : t Jsont.t
@@ -499,7 +499,7 @@ module Tax_calculation_line_item : sig
         (** The amount of tax calculated for this line item, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -616,6 +616,25 @@ module Tax_product_resource_tax_calculation_shipping_cost : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Indicates the type of tax rate applied to the taxable amount. This value can be [null] when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
+
+@canonical Stripe_api.Tax_product_resource_tax_rate_details_rate_type *)
+module Tax_product_resource_tax_rate_details_rate_type : sig
+  type t =
+    | Flat_amount
+    | Percentage
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The tax type, such as [vat] or [sales_tax].
 
 @canonical Stripe_api.Tax_product_resource_tax_rate_details_tax_type *)
@@ -673,7 +692,7 @@ module Tax_product_resource_tax_rate_details : sig
         (** The amount of the tax rate when the [rate_type] is [flat_amount]. Tax rates with [rate_type] [percentage] can vary based on the transaction, resulting in this field being [null]. This field exposes the amount and currency of the flat tax rate. *)
     percentage_decimal : string;
         (** The tax rate percentage as a string. For example, 8.5% is represented as ["8.5"]. *)
-    rate_type : Schemas_62558ef1.Tax_rate_rate_type.t option;
+    rate_type : Tax_product_resource_tax_rate_details_rate_type.t option;
         (** Indicates the type of tax rate applied to the taxable amount. This value can be [null] when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax. *)
     state : string option;
         (** State, county, province, or region ({{:https://en.wikipedia.org/wiki/ISO_3166-2} ISO 3166-2}). *)
@@ -688,7 +707,7 @@ module Tax_product_resource_tax_rate_details : sig
     ?country:string ->
     ?flat_amount:Schemas_62558ef1.Tax_rate_flat_amount.t ->
     percentage_decimal:string ->
-    ?rate_type:Schemas_62558ef1.Tax_rate_rate_type.t ->
+    ?rate_type:Tax_product_resource_tax_rate_details_rate_type.t ->
     ?state:string ->
     ?tax_type:Tax_product_resource_tax_rate_details_tax_type.t ->
     unit ->
@@ -778,7 +797,7 @@ module Tax_calculation : sig
     line_items : Tax_calculation_line_items.t option;
         (** The list of items the customer is purchasing. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -794,7 +813,7 @@ Always ["tax.calculation"]: [make] sets it. *)
     tax_breakdown : Tax_product_resource_tax_breakdown.t list;
         (** Breakdown of individual tax amounts that add up to the total. *)
     tax_date : Ptime.t option;
-        (** The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window. *)
+        (** The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window. *)
   }
 
   val jsont : t Jsont.t
@@ -830,7 +849,7 @@ module Tax_location : sig
         (** A descriptive text providing additional context about the tax location. This can include information about the venue, types of events held, services available, or any relevant details for better identification (for example, "A spacious auditorium suitable for large concerts and events."). *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -1915,7 +1934,7 @@ module Tax_registration : sig
         (** If set, the registration stops being active at this time. If not set, the registration will be active indefinitely. Measured in seconds since the Unix epoch. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -1987,7 +2006,7 @@ module Tax_transaction_line_item : sig
         (** The amount of tax calculated for this line item, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -2130,7 +2149,7 @@ end
 
 (** A Tax Transaction records the tax collected from or refunded to your customer.
 
-Related guide: {{:https://docs.stripe.com/tax/custom#tax-transaction} Calculate tax in your custom payment flow}
+Related guide: {{:https://docs.stripe.com/tax/payment-intent/custom#tax-transaction} Calculate tax in your custom payment flow}
 
 @canonical Stripe_api.Tax_transaction *)
 module Tax_transaction : sig
@@ -2146,7 +2165,7 @@ module Tax_transaction : sig
     line_items : Tax_transaction_line_items.t option;
         (** The tax collected or refunded, by line item. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -2164,7 +2183,7 @@ Always ["tax.transaction"]: [make] sets it. *)
     shipping_cost : Tax_product_resource_tax_transaction_shipping_cost.t option;
         (** The shipping cost details for the transaction. *)
     tax_date : Ptime.t option;
-        (** The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window. *)
+        (** The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window. *)
     type_ : Tax_transaction_type.t;
         (** If [reversal], this transaction reverses an earlier transaction. *)
   }

@@ -1499,6 +1499,26 @@ module Account_capabilities_us_bank_transfer_payments : sig
   (** JSON codec. *)
 end
 
+(** The status of the Vipps capability of the account, or whether the account can directly process Vipps payments.
+
+@canonical Stripe_api.Account_capabilities_vipps_payments *)
+module Account_capabilities_vipps_payments : sig
+  type t =
+    | Active
+    | Inactive
+    | Pending
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The status of the Wero capability of the account, or whether the account can directly process Wero payments.
 
 @canonical Stripe_api.Account_capabilities_wero_payments *)
@@ -1695,6 +1715,8 @@ module Account_capabilities : sig
     us_bank_transfer_payments :
       Account_capabilities_us_bank_transfer_payments.t option;
         (** The status of the US customer_balance payments (USD currency) capability of the account, or whether the account can directly process US customer_balance charges. *)
+    vipps_payments : Account_capabilities_vipps_payments.t option;
+        (** The status of the Vipps capability of the account, or whether the account can directly process Vipps payments. *)
     wero_payments : Account_capabilities_wero_payments.t option;
         (** The status of the Wero capability of the account, or whether the account can directly process Wero payments. *)
     zip_payments : Account_capabilities_zip_payments.t option;
@@ -1779,6 +1801,7 @@ module Account_capabilities : sig
     ?us_bank_account_ach_payments:
       Account_capabilities_us_bank_account_ach_payments.t ->
     ?us_bank_transfer_payments:Account_capabilities_us_bank_transfer_payments.t ->
+    ?vipps_payments:Account_capabilities_vipps_payments.t ->
     ?wero_payments:Account_capabilities_wero_payments.t ->
     ?zip_payments:Account_capabilities_zip_payments.t ->
     unit ->
@@ -2338,28 +2361,4 @@ module Customer_balance_customer_balance_settings_reconciliation_mode : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** Type of the [settings] member of {!Stripe_api.Cash_balance.t}.
-
-@canonical Stripe_api.Customer_balance_customer_balance_settings *)
-module Customer_balance_customer_balance_settings : sig
-  type t = {
-    reconciliation_mode :
-      Customer_balance_customer_balance_settings_reconciliation_mode.t;
-        (** The configuration for how funds that land in the customer cash balance are reconciled. *)
-    using_merchant_default : bool;
-        (** A flag to indicate if reconciliation mode returned is the user's default or is specific to this customer cash balance *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    reconciliation_mode:
-      Customer_balance_customer_balance_settings_reconciliation_mode.t ->
-    using_merchant_default:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
 end

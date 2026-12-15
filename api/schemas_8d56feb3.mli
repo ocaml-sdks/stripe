@@ -45,6 +45,277 @@ module Terminal_reader_device_type : sig
   (** JSON codec. *)
 end
 
+(** Preferred Android APK device assets
+
+@canonical Stripe_api.Terminal_preferred_device_assets_v2_resource_android_apk *)
+module Terminal_preferred_device_assets_v2_resource_android_apk : sig
+  type t = {
+    default_launch_app : string option;
+        (** ID of the DeviceAsset for the app that launches automatically when the device starts *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?default_launch_app:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Preferred device assets to use for the deployment
+
+@canonical Stripe_api.Terminal_preferred_device_assets_v2 *)
+module Terminal_preferred_device_assets_v2 : sig
+  type t = {
+    android_apk : Terminal_preferred_device_assets_v2_resource_android_apk.t;
+        (** Preferred Android APK device assets *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    android_apk:Terminal_preferred_device_assets_v2_resource_android_apk.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Current P2PE compliance status.
+
+@canonical Stripe_api.Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status *)
+module
+  Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status : sig
+  type t =
+    | Compliant
+    | Non_compliant
+    | Unverified
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [app_review] member of {!Stripe_api.Terminal_device_asset_version_device_asset_version_resource_android_apk.t}.
+
+@canonical Stripe_api.Terminal_device_asset_version_device_asset_version_resource_app_review *)
+module Terminal_device_asset_version_device_asset_version_resource_app_review : sig
+  type t = {
+    instructions : string option;
+        (** Optional instructions and test credentials for the app reviewer to complete review *)
+    p2pe_compliance_status :
+      Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+      .t;
+        (** Current P2PE compliance status. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?instructions:string ->
+    p2pe_compliance_status:
+      Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [android_apk] member of {!Stripe_api.Terminal_device_asset_version.t}.
+
+@canonical Stripe_api.Terminal_device_asset_version_device_asset_version_resource_android_apk *)
+module Terminal_device_asset_version_device_asset_version_resource_android_apk : sig
+  type t = {
+    app_review :
+      Terminal_device_asset_version_device_asset_version_resource_app_review.t;
+    version_code : int option;
+        (** Positive integer used to determine whether one version is more recent than another, with higher numbers indicating more recent versions *)
+    version_name : string option;  (** String version number shown to users *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    app_review:
+      Terminal_device_asset_version_device_asset_version_resource_app_review.t ->
+    ?version_code:int ->
+    ?version_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [compatible_device_types] member of {!Stripe_api.Terminal_device_asset_version.t}.
+
+@canonical Stripe_api.Terminal_device_deploy_group_compatible_device_types_item *)
+module Terminal_device_deploy_group_compatible_device_types_item : sig
+  type t =
+    | Stripe_s700
+    | Stripe_s700_devkit
+    | Stripe_s710
+    | Stripe_s710_devkit
+    | Stripe_t600
+    | Stripe_t600_devkit
+    | Verifone_ux700
+    | Verifone_ux700_devkit
+    | Verifone_v660p
+    | Verifone_v660p_devkit
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The status of this device asset version.
+
+@canonical Stripe_api.Terminal_device_asset_version_status *)
+module Terminal_device_asset_version_status : sig
+  type t =
+    | Approved
+    | Archived
+    | Awaiting_review
+    | Rejected
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A DeviceAssetVersion defines a unique version of a DeviceAsset.
+
+@canonical Stripe_api.Terminal_device_asset_version *)
+module Terminal_device_asset_version : sig
+  type t = {
+    android_apk :
+      Terminal_device_asset_version_device_asset_version_resource_android_apk.t
+      option;
+    compatible_device_types :
+      Terminal_device_deploy_group_compatible_device_types_item.t list;
+        (** List of compatible device types for this object *)
+    created : Ptime.t option;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    device_asset : string;  (** ID of this object's DeviceAsset *)
+    file : string;
+        (** ID of the File containing the APK used to create this DeviceAssetVersion. *)
+    id : string;  (** Unique identifier for the object. *)
+    livemode : bool;
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["terminal.device_asset_version"]: [make] sets it. *)
+    status : Terminal_device_asset_version_status.t;
+        (** The status of this device asset version. *)
+    type_ : string;
+        (** The asset type of the File object used when creating this object
+
+Always ["android_apk"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?android_apk:
+      Terminal_device_asset_version_device_asset_version_resource_android_apk.t ->
+    compatible_device_types:
+      Terminal_device_deploy_group_compatible_device_types_item.t list ->
+    ?created:Ptime.t ->
+    device_asset:string ->
+    file:string ->
+    id:string ->
+    livemode:bool ->
+    status:Terminal_device_asset_version_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [current_device_asset_versions] member of {!Stripe_api.Terminal_device_deploy_group.t}.
+
+@canonical Stripe_api.Terminal_device_deploy_group_current_device_asset_versions_item *)
+module Terminal_device_deploy_group_current_device_asset_versions_item : sig
+  type t =
+    | String of string
+    | Terminal_device_asset_version of Terminal_device_asset_version.t
+        (** A DeviceAssetVersion defines a unique version of a DeviceAsset. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A device deploy group represents the deployable device assets for a set of readers with the same device type at a particular location.
+
+@canonical Stripe_api.Terminal_device_deploy_group *)
+module Terminal_device_deploy_group : sig
+  type t = {
+    compatible_device_types :
+      Terminal_device_deploy_group_compatible_device_types_item.t list;
+        (** List of compatible device types for this deploy group *)
+    connected_devices_last_24_hours_count : int;
+        (** Number of devices served assets from this device deploy group within the last 24 hours. *)
+    created : Ptime.t option;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    current_device_asset_versions :
+      Terminal_device_deploy_group_current_device_asset_versions_item.t list;
+        (** A list of device asset versions currently in this device deploy group *)
+    id : string;  (** Unique identifier for the object. *)
+    is_default : bool;
+        (** Whether or not this is the default device deploy group *)
+    livemode : bool;
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
+    name : string;  (** Name of this device deploy group *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["terminal.device_deploy_group"]: [make] sets it. *)
+    preferred_device_assets : Terminal_preferred_device_assets_v2.t;
+        (** Preferred device assets to use for the deployment *)
+    total_device_count : int;
+        (** Number of devices assigned to this device deploy group. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    compatible_device_types:
+      Terminal_device_deploy_group_compatible_device_types_item.t list ->
+    connected_devices_last_24_hours_count:int ->
+    ?created:Ptime.t ->
+    current_device_asset_versions:
+      Terminal_device_deploy_group_current_device_asset_versions_item.t list ->
+    id:string ->
+    is_default:bool ->
+    livemode:bool ->
+    name:string ->
+    preferred_device_assets:Terminal_preferred_device_assets_v2.t ->
+    total_device_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [address] member of {!Stripe_api.Terminal_location.t}.
 
 @canonical Stripe_api.Address_api_resource_terminal *)
@@ -89,6 +360,10 @@ module Terminal_location : sig
     address_kanji : Schemas_20d14b1e.Legal_entity_japan_address.t option;
     configuration_overrides : string option;
         (** The ID of a configuration that will be used to customize all readers in this location. *)
+    device_deploy_group_details : Jsont.json option;
+        (** A hash with key as device_type, value as ID of a device deploy group. *)
+    device_deploy_groups : string list option;
+        (** An array of device deploy groups. *)
     display_name : string;  (** The display name of the location. *)
     display_name_kana : string option;
         (** The Kana variation of the display name of the location. *)
@@ -96,7 +371,7 @@ module Terminal_location : sig
         (** The Kanji variation of the display name of the location. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -114,6 +389,8 @@ Always ["terminal.location"]: [make] sets it. *)
     ?address_kana:Schemas_20d14b1e.Legal_entity_japan_address.t ->
     ?address_kanji:Schemas_20d14b1e.Legal_entity_japan_address.t ->
     ?configuration_overrides:string ->
+    ?device_deploy_group_details:Jsont.json ->
+    ?device_deploy_groups:string list ->
     display_name:string ->
     ?display_name_kana:string ->
     ?display_name_kanji:string ->
@@ -1058,6 +1335,69 @@ module Terminal_reader_reader_resource_reader_action : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The result of the update
+
+@canonical Stripe_api.Terminal_reader_reader_resource_deployment_details_completion_status *)
+module Terminal_reader_reader_resource_deployment_details_completion_status : sig
+  type t =
+    | Deferred_battery_insufficient
+    | Deferred_user
+    | Failed_download
+    | Failed_install
+    | Failed_unknown
+    | Pending
+    | Served
+    | Success
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Details about the last deployment for this Reader
+
+@canonical Stripe_api.Terminal_reader_reader_resource_deployment_details *)
+module Terminal_reader_reader_resource_deployment_details : sig
+  type t = {
+    completion_status :
+      Terminal_reader_reader_resource_deployment_details_completion_status.t;
+        (** The result of the update *)
+    latest_deploy_plan : string;
+        (** The DeployPlan this reader most recently checked for updates against *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    completion_status:
+      Terminal_reader_reader_resource_deployment_details_completion_status.t ->
+    latest_deploy_plan:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The DeviceDeployGroup which this reader belongs to.
+
+@canonical Stripe_api.Terminal_reader_device_deploy_group *)
+module Terminal_reader_device_deploy_group : sig
+  type t =
+    | String of string
+    | Terminal_device_deploy_group of Terminal_device_deploy_group.t
+        (** A device deploy group represents the deployable device assets for a set of readers with the same device type at a particular location. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The location identifier of the reader.
 
 @canonical Stripe_api.Terminal_reader_location *)
@@ -1072,6 +1412,30 @@ Related guide: {{:https://docs.stripe.com/terminal/fleet/locations} Fleet manage
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** Represents an upstream software bundle installed on this reader
+
+@canonical Stripe_api.Terminal_reader_reader_resource_software *)
+module Terminal_reader_reader_resource_software : sig
+  type t = {
+    device_asset_versions :
+      Terminal_device_deploy_group_current_device_asset_versions_item.t list
+      option;
+        (** list of installed android apks on this reader *)
+    version : string;  (** A description of software versions on this reader *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?device_asset_versions:
+      Terminal_device_deploy_group_current_device_asset_versions_item.t list ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The networking status of the reader. This value is [null] for mobile readers. We do not recommend using this field in flows that may block taking payments.
@@ -1102,6 +1466,11 @@ module Terminal_reader : sig
   type t = {
     action : Terminal_reader_reader_resource_reader_action.t option;
         (** The most recent action performed by the reader. *)
+    deployment_details :
+      Terminal_reader_reader_resource_deployment_details.t option;
+        (** Details about the last deployment for this Reader. *)
+    device_deploy_group : Terminal_reader_device_deploy_group.t option;
+        (** The DeviceDeployGroup which this reader belongs to. *)
     device_sw_version : string option;
         (** The current software version of the reader. *)
     device_type : Terminal_reader_device_type.t;
@@ -1110,10 +1479,12 @@ module Terminal_reader : sig
     ip_address : string option;  (** The local IP address of the reader. *)
     label : string;
         (** Custom label given to the reader for easier identification. *)
+    last_reported_at : Ptime.t option;
+        (** The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch. *)
     last_seen_at : Ptime.t option;
         (** The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     location : Terminal_reader_location.t option;
         (** The location identifier of the reader. *)
     metadata : string Openapi_runtime.String_map.t;
@@ -1123,6 +1494,8 @@ module Terminal_reader : sig
 
 Always ["terminal.reader"]: [make] sets it. *)
     serial_number : string;  (** Serial number of the reader. *)
+    software : Terminal_reader_reader_resource_software.t option;
+        (** A description of software versions on this reader. *)
     status : Terminal_reader_status.t option;
         (** The networking status of the reader. This value is [null] for mobile readers. We do not recommend using this field in flows that may block taking payments. *)
   }
@@ -1132,16 +1505,20 @@ Always ["terminal.reader"]: [make] sets it. *)
 
   val make :
     ?action:Terminal_reader_reader_resource_reader_action.t ->
+    ?deployment_details:Terminal_reader_reader_resource_deployment_details.t ->
+    ?device_deploy_group:Terminal_reader_device_deploy_group.t ->
     ?device_sw_version:string ->
     device_type:Terminal_reader_device_type.t ->
     id:string ->
     ?ip_address:string ->
     label:string ->
+    ?last_reported_at:Ptime.t ->
     ?last_seen_at:Ptime.t ->
     livemode:bool ->
     ?location:Terminal_reader_location.t ->
     metadata:string Openapi_runtime.String_map.t ->
     serial_number:string ->
+    ?software:Terminal_reader_reader_resource_software.t ->
     ?status:Terminal_reader_status.t ->
     unit ->
     t

@@ -35,6 +35,24 @@ module Tax_rate_jurisdiction_level = struct
       Jsont.string
 end
 
+module Tax_rate_rate_type = struct
+  type t = Flat_amount | Percentage | Other of string
+
+  let of_string = function
+    | "flat_amount" -> Flat_amount
+    | "percentage" -> Percentage
+    | s -> Other s
+
+  let to_string = function
+    | Flat_amount -> "flat_amount"
+    | Percentage -> "percentage"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Tax_rate_rate_type" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Tax_rate_tax_type = struct
   type t =
     | Admissions_tax
@@ -151,7 +169,7 @@ module Tax_rate = struct
     metadata : string Openapi_runtime.String_map.t option;
     object_ : string;
     percentage : float;
-    rate_type : Schemas_62558ef1.Tax_rate_rate_type.t option;
+    rate_type : Tax_rate_rate_type.t option;
     state : string option;
     tax_type : Tax_rate_tax_type.t option;
   }
@@ -236,8 +254,7 @@ module Tax_rate = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.mem "percentage" (Openapi_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.percentage)
-    |> Jsont.Object.mem "rate_type"
-         (Jsont.option Schemas_62558ef1.Tax_rate_rate_type.jsont)
+    |> Jsont.Object.mem "rate_type" (Jsont.option Tax_rate_rate_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rate_type)
     |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)

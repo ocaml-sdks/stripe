@@ -230,6 +230,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -359,7 +362,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -379,9 +382,9 @@ module Application_fee_refunds = Schemas_20d14b1e_13.Application_fee_refunds
 module Automatic_tax = Schemas_20d14b1e_13.Automatic_tax
 
 module Automatic_tax_disabled_reason =
-  Schemas_20d14b1e_11.Automatic_tax_disabled_reason
+  Schemas_20d14b1e_12.Automatic_tax_disabled_reason
 
-module Automatic_tax_status = Schemas_20d14b1e_11.Automatic_tax_status
+module Automatic_tax_status = Schemas_20d14b1e_12.Automatic_tax_status
 module Balance_transaction = Schemas_20d14b1e_13.Balance_transaction
 
 module Balance_transaction_balance_type =
@@ -398,11 +401,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -662,7 +665,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -880,6 +883,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -939,7 +945,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -1007,12 +1013,12 @@ module Invoice_account_tax_ids_item =
   Schemas_20d14b1e_13.Invoice_account_tax_ids_item
 
 module Invoice_application = Schemas_20d14b1e_11.Invoice_application
-module Invoice_billing_reason = Schemas_20d14b1e_11.Invoice_billing_reason
-module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
+module Invoice_billing_reason = Schemas_20d14b1e_12.Invoice_billing_reason
+module Invoice_collection_method = Schemas_20d14b1e_12.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1186,7 +1192,7 @@ module Invoices_payments_invoice_payment_status_transitions =
   Schemas_20d14b1e_12.Invoices_payments_invoice_payment_status_transitions
 
 module Invoices_resource_confirmation_secret =
-  Schemas_20d14b1e_11.Invoices_resource_confirmation_secret
+  Schemas_20d14b1e_12.Invoices_resource_confirmation_secret
 
 module Invoices_resource_from_invoice =
   Schemas_20d14b1e_13.Invoices_resource_from_invoice
@@ -1198,7 +1204,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1825,7 +1831,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2261,13 +2267,13 @@ module Payment_intent_next_action_konbini =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini
 
 module Payment_intent_next_action_konbini_familymart =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_familymart
 
 module Payment_intent_next_action_konbini_lawson =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2412,6 +2418,9 @@ module Payment_intent_payment_method_options_us_bank_account_transaction_purpose
   Schemas_20d14b1e_9
   .Payment_intent_payment_method_options_us_bank_account_transaction_purpose
 
+module Payment_intent_payment_method_options_vipps =
+  Schemas_20d14b1e_9.Payment_intent_payment_method_options_vipps
+
 module Payment_intent_payment_record =
   Schemas_20d14b1e_13.Payment_intent_payment_record
 
@@ -2470,7 +2479,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2608,7 +2617,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2893,8 +2902,14 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
   Schemas_20d14b1e_10
   .Payment_method_details_payment_record_us_bank_account_account_type
 
+module Payment_method_details_payment_record_vipps =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_vipps
+
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
+
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
 
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
@@ -2965,11 +2980,17 @@ module Payment_method_details_us_bank_account =
 module Payment_method_details_us_bank_account_mandate =
   Schemas_20d14b1e_13.Payment_method_details_us_bank_account_mandate
 
+module Payment_method_details_vipps =
+  Schemas_20d14b1e_7.Payment_method_details_vipps
+
 module Payment_method_details_wechat =
   Schemas_20d14b1e_7.Payment_method_details_wechat
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3057,7 +3078,7 @@ module Payment_method_options_card_mandate_options_interval =
   Schemas_20d14b1e_8.Payment_method_options_card_mandate_options_interval
 
 module Payment_method_options_card_present =
-  Schemas_20d14b1e_8.Payment_method_options_card_present
+  Schemas_20d14b1e_9.Payment_method_options_card_present
 
 module Payment_method_options_card_present_capture_method =
   Schemas_20d14b1e_8.Payment_method_options_card_present_capture_method
@@ -3070,10 +3091,10 @@ module Payment_method_options_card_present_routing_requested_priority =
   .Payment_method_options_card_present_routing_requested_priority
 
 module Payment_method_options_cashapp =
-  Schemas_20d14b1e_8.Payment_method_options_cashapp
+  Schemas_20d14b1e_9.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3124,7 +3145,7 @@ module Payment_method_options_mandate_options_pix =
   Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix
 
 module Payment_method_options_mandate_options_upi =
-  Schemas_20d14b1e_10.Payment_method_options_mandate_options_upi
+  Schemas_20d14b1e_11.Payment_method_options_mandate_options_upi
 
 module Payment_method_options_mb_way =
   Schemas_20d14b1e_9.Payment_method_options_mb_way
@@ -3201,6 +3222,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3257,7 +3281,9 @@ module Payment_method_us_bank_account_blocked_reason =
 module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
+module Payment_method_vipps = Schemas_20d14b1e_11.Payment_method_vipps
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3268,6 +3294,16 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3364,22 +3400,22 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3409,7 +3445,7 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
 
 module
@@ -3450,6 +3486,11 @@ module
   Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card =
   Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card
+
+module
+  Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card
 
 module Payments_primitives_payment_records_resource_processor_details =
   Schemas_20d14b1e_10
@@ -3840,7 +3881,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3914,18 +3955,18 @@ module Setup_intent_payment_method_options_pix =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_pix
 
 module Setup_intent_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_sepa_debit
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_sepa_debit
 
 module Setup_intent_payment_method_options_upi =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_upi
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_upi
 
 module Setup_intent_payment_method_options_us_bank_account =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_us_bank_account
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_us_bank_account
 
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -4014,7 +4055,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4027,7 +4068,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4060,26 +4101,26 @@ module Subscription_payment_method_options_mandate_options_blik =
   Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_blik
 
 module Subscription_payment_method_options_mandate_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_mandate_options_pix
 
 module Subscription_payment_method_options_mandate_options_pix_payment_schedule =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscription_payment_method_options_mandate_options_pix_payment_schedule
 
 module Subscription_payment_method_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_pix
 
 module Subscription_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_sepa_debit
+  Schemas_20d14b1e_13.Subscription_payment_method_options_sepa_debit
 
 module Subscription_payment_method_options_upi =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_upi
+  Schemas_20d14b1e_13.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4088,7 +4129,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4306,6 +4347,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4323,17 +4373,24 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
+
+module Subscriptions_resource_payment_settings_payment_method_types_item =
+  Schemas_20d14b1e_13
+  .Subscriptions_resource_payment_settings_payment_method_types_item
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4342,7 +4399,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4355,7 +4412,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4393,7 +4450,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Test_helpers_test_clock = Schemas_20d14b1e_12.Test_helpers_test_clock
 
@@ -4423,7 +4480,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -4476,6 +4533,8 @@ module Us_bank_account_networks = Schemas_20d14b1e_11.Us_bank_account_networks
 
 module Us_bank_account_networks_supported_item =
   Schemas_20d14b1e_11.Us_bank_account_networks_supported_item
+
+module Vipps_internal_card = Schemas_20d14b1e_7.Vipps_internal_card
 
 module List_created_range_query_specs = struct
   type t = {
@@ -5865,6 +5924,20 @@ module Create_body_capabilities_us_bank_transfer_payments = struct
   let make ?requested () = { requested }
 end
 
+module Create_body_capabilities_vipps_payments = struct
+  type t = { requested : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_capabilities_vipps_payments"
+      (fun requested -> { requested })
+    |> Jsont.Object.mem "requested" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?requested () = { requested }
+end
+
 module Create_body_capabilities_wero_payments = struct
   type t = { requested : bool option }
 
@@ -5981,6 +6054,7 @@ module Create_body_capabilities = struct
       Create_body_capabilities_us_bank_account_ach_payments.t option;
     us_bank_transfer_payments :
       Create_body_capabilities_us_bank_transfer_payments.t option;
+    vipps_payments : Create_body_capabilities_vipps_payments.t option;
     wero_payments : Create_body_capabilities_wero_payments.t option;
     zip_payments : Create_body_capabilities_zip_payments.t option;
   }
@@ -6056,6 +6130,7 @@ module Create_body_capabilities = struct
         upi_payments
         us_bank_account_ach_payments
         us_bank_transfer_payments
+        vipps_payments
         wero_payments
         zip_payments
       ->
@@ -6128,6 +6203,7 @@ module Create_body_capabilities = struct
           upi_payments;
           us_bank_account_ach_payments;
           us_bank_transfer_payments;
+          vipps_payments;
           wero_payments;
           zip_payments;
         })
@@ -6407,6 +6483,10 @@ module Create_body_capabilities = struct
          (Jsont.option Create_body_capabilities_us_bank_transfer_payments.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.us_bank_transfer_payments)
+    |> Jsont.Object.mem "vipps_payments"
+         (Jsont.option Create_body_capabilities_vipps_payments.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vipps_payments)
     |> Jsont.Object.mem "wero_payments"
          (Jsont.option Create_body_capabilities_wero_payments.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -6437,7 +6517,7 @@ module Create_body_capabilities = struct
       ?sofort_payments ?sunbit_payments ?swish_payments ?tax_reporting_us_1099_k
       ?tax_reporting_us_1099_misc ?transfers ?treasury ?twint_payments
       ?upi_payments ?us_bank_account_ach_payments ?us_bank_transfer_payments
-      ?wero_payments ?zip_payments () =
+      ?vipps_payments ?wero_payments ?zip_payments () =
     {
       acss_debit_payments;
       affirm_payments;
@@ -6507,6 +6587,7 @@ module Create_body_capabilities = struct
       upi_payments;
       us_bank_account_ach_payments;
       us_bank_transfer_payments;
+      vipps_payments;
       wero_payments;
       zip_payments;
     }
@@ -7519,11 +7600,11 @@ module Create_body_documents_proof_of_business_presence = struct
   let make ?files () = { files }
 end
 
-module Update_body_documents_proof_of_registration_signer = struct
+module Create_body_documents_proof_of_registration_signer = struct
   type t = { person : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_documents_proof_of_registration_signer"
+    Jsont.Object.map ~kind:"Create_body_documents_proof_of_registration_signer"
       (fun person -> { person })
     |> Jsont.Object.mem "person" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -7533,10 +7614,32 @@ module Update_body_documents_proof_of_registration_signer = struct
   let make ?person () = { person }
 end
 
+module Create_body_documents_proof_of_registration = struct
+  type t = {
+    files : string list option;
+    signer : Create_body_documents_proof_of_registration_signer.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_documents_proof_of_registration"
+      (fun files signer -> { files; signer })
+    |> Jsont.Object.mem "files"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.files)
+    |> Jsont.Object.mem "signer"
+         (Jsont.option Create_body_documents_proof_of_registration_signer.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.signer)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?files ?signer () = { files; signer }
+end
+
 module Create_body_documents_proof_of_ultimate_beneficial_ownership = struct
   type t = {
     files : string list option;
-    signer : Update_body_documents_proof_of_registration_signer.t option;
+    signer : Create_body_documents_proof_of_registration_signer.t option;
   }
 
   let jsont =
@@ -7548,7 +7651,7 @@ module Create_body_documents_proof_of_ultimate_beneficial_ownership = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.files)
     |> Jsont.Object.mem "signer"
-         (Jsont.option Update_body_documents_proof_of_registration_signer.jsont)
+         (Jsont.option Create_body_documents_proof_of_registration_signer.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.signer)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -7572,6 +7675,8 @@ module Create_body_documents = struct
     proof_of_address : Create_body_documents_proof_of_address.t option;
     proof_of_business_presence :
       Create_body_documents_proof_of_business_presence.t option;
+    proof_of_registration :
+      Create_body_documents_proof_of_registration.t option;
     proof_of_ultimate_beneficial_ownership :
       Create_body_documents_proof_of_ultimate_beneficial_ownership.t option;
   }
@@ -7587,6 +7692,7 @@ module Create_body_documents = struct
         company_tax_id_verification
         proof_of_address
         proof_of_business_presence
+        proof_of_registration
         proof_of_ultimate_beneficial_ownership
       ->
         {
@@ -7598,6 +7704,7 @@ module Create_body_documents = struct
           company_tax_id_verification;
           proof_of_address;
           proof_of_business_presence;
+          proof_of_registration;
           proof_of_ultimate_beneficial_ownership;
         })
     |> Jsont.Object.mem "bank_account_ownership_verification"
@@ -7635,6 +7742,10 @@ module Create_body_documents = struct
          (Jsont.option Create_body_documents_proof_of_business_presence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.proof_of_business_presence)
+    |> Jsont.Object.mem "proof_of_registration"
+         (Jsont.option Create_body_documents_proof_of_registration.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.proof_of_registration)
     |> Jsont.Object.mem "proof_of_ultimate_beneficial_ownership"
          (Jsont.option
             Create_body_documents_proof_of_ultimate_beneficial_ownership.jsont)
@@ -7645,7 +7756,7 @@ module Create_body_documents = struct
   let make ?bank_account_ownership_verification ?company_license
       ?company_memorandum_of_association ?company_ministerial_decree
       ?company_registration_verification ?company_tax_id_verification
-      ?proof_of_address ?proof_of_business_presence
+      ?proof_of_address ?proof_of_business_presence ?proof_of_registration
       ?proof_of_ultimate_beneficial_ownership () =
     {
       bank_account_ownership_verification;
@@ -7656,6 +7767,7 @@ module Create_body_documents = struct
       company_tax_id_verification;
       proof_of_address;
       proof_of_business_presence;
+      proof_of_registration;
       proof_of_ultimate_beneficial_ownership;
     }
 end
@@ -9511,28 +9623,6 @@ module Update_body_company = struct
     }
 end
 
-module Update_body_documents_proof_of_registration = struct
-  type t = {
-    files : string list option;
-    signer : Update_body_documents_proof_of_registration_signer.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Update_body_documents_proof_of_registration"
-      (fun files signer -> { files; signer })
-    |> Jsont.Object.mem "files"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "signer"
-         (Jsont.option Update_body_documents_proof_of_registration_signer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?files ?signer () = { files; signer }
-end
-
 module Update_body_documents = struct
   type t = {
     bank_account_ownership_verification :
@@ -9550,7 +9640,7 @@ module Update_body_documents = struct
     proof_of_business_presence :
       Create_body_documents_proof_of_business_presence.t option;
     proof_of_registration :
-      Update_body_documents_proof_of_registration.t option;
+      Create_body_documents_proof_of_registration.t option;
     proof_of_ultimate_beneficial_ownership :
       Create_body_documents_proof_of_ultimate_beneficial_ownership.t option;
   }
@@ -9617,7 +9707,7 @@ module Update_body_documents = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.proof_of_business_presence)
     |> Jsont.Object.mem "proof_of_registration"
-         (Jsont.option Update_body_documents_proof_of_registration.jsont)
+         (Jsont.option Create_body_documents_proof_of_registration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.proof_of_registration)
     |> Jsont.Object.mem "proof_of_ultimate_beneficial_ownership"

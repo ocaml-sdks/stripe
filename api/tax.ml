@@ -219,6 +219,9 @@ module Tax_product_resource_tax_calculation_shipping_cost =
 module Tax_product_resource_tax_rate_details =
   Schemas_tax.Tax_product_resource_tax_rate_details
 
+module Tax_product_resource_tax_rate_details_rate_type =
+  Schemas_tax.Tax_product_resource_tax_rate_details_rate_type
+
 module Tax_product_resource_tax_rate_details_tax_type =
   Schemas_tax.Tax_product_resource_tax_rate_details_tax_type
 
@@ -255,7 +258,6 @@ module Tax_product_resource_tax_transaction_shipping_cost =
   Schemas_tax.Tax_product_resource_tax_transaction_shipping_cost
 
 module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
 module Tax_registration = Schemas_tax.Tax_registration
 module Tax_registration_status = Schemas_tax.Tax_registration_status
 module Tax_settings = Schemas_345d3518.Tax_settings
@@ -877,7 +879,7 @@ module Create_calculation_body_line_items_item = struct
     metadata : string Openapi_runtime.String_map.t option;
     performance_location : string option;
     product : string option;
-    quantity : int option;
+    quantity : int64 option;
     reference : string option;
     tax_behavior :
       Create_calculation_body_line_items_item_tax_behavior.t option;
@@ -919,7 +921,7 @@ module Create_calculation_body_line_items_item = struct
     |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "quantity" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "quantity" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quantity)
     |> Jsont.Object.mem "reference" (Jsont.option Jsont.string)
@@ -4622,8 +4624,11 @@ module Create_registration_body = struct
   let to_form (r : t) =
     Stdlib.List.concat
       [
-        Openapi_runtime.Query.deep "active_from"
-          Create_registration_body_active_from.jsont r.active_from;
+        [
+          ( "active_from",
+            Openapi_runtime.Query.json
+              Create_registration_body_active_from.jsont r.active_from );
+        ];
         [ ("country", r.country) ];
         Openapi_runtime.Query.deep "country_options"
           Create_registration_body_country_options.jsont r.country_options;
@@ -4699,12 +4704,24 @@ module Update_registration_body = struct
   let to_form (r : t) =
     Stdlib.List.concat
       [
-        Openapi_runtime.Query.opt_deep "active_from"
-          Update_registration_body_active_from.jsont r.active_from;
+        (match r.active_from with
+        | Some v ->
+            [
+              ( "active_from",
+                Openapi_runtime.Query.json
+                  Update_registration_body_active_from.jsont v );
+            ]
+        | None -> []);
         Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
           r.expand;
-        Openapi_runtime.Query.opt_deep "expires_at"
-          Update_registration_body_expires_at.jsont r.expires_at;
+        (match r.expires_at with
+        | Some v ->
+            [
+              ( "expires_at",
+                Openapi_runtime.Query.json
+                  Update_registration_body_expires_at.jsont v );
+            ]
+        | None -> []);
       ]
 
   let make ?active_from ?expand ?expires_at () =
@@ -4858,7 +4875,7 @@ module Create_reversal_transaction_body_line_items_item = struct
     amount_tax : int64;
     metadata : string Openapi_runtime.String_map.t option;
     original_line_item : string;
-    quantity : int option;
+    quantity : int64 option;
     reference : string;
   }
 
@@ -4886,7 +4903,7 @@ module Create_reversal_transaction_body_line_items_item = struct
     |> Jsont.Object.mem "original_line_item"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.original_line_item)
-    |> Jsont.Object.mem "quantity" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "quantity" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quantity)
     |> Jsont.Object.mem "reference" (Openapi_runtime.lenient "" Jsont.string)

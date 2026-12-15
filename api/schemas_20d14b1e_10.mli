@@ -2,6 +2,117 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of [recurring] or [unscheduled].
+
+@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage *)
+module
+  Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage : sig
+  type t =
+    | Installment
+    | Recurring
+    | Unscheduled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+
+@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow *)
+module
+  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow : sig
+  type t =
+    | Challenge
+    | Frictionless
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+
+@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator *)
+module
+  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator : sig
+  type t =
+    | M01
+    | M02
+    | M03
+    | M04
+    | M05
+    | M06
+    | M07
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The exemption requested via 3DS and accepted by the issuer at authentication time.
+
+@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator *)
+module
+  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator : sig
+  type t =
+    | Low_risk
+    | None
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Additional information about why 3D Secure succeeded or failed, based on the [result].
+
+@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason *)
+module
+  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason : sig
+  type t =
+    | Abandoned
+    | Bypassed
+    | Canceled
+    | Card_not_enrolled
+    | Network_not_supported
+    | Protocol_error
+    | Rejected
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The version of 3D Secure that was used.
 
 @canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_version *)
@@ -32,20 +143,17 @@ module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure : sig
   type t = {
     authentication_flow :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
       .t
       option;
         (** For authenticated transactions: Indicates how the issuing bank authenticated the customer. *)
     electronic_commerce_indicator :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
       .t
       option;
         (** The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed. *)
     exemption_indicator :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
       .t
       option;
         (** The exemption requested via 3DS and accepted by the issuer at authentication time. *)
@@ -54,8 +162,7 @@ module
     result : Schemas_20d14b1e_2.Three_d_secure_details_result.t option;
         (** Indicates the outcome of 3D Secure authentication. *)
     result_reason :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
       .t
       option;
         (** Additional information about why 3D Secure succeeded or failed, based on the [result]. *)
@@ -71,22 +178,18 @@ module
 
   val make :
     ?authentication_flow:
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
       .t ->
     ?electronic_commerce_indicator:
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
       .t ->
     ?exemption_indicator:
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
       .t ->
     ?exemption_indicator_applied:bool ->
     ?result:Schemas_20d14b1e_2.Three_d_secure_details_result.t ->
     ?result_reason:
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
       .t ->
     ?version:
       Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_version
@@ -130,11 +233,16 @@ end
 @canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link *)
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t = {
+    funding_source_group : string option;
+        (** The {{:https://docs.stripe.com/payments/link/link-payment-methods} funding source group code} applied to this Link payment at confirmation time. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?funding_source_group:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [wallet] member of {!Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details.t}.
@@ -250,8 +358,7 @@ module Payments_primitives_payment_records_resource_payment_method_card_details 
     network_transaction_id : string option;
         (** This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise. *)
     stored_credential_usage :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
+      Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
       .t
       option;
         (** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of [recurring] or [unscheduled]. *)
@@ -310,8 +417,7 @@ module Payments_primitives_payment_records_resource_payment_method_card_details 
       .t ->
     ?network_transaction_id:string ->
     ?stored_credential_usage:
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
+      Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
       .t ->
     ?three_d_secure:
       Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure
@@ -603,6 +709,145 @@ module Payment_method_details_payment_record_konbini : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [card] member of {!Stripe_api.Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources.t}.
+
+@canonical Stripe_api.Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card *)
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card : sig
+  type t = {
+    authorization_code : string option;
+        (** The authorization code of the payment. *)
+    brand :
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_brand
+      .t
+      option;
+        (** Card brand. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [jcb], [link], [mastercard], [unionpay], [visa] or [unknown]. *)
+    checks :
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_checks
+      .t
+      option;
+        (** Check results by Card networks on Card address and CVC at time of payment. *)
+    country : string option;
+        (** Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected. *)
+    description : string option;
+        (** A high-level description of the type of cards issued in this range. *)
+    exp_month : int option;
+        (** Two-digit number representing the card's expiration month. *)
+    exp_year : int option;
+        (** Four-digit number representing the card's expiration year. *)
+    fingerprint : string option;
+        (** Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+
+{e As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.} *)
+    funding :
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_funding
+      .t
+      option;
+        (** Card funding type. Can be [credit], [debit], [prepaid], or [unknown]. *)
+    iin : string option;  (** Issuer identification number of the card. *)
+    issuer : string option;  (** The name of the card's issuing bank. *)
+    last4 : string option;  (** The last four digits of the card. *)
+    network :
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_network
+      .t
+      option;
+        (** Identifies which network this charge was processed on. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [interac], [jcb], [link], [mastercard], [unionpay], [visa], or [unknown]. *)
+    network_advice_code : string option;
+        (** Advice code from the card network for the failed payment. *)
+    network_decline_code : string option;
+        (** Decline code from the card network for the failed payment. *)
+    network_token :
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_network_token
+      .t
+      option;
+        (** If this card has network token credentials, this contains the details of the network token credentials. *)
+    network_transaction_id : string option;
+        (** This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise. *)
+    three_d_secure :
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure
+      .t
+      option;
+        (** Populated if this transaction used 3D Secure authentication. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?authorization_code:string ->
+    ?brand:
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_brand
+      .t ->
+    ?checks:
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_checks
+      .t ->
+    ?country:string ->
+    ?description:string ->
+    ?exp_month:int ->
+    ?exp_year:int ->
+    ?fingerprint:string ->
+    ?funding:
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_funding
+      .t ->
+    ?iin:string ->
+    ?issuer:string ->
+    ?last4:string ->
+    ?network:
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_network
+      .t ->
+    ?network_advice_code:string ->
+    ?network_decline_code:string ->
+    ?network_token:
+      Schemas_20d14b1e_9
+      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_network_token
+      .t ->
+    ?network_transaction_id:string ->
+    ?three_d_secure:
+      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [funding_sources] member of {!Stripe_api.Payment_method_details_payment_record_link.t}.
+
+@canonical Stripe_api.Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources *)
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources : sig
+  type t = {
+    card :
+      Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+      .t
+      option;
+    type_ : string option;
+        (** The type of the underlying funding source.
+
+Always ["card"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?card:
+      Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+      .t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [link] member of {!Stripe_api.Payments_primitives_payment_records_resource_payment_method_details.t}.
 
 @canonical Stripe_api.Payment_method_details_payment_record_link *)
@@ -612,12 +857,26 @@ module Payment_method_details_payment_record_link : sig
         (** Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees. *)
     funding_source_group : string option;
         (** The {{:https://docs.stripe.com/payments/link/link-payment-methods} funding source group code} applied to this Link payment at confirmation time. *)
+    funding_sources :
+      Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+      .t
+      list
+      option;
+        (** The underlying funding sources used to fund the Link payment. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?country:string -> ?funding_source_group:string -> unit -> t
+  val make :
+    ?country:string ->
+    ?funding_source_group:string ->
+    ?funding_sources:
+      Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+      .t
+      list ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1261,6 +1520,63 @@ module Payment_method_details_payment_record_us_bank_account_account_type : sig
   (** JSON codec. *)
 end
 
+(** Type of the [card] member of {!Stripe_api.Payment_method_details_payment_record_vipps.t}.
+
+@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card *)
+module
+  Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card : sig
+  type t = {
+    brand : string option;  (** Brand of the card used in the transaction *)
+    country : string option;
+        (** Two-letter ISO code representing the country of the card *)
+    exp_month : int option;
+        (** Two digit number representing the card's expiration month *)
+    exp_year : int option;
+        (** Two digit number representing the card's expiration year *)
+    last4 : string option;  (** The last 4 digits of the card *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?brand:string ->
+    ?country:string ->
+    ?exp_month:int ->
+    ?exp_year:int ->
+    ?last4:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [vipps] member of {!Stripe_api.Payments_primitives_payment_records_resource_payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_payment_record_vipps *)
+module Payment_method_details_payment_record_vipps : sig
+  type t = {
+    card :
+      Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card
+      .t
+      option;
+        (** Internal card details *)
+    reference : string option;
+        (** The order reference that will be displayed to customers in the Vipps application *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?card:
+      Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card
+      .t ->
+    ?reference:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [wechat_pay] member of {!Stripe_api.Payments_primitives_payment_records_resource_payment_method_details.t}.
 
 @canonical Stripe_api.Payment_method_details_payment_record_wechat_pay *)
@@ -1287,6 +1603,17 @@ module Payment_method_details_payment_record_wechat_pay : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [wero] member of {!Stripe_api.Payments_primitives_payment_records_resource_payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_payment_record_wero *)
+module Payment_method_details_payment_record_wero : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Type of the [zip] member of {!Stripe_api.Payments_primitives_payment_records_resource_payment_method_details.t}.
@@ -1523,6 +1850,7 @@ module Setup_intent_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2197,237 +2525,4 @@ module Setup_intent_payment_method_options_mandate_options_sepa_debit : sig
 
   val make : ?reference_prefix:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [sepa_debit] member of {!Stripe_api.Setup_intent_payment_method_options.t}.
-
-@canonical Stripe_api.Setup_intent_payment_method_options_sepa_debit *)
-module Setup_intent_payment_method_options_sepa_debit : sig
-  type t = {
-    mandate_options :
-      Setup_intent_payment_method_options_mandate_options_sepa_debit.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?mandate_options:
-      Setup_intent_payment_method_options_mandate_options_sepa_debit.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [mandate_options] member of {!Stripe_api.Setup_intent_payment_method_options_upi.t}.
-
-@canonical Stripe_api.Payment_method_options_mandate_options_upi *)
-module Payment_method_options_mandate_options_upi : sig
-  type t = {
-    amount : int64 option;  (** Amount to be charged for future payments. *)
-    amount_type : Schemas_20d14b1e_2.Mandate_upi_amount_type.t option;
-        (** One of [fixed] or [maximum]. If [fixed], the [amount] param refers to the exact amount to be charged in future payments. If [maximum], the amount charged can be up to the value passed for the [amount] param. *)
-    description : string option;
-        (** A description of the mandate or subscription that is meant to be displayed to the customer. *)
-    end_date : Ptime.t option;  (** End date of the mandate or subscription. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?amount_type:Schemas_20d14b1e_2.Mandate_upi_amount_type.t ->
-    ?description:string ->
-    ?end_date:Ptime.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [upi] member of {!Stripe_api.Setup_intent_payment_method_options.t}.
-
-@canonical Stripe_api.Setup_intent_payment_method_options_upi *)
-module Setup_intent_payment_method_options_upi : sig
-  type t = {
-    mandate_options : Payment_method_options_mandate_options_upi.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?mandate_options:Payment_method_options_mandate_options_upi.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [us_bank_account] member of {!Stripe_api.Setup_intent_payment_method_options.t}.
-
-@canonical Stripe_api.Setup_intent_payment_method_options_us_bank_account *)
-module Setup_intent_payment_method_options_us_bank_account : sig
-  type t = {
-    financial_connections :
-      Schemas_20d14b1e_9.Linked_account_options_common.t option;
-    mandate_options :
-      Schemas_20d14b1e_9.Payment_method_options_us_bank_account_mandate_options
-      .t
-      option;
-    verification_method :
-      Schemas_20d14b1e_8
-      .Invoice_payment_method_options_acss_debit_verification_method
-      .t
-      option;
-        (** Bank account verification method. The default value is [automatic]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?financial_connections:Schemas_20d14b1e_9.Linked_account_options_common.t ->
-    ?mandate_options:
-      Schemas_20d14b1e_9.Payment_method_options_us_bank_account_mandate_options
-      .t ->
-    ?verification_method:
-      Schemas_20d14b1e_8
-      .Invoice_payment_method_options_acss_debit_verification_method
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [payment_method_options] member of {!Stripe_api.Setup_intent.t}.
-
-@canonical Stripe_api.Setup_intent_payment_method_options *)
-module Setup_intent_payment_method_options : sig
-  type t = {
-    acss_debit : Setup_intent_payment_method_options_acss_debit.t option;
-    amazon_pay : Setup_intent_payment_method_options_amazon_pay.t option;
-    bacs_debit : Setup_intent_payment_method_options_bacs_debit.t option;
-    bizum : Setup_intent_payment_method_options_bizum.t option;
-    blik : Setup_intent_payment_method_options_blik.t option;
-    card : Setup_intent_payment_method_options_card.t option;
-    card_present : Setup_intent_payment_method_options_card_present.t option;
-    klarna : Setup_intent_payment_method_options_klarna.t option;
-    link : Setup_intent_payment_method_options_link.t option;
-    paypal : Setup_intent_payment_method_options_paypal.t option;
-    payto : Setup_intent_payment_method_options_payto.t option;
-    pix : Setup_intent_payment_method_options_pix.t option;
-    sepa_debit : Setup_intent_payment_method_options_sepa_debit.t option;
-    upi : Setup_intent_payment_method_options_upi.t option;
-    us_bank_account :
-      Setup_intent_payment_method_options_us_bank_account.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?acss_debit:Setup_intent_payment_method_options_acss_debit.t ->
-    ?amazon_pay:Setup_intent_payment_method_options_amazon_pay.t ->
-    ?bacs_debit:Setup_intent_payment_method_options_bacs_debit.t ->
-    ?bizum:Setup_intent_payment_method_options_bizum.t ->
-    ?blik:Setup_intent_payment_method_options_blik.t ->
-    ?card:Setup_intent_payment_method_options_card.t ->
-    ?card_present:Setup_intent_payment_method_options_card_present.t ->
-    ?klarna:Setup_intent_payment_method_options_klarna.t ->
-    ?link:Setup_intent_payment_method_options_link.t ->
-    ?paypal:Setup_intent_payment_method_options_paypal.t ->
-    ?payto:Setup_intent_payment_method_options_payto.t ->
-    ?pix:Setup_intent_payment_method_options_pix.t ->
-    ?sepa_debit:Setup_intent_payment_method_options_sepa_debit.t ->
-    ?upi:Setup_intent_payment_method_options_upi.t ->
-    ?us_bank_account:Setup_intent_payment_method_options_us_bank_account.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** {{:https://docs.stripe.com/payments/intents#intent-statuses} Status} of this SetupIntent, one of [requires_payment_method], [requires_confirmation], [requires_action], [processing], [canceled], or [succeeded].
-
-@canonical Stripe_api.Setup_intent_status *)
-module Setup_intent_status : sig
-  type t =
-    | Canceled
-    | Processing
-    | Requires_action
-    | Requires_confirmation
-    | Requires_payment_method
-    | Succeeded
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The type of error returned. One of [api_error], [card_error], [idempotency_error], or [invalid_request_error]
-
-@canonical Stripe_api.Api_errors_type *)
-module Api_errors_type : sig
-  type t =
-    | Api_error
-    | Card_error
-    | Idempotency_error
-    | Invalid_request_error
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [networks] member of {!Stripe_api.Payment_method_card.t}.
-
-@canonical Stripe_api.Networks *)
-module Networks : sig
-  type t = {
-    available : string list;
-        (** All networks available for selection via {{:https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network} payment_method_options.card.network}. *)
-    preferred : string option;
-        (** The preferred network for co-branded cards. Can be [cartes_bancaires], [mastercard], [visa] or [invalid_preference] if requested network is not valid for the card. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : available:string list -> ?preferred:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [three_d_secure_usage] member of {!Stripe_api.Payment_method_card.t}.
-
-@canonical Stripe_api.Three_d_secure_usage *)
-module Three_d_secure_usage : sig
-  type t = {
-    supported : bool;  (** Whether 3D Secure is supported on this card. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : supported:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [amex_express_checkout] member of {!Stripe_api.Payment_method_card_wallet.t}.
-
-@canonical Stripe_api.Payment_method_card_wallet_amex_express_checkout *)
-module Payment_method_card_wallet_amex_express_checkout : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

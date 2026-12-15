@@ -61,22 +61,6 @@ module Invoice_setting_checkout_rendering_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [managed_payments] member of {!Stripe_api.Payment_link.t}.
-
-@canonical Stripe_api.Payment_pages_checkout_session_managed_payments *)
-module Payment_pages_checkout_session_managed_payments : sig
-  type t = {
-    enabled : bool;
-        (** Set to [true] to enable {{:https://docs.stripe.com/payments/managed-payments} Managed Payments}, Stripe's merchant of record solution, for this session. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : enabled:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [hosted_confirmation] member of {!Stripe_api.Payment_links_resource_after_completion.t}.
 
 @canonical Stripe_api.Payment_links_resource_completion_behavior_confirmation_page *)
@@ -160,6 +144,7 @@ module Payment_link_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Deleted_application of Schemas_d504134a.Deleted_application.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -910,7 +895,9 @@ module Payment_link_payment_method_types_item : sig
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -1463,7 +1450,7 @@ module Payment_links_resource_transfer_data_destination : sig
     | Account of Schemas_20d14b1e_13.Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -1536,8 +1523,9 @@ module Payment_link : sig
     line_items : Payment_link_line_items.t option;
         (** The line items representing what is being sold. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
-    managed_payments : Payment_pages_checkout_session_managed_payments.t option;
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
+    managed_payments :
+      Schemas_20d14b1e_7.Smor_resource_managed_payments.t option;
         (** Settings for Managed Payments for this Payment Link and resulting {{:https://docs.stripe.com/api/checkout/sessions/object} CheckoutSessions}, {{:https://docs.stripe.com/api/payment_intents/object} PaymentIntents}, {{:https://docs.stripe.com/api/invoices/object} Invoices}, and {{:https://docs.stripe.com/api/subscriptions/object} Subscriptions}. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
@@ -1599,7 +1587,7 @@ Always ["payment_link"]: [make] sets it. *)
     ?invoice_creation:Payment_links_resource_invoice_creation.t ->
     ?line_items:Payment_link_line_items.t ->
     livemode:bool ->
-    ?managed_payments:Payment_pages_checkout_session_managed_payments.t ->
+    ?managed_payments:Schemas_20d14b1e_7.Smor_resource_managed_payments.t ->
     metadata:string Openapi_runtime.String_map.t ->
     ?name_collection:Payment_links_resource_name_collection.t ->
     ?on_behalf_of:Schemas_4bd51a26.Quote_on_behalf_of.t ->

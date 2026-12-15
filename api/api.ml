@@ -4,7 +4,7 @@ include Openapi_runner.Env_api (struct
   let name = "STRIPE"
   let base_url = Some "https://api.stripe.com/"
   let credentials = [ ("STRIPE_API_KEY", fun v -> Openapi_runner.Token v) ]
-  let headers = [ ("Stripe-Version", "2026-11-18.endive") ]
+  let headers = [ ("Stripe-Version", "2026-12-16.endive") ]
 end)
 
 let retry_rules =

@@ -2,6 +2,17 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Type of the [google_pay] member of {!Stripe_api.Setup_attempt_payment_method_details_card_wallet.t}.
+
+@canonical Stripe_api.Payment_method_details_card_wallet_google_pay *)
+module Payment_method_details_card_wallet_google_pay : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The type of the card wallet, one of [apple_pay], [google_pay], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type.
 
 @canonical Stripe_api.Setup_attempt_payment_method_details_card_wallet_type *)
@@ -29,8 +40,7 @@ module Setup_attempt_payment_method_details_card_wallet : sig
   type t = {
     apple_pay :
       Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t option;
-    google_pay :
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t option;
+    google_pay : Payment_method_details_card_wallet_google_pay.t option;
     type_ : Setup_attempt_payment_method_details_card_wallet_type.t;
         (** The type of the card wallet, one of [apple_pay], [google_pay], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type. *)
   }
@@ -40,8 +50,7 @@ module Setup_attempt_payment_method_details_card_wallet : sig
 
   val make :
     ?apple_pay:Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t ->
-    ?google_pay:
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t ->
+    ?google_pay:Payment_method_details_card_wallet_google_pay.t ->
     type_:Setup_attempt_payment_method_details_card_wallet_type.t ->
     unit ->
     t
@@ -427,6 +436,7 @@ module Api_errors_code : sig
     | Bank_account_unusable
     | Bank_account_unverified
     | Bank_account_verification_failed
+    | Billing_cycle_anchor_invalid_timestamp
     | Billing_invalid_mandate
     | Bitcoin_upgrade_required
     | Capability_not_active
@@ -947,7 +957,7 @@ This field is mutually exclusive with the [amount_details[tax][total_tax_amount]
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [data] member of {!Stripe_api.Payment_flows_amount_details_line_items.t}.
+(** A line item of a given PaymentIntent.
 
 @canonical Stripe_api.Payment_intent_amount_details_line_item *)
 module Payment_intent_amount_details_line_item : sig
@@ -1133,6 +1143,7 @@ module Payment_intent_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1308,7 +1319,9 @@ module Setup_intent_excluded_payment_method_types_item : sig
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -1387,6 +1400,7 @@ module Charge_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1400,6 +1414,7 @@ module Application_fee_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1690,6 +1705,7 @@ module Refund_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2443,24 +2459,4 @@ module Dispute_enhanced_evidence_mastercard_compliance : sig
 
   val make : fee_acknowledged:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Categorization of disputed payment.
-
-@canonical Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services *)
-module
-  Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services : sig
-  type t =
-    | Merchandise
-    | Services
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

@@ -1573,6 +1573,26 @@ module Account_capabilities_us_bank_transfer_payments = struct
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Account_capabilities_vipps_payments = struct
+  type t = Active | Inactive | Pending | Other of string
+
+  let of_string = function
+    | "active" -> Active
+    | "inactive" -> Inactive
+    | "pending" -> Pending
+    | s -> Other s
+
+  let to_string = function
+    | Active -> "active"
+    | Inactive -> "inactive"
+    | Pending -> "pending"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Account_capabilities_vipps_payments" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Account_capabilities_wero_payments = struct
   type t = Active | Inactive | Pending | Other of string
 
@@ -1698,6 +1718,7 @@ module Account_capabilities = struct
       Account_capabilities_us_bank_account_ach_payments.t option;
     us_bank_transfer_payments :
       Account_capabilities_us_bank_transfer_payments.t option;
+    vipps_payments : Account_capabilities_vipps_payments.t option;
     wero_payments : Account_capabilities_wero_payments.t option;
     zip_payments : Account_capabilities_zip_payments.t option;
   }
@@ -1773,6 +1794,7 @@ module Account_capabilities = struct
         upi_payments
         us_bank_account_ach_payments
         us_bank_transfer_payments
+        vipps_payments
         wero_payments
         zip_payments
       ->
@@ -1845,6 +1867,7 @@ module Account_capabilities = struct
           upi_payments;
           us_bank_account_ach_payments;
           us_bank_transfer_payments;
+          vipps_payments;
           wero_payments;
           zip_payments;
         })
@@ -2121,6 +2144,10 @@ module Account_capabilities = struct
          (Jsont.option Account_capabilities_us_bank_transfer_payments.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.us_bank_transfer_payments)
+    |> Jsont.Object.mem "vipps_payments"
+         (Jsont.option Account_capabilities_vipps_payments.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vipps_payments)
     |> Jsont.Object.mem "wero_payments"
          (Jsont.option Account_capabilities_wero_payments.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2151,7 +2178,7 @@ module Account_capabilities = struct
       ?sofort_payments ?sunbit_payments ?swish_payments ?tax_reporting_us_1099_k
       ?tax_reporting_us_1099_misc ?transfers ?treasury ?twint_payments
       ?upi_payments ?us_bank_account_ach_payments ?us_bank_transfer_payments
-      ?wero_payments ?zip_payments () =
+      ?vipps_payments ?wero_payments ?zip_payments () =
     {
       acss_debit_payments;
       affirm_payments;
@@ -2221,6 +2248,7 @@ module Account_capabilities = struct
       upi_payments;
       us_bank_account_ach_payments;
       us_bank_transfer_payments;
+      vipps_payments;
       wero_payments;
       zip_payments;
     }
@@ -3068,27 +3096,4 @@ module Customer_balance_customer_balance_settings_reconciliation_mode = struct
     Jsont.map
       ~kind:"Customer_balance_customer_balance_settings_reconciliation_mode"
       ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Customer_balance_customer_balance_settings = struct
-  type t = {
-    reconciliation_mode :
-      Customer_balance_customer_balance_settings_reconciliation_mode.t;
-    using_merchant_default : bool;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Customer_balance_customer_balance_settings"
-      (fun reconciliation_mode using_merchant_default ->
-        { reconciliation_mode; using_merchant_default })
-    |> Jsont.Object.mem "reconciliation_mode"
-         Customer_balance_customer_balance_settings_reconciliation_mode.jsont
-         ~enc:(fun (r : t) -> r.reconciliation_mode)
-    |> Jsont.Object.mem "using_merchant_default"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.using_merchant_default)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~reconciliation_mode ~using_merchant_default () =
-    { reconciliation_mode; using_merchant_default }
 end

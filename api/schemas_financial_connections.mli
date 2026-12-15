@@ -187,7 +187,7 @@ You can't store or use tokens more than once. To store card or bank account info
     id : string;  (** Unique identifier for the object. *)
     limits : Bank_connections_resource_link_account_session_limits.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     manual_entry :
       Bank_connections_resource_link_account_session_manual_entry.t option;
     object_ : string;
@@ -280,7 +280,7 @@ module Financial_connections_transaction : sig
     description : string;  (** The description of this transaction. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 

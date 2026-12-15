@@ -3,7 +3,7 @@
 (** The Stripe API, for the runners: e.g. [Openapi_lwt.Make (Stripe_api.Api)].
 
     Its base URL: [https://api.stripe.com/]. From the environment: its credentials ([STRIPE_API_KEY], a bearer token), base
-    URL ([STRIPE_BASE_URL]) and logs ([STRIPE_LOG]). Every request has [Stripe-Version: 2026-11-18.endive], unless the credentials or the operation set it.
+    URL ([STRIPE_BASE_URL]) and logs ([STRIPE_LOG]). Every request has [Stripe-Version: 2026-12-16.endive], unless the credentials or the operation set it.
 
     Its retry rules ([retry_rules]): [{ Retry.default_rules with classify = Retry.should_retry_header "Stripe-Should-Retry" (Retry.classify ~conflict:true); idempotency_key = Some "Idempotency-Key" }].
 

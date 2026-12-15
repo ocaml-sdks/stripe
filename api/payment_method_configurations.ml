@@ -958,11 +958,41 @@ module Create_body_us_bank_account = struct
   let make ?display_preference () = { display_preference }
 end
 
+module Create_body_vipps = struct
+  type t = { display_preference : Create_body_eps_display_preference.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_vipps" (fun display_preference ->
+        { display_preference })
+    |> Jsont.Object.mem "display_preference"
+         (Jsont.option Create_body_eps_display_preference.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_preference)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_preference () = { display_preference }
+end
+
 module Create_body_wechat_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body_wechat_pay" (fun display_preference ->
+        { display_preference })
+    |> Jsont.Object.mem "display_preference"
+         (Jsont.option Create_body_eps_display_preference.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_preference)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_preference () = { display_preference }
+end
+
+module Create_body_wero = struct
+  type t = { display_preference : Create_body_eps_display_preference.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_wero" (fun display_preference ->
         { display_preference })
     |> Jsont.Object.mem "display_preference"
          (Jsont.option Create_body_eps_display_preference.jsont)
@@ -1053,7 +1083,9 @@ module Create_body = struct
     twint : Create_body_twint.t option;
     upi : Create_body_upi.t option;
     us_bank_account : Create_body_us_bank_account.t option;
+    vipps : Create_body_vipps.t option;
     wechat_pay : Create_body_wechat_pay.t option;
+    wero : Create_body_wero.t option;
     zip : Create_body_zip.t option;
   }
 
@@ -1167,8 +1199,10 @@ module Create_body = struct
         Openapi_runtime.Query.opt_deep "upi" Create_body_upi.jsont r.upi;
         Openapi_runtime.Query.opt_deep "us_bank_account"
           Create_body_us_bank_account.jsont r.us_bank_account;
+        Openapi_runtime.Query.opt_deep "vipps" Create_body_vipps.jsont r.vipps;
         Openapi_runtime.Query.opt_deep "wechat_pay" Create_body_wechat_pay.jsont
           r.wechat_pay;
+        Openapi_runtime.Query.opt_deep "wero" Create_body_wero.jsont r.wero;
         Openapi_runtime.Query.opt_deep "zip" Create_body_zip.jsont r.zip;
       ]
 
@@ -1180,8 +1214,8 @@ module Create_body = struct
       ?link ?mb_way ?mobilepay ?multibanco ?name ?naver_pay ?nz_bank_account
       ?oxxo ?p24 ?parent ?pay_by_bank ?payco ?paynow ?paypal ?paypay ?payto ?pix
       ?promptpay ?revolut_pay ?samsung_pay ?satispay ?scalapay ?sepa_debit
-      ?sequra ?sofort ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay
-      ?zip () =
+      ?sequra ?sofort ?sunbit ?swish ?twint ?upi ?us_bank_account ?vipps
+      ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -1246,7 +1280,9 @@ module Create_body = struct
       twint;
       upi;
       us_bank_account;
+      vipps;
       wechat_pay;
+      wero;
       zip;
     }
 end
@@ -1316,7 +1352,9 @@ module Update_body = struct
     twint : Create_body_twint.t option;
     upi : Create_body_upi.t option;
     us_bank_account : Create_body_us_bank_account.t option;
+    vipps : Create_body_vipps.t option;
     wechat_pay : Create_body_wechat_pay.t option;
+    wero : Create_body_wero.t option;
     zip : Create_body_zip.t option;
   }
 
@@ -1432,8 +1470,10 @@ module Update_body = struct
         Openapi_runtime.Query.opt_deep "upi" Create_body_upi.jsont r.upi;
         Openapi_runtime.Query.opt_deep "us_bank_account"
           Create_body_us_bank_account.jsont r.us_bank_account;
+        Openapi_runtime.Query.opt_deep "vipps" Create_body_vipps.jsont r.vipps;
         Openapi_runtime.Query.opt_deep "wechat_pay" Create_body_wechat_pay.jsont
           r.wechat_pay;
+        Openapi_runtime.Query.opt_deep "wero" Create_body_wero.jsont r.wero;
         Openapi_runtime.Query.opt_deep "zip" Create_body_zip.jsont r.zip;
       ]
 
@@ -1446,7 +1486,7 @@ module Update_body = struct
       ?nz_bank_account ?oxxo ?p24 ?pay_by_bank ?payco ?paynow ?paypal ?paypay
       ?payto ?pix ?promptpay ?revolut_pay ?samsung_pay ?satispay ?scalapay
       ?sepa_debit ?sequra ?sofort ?sunbit ?swish ?twint ?upi ?us_bank_account
-      ?wechat_pay ?zip () =
+      ?vipps ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       active;
@@ -1511,7 +1551,9 @@ module Update_body = struct
       twint;
       upi;
       us_bank_account;
+      vipps;
       wechat_pay;
+      wero;
       zip;
     }
 end

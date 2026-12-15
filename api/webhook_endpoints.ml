@@ -139,6 +139,7 @@ module Create_body_api_version = struct
     | M2026_09_30_endive
     | M2026_10_28_endive
     | M2026_11_18_endive
+    | M2026_12_16_endive
     | Other of string
 
   let of_string = function
@@ -272,6 +273,7 @@ module Create_body_api_version = struct
     | "2026-09-30.endive" -> M2026_09_30_endive
     | "2026-10-28.endive" -> M2026_10_28_endive
     | "2026-11-18.endive" -> M2026_11_18_endive
+    | "2026-12-16.endive" -> M2026_12_16_endive
     | s -> Other s
 
   let to_string = function
@@ -405,6 +407,7 @@ module Create_body_api_version = struct
     | M2026_09_30_endive -> "2026-09-30.endive"
     | M2026_10_28_endive -> "2026-10-28.endive"
     | M2026_11_18_endive -> "2026-11-18.endive"
+    | M2026_12_16_endive -> "2026-12-16.endive"
     | Other s -> s
 
   let jsont =
@@ -637,9 +640,14 @@ module Create_body_enabled_events_item = struct
     | Tax_settings_updated
     | Tax_rate_created
     | Tax_rate_updated
+    | Terminal_device_asset_version_app_review_approved
+    | Terminal_device_asset_version_app_review_rejected
     | Terminal_reader_action_failed
     | Terminal_reader_action_succeeded
     | Terminal_reader_action_updated
+    | Terminal_reader_deployment_deferred
+    | Terminal_reader_deployment_failed
+    | Terminal_reader_deployment_succeeded
     | Test_helpers_test_clock_advancing
     | Test_helpers_test_clock_created
     | Test_helpers_test_clock_deleted
@@ -954,9 +962,18 @@ module Create_body_enabled_events_item = struct
     | "tax.settings.updated" -> Tax_settings_updated
     | "tax_rate.created" -> Tax_rate_created
     | "tax_rate.updated" -> Tax_rate_updated
+    | "terminal.device_asset_version.app_review_approved" ->
+        Terminal_device_asset_version_app_review_approved
+    | "terminal.device_asset_version.app_review_rejected" ->
+        Terminal_device_asset_version_app_review_rejected
     | "terminal.reader.action_failed" -> Terminal_reader_action_failed
     | "terminal.reader.action_succeeded" -> Terminal_reader_action_succeeded
     | "terminal.reader.action_updated" -> Terminal_reader_action_updated
+    | "terminal.reader.deployment_deferred" ->
+        Terminal_reader_deployment_deferred
+    | "terminal.reader.deployment_failed" -> Terminal_reader_deployment_failed
+    | "terminal.reader.deployment_succeeded" ->
+        Terminal_reader_deployment_succeeded
     | "test_helpers.test_clock.advancing" -> Test_helpers_test_clock_advancing
     | "test_helpers.test_clock.created" -> Test_helpers_test_clock_created
     | "test_helpers.test_clock.deleted" -> Test_helpers_test_clock_deleted
@@ -1287,9 +1304,18 @@ module Create_body_enabled_events_item = struct
     | Tax_settings_updated -> "tax.settings.updated"
     | Tax_rate_created -> "tax_rate.created"
     | Tax_rate_updated -> "tax_rate.updated"
+    | Terminal_device_asset_version_app_review_approved ->
+        "terminal.device_asset_version.app_review_approved"
+    | Terminal_device_asset_version_app_review_rejected ->
+        "terminal.device_asset_version.app_review_rejected"
     | Terminal_reader_action_failed -> "terminal.reader.action_failed"
     | Terminal_reader_action_succeeded -> "terminal.reader.action_succeeded"
     | Terminal_reader_action_updated -> "terminal.reader.action_updated"
+    | Terminal_reader_deployment_deferred ->
+        "terminal.reader.deployment_deferred"
+    | Terminal_reader_deployment_failed -> "terminal.reader.deployment_failed"
+    | Terminal_reader_deployment_succeeded ->
+        "terminal.reader.deployment_succeeded"
     | Test_helpers_test_clock_advancing -> "test_helpers.test_clock.advancing"
     | Test_helpers_test_clock_created -> "test_helpers.test_clock.created"
     | Test_helpers_test_clock_deleted -> "test_helpers.test_clock.deleted"
