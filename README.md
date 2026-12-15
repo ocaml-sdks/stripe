@@ -65,6 +65,10 @@ ones are optional arguments.
 `Client.from_env` reads your secret key in `STRIPE_API_KEY`. Use a test
 key, `sk_test_...`, while you try things: test mode never moves money.
 Set `STRIPE_LOG=debug` to see each request on stderr, without the key.
+`STRIPE_LOG=trace` also prints the bodies of requests and responses, the
+first 4 KB of each. They hold whatever the API exchanges, such as a
+payment's client secret, so use `trace` to debug, not in logs that
+others read.
 
 Every request names the version of the API that the types were
 generated for, `2026-11-18.endive`, in the `Stripe-Version` header, so
