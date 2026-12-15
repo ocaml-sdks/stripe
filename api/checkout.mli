@@ -232,6 +232,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -349,7 +352,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -369,9 +372,9 @@ module Application_fee_refunds = Schemas_20d14b1e_13.Application_fee_refunds
 module Automatic_tax = Schemas_20d14b1e_13.Automatic_tax
 
 module Automatic_tax_disabled_reason =
-  Schemas_20d14b1e_11.Automatic_tax_disabled_reason
+  Schemas_20d14b1e_12.Automatic_tax_disabled_reason
 
-module Automatic_tax_status = Schemas_20d14b1e_11.Automatic_tax_status
+module Automatic_tax_status = Schemas_20d14b1e_12.Automatic_tax_status
 module Balance_transaction = Schemas_20d14b1e_13.Balance_transaction
 
 module Balance_transaction_balance_type =
@@ -388,11 +391,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -768,7 +771,7 @@ module Checkout_paypal_payment_method_options =
   Schemas_85cf5f99.Checkout_paypal_payment_method_options
 
 module Checkout_payto_payment_method_options =
-  Schemas_85cf5f99.Checkout_payto_payment_method_options
+  Schemas_85cf5f99_2.Checkout_payto_payment_method_options
 
 module Checkout_pix_payment_method_options =
   Schemas_85cf5f99_2.Checkout_pix_payment_method_options
@@ -904,7 +907,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -1119,6 +1122,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -1178,7 +1184,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -1246,12 +1252,12 @@ module Invoice_account_tax_ids_item =
   Schemas_20d14b1e_13.Invoice_account_tax_ids_item
 
 module Invoice_application = Schemas_20d14b1e_11.Invoice_application
-module Invoice_billing_reason = Schemas_20d14b1e_11.Invoice_billing_reason
-module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
+module Invoice_billing_reason = Schemas_20d14b1e_12.Invoice_billing_reason
+module Invoice_collection_method = Schemas_20d14b1e_12.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1428,7 +1434,7 @@ module Invoices_payments_invoice_payment_status_transitions =
   Schemas_20d14b1e_12.Invoices_payments_invoice_payment_status_transitions
 
 module Invoices_resource_confirmation_secret =
-  Schemas_20d14b1e_11.Invoices_resource_confirmation_secret
+  Schemas_20d14b1e_12.Invoices_resource_confirmation_secret
 
 module Invoices_resource_from_invoice =
   Schemas_20d14b1e_13.Invoices_resource_from_invoice
@@ -1440,7 +1446,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -2074,7 +2080,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2510,13 +2516,13 @@ module Payment_intent_next_action_konbini =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini
 
 module Payment_intent_next_action_konbini_familymart =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_familymart
 
 module Payment_intent_next_action_konbini_lawson =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2660,6 +2666,9 @@ module Payment_intent_payment_method_options_us_bank_account =
 module Payment_intent_payment_method_options_us_bank_account_transaction_purpose =
   Schemas_20d14b1e_9
   .Payment_intent_payment_method_options_us_bank_account_transaction_purpose
+
+module Payment_intent_payment_method_options_vipps =
+  Schemas_20d14b1e_9.Payment_intent_payment_method_options_vipps
 
 module Payment_intent_payment_record =
   Schemas_20d14b1e_13.Payment_intent_payment_record
@@ -2878,7 +2887,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -3016,7 +3025,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -3301,8 +3310,14 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
   Schemas_20d14b1e_10
   .Payment_method_details_payment_record_us_bank_account_account_type
 
+module Payment_method_details_payment_record_vipps =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_vipps
+
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
+
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
 
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
@@ -3373,11 +3388,17 @@ module Payment_method_details_us_bank_account =
 module Payment_method_details_us_bank_account_mandate =
   Schemas_20d14b1e_13.Payment_method_details_us_bank_account_mandate
 
+module Payment_method_details_vipps =
+  Schemas_20d14b1e_7.Payment_method_details_vipps
+
 module Payment_method_details_wechat =
   Schemas_20d14b1e_7.Payment_method_details_wechat
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3465,7 +3486,7 @@ module Payment_method_options_card_mandate_options_interval =
   Schemas_20d14b1e_8.Payment_method_options_card_mandate_options_interval
 
 module Payment_method_options_card_present =
-  Schemas_20d14b1e_8.Payment_method_options_card_present
+  Schemas_20d14b1e_9.Payment_method_options_card_present
 
 module Payment_method_options_card_present_capture_method =
   Schemas_20d14b1e_8.Payment_method_options_card_present_capture_method
@@ -3478,10 +3499,10 @@ module Payment_method_options_card_present_routing_requested_priority =
   .Payment_method_options_card_present_routing_requested_priority
 
 module Payment_method_options_cashapp =
-  Schemas_20d14b1e_8.Payment_method_options_cashapp
+  Schemas_20d14b1e_9.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3532,7 +3553,7 @@ module Payment_method_options_mandate_options_pix =
   Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix
 
 module Payment_method_options_mandate_options_upi =
-  Schemas_20d14b1e_10.Payment_method_options_mandate_options_upi
+  Schemas_20d14b1e_11.Payment_method_options_mandate_options_upi
 
 module Payment_method_options_mb_way =
   Schemas_20d14b1e_9.Payment_method_options_mb_way
@@ -3609,6 +3630,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3665,7 +3689,9 @@ module Payment_method_us_bank_account_blocked_reason =
 module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
+module Payment_method_vipps = Schemas_20d14b1e_11.Payment_method_vipps
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 
 module Payment_pages_checkout_session_adaptive_pricing =
@@ -3782,7 +3808,7 @@ module Payment_pages_checkout_session_invoice_settings =
   Schemas_85cf5f99.Payment_pages_checkout_session_invoice_settings
 
 module Payment_pages_checkout_session_managed_payments =
-  Schemas_9dd5bb72.Payment_pages_checkout_session_managed_payments
+  Schemas_85cf5f99.Payment_pages_checkout_session_managed_payments
 
 module Payment_pages_checkout_session_name_collection =
   Schemas_85cf5f99.Payment_pages_checkout_session_name_collection
@@ -3875,6 +3901,16 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3971,22 +4007,22 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -4016,7 +4052,7 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
 
 module
@@ -4057,6 +4093,11 @@ module
   Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card =
   Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card
+
+module
+  Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card
 
 module Payments_primitives_payment_records_resource_processor_details =
   Schemas_20d14b1e_10
@@ -4448,7 +4489,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -4522,18 +4563,18 @@ module Setup_intent_payment_method_options_pix =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_pix
 
 module Setup_intent_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_sepa_debit
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_sepa_debit
 
 module Setup_intent_payment_method_options_upi =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_upi
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_upi
 
 module Setup_intent_payment_method_options_us_bank_account =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_us_bank_account
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_us_bank_account
 
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -4622,7 +4663,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4635,7 +4676,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4668,26 +4709,26 @@ module Subscription_payment_method_options_mandate_options_blik =
   Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_blik
 
 module Subscription_payment_method_options_mandate_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_mandate_options_pix
 
 module Subscription_payment_method_options_mandate_options_pix_payment_schedule =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscription_payment_method_options_mandate_options_pix_payment_schedule
 
 module Subscription_payment_method_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_pix
 
 module Subscription_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_sepa_debit
+  Schemas_20d14b1e_13.Subscription_payment_method_options_sepa_debit
 
 module Subscription_payment_method_options_upi =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_upi
+  Schemas_20d14b1e_13.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4696,7 +4737,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4914,6 +4955,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4931,17 +4981,24 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
+
+module Subscriptions_resource_payment_settings_payment_method_types_item =
+  Schemas_20d14b1e_13
+  .Subscriptions_resource_payment_settings_payment_method_types_item
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4950,7 +5007,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4963,7 +5020,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior =
   Schemas_9dd5bb72.Subscriptions_trials_resource_end_behavior
@@ -5007,7 +5064,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Test_helpers_test_clock = Schemas_20d14b1e_12.Test_helpers_test_clock
 
@@ -5037,7 +5094,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -5090,6 +5147,8 @@ module Us_bank_account_networks = Schemas_20d14b1e_11.Us_bank_account_networks
 
 module Us_bank_account_networks_supported_item =
   Schemas_20d14b1e_11.Us_bank_account_networks_supported_item
+
+module Vipps_internal_card = Schemas_20d14b1e_7.Vipps_internal_card
 
 (** An alternative of {!List_sessions_created.t}. *)
 module List_sessions_created_range_query_specs : sig
@@ -5250,7 +5309,9 @@ module Create_session_body_allowed_payment_method_types_item : sig
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -6063,7 +6124,9 @@ module Create_session_body_excluded_payment_method_types_item : sig
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -6278,7 +6341,7 @@ end
 module Create_session_body_line_items_item_price_data_product_data_tax_details : sig
   type t = {
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
   }
@@ -6436,7 +6499,7 @@ module Create_session_body_line_items_item : sig
         (** The ID of the {{:https://docs.stripe.com/api/prices} Price} or {{:https://docs.stripe.com/api/plans} Plan} object. One of [price] or [price_data] is required. *)
     price_data : Create_session_body_line_items_item_price_data.t option;
         (** Data used to generate a new {{:https://docs.stripe.com/api/prices} Price} object inline, for {{:https://docs.stripe.com/products-prices/how-products-and-prices-work#inline-pricing} dynamic pricing} when the amount isn't known ahead of time. One of [price] or [price_data] is required when creating a new line item. *)
-    quantity : int option;
+    quantity : int64 option;
         (** The quantity of the line item being purchased. Quantity should not be defined when [recurring.usage_type=metered]. *)
     tax_rates : string list option;
         (** The {{:https://docs.stripe.com/api/tax_rates} tax rates} which apply to this line item. *)
@@ -6451,7 +6514,7 @@ module Create_session_body_line_items_item : sig
     ?metadata:string Openapi_runtime.String_map.t ->
     ?price:string ->
     ?price_data:Create_session_body_line_items_item_price_data.t ->
-    ?quantity:int ->
+    ?quantity:int64 ->
     ?tax_rates:string list ->
     unit ->
     t
@@ -6461,6 +6524,7 @@ end
 (** The IETF language tag of the locale Checkout is displayed in. If blank or [auto], the browser's locale is used. *)
 module Create_session_body_locale : sig
   type t =
+    | Ar
     | Auto
     | Bg
     | Cs
@@ -6476,6 +6540,7 @@ module Create_session_body_locale : sig
     | Fil
     | Fr
     | Fr_ca
+    | He
     | Hi_in
     | Hr
     | Hu
@@ -6629,7 +6694,7 @@ module Create_session_body_optional_items_item : sig
         (** When set, provides configuration for the customer to adjust the quantity of the line item created when a customer chooses to add this optional item to their order. *)
     price : string;
         (** The ID of the {{:https://docs.stripe.com/api/prices} Price} or {{:https://docs.stripe.com/api/plans} Plan} object. *)
-    quantity : int;
+    quantity : int64;
         (** The initial quantity of the line item created when a customer chooses to add this optional item to their order. *)
   }
 
@@ -6640,7 +6705,7 @@ module Create_session_body_optional_items_item : sig
     ?adjustable_quantity:
       Create_session_body_optional_items_item_adjustable_quantity.t ->
     price:string ->
-    quantity:int ->
+    quantity:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -7364,7 +7429,13 @@ module Create_session_body_payment_method_options_blik_mandate_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [setup_future_usage] member of {!Create_session_body_payment_method_options_blik.t}. *)
+(** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
 module Create_session_body_payment_method_options_blik_setup_future_usage : sig
   type t =
     | Empty
@@ -7391,6 +7462,13 @@ module Create_session_body_payment_method_options_blik : sig
     setup_future_usage :
       Create_session_body_payment_method_options_blik_setup_future_usage.t
       option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
   }
 
   val jsont : t Jsont.t
@@ -10268,7 +10346,7 @@ module Create_session_body_shipping_options_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] or [subscription] mode. If blank or [auto], [pay] is used. You can't set this parameter if [ui_mode] is [elements]. *)
+(** Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] or [subscription] mode. If blank or [auto], [pay] is used for [payment] mode sessions and [subscribe] for [subscription] mode sessions. You can't set this parameter if [ui_mode] is [elements]. *)
 module Create_session_body_submit_type : sig
   type t =
     | Auto
@@ -10592,7 +10670,7 @@ end
 module Create_session_body_subscription_data : sig
   type t = {
     application_fee_percent : float option;
-        (** A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the [Stripe-Account] header or an OAuth key. For more information, see the application fees {{:https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions} documentation}. *)
+        (** A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the [Stripe-Account] header or an OAuth key, or have [subscription_data.transfer_data.destination] set. For more information, see the application fees {{:https://docs.stripe.com/connect/subscriptions#collect-fees} documentation}. *)
     billing_cycle_anchor : Ptime.t option;
         (** A future timestamp to anchor the subscription's billing cycle for new subscriptions. *)
     billing_cycle_anchor_config :
@@ -10994,7 +11072,7 @@ The shipping rate options to apply to this Session. Up to a maximum of 5. *)
     submit_type : Create_session_body_submit_type.t option;
         (** Field [submit_type].
 
-Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] or [subscription] mode. If blank or [auto], [pay] is used. You can't set this parameter if [ui_mode] is [elements]. *)
+Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] or [subscription] mode. If blank or [auto], [pay] is used for [payment] mode sessions and [subscribe] for [subscription] mode sessions. You can't set this parameter if [ui_mode] is [elements]. *)
     subscription_data : Create_session_body_subscription_data.t option;
         (** Fields [subscription_data][...], in the deepObject style.
 
@@ -11203,7 +11281,7 @@ module Update_session_body_line_items_item : sig
         (** The ID of the {{:https://docs.stripe.com/api/prices} Price}. One of [price] or [price_data] is required when creating a new line item. *)
     price_data : Create_session_body_line_items_item_price_data.t option;
         (** Data used to generate a new {{:https://docs.stripe.com/api/prices} Price} object inline, for {{:https://docs.stripe.com/products-prices/how-products-and-prices-work#inline-pricing} dynamic pricing} when the amount isn't known ahead of time. One of [price] or [price_data] is required when creating a new line item. *)
-    quantity : int option;
+    quantity : int64 option;
         (** The quantity of the line item being purchased. Quantity should not be defined when [recurring.usage_type=metered]. *)
     tax_rates : Update_session_body_line_items_item_tax_rates.t option;
         (** The {{:https://docs.stripe.com/api/tax_rates} tax rates} which apply to this line item. *)
@@ -11219,7 +11297,7 @@ module Update_session_body_line_items_item : sig
     ?metadata:Update_session_body_metadata.t ->
     ?price:string ->
     ?price_data:Create_session_body_line_items_item_price_data.t ->
-    ?quantity:int ->
+    ?quantity:int64 ->
     ?tax_rates:Update_session_body_line_items_item_tax_rates.t ->
     unit ->
     t
@@ -11497,7 +11575,7 @@ val update_session :
 
 Updates a Checkout Session object.
 
-Related guide: {{:https://docs.stripe.com/payments/advanced/dynamic-updates} Dynamically update a Checkout Session}
+Related guide: {{:https://docs.stripe.com/payments/checkout/dynamic-updates} Dynamically update a Checkout Session}
 
 {b Request:} [POST /v1/checkout/sessions/{session}]
 

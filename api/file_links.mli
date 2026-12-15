@@ -107,7 +107,7 @@ module Update_body : sig
 
 Specifies which fields in the response should be expanded. *)
     expires_at : Update_body_expires_at.t option;
-        (** Fields [expires_at][...], in the deepObject style.
+        (** Field [expires_at], as JSON text.
 
 A future timestamp after which the link will no longer be usable, or [now] to expire the link immediately. *)
     metadata : Create_body_metadata.t option;

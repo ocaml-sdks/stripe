@@ -2,6 +2,32 @@
 
 [@@@warning "-30"]
 
+module Customer_balance_customer_balance_settings = struct
+  type t = {
+    reconciliation_mode :
+      Schemas_20d14b1e
+      .Customer_balance_customer_balance_settings_reconciliation_mode
+      .t;
+    using_merchant_default : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Customer_balance_customer_balance_settings"
+      (fun reconciliation_mode using_merchant_default ->
+        { reconciliation_mode; using_merchant_default })
+    |> Jsont.Object.mem "reconciliation_mode"
+         Schemas_20d14b1e
+         .Customer_balance_customer_balance_settings_reconciliation_mode
+         .jsont ~enc:(fun (r : t) -> r.reconciliation_mode)
+    |> Jsont.Object.mem "using_merchant_default"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.using_merchant_default)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reconciliation_mode ~using_merchant_default () =
+    { reconciliation_mode; using_merchant_default }
+end
+
 module Cash_balance = struct
   type t = {
     available : int64 Openapi_runtime.String_map.t option;
@@ -9,7 +35,7 @@ module Cash_balance = struct
     customer_account : string option;
     livemode : bool;
     object_ : string;
-    settings : Schemas_20d14b1e.Customer_balance_customer_balance_settings.t;
+    settings : Customer_balance_customer_balance_settings.t;
   }
 
   let jsont =
@@ -29,8 +55,8 @@ module Cash_balance = struct
     |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.mem "settings"
-         Schemas_20d14b1e.Customer_balance_customer_balance_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
+         Customer_balance_customer_balance_settings.jsont ~enc:(fun (r : t) ->
+           r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?available ~customer ?customer_account ~livemode ~settings () =
@@ -2843,12 +2869,6 @@ module Three_d_secure_details = struct
 end
 
 module Payment_method_details_card_wallet_apple_pay = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Payment_method_details_card_wallet_google_pay = struct
   type t = Jsont.json
 
   let jsont = Jsont.json

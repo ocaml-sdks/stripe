@@ -2,6 +2,28 @@
 
 [@@@warning "-30"]
 
+module
+  Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
+struct
+  type t = Merchandise | Services | Other of string
+
+  let of_string = function
+    | "merchandise" -> Merchandise
+    | "services" -> Services
+    | s -> Other s
+
+  let to_string = function
+    | Merchandise -> "merchandise"
+    | Services -> "services"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:
+        "Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Dispute_transaction_shipping_address = struct
   type t = {
     city : string option;
@@ -42,8 +64,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction = struct
     customer_email_address : string option;
     customer_purchase_ip : string option;
     merchandise_or_services :
-      Schemas_20d14b1e_3
-      .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
+      Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
       .t
       option;
     product_description : string option;
@@ -90,8 +111,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction = struct
            r.customer_purchase_ip)
     |> Jsont.Object.mem "merchandise_or_services"
          (Jsont.option
-            Schemas_20d14b1e_3
-            .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
+            Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
             .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.merchandise_or_services)
     |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
@@ -769,6 +789,33 @@ module Dispute_evidence = struct
     }
 end
 
+module Dispute_evidence_details_appeal_method = struct
+  type t =
+    | Manual
+    | Not_applicable
+    | Not_submitted
+    | Smart_disputes
+    | Other of string
+
+  let of_string = function
+    | "manual" -> Manual
+    | "not_applicable" -> Not_applicable
+    | "not_submitted" -> Not_submitted
+    | "smart_disputes" -> Smart_disputes
+    | s -> Other s
+
+  let to_string = function
+    | Manual -> "manual"
+    | Not_applicable -> "not_applicable"
+    | Not_submitted -> "not_submitted"
+    | Smart_disputes -> "smart_disputes"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Dispute_evidence_details_appeal_method" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Dispute_enhanced_eligibility_mastercard_compliance_status = struct
   type t = Fee_acknowledged | Requires_fee_acknowledgement | Other of string
 
@@ -979,6 +1026,7 @@ end
 
 module Dispute_evidence_details = struct
   type t = {
+    appeal_method : Dispute_evidence_details_appeal_method.t option;
     due_by : Ptime.t option;
     enhanced_eligibility : Dispute_enhanced_eligibility.t;
     has_evidence : bool;
@@ -990,6 +1038,7 @@ module Dispute_evidence_details = struct
   let jsont =
     Jsont.Object.map ~kind:"Dispute_evidence_details"
       (fun
+        appeal_method
         due_by
         enhanced_eligibility
         has_evidence
@@ -998,6 +1047,7 @@ module Dispute_evidence_details = struct
         submission_method
       ->
         {
+          appeal_method;
           due_by;
           enhanced_eligibility;
           has_evidence;
@@ -1005,6 +1055,10 @@ module Dispute_evidence_details = struct
           submission_count;
           submission_method;
         })
+    |> Jsont.Object.mem "appeal_method"
+         (Jsont.option Dispute_evidence_details_appeal_method.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.appeal_method)
     |> Jsont.Object.mem "due_by"
          (Openapi_runtime.optional Openapi_runtime.unix_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1024,9 +1078,10 @@ module Dispute_evidence_details = struct
            r.submission_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?due_by ~enhanced_eligibility ~has_evidence ~past_due
+  let make ?appeal_method ?due_by ~enhanced_eligibility ~has_evidence ~past_due
       ~submission_count ~submission_method () =
     {
+      appeal_method;
       due_by;
       enhanced_eligibility;
       has_evidence;
@@ -1160,23 +1215,27 @@ end
 module Dispute_payment_method_details_klarna = struct
   type t = {
     chargeback_loss_reason_code : string option;
+    dispute_id : string option;
     reason_code : string option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Dispute_payment_method_details_klarna"
-      (fun chargeback_loss_reason_code reason_code ->
-        { chargeback_loss_reason_code; reason_code })
+      (fun chargeback_loss_reason_code dispute_id reason_code ->
+        { chargeback_loss_reason_code; dispute_id; reason_code })
     |> Jsont.Object.mem "chargeback_loss_reason_code"
          (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.chargeback_loss_reason_code)
+    |> Jsont.Object.mem "dispute_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dispute_id)
     |> Jsont.Object.mem "reason_code" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?chargeback_loss_reason_code ?reason_code () =
-    { chargeback_loss_reason_code; reason_code }
+  let make ?chargeback_loss_reason_code ?dispute_id ?reason_code () =
+    { chargeback_loss_reason_code; dispute_id; reason_code }
 end
 
 module Dispute_payment_method_details_paypal = struct
@@ -3861,9 +3920,17 @@ module Issuing_card_shipping_address_validation = struct
 end
 
 module Issuing_card_shipping_carrier = struct
-  type t = Correos | Dhl | Fedex | Royal_mail | Usps | Other of string
+  type t =
+    | Australia_post
+    | Correos
+    | Dhl
+    | Fedex
+    | Royal_mail
+    | Usps
+    | Other of string
 
   let of_string = function
+    | "australia_post" -> Australia_post
     | "correos" -> Correos
     | "dhl" -> Dhl
     | "fedex" -> Fedex
@@ -3872,6 +3939,7 @@ module Issuing_card_shipping_carrier = struct
     | s -> Other s
 
   let to_string = function
+    | Australia_post -> "australia_post"
     | Correos -> "correos"
     | Dhl -> "dhl"
     | Fedex -> "fedex"

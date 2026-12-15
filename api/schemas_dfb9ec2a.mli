@@ -412,7 +412,7 @@ and Product : sig
     images : string list;
         (** A list of up to 8 URLs of images for this product, meant to be displayable to the customer. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     marketing_features : Product_marketing_feature.t list;
         (** A list of up to 15 marketing features for this product. These are displayed in {{:https://docs.stripe.com/payments/checkout/pricing-table} pricing tables}. *)
     metadata : string Openapi_runtime.String_map.t;
@@ -510,7 +510,7 @@ and Price : sig
         (** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     lookup_key : string option;
         (** A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters. *)
     metadata : string Openapi_runtime.String_map.t;

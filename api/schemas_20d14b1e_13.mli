@@ -2,6 +2,373 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Schedule at which the future payments will be charged.
+
+@canonical Stripe_api.Subscription_payment_method_options_mandate_options_pix_payment_schedule *)
+module Subscription_payment_method_options_mandate_options_pix_payment_schedule : sig
+  type t =
+    | Halfyearly
+    | Monthly
+    | Quarterly
+    | Weekly
+    | Yearly
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [mandate_options] member of {!Stripe_api.Subscription_payment_method_options_pix.t}.
+
+@canonical Stripe_api.Subscription_payment_method_options_mandate_options_pix *)
+module Subscription_payment_method_options_mandate_options_pix : sig
+  type t = {
+    amount : int64 option;  (** Amount to be charged for future payments. *)
+    amount_includes_iof :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_pix_amount_includes_iof
+      .t
+      option;
+        (** Determines if the amount includes the IOF tax. *)
+    end_date : string option;
+        (** Date when the mandate expires and no further payments will be charged, in [YYYY-MM-DD]. *)
+    payment_schedule :
+      Subscription_payment_method_options_mandate_options_pix_payment_schedule.t
+      option;
+        (** Schedule at which the future payments will be charged. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?amount_includes_iof:
+      Schemas_20d14b1e_12.Invoice_payment_method_options_pix_amount_includes_iof
+      .t ->
+    ?end_date:string ->
+    ?payment_schedule:
+      Subscription_payment_method_options_mandate_options_pix_payment_schedule.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [pix] member of {!Stripe_api.Subscriptions_resource_payment_method_options.t}.
+
+@canonical Stripe_api.Subscription_payment_method_options_pix *)
+module Subscription_payment_method_options_pix : sig
+  type t = {
+    expires_after_seconds : int option;
+        (** The number of seconds after PaymentIntent confirmation when the Pix expires (between 60 and 1209600, inclusive). If unspecified, defaults to 14400 seconds (4 hours). *)
+    mandate_options :
+      Subscription_payment_method_options_mandate_options_pix.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?expires_after_seconds:int ->
+    ?mandate_options:Subscription_payment_method_options_mandate_options_pix.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [sepa_debit] member of {!Stripe_api.Subscriptions_resource_payment_method_options.t}.
+
+@canonical Stripe_api.Subscription_payment_method_options_sepa_debit *)
+module Subscription_payment_method_options_sepa_debit : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [upi] member of {!Stripe_api.Subscriptions_resource_payment_method_options.t}.
+
+@canonical Stripe_api.Subscription_payment_method_options_upi *)
+module Subscription_payment_method_options_upi : sig
+  type t = {
+    mandate_options :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_mandate_options_upi.t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?mandate_options:
+      Schemas_20d14b1e_12.Invoice_payment_method_options_mandate_options_upi.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [payment_method_options] member of {!Stripe_api.Subscriptions_resource_payment_settings.t}.
+
+@canonical Stripe_api.Subscriptions_resource_payment_method_options *)
+module Subscriptions_resource_payment_method_options : sig
+  type t = {
+    acss_debit :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_acss_debit.t option;
+        (** This sub-hash contains details about the Canadian pre-authorized debit payment method options to pass to invoices created by the subscription. *)
+    bancontact :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_bancontact.t option;
+        (** This sub-hash contains details about the Bancontact payment method options to pass to invoices created by the subscription. *)
+    billie :
+      Schemas_20d14b1e_12.Subscription_payment_method_options_billie.t option;
+        (** This sub-hash contains details about the Billie payment method options to pass to invoices created by the subscription. *)
+    blik :
+      Schemas_20d14b1e_12.Subscription_payment_method_options_blik.t option;
+        (** This sub-hash contains details about the Blik payment method options to pass to invoices created by the subscription. *)
+    card :
+      Schemas_20d14b1e_12.Subscription_payment_method_options_card.t option;
+        (** This sub-hash contains details about the Card payment method options to pass to invoices created by the subscription. *)
+    customer_balance :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_customer_balance.t
+      option;
+        (** This sub-hash contains details about the Bank transfer payment method options to pass to invoices created by the subscription. *)
+    konbini :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_konbini.t option;
+        (** This sub-hash contains details about the Konbini payment method options to pass to invoices created by the subscription. *)
+    payto : Schemas_20d14b1e_12.Invoice_payment_method_options_payto.t option;
+        (** This sub-hash contains details about the PayTo payment method options to pass to invoices created by the subscription. *)
+    pix : Subscription_payment_method_options_pix.t option;
+        (** This sub-hash contains details about the Pix payment method options to pass to invoices created by the subscription. *)
+    sepa_debit : Subscription_payment_method_options_sepa_debit.t option;
+        (** This sub-hash contains details about the SEPA Direct Debit payment method options to pass to invoices created by the subscription. *)
+    upi : Subscription_payment_method_options_upi.t option;
+        (** This sub-hash contains details about the UPI payment method options to pass to invoices created by the subscription. *)
+    us_bank_account :
+      Schemas_20d14b1e_12.Invoice_payment_method_options_us_bank_account.t
+      option;
+        (** This sub-hash contains details about the ACH direct debit payment method options to pass to invoices created by the subscription. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?acss_debit:Schemas_20d14b1e_12.Invoice_payment_method_options_acss_debit.t ->
+    ?bancontact:Schemas_20d14b1e_12.Invoice_payment_method_options_bancontact.t ->
+    ?billie:Schemas_20d14b1e_12.Subscription_payment_method_options_billie.t ->
+    ?blik:Schemas_20d14b1e_12.Subscription_payment_method_options_blik.t ->
+    ?card:Schemas_20d14b1e_12.Subscription_payment_method_options_card.t ->
+    ?customer_balance:
+      Schemas_20d14b1e_12.Invoice_payment_method_options_customer_balance.t ->
+    ?konbini:Schemas_20d14b1e_12.Invoice_payment_method_options_konbini.t ->
+    ?payto:Schemas_20d14b1e_12.Invoice_payment_method_options_payto.t ->
+    ?pix:Subscription_payment_method_options_pix.t ->
+    ?sepa_debit:Subscription_payment_method_options_sepa_debit.t ->
+    ?upi:Subscription_payment_method_options_upi.t ->
+    ?us_bank_account:
+      Schemas_20d14b1e_12.Invoice_payment_method_options_us_bank_account.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [payment_method_types] member of {!Stripe_api.Subscriptions_resource_payment_settings.t}.
+
+@canonical Stripe_api.Subscriptions_resource_payment_settings_payment_method_types_item *)
+module Subscriptions_resource_payment_settings_payment_method_types_item : sig
+  type t =
+    | Ach_credit_transfer
+    | Ach_debit
+    | Acss_debit
+    | Affirm
+    | Alipay
+    | Amazon_pay
+    | Au_becs_debit
+    | Bacs_debit
+    | Bancontact
+    | Billie
+    | Blik
+    | Boleto
+    | Card
+    | Cashapp
+    | Crypto
+    | Custom
+    | Customer_balance
+    | Eps
+    | Fpx
+    | Giropay
+    | Grabpay
+    | Ideal
+    | Jp_credit_transfer
+    | Kakao_pay
+    | Klarna
+    | Konbini
+    | Kr_card
+    | Link
+    | Mb_way
+    | Multibanco
+    | Naver_pay
+    | Nz_bank_account
+    | P24
+    | Pay_by_bank
+    | Payco
+    | Paynow
+    | Paypal
+    | Payto
+    | Pix
+    | Promptpay
+    | Revolut_pay
+    | Satispay
+    | Sepa_credit_transfer
+    | Sepa_debit
+    | Sequra
+    | Sofort
+    | Swish
+    | Twint
+    | Upi
+    | Us_bank_account
+    | Wechat_pay
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configure whether Stripe updates [subscription.default_payment_method] when payment succeeds. Defaults to [off].
+
+@canonical Stripe_api.Subscriptions_resource_payment_settings_save_default_payment_method *)
+module Subscriptions_resource_payment_settings_save_default_payment_method : sig
+  type t =
+    | Off
+    | On_subscription
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [payment_settings] member of {!Stripe_api.Subscription.t}.
+
+@canonical Stripe_api.Subscriptions_resource_payment_settings *)
+module Subscriptions_resource_payment_settings : sig
+  type t = {
+    payment_method_options :
+      Subscriptions_resource_payment_method_options.t option;
+        (** Payment-method-specific configuration to provide to invoices created by the subscription. *)
+    payment_method_types :
+      Subscriptions_resource_payment_settings_payment_method_types_item.t list
+      option;
+        (** The list of payment method types to provide to every invoice created by the subscription. If not set, Stripe attempts to automatically determine the types to use by looking at the invoice’s default payment method, the subscription’s default payment method, the customer’s default payment method, and your {{:https://dashboard.stripe.com/settings/billing/invoice} invoice template settings}. *)
+    save_default_payment_method :
+      Subscriptions_resource_payment_settings_save_default_payment_method.t
+      option;
+        (** Configure whether Stripe updates [subscription.default_payment_method] when payment succeeds. Defaults to [off]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?payment_method_options:Subscriptions_resource_payment_method_options.t ->
+    ?payment_method_types:
+      Subscriptions_resource_payment_settings_payment_method_types_item.t list ->
+    ?save_default_payment_method:
+      Subscriptions_resource_payment_settings_save_default_payment_method.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Specifies invoicing frequency. Either [day], [week], [month] or [year].
+
+@canonical Stripe_api.Subscription_pending_invoice_item_interval_interval *)
+module Subscription_pending_invoice_item_interval_interval : sig
+  type t =
+    | Day
+    | Month
+    | Week
+    | Year
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [pending_invoice_item_interval] member of {!Stripe_api.Subscription.t}.
+
+@canonical Stripe_api.Subscription_pending_invoice_item_interval *)
+module Subscription_pending_invoice_item_interval : sig
+  type t = {
+    interval : Subscription_pending_invoice_item_interval_interval.t;
+        (** Specifies invoicing frequency. Either [day], [week], [month] or [year]. *)
+    interval_count : int;
+        (** The number of intervals between invoices. For example, [interval=month] and [interval_count=3] bills every 3 months. Maximum of one year interval allowed (1 year, 12 months, or 52 weeks). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    interval:Subscription_pending_invoice_item_interval_interval.t ->
+    interval_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [presentment_details] member of {!Stripe_api.Subscription.t}.
+
+@canonical Stripe_api.Subscriptions_resource_subscription_presentment_details *)
+module Subscriptions_resource_subscription_presentment_details : sig
+  type t = {
+    presentment_currency : string;  (** Currency used for customer payments. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : presentment_currency:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ID of the Connect Application that created the schedule.
+
+@canonical Stripe_api.Subscription_schedule_2_application *)
+module Subscription_schedule_2_application : sig
+  type t =
+    | String of string
+    | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
+    | Deleted_application of Schemas_d504134a.Deleted_application.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [current_phase] member of {!Stripe_api.Subscription_schedule_2.t}.
 
 @canonical Stripe_api.Subscription_schedule_current_phase *)
@@ -765,7 +1132,7 @@ module Subscription_schedule_2_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -898,7 +1265,7 @@ module Subscription_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1132,7 +1499,7 @@ module Customer_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1148,7 +1515,7 @@ module rec Bank_account_account : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -1249,7 +1616,7 @@ and Card_account : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -1406,7 +1773,7 @@ and Customer_default_source : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -1486,7 +1853,7 @@ and Promotion_code : sig
         (** Date at which the promotion code can no longer be redeemed. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     max_redemptions : int option;
         (** Maximum number of times this promotion code can be redeemed. *)
     metadata : string Openapi_runtime.String_map.t option;
@@ -1619,7 +1986,7 @@ and Setup_attempt_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -1686,7 +2053,7 @@ and Mandate : sig
     customer_acceptance : Schemas_20d14b1e_2.Customer_acceptance.t;
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     multi_use : Schemas_20d14b1e_2.Mandate_multi_use.t option;
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
@@ -2060,7 +2427,7 @@ and Application_fee_account : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -2080,7 +2447,7 @@ and Connect_collection_transfer_destination : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -2103,7 +2470,7 @@ and Connect_collection_transfer : sig
         (** ID of the account that funds are being collected for. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -2396,7 +2763,7 @@ and Transfer_destination : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -2485,7 +2852,7 @@ and Transfer : sig
         (** If the destination is a Stripe account, this will be the ID of the payment that the destination account received for the transfer. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -2882,7 +3249,7 @@ and Customer_cash_balance_transaction : sig
       option;
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     net_amount : int64;
         (** The amount by which the cash balance changed, represented in the {{:https://docs.stripe.com/currencies#zero-decimal} smallest currency unit}. A positive value represents funds being added to the cash balance, a negative value represents funds being removed from the cash balance. *)
     object_ : string;
@@ -3002,7 +3369,7 @@ and Dispute : sig
     is_charge_refundable : bool;
         (** If true, it's still possible to refund the disputed payment. After the payment has been fully refunded, no further funds are withdrawn from your Stripe account as a result of this dispute. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     network_reason_code : string option;
@@ -3171,7 +3538,7 @@ and Issuing_dispute : sig
     evidence : Schemas_20d14b1e_5.Issuing_dispute_evidence.t;
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     loss_reason : Schemas_20d14b1e_5.Issuing_dispute_loss_reason.t option;
         (** The enum that describes the dispute loss outcome. If the dispute is not lost, this field will be absent. New enum values may be added in the future, so be sure to handle unknown values. *)
     metadata : string Openapi_runtime.String_map.t;
@@ -3253,7 +3620,7 @@ and Issuing_transaction : sig
         (** If you've disputed the transaction, the ID of the dispute. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     merchant_amount : int64;
         (** The amount that the merchant will receive, denominated in [merchant_currency] and in the {{:https://docs.stripe.com/currencies#zero-decimal} smallest currency unit}. It will be different from [amount] if the merchant is taking payment in a different currency. *)
     merchant_currency : string;
@@ -3348,7 +3715,7 @@ and Issuing_authorization : sig
         (** Information about fuel that was purchased with this transaction. Typically this information is received from the merchant after the authorization has been approved and the fuel dispensed. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     merchant_amount : int64;
         (** The total amount that was authorized or rejected. This amount is in the [merchant_currency] and in the {{:https://stripe.com/docs/currencies#zero-decimal} smallest currency unit}. [merchant_amount] should be the same as [amount], unless [merchant_currency] and [currency] are different. *)
     merchant_currency : string;
@@ -3566,7 +3933,7 @@ and Payout : sig
         (** Message that provides the reason for a payout failure, if available. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     method_ : string;
@@ -3688,7 +4055,7 @@ and Topup : sig
     initiated_by : Schemas_20d14b1e_5.Topup_initiated_by.t option;
         (** Indicates whether the top-up was initiated by Stripe or by the user. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -3963,7 +4330,7 @@ and Application_fee : sig
         (** Polymorphic source of the application fee. Includes the ID of the object the application fee was created from. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -4071,7 +4438,7 @@ and Charge_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -4559,8 +4926,10 @@ and Payment_method_details : sig
         (** The type of transaction-specific details of the payment method used in the payment. See {{:https://docs.stripe.com/api/payment_methods/object#payment_method_object-type} PaymentMethod.type} for the full list of possible types. An additional hash is included on [payment_method_details] with a name matching this value. It contains information specific to the payment method. *)
     upi : Schemas_20d14b1e_7.Payment_method_details_upi.t option;
     us_bank_account : Payment_method_details_us_bank_account.t option;
+    vipps : Schemas_20d14b1e_7.Payment_method_details_vipps.t option;
     wechat : Schemas_20d14b1e_7.Payment_method_details_wechat.t option;
     wechat_pay : Schemas_20d14b1e_7.Payment_method_details_wechat_pay.t option;
+    wero : Schemas_20d14b1e_7.Payment_method_details_wero.t option;
     zip : Schemas_20d14b1e_7.Payment_method_details_zip.t option;
   }
 
@@ -4633,8 +5002,10 @@ and Payment_method_details : sig
     type_:string ->
     ?upi:Schemas_20d14b1e_7.Payment_method_details_upi.t ->
     ?us_bank_account:Payment_method_details_us_bank_account.t ->
+    ?vipps:Schemas_20d14b1e_7.Payment_method_details_vipps.t ->
     ?wechat:Schemas_20d14b1e_7.Payment_method_details_wechat.t ->
     ?wechat_pay:Schemas_20d14b1e_7.Payment_method_details_wechat_pay.t ->
+    ?wero:Schemas_20d14b1e_7.Payment_method_details_wero.t ->
     ?zip:Schemas_20d14b1e_7.Payment_method_details_zip.t ->
     unit ->
     t
@@ -4717,7 +5088,7 @@ and Review : sig
       Schemas_20d14b1e_7.Radar_review_resource_location.t option;
         (** Information related to the location of the payment. Note that this information is an approximation and attempts to locate the nearest population center - it should not be used to determine a specific address. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -4794,7 +5165,7 @@ and Tax_i_ds_owner_account : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -4866,7 +5237,7 @@ and Tax_id : sig
         (** ID of the Account representing the customer. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -4987,7 +5358,7 @@ end
 
 (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -5328,7 +5699,7 @@ and Charge_transfer_data_destination : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -5404,7 +5775,7 @@ and Charge : sig
     id : string;  (** Unique identifier for the object. *)
     level3 : Schemas_20d14b1e_6.Level3.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -5542,7 +5913,7 @@ and Payment_intent_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -5922,10 +6293,14 @@ and Payments_primitives_payment_records_resource_payment_method_details : sig
       Schemas_20d14b1e_10.Payment_method_details_payment_record_upi.t option;
     us_bank_account :
       Payment_method_details_payment_record_us_bank_account.t option;
+    vipps :
+      Schemas_20d14b1e_10.Payment_method_details_payment_record_vipps.t option;
     wechat : Schemas_20d14b1e_7.Payment_method_details_wechat.t option;
     wechat_pay :
       Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay.t
       option;
+    wero :
+      Schemas_20d14b1e_10.Payment_method_details_payment_record_wero.t option;
     zip : Schemas_20d14b1e_10.Payment_method_details_payment_record_zip.t option;
   }
 
@@ -6029,9 +6404,11 @@ and Payments_primitives_payment_records_resource_payment_method_details : sig
     type_:string ->
     ?upi:Schemas_20d14b1e_10.Payment_method_details_payment_record_upi.t ->
     ?us_bank_account:Payment_method_details_payment_record_us_bank_account.t ->
+    ?vipps:Schemas_20d14b1e_10.Payment_method_details_payment_record_vipps.t ->
     ?wechat:Schemas_20d14b1e_7.Payment_method_details_wechat.t ->
     ?wechat_pay:
       Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay.t ->
+    ?wero:Schemas_20d14b1e_10.Payment_method_details_payment_record_wero.t ->
     ?zip:Schemas_20d14b1e_10.Payment_method_details_payment_record_zip.t ->
     unit ->
     t
@@ -6083,7 +6460,7 @@ and Payment_record : sig
     latest_payment_attempt_record : string option;
         (** ID of the latest Payment Attempt Record attached to this Payment Record. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -6194,7 +6571,7 @@ and Payment_intent_source : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -6234,7 +6611,7 @@ and Transfer_data_destination : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -6349,7 +6726,7 @@ If {{:https://docs.stripe.com/api#payment_intent_object-setup_future_usage} setu
     latest_charge : Payment_intent_latest_charge.t option;
         (** ID of the latest {{:https://docs.stripe.com/api/charges} Charge object} created by this PaymentIntent. This property is [null] until PaymentIntent confirmation is attempted. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     managed_payments :
       Schemas_20d14b1e_7.Smor_resource_managed_payments.t option;
         (** Settings for Managed Payments. *)
@@ -6533,7 +6910,7 @@ and Setup_intent_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -6635,7 +7012,7 @@ Include [inbound] if you intend to use the payment method as the origin to pull 
     latest_attempt : Setup_intent_latest_attempt.t option;
         (** The most recent SetupAttempt for this SetupIntent. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     managed_payments :
       Schemas_20d14b1e_7.Smor_resource_managed_payments.t option;
     mandate : Setup_intent_mandate.t option;
@@ -6659,13 +7036,13 @@ Always ["setup_intent"]: [make] sets it. *)
       option;
         (** Information about the {{:https://docs.stripe.com/api/payment_method_configurations} payment method configuration} used for this Setup Intent. *)
     payment_method_options :
-      Schemas_20d14b1e_10.Setup_intent_payment_method_options.t option;
+      Schemas_20d14b1e_11.Setup_intent_payment_method_options.t option;
         (** Payment method-specific configuration for this SetupIntent. *)
     payment_method_types : string list;
         (** The list of payment method types (e.g. card) that this SetupIntent is allowed to set up. A list of valid payment method types can be found {{:https://docs.stripe.com/api/payment_methods/object#payment_method_object-type} here}. *)
     single_use_mandate : Setup_intent_single_use_mandate.t option;
         (** ID of the single_use Mandate generated by the SetupIntent. *)
-    status : Schemas_20d14b1e_10.Setup_intent_status.t;
+    status : Schemas_20d14b1e_11.Setup_intent_status.t;
         (** {{:https://docs.stripe.com/payments/intents#intent-statuses} Status} of this SetupIntent, one of [requires_payment_method], [requires_confirmation], [requires_action], [processing], [canceled], or [succeeded]. *)
     usage : string;
         (** Indicates how the payment method is intended to be used in the future.
@@ -6707,10 +7084,10 @@ Use [on_session] if you intend to only reuse the payment method when the custome
       .Payment_method_config_biz_payment_method_configuration_details
       .t ->
     ?payment_method_options:
-      Schemas_20d14b1e_10.Setup_intent_payment_method_options.t ->
+      Schemas_20d14b1e_11.Setup_intent_payment_method_options.t ->
     payment_method_types:string list ->
     ?single_use_mandate:Setup_intent_single_use_mandate.t ->
-    status:Schemas_20d14b1e_10.Setup_intent_status.t ->
+    status:Schemas_20d14b1e_11.Setup_intent_status.t ->
     usage:string ->
     unit ->
     t
@@ -6765,7 +7142,7 @@ By using SetupIntents, you can reduce friction for your customers, even as regul
 
 Related guide: {{:https://docs.stripe.com/payments/setup-intents} Setup Intents API} *)
     source : Payment_source.t option;
-    type_ : Schemas_20d14b1e_10.Api_errors_type.t;
+    type_ : Schemas_20d14b1e_11.Api_errors_type.t;
         (** The type of error returned. One of [api_error], [card_error], [idempotency_error], or [invalid_request_error] *)
   }
 
@@ -6788,7 +7165,7 @@ Related guide: {{:https://docs.stripe.com/payments/setup-intents} Setup Intents 
     ?request_log_url:string ->
     ?setup_intent:Setup_intent.t ->
     ?source:Payment_source.t ->
-    type_:Schemas_20d14b1e_10.Api_errors_type.t ->
+    type_:Schemas_20d14b1e_11.Api_errors_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -6840,7 +7217,7 @@ It can only be used for this Stripe Account’s own money movement flows like In
 Include [inbound] if you intend to use the payment method as the origin to pull funds from. Include [outbound] if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -6956,11 +7333,11 @@ and Payment_method_card : sig
     issuer : string option;
         (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
     last4 : string;  (** The last four digits of the card. *)
-    networks : Schemas_20d14b1e_10.Networks.t option;
+    networks : Schemas_20d14b1e_11.Networks.t option;
         (** Contains information about card networks that can be used to process the payment. *)
     regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
         (** Status of a card based on the card issuer. *)
-    three_d_secure_usage : Schemas_20d14b1e_10.Three_d_secure_usage.t option;
+    three_d_secure_usage : Schemas_20d14b1e_11.Three_d_secure_usage.t option;
         (** Contains details on how this Card may be used for 3D Secure authentication. *)
     wallet : Schemas_20d14b1e_11.Payment_method_card_wallet.t option;
         (** If this Card is part of a card wallet, this contains the details of the card wallet. *)
@@ -6983,9 +7360,9 @@ and Payment_method_card : sig
     ?iin:string ->
     ?issuer:string ->
     last4:string ->
-    ?networks:Schemas_20d14b1e_10.Networks.t ->
+    ?networks:Schemas_20d14b1e_11.Networks.t ->
     ?regulated_status:Schemas_20d14b1e_2.Card_regulated_status.t ->
-    ?three_d_secure_usage:Schemas_20d14b1e_10.Three_d_secure_usage.t ->
+    ?three_d_secure_usage:Schemas_20d14b1e_11.Three_d_secure_usage.t ->
     ?wallet:Schemas_20d14b1e_11.Payment_method_card_wallet.t ->
     unit ->
     t
@@ -7127,7 +7504,7 @@ and Payment_method : sig
     kr_card : Schemas_20d14b1e_11.Payment_method_kr_card.t option;
     link : Schemas_20d14b1e_11.Payment_method_link.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     mb_way : Schemas_20d14b1e_11.Payment_method_mb_way.t option;
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
@@ -7167,7 +7544,9 @@ Always ["payment_method"]: [make] sets it. *)
     upi : Schemas_20d14b1e_11.Payment_method_upi.t option;
     us_bank_account :
       Schemas_20d14b1e_11.Payment_method_us_bank_account.t option;
+    vipps : Schemas_20d14b1e_11.Payment_method_vipps.t option;
     wechat_pay : Schemas_20d14b1e_11.Payment_method_wechat_pay.t option;
+    wero : Schemas_20d14b1e_11.Payment_method_wero.t option;
     zip : Schemas_20d14b1e_11.Payment_method_zip.t option;
   }
 
@@ -7242,7 +7621,9 @@ Always ["payment_method"]: [make] sets it. *)
     type_:Schemas_20d14b1e_11.Payment_method_type.t ->
     ?upi:Schemas_20d14b1e_11.Payment_method_upi.t ->
     ?us_bank_account:Schemas_20d14b1e_11.Payment_method_us_bank_account.t ->
+    ?vipps:Schemas_20d14b1e_11.Payment_method_vipps.t ->
     ?wechat_pay:Schemas_20d14b1e_11.Payment_method_wechat_pay.t ->
+    ?wero:Schemas_20d14b1e_11.Payment_method_wero.t ->
     ?zip:Schemas_20d14b1e_11.Payment_method_zip.t ->
     unit ->
     t
@@ -7330,7 +7711,7 @@ and Connect_account_reference_account : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -7390,92 +7771,7 @@ Always ["requires_location_inputs"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** ID of the customer who owns the subscription.
-
-@canonical Stripe_api.Subscription_customer *)
-and Subscription_customer : sig
-  type t =
-    | String of string
-    | Customer of Customer.t
-        (** This object represents a customer of your business. Use it to {{:https://docs.stripe.com/invoicing/customer} create recurring charges}, {{:https://docs.stripe.com/payments/save-during-payment} save payment} and contact information, and track payments that belong to the same customer. *)
-    | Deleted_customer of Schemas_20d14b1e_2.Deleted_customer.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** ID of the default payment method for the subscription. It must belong to the customer associated with the subscription. This takes precedence over [default_source]. If neither are set, invoices will use the customer's {{:https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method} invoice_settings.default_payment_method} or {{:https://docs.stripe.com/api/customers/object#customer_object-default_source} default_source}.
-
-@canonical Stripe_api.Subscription_default_payment_method *)
-and Subscription_default_payment_method : sig
-  type t =
-    | String of string
-    | Payment_method of Payment_method.t
-        (** PaymentMethod objects represent your customer's payment instruments. You can use them with {{:https://docs.stripe.com/payments/payment-intents} PaymentIntents} to collect payments or save them to Customer objects to store instrument details for future payments.
-
-Related guides: {{:https://docs.stripe.com/payments/payment-methods} Payment Methods} and {{:https://docs.stripe.com/payments/more-payment-scenarios} More Payment Scenarios}. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** ID of the default payment source for the subscription. It must belong to the customer associated with the subscription and be in a chargeable state. If [default_payment_method] is also set, [default_payment_method] will take precedence. If neither are set, invoices will use the customer's {{:https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method} invoice_settings.default_payment_method} or {{:https://docs.stripe.com/api/customers/object#customer_object-default_source} default_source}.
-
-@canonical Stripe_api.Subscription_default_source *)
-and Subscription_default_source : sig
-  type t =
-    | String of string
-    | Account of Account.t
-        (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
-
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
-
-For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
-
-For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
-    | Bank_account_2 of Bank_account_2.t
-        (** These bank accounts are payment methods on [Customer] objects.
-
-On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
-
-Related guide: {{:https://docs.stripe.com/payments/bank-debits-transfers} Bank debits and transfers} *)
-    | Card of Card.t
-        (** You can store multiple cards on a customer in order to charge the customer later. You can also store multiple debit cards on a recipient in order to transfer to those cards later.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guide: {{:https://docs.stripe.com/sources/cards} Card payments with Sources} *)
-    | Source of Schemas_81db516f.Source.t
-        (** [Source] objects allow you to accept a variety of payment methods. They represent a customer's payment instrument, and can be used with the Stripe API just like a [Card] object: once chargeable, they can be charged, or can be attached to customers.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guides: {{:https://docs.stripe.com/sources} Sources API} and {{:https://docs.stripe.com/sources/customers} Sources & Customers}. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [discounts] member of {!Stripe_api.Subscription_item.t}.
-
-@canonical Stripe_api.Quote_discounts_item *)
-and Quote_discounts_item : sig
-  type t =
-    | String of string
-    | Discount of Discount.t
-        (** A discount represents the actual application of a {{:https://docs.stripe.com/api#coupons} coupon} or {{:https://docs.stripe.com/api#promotion_codes} promotion code}. It contains information about when the discount began, when it will end, and what it is applied to.
-
-Related guide: {{:https://docs.stripe.com/billing/subscriptions/discounts} Applying discounts to subscriptions} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [account_tax_ids] member of {!Stripe_api.Subscriptions_resource_subscription_invoice_settings.t}.
+(** Type of the [account_tax_ids] member of {!Stripe_api.Invoice.t}.
 
 @canonical Stripe_api.Invoice_account_tax_ids_item *)
 and Invoice_account_tax_ids_item : sig
@@ -7492,148 +7788,20 @@ Related guides: {{:https://docs.stripe.com/billing/taxes/tax-ids} Customer tax i
   (** JSON codec. *)
 end
 
-(** Type of the [invoice_settings] member of {!Stripe_api.Subscription.t}.
-
-@canonical Stripe_api.Subscriptions_resource_subscription_invoice_settings *)
-and Subscriptions_resource_subscription_invoice_settings : sig
-  type t = {
-    account_tax_ids : Invoice_account_tax_ids_item.t list option;
-        (** The account tax IDs associated with the subscription. Will be set on invoices generated by the subscription. *)
-    custom_fields :
-      Schemas_20d14b1e_2.Invoice_setting_custom_field.t list option;
-        (** A list of up to 4 custom fields to be displayed on the invoice. *)
-    description : string option;
-        (** An arbitrary string attached to the object. Often useful for displaying to users. *)
-    footer : string option;  (** Footer to be displayed on the invoice. *)
-    issuer : Connect_account_reference.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account_tax_ids:Invoice_account_tax_ids_item.t list ->
-    ?custom_fields:Schemas_20d14b1e_2.Invoice_setting_custom_field.t list ->
-    ?description:string ->
-    ?footer:string ->
-    issuer:Connect_account_reference.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Subscription items allow you to create customer subscriptions with more than one plan, making it easy to represent complex billing relationships.
-
-@canonical Stripe_api.Subscription_item *)
-and Subscription_item : sig
-  type t = {
-    billed_until : Ptime.t option;
-        (** The time period the subscription item has been billed for. *)
-    billing_thresholds :
-      Schemas_20d14b1e_11.Subscription_item_billing_thresholds.t option;
-        (** Define thresholds at which an invoice will be sent, and the related subscription advanced to a new billing period *)
-    created : int64;
-        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    current_period_end : Ptime.t option;
-        (** The end time of this subscription item's current billing period. *)
-    current_period_start : Ptime.t option;
-        (** The start time of this subscription item's current billing period. *)
-    current_trial :
-      Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial.t option;
-        (** The current trial that is applied to this subscription item. *)
-    discounts : Quote_discounts_item.t list;
-        (** The discounts applied to the subscription item. Subscription item discounts are applied before subscription discounts. Use [expand[]=discounts] to expand each discount. *)
-    id : string;  (** Unique identifier for the object. *)
-    metadata : string Openapi_runtime.String_map.t;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value.
-
-Always ["subscription_item"]: [make] sets it. *)
-    plan : Schemas_8f7af3f3.Plan.t;
-        (** You can now model subscriptions more flexibly using the {{:https://docs.stripe.com/api#prices} Prices API}. It replaces the Plans API and is backwards compatible to simplify your migration.
-
-Plans define the base price, currency, and billing cycle for recurring purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and plans help you track pricing. Different physical goods or levels of service should be represented by products, and pricing options should be represented by plans. This approach lets you change prices without having to change your provisioning scheme.
-
-For example, you might have a single "gold" product that has plans for $10/month, $100/year, €9/month, and €90/year.
-
-Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription} and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
-    price : Schemas_dfb9ec2a.Price.t;
-        (** Prices define the unit cost, currency, and (optional) billing cycle for both recurring and one-time purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and prices help you track payment terms. Different physical goods or levels of service should be represented by products, and pricing options should be represented by prices. This approach lets you change prices without having to change your provisioning scheme.
-
-For example, you might have a single "gold" product that has prices for $10/month, $100/year, and €9 once.
-
-Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription}, {{:https://docs.stripe.com/billing/invoices/create} create an invoice}, and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
-    quantity : int option;
-        (** The {{:https://docs.stripe.com/subscriptions/quantities} quantity} of the plan to which the customer should be subscribed. *)
-    subscription : string;
-        (** The [subscription] this [subscription_item] belongs to. *)
-    tax_rates : Schemas_a6ac4c1d.Tax_rate.t list option;
-        (** The tax rates which apply to this [subscription_item]. When set, the [default_tax_rates] on the subscription do not apply to this [subscription_item]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?billed_until:Ptime.t ->
-    ?billing_thresholds:
-      Schemas_20d14b1e_11.Subscription_item_billing_thresholds.t ->
-    created:int64 ->
-    ?current_period_end:Ptime.t ->
-    ?current_period_start:Ptime.t ->
-    ?current_trial:
-      Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial.t ->
-    discounts:Quote_discounts_item.t list ->
-    id:string ->
-    metadata:string Openapi_runtime.String_map.t ->
-    plan:Schemas_8f7af3f3.Plan.t ->
-    price:Schemas_dfb9ec2a.Price.t ->
-    ?quantity:int ->
-    subscription:string ->
-    ?tax_rates:Schemas_a6ac4c1d.Tax_rate.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** List of subscription items, each with an attached price.
-
-@canonical Stripe_api.Subscription_items_schema *)
-and Subscription_items : sig
-  type t = {
-    data : Subscription_item.t list;  (** Details about each object. *)
-    has_more : bool;
-        (** True if this list has another page of items after this one that can be fetched. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value. Always has the value [list].
-
-Always ["list"]: [make] sets it. *)
-    url : string;  (** The URL where this list can be accessed. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    data:Subscription_item.t list -> has_more:bool -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [automatic_tax] member of {!Stripe_api.Invoice.t}.
 
 @canonical Stripe_api.Automatic_tax *)
 and Automatic_tax : sig
   type t = {
     disabled_reason :
-      Schemas_20d14b1e_11.Automatic_tax_disabled_reason.t option;
+      Schemas_20d14b1e_12.Automatic_tax_disabled_reason.t option;
         (** If Stripe disabled automatic tax, this enum describes why. *)
     enabled : bool;
         (** Whether Stripe automatically computes tax on this invoice. Note that incompatible invoice items (invoice items with manually specified {{:https://docs.stripe.com/api/tax_rates} tax rates}, negative amounts, or [tax_behavior=unspecified]) cannot be added to automatic tax invoices. *)
     liability : Connect_account_reference.t option;
         (** The account that's liable for tax. If set, the business address and tax registrations required to perform the tax calculation are loaded from this account. The tax transaction is returned in the report of the connected account. *)
     provider : string option;  (** The tax provider powering automatic tax. *)
-    status : Schemas_20d14b1e_11.Automatic_tax_status.t option;
+    status : Schemas_20d14b1e_12.Automatic_tax_status.t option;
         (** The status of the most recent automated tax calculation for this invoice. *)
   }
 
@@ -7641,11 +7809,11 @@ and Automatic_tax : sig
   (** JSON codec. *)
 
   val make :
-    ?disabled_reason:Schemas_20d14b1e_11.Automatic_tax_disabled_reason.t ->
+    ?disabled_reason:Schemas_20d14b1e_12.Automatic_tax_disabled_reason.t ->
     enabled:bool ->
     ?liability:Connect_account_reference.t ->
     ?provider:string ->
-    ?status:Schemas_20d14b1e_11.Automatic_tax_status.t ->
+    ?status:Schemas_20d14b1e_12.Automatic_tax_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -7691,7 +7859,7 @@ and Invoice_default_source : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -7903,6 +8071,22 @@ and Discounts_resource_discount_amount : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [discounts] member of {!Stripe_api.Line_item.t}.
+
+@canonical Stripe_api.Quote_discounts_item *)
+and Quote_discounts_item : sig
+  type t =
+    | String of string
+    | Discount of Discount.t
+        (** A discount represents the actual application of a {{:https://docs.stripe.com/api#coupons} coupon} or {{:https://docs.stripe.com/api#promotion_codes} promotion code}. It contains information about when the discount began, when it will end, and what it is applied to.
+
+Related guide: {{:https://docs.stripe.com/billing/subscriptions/discounts} Applying discounts to subscriptions} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The invoice to which the reinstated billing credits were originally applied.
 
 @canonical Stripe_api.Billing_credit_grants_resource_balance_credits_application_invoice_voided_invoice *)
@@ -8002,7 +8186,7 @@ and Billing_credit_grant_customer : sig
   (** JSON codec. *)
 end
 
-(** A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+(** A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
 
 Related guide: {{:https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits} Billing credits}
 
@@ -8026,7 +8210,7 @@ and Billing_credit_grant : sig
         (** The time when the billing credits expire. If not present, the billing credits don't expire. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     name : string option;  (** A descriptive name shown in dashboard. *)
@@ -8077,7 +8261,7 @@ and Billing_credit_balance_transaction_credit_grant : sig
   type t =
     | String of string
     | Billing_credit_grant of Billing_credit_grant.t
-        (** A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+        (** A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
 
 Related guide: {{:https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits} Billing credits} *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -8178,7 +8362,7 @@ and Billing_credit_balance_transaction : sig
         (** The effective time of this credit balance transaction. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -8308,9 +8492,9 @@ and Line_item : sig
     invoice : string option;
         (** The ID of the invoice that contains this line item. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items with [type=subscription], [metadata] reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation. *)
+        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items whose [parent.type] is [subscription_item_details] and that weren't generated from an invoice item ([parent.subscription_item_details.invoice_item] is null), [metadata] reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -8405,7 +8589,7 @@ and Invoice_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -8620,7 +8804,7 @@ end
 (** Invoice Payments represent payments made against invoices. Invoice Payments can be accessed in two ways:
 
 {ol
-{- By expanding the [payments] field on the {{:https://docs.stripe.com/api#invoice} Invoice} resource.}
+{- By expanding the [payments] field on the {{:https://docs.stripe.com/api/invoices/object#invoice_object-payments} Invoice} resource.}
 {- By using the Invoice Payment retrieve and list endpoints.}}
 
 Invoice Payments include the mapping between payment objects, such as Payment Intent, and Invoices. This resource and its endpoints allows you to easily track if a payment is associated with a specific invoice and monitor the allocation details of the payments.
@@ -8641,7 +8825,7 @@ and Invoice_payment : sig
     is_default : bool;
         (** Stripe automatically creates a default InvoicePayment when the invoice is finalized, and keeps it synchronized with the invoice’s [amount_remaining]. The PaymentIntent associated with the default payment can’t be edited or canceled directly. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -8743,7 +8927,7 @@ and Invoice : sig
     automatic_tax : Automatic_tax.t;
     automatically_finalizes_at : Ptime.t option;
         (** The time when this invoice is currently scheduled to be automatically finalized. The field will be [null] if the invoice is not scheduled to finalize in the future. If the invoice is not in the draft state, this field will always be [null] - see [finalized_at] for the time when an already-finalized invoice was finalized. *)
-    billing_reason : Schemas_20d14b1e_11.Invoice_billing_reason.t option;
+    billing_reason : Schemas_20d14b1e_12.Invoice_billing_reason.t option;
         (** Indicates the reason why the invoice was created.
 
 {ul
@@ -8754,10 +8938,10 @@ and Invoice : sig
 {- [subscription_threshold]: A subscription reached a billing threshold.}
 {- [subscription_update]: A subscription was updated.}
 {- [upcoming]: Reserved for upcoming invoices created through the Create Preview Invoice API or when an [invoice.upcoming] event is generated for an upcoming invoice on a subscription.}} *)
-    collection_method : Schemas_20d14b1e_11.Invoice_collection_method.t;
+    collection_method : Schemas_20d14b1e_12.Invoice_collection_method.t;
         (** Either [charge_automatically], or [send_invoice]. When charging automatically, Stripe will attempt to pay this invoice using the default source attached to the customer. When sending an invoice, Stripe will email this invoice to the customer with payment instructions. *)
     confirmation_secret :
-      Schemas_20d14b1e_11.Invoices_resource_confirmation_secret.t option;
+      Schemas_20d14b1e_12.Invoices_resource_confirmation_secret.t option;
         (** The confirmation secret associated with this invoice. Currently, this contains the client_secret of the PaymentIntent that Stripe creates during invoice finalization. *)
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
@@ -8781,10 +8965,10 @@ and Invoice : sig
     customer_shipping : Schemas_81db516f.Shipping.t option;
         (** The customer's shipping information. Until the invoice is finalized, this field will equal [customer.shipping]. Once the invoice is finalized, this field will no longer be updated. *)
     customer_tax_exempt :
-      Schemas_20d14b1e_11.Invoice_customer_tax_exempt.t option;
+      Schemas_20d14b1e_12.Invoice_customer_tax_exempt.t option;
         (** The customer's tax exempt status. Until the invoice is finalized, this field will equal [customer.tax_exempt]. Once the invoice is finalized, this field will no longer be updated. *)
     customer_tax_ids :
-      Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id.t list option;
+      Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id.t list option;
         (** The customer's tax IDs. Until the invoice is finalized, this field will contain the same tax IDs as [customer.tax_ids]. Once the invoice is finalized, this field will no longer be updated. *)
     default_payment_method : Invoice_default_payment_method.t option;
         (** ID of the default payment method for the invoice. It must belong to the customer associated with the invoice. If not set, defaults to the subscription's default payment method, if any, or to the default payment method in the customer's invoice settings. *)
@@ -8819,7 +9003,7 @@ and Invoice : sig
     lines : Invoice_lines.t;
         (** The individual line items that make up the invoice. [lines] is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     next_payment_attempt : Ptime.t option;
@@ -8860,7 +9044,7 @@ Always ["invoice"]: [make] sets it. *)
     statement_descriptor : string option;
         (** Extra information about an invoice for the customer's credit card statement. *)
     status : Schemas_20d14b1e_12.Invoice_status.t option;
-        (** The status of the invoice, one of [draft], [open], [paid], [uncollectible], or [void]. {{:https://docs.stripe.com/billing/invoices/workflow#workflow-overview} Learn more} *)
+        (** The status of the invoice, one of [draft], [open], [paid], [uncollectible], or [void]. {{:https://docs.stripe.com/invoicing/overview#invoice-statuses} Learn more} *)
     status_details :
       Schemas_20d14b1e_12.Invoices_resource_status_details.t option;
     status_transitions :
@@ -8908,10 +9092,10 @@ Always ["invoice"]: [make] sets it. *)
     ?auto_advance:bool ->
     automatic_tax:Automatic_tax.t ->
     ?automatically_finalizes_at:Ptime.t ->
-    ?billing_reason:Schemas_20d14b1e_11.Invoice_billing_reason.t ->
-    collection_method:Schemas_20d14b1e_11.Invoice_collection_method.t ->
+    ?billing_reason:Schemas_20d14b1e_12.Invoice_billing_reason.t ->
+    collection_method:Schemas_20d14b1e_12.Invoice_collection_method.t ->
     ?confirmation_secret:
-      Schemas_20d14b1e_11.Invoices_resource_confirmation_secret.t ->
+      Schemas_20d14b1e_12.Invoices_resource_confirmation_secret.t ->
     ?created:Ptime.t ->
     currency:string ->
     ?custom_fields:Schemas_20d14b1e_2.Invoice_setting_custom_field.t list ->
@@ -8922,9 +9106,9 @@ Always ["invoice"]: [make] sets it. *)
     ?customer_name:string ->
     ?customer_phone:string ->
     ?customer_shipping:Schemas_81db516f.Shipping.t ->
-    ?customer_tax_exempt:Schemas_20d14b1e_11.Invoice_customer_tax_exempt.t ->
+    ?customer_tax_exempt:Schemas_20d14b1e_12.Invoice_customer_tax_exempt.t ->
     ?customer_tax_ids:
-      Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id.t list ->
+      Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id.t list ->
     ?default_payment_method:Invoice_default_payment_method.t ->
     ?default_source:Invoice_default_source.t ->
     default_tax_rates:Schemas_a6ac4c1d.Tax_rate.t list ->
@@ -8981,6 +9165,293 @@ Always ["invoice"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** ID of the invoice that failed finalization.
+
+@canonical Stripe_api.Subscriptions_resource_failed_invoice_finalization_invoice *)
+and Subscriptions_resource_failed_invoice_finalization_invoice : sig
+  type t =
+    | String of string
+    | Invoice of Invoice.t
+        (** Invoices are statements of amounts owed by a customer, and are either generated one-off, or generated periodically from a subscription.
+
+They contain {{:https://docs.stripe.com/api#invoiceitems} invoice items}, and proration adjustments that may be caused by subscription upgrades/downgrades (if necessary).
+
+If your invoice is configured to be billed through automatic charges, Stripe automatically finalizes your invoice and attempts payment. Note that finalizing the invoice, {{:https://docs.stripe.com/invoicing/integration/automatic-advancement-collection} when automatic}, does not happen immediately as the invoice is created. Stripe waits until one hour after the last webhook was successfully sent (or the last webhook timed out after failing). If you (and the platforms you may have connected to) have no webhooks configured, Stripe waits one hour after creation to finalize the invoice.
+
+If your invoice is configured to be billed by sending an email, then based on your {{:https://dashboard.stripe.com/account/billing/automatic} email settings}, Stripe will email the invoice to your customer and await payment. These emails can contain a link to a hosted page to pay the invoice.
+
+Stripe applies any customer credit on the account before determining the amount due for the invoice (i.e., the amount that will be actually charged). If the amount due for the invoice is less than Stripe's {{:https://docs.stripe.com/docs/currencies#minimum-and-maximum-charge-amounts} minimum allowed charge per currency}, the invoice is automatically marked paid, and we add the amount due to the customer's credit balance which is applied to the next invoice.
+
+More details on the customer's credit balance are {{:https://docs.stripe.com/billing/customer/balance} here}.
+
+Related guide: {{:https://docs.stripe.com/billing/invoices/sending} Send invoices to customers} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The invoice whose finalization failed and when it failed.
+
+@canonical Stripe_api.Subscriptions_resource_failed_invoice_finalization *)
+and Subscriptions_resource_failed_invoice_finalization : sig
+  type t = {
+    failed_at : Ptime.t option;
+        (** Unix timestamp in seconds when the invoice failed finalization. *)
+    invoice : Subscriptions_resource_failed_invoice_finalization_invoice.t;
+        (** ID of the invoice that failed finalization. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?failed_at:Ptime.t ->
+    invoice:Subscriptions_resource_failed_invoice_finalization_invoice.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The collection issue that requires attention.
+
+@canonical Stripe_api.Subscriptions_resource_requires_attention *)
+and Subscriptions_resource_requires_attention : sig
+  type t = {
+    failed_invoice_finalization :
+      Subscriptions_resource_failed_invoice_finalization.t;
+        (** The invoice whose finalization failed and when it failed. *)
+    reason : string;
+        (** Reason collection requires attention.
+
+Always ["failed_invoice_finalization"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    failed_invoice_finalization:
+      Subscriptions_resource_failed_invoice_finalization.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Details about collection issues on the subscription.
+
+@canonical Stripe_api.Subscriptions_resource_collection_details *)
+and Subscriptions_resource_collection_details : sig
+  type t = {
+    requires_attention : Subscriptions_resource_requires_attention.t option;
+        (** Information about a collection issue requiring attention, if any. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?requires_attention:Subscriptions_resource_requires_attention.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ID of the customer who owns the subscription.
+
+@canonical Stripe_api.Subscription_customer *)
+and Subscription_customer : sig
+  type t =
+    | String of string
+    | Customer of Customer.t
+        (** This object represents a customer of your business. Use it to {{:https://docs.stripe.com/invoicing/customer} create recurring charges}, {{:https://docs.stripe.com/payments/save-during-payment} save payment} and contact information, and track payments that belong to the same customer. *)
+    | Deleted_customer of Schemas_20d14b1e_2.Deleted_customer.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** ID of the default payment method for the subscription. It must belong to the customer associated with the subscription. This takes precedence over [default_source]. If neither are set, invoices will use the customer's {{:https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method} invoice_settings.default_payment_method} or {{:https://docs.stripe.com/api/customers/object#customer_object-default_source} default_source}.
+
+@canonical Stripe_api.Subscription_default_payment_method *)
+and Subscription_default_payment_method : sig
+  type t =
+    | String of string
+    | Payment_method of Payment_method.t
+        (** PaymentMethod objects represent your customer's payment instruments. You can use them with {{:https://docs.stripe.com/payments/payment-intents} PaymentIntents} to collect payments or save them to Customer objects to store instrument details for future payments.
+
+Related guides: {{:https://docs.stripe.com/payments/payment-methods} Payment Methods} and {{:https://docs.stripe.com/payments/more-payment-scenarios} More Payment Scenarios}. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** ID of the default payment source for the subscription. It must belong to the customer associated with the subscription and be in a chargeable state. If [default_payment_method] is also set, [default_payment_method] will take precedence. If neither are set, invoices will use the customer's {{:https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method} invoice_settings.default_payment_method} or {{:https://docs.stripe.com/api/customers/object#customer_object-default_source} default_source}.
+
+@canonical Stripe_api.Subscription_default_source *)
+and Subscription_default_source : sig
+  type t =
+    | String of string
+    | Account of Account.t
+        (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
+
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
+
+For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
+
+For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
+    | Bank_account_2 of Bank_account_2.t
+        (** These bank accounts are payment methods on [Customer] objects.
+
+On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
+
+Related guide: {{:https://docs.stripe.com/payments/bank-debits-transfers} Bank debits and transfers} *)
+    | Card of Card.t
+        (** You can store multiple cards on a customer in order to charge the customer later. You can also store multiple debit cards on a recipient in order to transfer to those cards later.
+
+This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
+
+Related guide: {{:https://docs.stripe.com/sources/cards} Card payments with Sources} *)
+    | Source of Schemas_81db516f.Source.t
+        (** [Source] objects allow you to accept a variety of payment methods. They represent a customer's payment instrument, and can be used with the Stripe API just like a [Card] object: once chargeable, they can be charged, or can be attached to customers.
+
+This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
+
+Related guides: {{:https://docs.stripe.com/sources} Sources API} and {{:https://docs.stripe.com/sources/customers} Sources & Customers}. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [invoice_settings] member of {!Stripe_api.Subscription.t}.
+
+@canonical Stripe_api.Subscriptions_resource_subscription_invoice_settings *)
+and Subscriptions_resource_subscription_invoice_settings : sig
+  type t = {
+    account_tax_ids : Invoice_account_tax_ids_item.t list option;
+        (** The account tax IDs associated with the subscription. Will be set on invoices generated by the subscription. *)
+    custom_fields :
+      Schemas_20d14b1e_2.Invoice_setting_custom_field.t list option;
+        (** A list of up to 4 custom fields to be displayed on the invoice. *)
+    description : string option;
+        (** An arbitrary string attached to the object. Often useful for displaying to users. *)
+    footer : string option;  (** Footer to be displayed on the invoice. *)
+    issuer : Connect_account_reference.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?account_tax_ids:Invoice_account_tax_ids_item.t list ->
+    ?custom_fields:Schemas_20d14b1e_2.Invoice_setting_custom_field.t list ->
+    ?description:string ->
+    ?footer:string ->
+    issuer:Connect_account_reference.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Subscription items allow you to create customer subscriptions with more than one plan, making it easy to represent complex billing relationships.
+
+@canonical Stripe_api.Subscription_item *)
+and Subscription_item : sig
+  type t = {
+    billed_until : Ptime.t option;
+        (** The time period the subscription item has been billed for. *)
+    billing_thresholds :
+      Schemas_20d14b1e_12.Subscription_item_billing_thresholds.t option;
+        (** Define thresholds at which an invoice will be sent, and the related subscription advanced to a new billing period *)
+    created : int64;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    current_period_end : Ptime.t option;
+        (** The end time of this subscription item's current billing period. *)
+    current_period_start : Ptime.t option;
+        (** The start time of this subscription item's current billing period. *)
+    current_trial :
+      Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial.t option;
+        (** The current trial that is applied to this subscription item. *)
+    discounts : Quote_discounts_item.t list;
+        (** The discounts applied to the subscription item. Subscription item discounts are applied before subscription discounts. Use [expand[]=discounts] to expand each discount. *)
+    id : string;  (** Unique identifier for the object. *)
+    metadata : string Openapi_runtime.String_map.t;
+        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["subscription_item"]: [make] sets it. *)
+    plan : Schemas_8f7af3f3.Plan.t;
+        (** You can now model subscriptions more flexibly using the {{:https://docs.stripe.com/api#prices} Prices API}. It replaces the Plans API and is backwards compatible to simplify your migration.
+
+Plans define the base price, currency, and billing cycle for recurring purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and plans help you track pricing. Different physical goods or levels of service should be represented by products, and pricing options should be represented by plans. This approach lets you change prices without having to change your provisioning scheme.
+
+For example, you might have a single "gold" product that has plans for $10/month, $100/year, €9/month, and €90/year.
+
+Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription} and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
+    price : Schemas_dfb9ec2a.Price.t;
+        (** Prices define the unit cost, currency, and (optional) billing cycle for both recurring and one-time purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and prices help you track payment terms. Different physical goods or levels of service should be represented by products, and pricing options should be represented by prices. This approach lets you change prices without having to change your provisioning scheme.
+
+For example, you might have a single "gold" product that has prices for $10/month, $100/year, and €9 once.
+
+Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription}, {{:https://docs.stripe.com/billing/invoices/create} create an invoice}, and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
+    quantity : int option;
+        (** The {{:https://docs.stripe.com/subscriptions/quantities} quantity} of the plan to which the customer should be subscribed. *)
+    subscription : string;
+        (** The [subscription] this [subscription_item] belongs to. *)
+    tax_rates : Schemas_a6ac4c1d.Tax_rate.t list option;
+        (** The tax rates which apply to this [subscription_item]. When set, the [default_tax_rates] on the subscription do not apply to this [subscription_item]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?billed_until:Ptime.t ->
+    ?billing_thresholds:
+      Schemas_20d14b1e_12.Subscription_item_billing_thresholds.t ->
+    created:int64 ->
+    ?current_period_end:Ptime.t ->
+    ?current_period_start:Ptime.t ->
+    ?current_trial:
+      Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial.t ->
+    discounts:Quote_discounts_item.t list ->
+    id:string ->
+    metadata:string Openapi_runtime.String_map.t ->
+    plan:Schemas_8f7af3f3.Plan.t ->
+    price:Schemas_dfb9ec2a.Price.t ->
+    ?quantity:int ->
+    subscription:string ->
+    ?tax_rates:Schemas_a6ac4c1d.Tax_rate.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** List of subscription items, each with an attached price.
+
+@canonical Stripe_api.Subscription_items_schema *)
+and Subscription_items : sig
+  type t = {
+    data : Subscription_item.t list;  (** Details about each object. *)
+    has_more : bool;
+        (** True if this list has another page of items after this one that can be fetched. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value. Always has the value [list].
+
+Always ["list"]: [make] sets it. *)
+    url : string;  (** The URL where this list can be accessed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    data:Subscription_item.t list -> has_more:bool -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
 
 @canonical Stripe_api.Subscription_latest_invoice *)
@@ -9016,7 +9487,7 @@ and Subscription_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -9161,7 +9632,7 @@ and Invoice_setting_subscription_schedule_setting : sig
       Schemas_20d14b1e_2.Invoice_setting_custom_field.t list option;
         (** A list of up to 4 custom fields to be displayed on the invoice. *)
     days_until_due : int option;
-        (** Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be [null] for subscription schedules where [billing=charge_automatically]. *)
+        (** Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be [null] for subscription schedules where [collection_method=charge_automatically]. *)
     description : string option;
         (** An arbitrary string attached to the object. Often useful for displaying to users. *)
     footer : string option;  (** Footer to be displayed on the invoice. *)
@@ -9192,7 +9663,7 @@ and Subscription_schedule_phase_configuration_on_behalf_of : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -9212,7 +9683,7 @@ and Subscription_transfer_data_destination : sig
     | Account of Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -9473,7 +9944,7 @@ and Invoice_setting_subscription_schedule_phase_setting : sig
       Schemas_20d14b1e_2.Invoice_setting_custom_field.t list option;
         (** A list of up to 4 custom fields to be displayed on the invoice. *)
     days_until_due : int option;
-        (** Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be [null] for subscription schedules where [billing=charge_automatically]. *)
+        (** Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be [null] for subscription schedules where [collection_method=charge_automatically]. *)
     description : string option;
         (** An arbitrary string attached to the object. Often useful for displaying to users. *)
     footer : string option;  (** Footer to be displayed on the invoice. *)
@@ -9528,7 +9999,7 @@ end
 and Subscription_schedule_configuration_item : sig
   type t = {
     billing_thresholds :
-      Schemas_20d14b1e_11.Subscription_item_billing_thresholds.t option;
+      Schemas_20d14b1e_12.Subscription_item_billing_thresholds.t option;
         (** Define thresholds at which an invoice will be sent, and the related subscription advanced to a new billing period *)
     discounts : Stackable_discount_with_discount_settings.t list;
         (** The discounts applied to the subscription item. Subscription item discounts are applied before subscription discounts. Use [expand[]=discounts] to expand each discount. *)
@@ -9549,7 +10020,7 @@ and Subscription_schedule_configuration_item : sig
 
   val make :
     ?billing_thresholds:
-      Schemas_20d14b1e_11.Subscription_item_billing_thresholds.t ->
+      Schemas_20d14b1e_12.Subscription_item_billing_thresholds.t ->
     discounts:Stackable_discount_with_discount_settings.t list ->
     ?metadata:string Openapi_runtime.String_map.t ->
     plan:Subscription_schedule_configuration_item_plan.t ->
@@ -9673,8 +10144,7 @@ Related guide: {{:https://docs.stripe.com/billing/subscriptions/subscription-sch
 @canonical Stripe_api.Subscription_schedule_2 *)
 and Subscription_schedule_2 : sig
   type t = {
-    application :
-      Schemas_20d14b1e_12.Subscription_schedule_2_application.t option;
+    application : Subscription_schedule_2_application.t option;
         (** ID of the Connect Application that created the schedule. *)
     billing_mode : Schemas_20d14b1e_11.Subscriptions_resource_billing_mode.t;
         (** The billing mode of the subscription. *)
@@ -9695,7 +10165,7 @@ and Subscription_schedule_2 : sig
         (** Behavior of the subscription schedule and underlying subscription when it ends. Possible values are [release] or [cancel] with the default being [release]. [release] will end the subscription schedule and keep the underlying subscription running. [cancel] will end the subscription schedule and cancel the underlying subscription. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -9722,7 +10192,7 @@ Always ["subscription_schedule"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
-    ?application:Schemas_20d14b1e_12.Subscription_schedule_2_application.t ->
+    ?application:Subscription_schedule_2_application.t ->
     billing_mode:Schemas_20d14b1e_11.Subscriptions_resource_billing_mode.t ->
     ?canceled_at:Ptime.t ->
     ?completed_at:Ptime.t ->
@@ -9797,7 +10267,9 @@ and Subscription : sig
         (** If the subscription has been canceled, the date of that cancellation. If the subscription was canceled with [cancel_at_period_end], [canceled_at] will reflect the time of the most recent update request, not the end of the subscription period when the subscription is automatically moved to a canceled state. *)
     cancellation_details : Schemas_20d14b1e_11.Cancellation_details.t option;
         (** Details about why this subscription was cancelled *)
-    collection_method : Schemas_20d14b1e_11.Subscription_collection_method.t;
+    collection_details : Subscriptions_resource_collection_details.t option;
+        (** Details about collection issues that require attention on this subscription. *)
+    collection_method : Schemas_20d14b1e_12.Subscription_collection_method.t;
         (** Either [charge_automatically], or [send_invoice]. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as [active]. *)
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
@@ -9828,7 +10300,7 @@ and Subscription : sig
     latest_invoice : Subscription_latest_invoice.t option;
         (** The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated). *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     managed_payments :
       Schemas_20d14b1e_7.Smor_resource_managed_payments.t option;
         (** Settings for Managed Payments for this Subscription and resulting {{:https://docs.stripe.com/api/invoices/object} Invoices} and {{:https://docs.stripe.com/api/payment_intents/object} PaymentIntents}. *)
@@ -9845,21 +10317,17 @@ Always ["subscription"]: [make] sets it. *)
     pause_collection :
       Schemas_20d14b1e_12.Subscriptions_resource_pause_collection.t option;
         (** If specified, payment collection for this subscription will be paused. Note that the subscription status will be unchanged and will not be updated to [paused]. Learn more about {{:https://docs.stripe.com/billing/subscriptions/pause-payment} pausing collection}. *)
-    payment_settings :
-      Schemas_20d14b1e_12.Subscriptions_resource_payment_settings.t option;
+    payment_settings : Subscriptions_resource_payment_settings.t option;
         (** Payment settings passed on to invoices created by the subscription. *)
     pending_invoice_item_interval :
-      Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval.t option;
+      Subscription_pending_invoice_item_interval.t option;
         (** Specifies an interval for how often to bill for any pending invoice items. It is analogous to calling {{:https://docs.stripe.com/api/invoices/create} Create an invoice} for the given subscription at the specified interval. *)
     pending_setup_intent : Subscription_pending_setup_intent.t option;
         (** You can use this {{:https://docs.stripe.com/api/setup_intents} SetupIntent} to collect user authentication when creating a subscription without immediate payment or updating a subscription's payment method, allowing you to optimize for off-session payments. Learn more in the {{:https://docs.stripe.com/billing/migration/strong-customer-authentication#scenario-2} SCA Migration Guide}. *)
     pending_update : Subscriptions_resource_pending_update.t option;
         (** If specified, {{:https://docs.stripe.com/billing/subscriptions/pending-updates} pending updates} that will be applied to the subscription once the [latest_invoice] has been paid. *)
     presentment_details :
-      Schemas_20d14b1e_12
-      .Subscriptions_resource_subscription_presentment_details
-      .t
-      option;
+      Subscriptions_resource_subscription_presentment_details.t option;
     schedule : Subscription_schedule.t option;
         (** The schedule attached to the subscription *)
     start_date : Ptime.t option;
@@ -9909,7 +10377,8 @@ If subscription [collection_method=send_invoice] it becomes [past_due] when its 
     cancel_at_period_end:bool ->
     ?canceled_at:Ptime.t ->
     ?cancellation_details:Schemas_20d14b1e_11.Cancellation_details.t ->
-    collection_method:Schemas_20d14b1e_11.Subscription_collection_method.t ->
+    ?collection_details:Subscriptions_resource_collection_details.t ->
+    collection_method:Schemas_20d14b1e_12.Subscription_collection_method.t ->
     ?created:Ptime.t ->
     currency:string ->
     customer:Subscription_customer.t ->
@@ -9932,16 +10401,12 @@ If subscription [collection_method=send_invoice] it becomes [past_due] when its 
     ?on_behalf_of:Subscription_on_behalf_of.t ->
     ?pause_collection:
       Schemas_20d14b1e_12.Subscriptions_resource_pause_collection.t ->
-    ?payment_settings:
-      Schemas_20d14b1e_12.Subscriptions_resource_payment_settings.t ->
-    ?pending_invoice_item_interval:
-      Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval.t ->
+    ?payment_settings:Subscriptions_resource_payment_settings.t ->
+    ?pending_invoice_item_interval:Subscription_pending_invoice_item_interval.t ->
     ?pending_setup_intent:Subscription_pending_setup_intent.t ->
     ?pending_update:Subscriptions_resource_pending_update.t ->
     ?presentment_details:
-      Schemas_20d14b1e_12
-      .Subscriptions_resource_subscription_presentment_details
-      .t ->
+      Subscriptions_resource_subscription_presentment_details.t ->
     ?schedule:Subscription_schedule.t ->
     ?start_date:Ptime.t ->
     status:Subscription_status.t ->
@@ -10042,7 +10507,7 @@ If you care whether the customer has paid their most recent subscription invoice
         (** The prefix for the customer used to generate unique invoice numbers. *)
     invoice_settings : Invoice_setting_customer_setting.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     name : string option;  (** The customer's full name or business name. *)
@@ -10362,7 +10827,7 @@ end
 
 (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 

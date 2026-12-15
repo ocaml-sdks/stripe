@@ -50,19 +50,6 @@ module Invoice_setting_checkout_rendering_options = struct
   let make ?amount_tax_display ?template () = { amount_tax_display; template }
 end
 
-module Payment_pages_checkout_session_managed_payments = struct
-  type t = { enabled : bool }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Payment_pages_checkout_session_managed_payments"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~enabled () = { enabled }
-end
-
 module Payment_links_resource_completion_behavior_confirmation_page = struct
   type t = { custom_message : string option }
 
@@ -964,7 +951,9 @@ module Payment_link_payment_method_types_item = struct
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
 
@@ -1012,7 +1001,9 @@ module Payment_link_payment_method_types_item = struct
     | "twint" -> Twint
     | "upi" -> Upi
     | "us_bank_account" -> Us_bank_account
+    | "vipps" -> Vipps
     | "wechat_pay" -> Wechat_pay
+    | "wero" -> Wero
     | "zip" -> Zip
     | s -> Other s
 
@@ -1060,7 +1051,9 @@ module Payment_link_payment_method_types_item = struct
     | Twint -> "twint"
     | Upi -> "upi"
     | Us_bank_account -> "us_bank_account"
+    | Vipps -> "vipps"
     | Wechat_pay -> "wechat_pay"
+    | Wero -> "wero"
     | Zip -> "zip"
     | Other s -> s
 
@@ -2226,7 +2219,8 @@ module Payment_link = struct
     invoice_creation : Payment_links_resource_invoice_creation.t option;
     line_items : Payment_link_line_items.t option;
     livemode : bool;
-    managed_payments : Payment_pages_checkout_session_managed_payments.t option;
+    managed_payments :
+      Schemas_20d14b1e_7.Smor_resource_managed_payments.t option;
     metadata : string Openapi_runtime.String_map.t;
     name_collection : Payment_links_resource_name_collection.t option;
     object_ : string;
@@ -2381,7 +2375,7 @@ module Payment_link = struct
     |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
     |> Jsont.Object.mem "managed_payments"
-         (Jsont.option Payment_pages_checkout_session_managed_payments.jsont)
+         (Jsont.option Schemas_20d14b1e_7.Smor_resource_managed_payments.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.managed_payments)
     |> Jsont.Object.mem "metadata"
          (Openapi_runtime.lenient Openapi_runtime.String_map.empty

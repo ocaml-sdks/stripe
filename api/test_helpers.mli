@@ -232,6 +232,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -352,7 +355,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -372,9 +375,9 @@ module Application_fee_refunds = Schemas_20d14b1e_13.Application_fee_refunds
 module Automatic_tax = Schemas_20d14b1e_13.Automatic_tax
 
 module Automatic_tax_disabled_reason =
-  Schemas_20d14b1e_11.Automatic_tax_disabled_reason
+  Schemas_20d14b1e_12.Automatic_tax_disabled_reason
 
-module Automatic_tax_status = Schemas_20d14b1e_11.Automatic_tax_status
+module Automatic_tax_status = Schemas_20d14b1e_12.Automatic_tax_status
 module Balance_transaction = Schemas_20d14b1e_13.Balance_transaction
 
 module Balance_transaction_balance_type =
@@ -391,11 +394,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -699,7 +702,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -836,6 +839,7 @@ module Deleted_plan = Schemas_8f7af3f3.Deleted_plan
 module Deleted_price = Schemas_71357c3a.Deleted_price
 module Deleted_product = Schemas_dfb9ec2a.Deleted_product
 module Deleted_tax_id = Schemas_20d14b1e_11.Deleted_tax_id
+module Deleted_terminal_reader = Schemas_e3c2d5c4.Deleted_terminal_reader
 
 module Deleted_test_helpers_test_clock =
   Schemas_test_helpers.Deleted_test_helpers_test_clock
@@ -917,6 +921,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -976,7 +983,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -1049,12 +1056,12 @@ module Invoice_account_tax_ids_item =
   Schemas_20d14b1e_13.Invoice_account_tax_ids_item
 
 module Invoice_application = Schemas_20d14b1e_11.Invoice_application
-module Invoice_billing_reason = Schemas_20d14b1e_11.Invoice_billing_reason
-module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
+module Invoice_billing_reason = Schemas_20d14b1e_12.Invoice_billing_reason
+module Invoice_collection_method = Schemas_20d14b1e_12.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1228,7 +1235,7 @@ module Invoices_payments_invoice_payment_status_transitions =
   Schemas_20d14b1e_12.Invoices_payments_invoice_payment_status_transitions
 
 module Invoices_resource_confirmation_secret =
-  Schemas_20d14b1e_11.Invoices_resource_confirmation_secret
+  Schemas_20d14b1e_12.Invoices_resource_confirmation_secret
 
 module Invoices_resource_from_invoice =
   Schemas_20d14b1e_13.Invoices_resource_from_invoice
@@ -1240,7 +1247,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1866,7 +1873,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 
@@ -2331,13 +2338,13 @@ module Payment_intent_next_action_konbini =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini
 
 module Payment_intent_next_action_konbini_familymart =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_familymart
 
 module Payment_intent_next_action_konbini_lawson =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2482,6 +2489,9 @@ module Payment_intent_payment_method_options_us_bank_account_transaction_purpose
   Schemas_20d14b1e_9
   .Payment_intent_payment_method_options_us_bank_account_transaction_purpose
 
+module Payment_intent_payment_method_options_vipps =
+  Schemas_20d14b1e_9.Payment_intent_payment_method_options_vipps
+
 module Payment_intent_payment_record =
   Schemas_20d14b1e_13.Payment_intent_payment_record
 
@@ -2540,7 +2550,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2678,7 +2688,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2963,8 +2973,14 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
   Schemas_20d14b1e_10
   .Payment_method_details_payment_record_us_bank_account_account_type
 
+module Payment_method_details_payment_record_vipps =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_vipps
+
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
+
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
 
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
@@ -3035,11 +3051,17 @@ module Payment_method_details_us_bank_account =
 module Payment_method_details_us_bank_account_mandate =
   Schemas_20d14b1e_13.Payment_method_details_us_bank_account_mandate
 
+module Payment_method_details_vipps =
+  Schemas_20d14b1e_7.Payment_method_details_vipps
+
 module Payment_method_details_wechat =
   Schemas_20d14b1e_7.Payment_method_details_wechat
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3127,7 +3149,7 @@ module Payment_method_options_card_mandate_options_interval =
   Schemas_20d14b1e_8.Payment_method_options_card_mandate_options_interval
 
 module Payment_method_options_card_present =
-  Schemas_20d14b1e_8.Payment_method_options_card_present
+  Schemas_20d14b1e_9.Payment_method_options_card_present
 
 module Payment_method_options_card_present_capture_method =
   Schemas_20d14b1e_8.Payment_method_options_card_present_capture_method
@@ -3140,10 +3162,10 @@ module Payment_method_options_card_present_routing_requested_priority =
   .Payment_method_options_card_present_routing_requested_priority
 
 module Payment_method_options_cashapp =
-  Schemas_20d14b1e_8.Payment_method_options_cashapp
+  Schemas_20d14b1e_9.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3194,7 +3216,7 @@ module Payment_method_options_mandate_options_pix =
   Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix
 
 module Payment_method_options_mandate_options_upi =
-  Schemas_20d14b1e_10.Payment_method_options_mandate_options_upi
+  Schemas_20d14b1e_11.Payment_method_options_mandate_options_upi
 
 module Payment_method_options_mb_way =
   Schemas_20d14b1e_9.Payment_method_options_mb_way
@@ -3271,6 +3293,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3327,7 +3352,9 @@ module Payment_method_us_bank_account_blocked_reason =
 module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
+module Payment_method_vipps = Schemas_20d14b1e_11.Payment_method_vipps
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3338,6 +3365,16 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3434,22 +3471,22 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3479,7 +3516,7 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
 
 module
@@ -3520,6 +3557,11 @@ module
   Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card =
   Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card
+
+module
+  Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_resource_payment_method_vipps_details_resource_card
 
 module Payments_primitives_payment_records_resource_processor_details =
   Schemas_20d14b1e_10
@@ -3914,7 +3956,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3988,18 +4030,18 @@ module Setup_intent_payment_method_options_pix =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_pix
 
 module Setup_intent_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_sepa_debit
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_sepa_debit
 
 module Setup_intent_payment_method_options_upi =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_upi
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_upi
 
 module Setup_intent_payment_method_options_us_bank_account =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options_us_bank_account
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options_us_bank_account
 
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -4088,7 +4130,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4101,7 +4143,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4134,26 +4176,26 @@ module Subscription_payment_method_options_mandate_options_blik =
   Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_blik
 
 module Subscription_payment_method_options_mandate_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_mandate_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_mandate_options_pix
 
 module Subscription_payment_method_options_mandate_options_pix_payment_schedule =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscription_payment_method_options_mandate_options_pix_payment_schedule
 
 module Subscription_payment_method_options_pix =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_pix
+  Schemas_20d14b1e_13.Subscription_payment_method_options_pix
 
 module Subscription_payment_method_options_sepa_debit =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_sepa_debit
+  Schemas_20d14b1e_13.Subscription_payment_method_options_sepa_debit
 
 module Subscription_payment_method_options_upi =
-  Schemas_20d14b1e_12.Subscription_payment_method_options_upi
+  Schemas_20d14b1e_13.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4162,7 +4204,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4380,6 +4422,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4397,17 +4448,24 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
+
+module Subscriptions_resource_payment_settings_payment_method_types_item =
+  Schemas_20d14b1e_13
+  .Subscriptions_resource_payment_settings_payment_method_types_item
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4416,7 +4474,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4429,7 +4487,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4467,10 +4525,50 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
+
+module Terminal_device_asset_version =
+  Schemas_8d56feb3.Terminal_device_asset_version
+
+module Terminal_device_asset_version_device_asset_version_resource_android_apk =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_android_apk
+
+module Terminal_device_asset_version_device_asset_version_resource_app_review =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_app_review
+
+module
+  Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+
+module Terminal_device_asset_version_status =
+  Schemas_8d56feb3.Terminal_device_asset_version_status
+
+module Terminal_device_deploy_group =
+  Schemas_8d56feb3.Terminal_device_deploy_group
+
+module Terminal_device_deploy_group_compatible_device_types_item =
+  Schemas_8d56feb3.Terminal_device_deploy_group_compatible_device_types_item
+
+module Terminal_device_deploy_group_current_device_asset_versions_item =
+  Schemas_8d56feb3
+  .Terminal_device_deploy_group_current_device_asset_versions_item
+
 module Terminal_location = Schemas_8d56feb3.Terminal_location
+
+module Terminal_preferred_device_assets_v2 =
+  Schemas_8d56feb3.Terminal_preferred_device_assets_v2
+
+module Terminal_preferred_device_assets_v2_resource_android_apk =
+  Schemas_8d56feb3.Terminal_preferred_device_assets_v2_resource_android_apk
+
 module Terminal_reader = Schemas_8d56feb3.Terminal_reader
+
+module Terminal_reader_device_deploy_group =
+  Schemas_8d56feb3.Terminal_reader_device_deploy_group
 
 module Terminal_reader_device_type =
   Schemas_8d56feb3.Terminal_reader_device_type
@@ -4508,6 +4606,13 @@ module Terminal_reader_reader_resource_confirm_payment_intent_action =
 
 module Terminal_reader_reader_resource_custom_text =
   Schemas_8d56feb3.Terminal_reader_reader_resource_custom_text
+
+module Terminal_reader_reader_resource_deployment_details =
+  Schemas_8d56feb3.Terminal_reader_reader_resource_deployment_details
+
+module Terminal_reader_reader_resource_deployment_details_completion_status =
+  Schemas_8d56feb3
+  .Terminal_reader_reader_resource_deployment_details_completion_status
 
 module Terminal_reader_reader_resource_email =
   Schemas_8d56feb3.Terminal_reader_reader_resource_email
@@ -4586,6 +4691,9 @@ module Terminal_reader_reader_resource_set_reader_display_action =
 module Terminal_reader_reader_resource_signature =
   Schemas_8d56feb3.Terminal_reader_reader_resource_signature
 
+module Terminal_reader_reader_resource_software =
+  Schemas_8d56feb3.Terminal_reader_reader_resource_software
+
 module Terminal_reader_reader_resource_text =
   Schemas_8d56feb3.Terminal_reader_reader_resource_text
 
@@ -4630,7 +4738,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -4906,6 +5014,22 @@ module Us_bank_account_networks = Schemas_20d14b1e_11.Us_bank_account_networks
 
 module Us_bank_account_networks_supported_item =
   Schemas_20d14b1e_11.Us_bank_account_networks_supported_item
+
+module Vipps_internal_card = Schemas_20d14b1e_7.Vipps_internal_card
+
+(** Response of {!val-present_payment_method_reader}. *)
+module Present_payment_method_reader_response : sig
+  type t =
+    | Terminal_reader of Terminal_reader.t
+        (** A Reader represents a physical device for accepting payment details.
+
+Related guide: {{:https://docs.stripe.com/terminal/payments/connect-reader} Connecting to a reader} *)
+    | Deleted_terminal_reader of Deleted_terminal_reader.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
 
 (** If this is an [acss_debit] PaymentMethod, this hash contains details about the ACSS Debit payment method. *)
 module Create_confirmation_token_body_payment_method_data_acss_debit : sig
@@ -5897,7 +6021,9 @@ module Create_confirmation_token_body_payment_method_data_type : sig
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -6031,6 +6157,8 @@ module Create_confirmation_token_body_payment_method_data_us_bank_account : sig
     financial_connections_account : string option;
         (** The ID of a Financial Connections Account to use as a payment method. *)
     routing_number : string option;  (** Routing number of the bank account. *)
+    token : string option;
+        (** The ID of a bank account {{:https://docs.stripe.com/api/tokens/object} Token} to use as a payment method. *)
   }
 
   val jsont : t Jsont.t
@@ -6046,13 +6174,32 @@ module Create_confirmation_token_body_payment_method_data_us_bank_account : sig
       .t ->
     ?financial_connections_account:string ->
     ?routing_number:string ->
+    ?token:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
+(** If this is a [vipps] PaymentMethod, this hash contains details about the Vipps payment method. *)
+module Create_confirmation_token_body_payment_method_data_vipps : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** If this is an [wechat_pay] PaymentMethod, this hash contains details about the wechat_pay payment method. *)
 module Create_confirmation_token_body_payment_method_data_wechat_pay : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. *)
+module Create_confirmation_token_body_payment_method_data_wero : sig
   type t = Jsont.json
   (** Arbitrary JSON object. *)
 
@@ -6226,9 +6373,13 @@ module Create_confirmation_token_body_payment_method_data : sig
       Create_confirmation_token_body_payment_method_data_us_bank_account.t
       option;
         (** If this is an [us_bank_account] PaymentMethod, this hash contains details about the US bank account payment method. *)
+    vipps : Create_confirmation_token_body_payment_method_data_vipps.t option;
+        (** If this is a [vipps] PaymentMethod, this hash contains details about the Vipps payment method. *)
     wechat_pay :
       Create_confirmation_token_body_payment_method_data_wechat_pay.t option;
         (** If this is an [wechat_pay] PaymentMethod, this hash contains details about the wechat_pay payment method. *)
+    wero : Create_confirmation_token_body_payment_method_data_wero.t option;
+        (** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. *)
     zip : Create_confirmation_token_body_payment_method_data_zip.t option;
         (** If this is a [zip] PaymentMethod, this hash contains details about the Zip payment method. *)
   }
@@ -6308,7 +6459,9 @@ module Create_confirmation_token_body_payment_method_data : sig
     ?upi:Create_confirmation_token_body_payment_method_data_upi.t ->
     ?us_bank_account:
       Create_confirmation_token_body_payment_method_data_us_bank_account.t ->
+    ?vipps:Create_confirmation_token_body_payment_method_data_vipps.t ->
     ?wechat_pay:Create_confirmation_token_body_payment_method_data_wechat_pay.t ->
+    ?wero:Create_confirmation_token_body_payment_method_data_wero.t ->
     ?zip:Create_confirmation_token_body_payment_method_data_zip.t ->
     unit ->
     t
@@ -7177,7 +7330,7 @@ module Create_authorization_body_merchant_data_category : sig
   (** JSON codec. *)
 end
 
-(** Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. *)
+(** Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide [merchant_data.state] and [merchant_data.postal_code] only if [merchant_data.country] is [US] or [CA], or they will be ignored. *)
 module Create_authorization_body_merchant_data : sig
   type t = {
     category : Create_authorization_body_merchant_data_category.t option;
@@ -7659,7 +7812,7 @@ Information about fuel that was purchased with this transaction. *)
     is_amount_controllable : bool option;
         (** Field [is_amount_controllable].
 
-If set [true], you may provide {{:https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount} amount} to control how much to hold for the authorization. *)
+If set [true], you may provide {{:https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount} amount} to approve a lower amount than requested. You can't approve more than the requested amount, except for {{:https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations} fuel dispenser status checks}. *)
     merchant_amount : int64 option;
         (** Field [merchant_amount].
 
@@ -7671,7 +7824,7 @@ The currency of the authorization. If not provided, defaults to the currency of 
     merchant_data : Create_authorization_body_merchant_data.t option;
         (** Fields [merchant_data][...], in the deepObject style.
 
-Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. *)
+Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide [merchant_data.state] and [merchant_data.postal_code] only if [merchant_data.country] is [US] or [CA], or they will be ignored. *)
     network_data : Create_authorization_body_network_data.t option;
         (** Fields [network_data][...], in the deepObject style.
 
@@ -8029,7 +8182,7 @@ The amount to increment the authorization by. This amount is in the authorizatio
     is_amount_controllable : bool option;
         (** Field [is_amount_controllable].
 
-If set [true], you may provide {{:https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount} amount} to control how much to hold for the authorization. *)
+If set [true], you may provide {{:https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount} amount} to approve a lower amount than requested. You can't approve more than the requested amount, except for {{:https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations} fuel dispenser status checks}. *)
   }
 
   val to_form : t -> (string * string) list
@@ -8165,6 +8318,41 @@ The reason(s) the personalization design was rejected. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. *)
+module Create_force_capture_transaction_body_merchant_data : sig
+  type t = {
+    category : Create_authorization_body_merchant_data_category.t option;
+        (** A categorization of the seller's type of business. See our {{:https://docs.stripe.com/issuing/merchant-categories} merchant categories guide} for a list of possible values. *)
+    city : string option;  (** City where the seller is located *)
+    country : string option;  (** Country where the seller is located *)
+    name : string option;  (** Name of the seller *)
+    network_id : string option;
+        (** Identifier assigned to the seller by the card network. Different card networks may assign different network_id fields to the same merchant. *)
+    postal_code : string option;  (** Postal code where the seller is located *)
+    state : string option;  (** State where the seller is located *)
+    terminal_id : string option;
+        (** An ID assigned by the seller to the location of the sale. *)
+    url : string option;  (** URL provided by the merchant on a 3DS request *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?category:Create_authorization_body_merchant_data_category.t ->
+    ?city:string ->
+    ?country:string ->
+    ?name:string ->
+    ?network_id:string ->
+    ?postal_code:string ->
+    ?state:string ->
+    ?terminal_id:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-create_force_capture_transaction}.
 
 Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
@@ -8185,7 +8373,8 @@ The currency of the capture. If not provided, defaults to the currency of the ca
         (** Fields [expand][...], in the deepObject style.
 
 Specifies which fields in the response should be expanded. *)
-    merchant_data : Create_authorization_body_merchant_data.t option;
+    merchant_data :
+      Create_force_capture_transaction_body_merchant_data.t option;
         (** Fields [merchant_data][...], in the deepObject style.
 
 Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. *)
@@ -8203,7 +8392,7 @@ Additional purchase information that is optionally provided by the merchant. *)
     card:string ->
     ?currency:string ->
     ?expand:string list ->
-    ?merchant_data:Create_authorization_body_merchant_data.t ->
+    ?merchant_data:Create_force_capture_transaction_body_merchant_data.t ->
     ?purchase_details:Capture_authorization_body_purchase_details.t ->
     unit ->
     t
@@ -8231,7 +8420,8 @@ The currency of the unlinked refund. If not provided, defaults to the currency o
         (** Fields [expand][...], in the deepObject style.
 
 Specifies which fields in the response should be expanded. *)
-    merchant_data : Create_authorization_body_merchant_data.t option;
+    merchant_data :
+      Create_force_capture_transaction_body_merchant_data.t option;
         (** Fields [merchant_data][...], in the deepObject style.
 
 Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. *)
@@ -8249,7 +8439,7 @@ Additional purchase information that is optionally provided by the merchant. *)
     card:string ->
     ?currency:string ->
     ?expand:string list ->
-    ?merchant_data:Create_authorization_body_merchant_data.t ->
+    ?merchant_data:Create_force_capture_transaction_body_merchant_data.t ->
     ?purchase_details:Capture_authorization_body_purchase_details.t ->
     unit ->
     t
@@ -8479,7 +8669,7 @@ Specifies which fields in the response should be expanded. *)
     frozen_time : Ptime.t;
         (** Field [frozen_time].
 
-The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future. *)
+The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If the test clock has no subscriptions, subscription schedules or other objects that bill on a recurring interval, it cannot be more than six years (72 months) in the future. *)
   }
 
   val to_form : t -> (string * string) list
@@ -9060,7 +9250,7 @@ val create_confirmation_token :
   Confirmation_token.t Openapi_runtime.op
 (** Create a test Confirmation Token.
 
-Creates a test mode Confirmation Token server side for your integration tests.
+Creates a test Confirmation Token server side for your integration tests.
 
 {b Request:} [POST /v1/test_helpers/confirmation_tokens] *)
 
@@ -9081,9 +9271,9 @@ val create_authorization :
   body:Create_authorization_body.t ->
   unit ->
   Issuing_authorization.t Openapi_runtime.op
-(** Create a test-mode authorization.
+(** Create an Authorization in a sandbox.
 
-Create a test-mode authorization.
+Create an Authorization in a sandbox.
 
 {b Request:} [POST /v1/test_helpers/issuing/authorizations] *)
 
@@ -9092,9 +9282,9 @@ val capture_authorization :
   body:Capture_authorization_body.t ->
   unit ->
   Issuing_authorization.t Openapi_runtime.op
-(** Capture a test-mode authorization.
+(** Capture an Authorization in a sandbox.
 
-Capture a test-mode authorization.
+Capture an Authorization in a sandbox.
 
 {b Request:} [POST /v1/test_helpers/issuing/authorizations/{authorization}/capture]
 
@@ -9105,9 +9295,9 @@ val expire_authorization :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_authorization.t Openapi_runtime.op
-(** Expire a test-mode authorization.
+(** Expire an Authorization in a sandbox.
 
-Expire a test-mode Authorization.
+Expire an Authorization in a sandbox.
 
 {b Request:} [POST /v1/test_helpers/issuing/authorizations/{authorization}/expire]
 
@@ -9118,7 +9308,7 @@ val finalize_amount_authorization :
   body:Finalize_amount_authorization_body.t ->
   unit ->
   Issuing_authorization.t Openapi_runtime.op
-(** Finalize a test-mode authorization's amount.
+(** Finalize an Authorization's amount in a sandbox.
 
 Finalize the amount on an Authorization prior to capture, when the initial authorization was for an estimated amount.
 
@@ -9133,7 +9323,7 @@ val respond_fraud_challenge :
   Issuing_authorization.t Openapi_runtime.op
 (** Respond to fraud challenge.
 
-Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
 
 {b Request:} [POST /v1/test_helpers/issuing/authorizations/{authorization}/fraud_challenges/respond]
 
@@ -9144,9 +9334,9 @@ val increment_authorization :
   body:Increment_authorization_body.t ->
   unit ->
   Issuing_authorization.t Openapi_runtime.op
-(** Increment a test-mode authorization.
+(** Increment an Authorization in a sandbox.
 
-Increment a test-mode Authorization.
+Increment an Authorization in a sandbox.
 
 {b Request:} [POST /v1/test_helpers/issuing/authorizations/{authorization}/increment]
 
@@ -9157,9 +9347,9 @@ val reverse_authorization :
   body:Reverse_authorization_body.t ->
   unit ->
   Issuing_authorization.t Openapi_runtime.op
-(** Reverse a test-mode authorization.
+(** Reverse an Authorization in a sandbox.
 
-Reverse a test-mode Authorization.
+Reverse an Authorization in a sandbox.
 
 {b Request:} [POST /v1/test_helpers/issuing/authorizations/{authorization}/reverse]
 
@@ -9170,7 +9360,7 @@ val deliver_shipping :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_card.t Openapi_runtime.op
-(** Deliver a testmode card.
+(** Deliver a card in a sandbox.
 
 Updates the shipping status of the specified Issuing [Card] object to [delivered].
 
@@ -9183,7 +9373,7 @@ val fail_shipping :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_card.t Openapi_runtime.op
-(** Fail a testmode card.
+(** Fail a card in a sandbox.
 
 Updates the shipping status of the specified Issuing [Card] object to [failure].
 
@@ -9196,7 +9386,7 @@ val return_shipping :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_card.t Openapi_runtime.op
-(** Return a testmode card.
+(** Return a card in a sandbox.
 
 Updates the shipping status of the specified Issuing [Card] object to [returned].
 
@@ -9209,7 +9399,7 @@ val ship_shipping :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_card.t Openapi_runtime.op
-(** Ship a testmode card.
+(** Ship a card in a sandbox.
 
 Updates the shipping status of the specified Issuing [Card] object to [shipped].
 
@@ -9222,7 +9412,7 @@ val submit_shipping :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_card.t Openapi_runtime.op
-(** Submit a testmode card.
+(** Submit a card in a sandbox.
 
 Updates the shipping status of the specified Issuing [Card] object to [submitted]. This method requires Stripe Version ‘2024-09-30.acacia’ or later.
 
@@ -9235,9 +9425,9 @@ val activate_personalization_design :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_personalization_design.t Openapi_runtime.op
-(** Activate a testmode personalization design.
+(** Activate a personalization design in a sandbox.
 
-Updates the [status] of the specified testmode personalization design object to [active].
+Updates the [status] of the specified personalization design object in a sandbox to [active].
 
 {b Request:} [POST /v1/test_helpers/issuing/personalization_designs/{personalization_design}/activate]
 
@@ -9248,9 +9438,9 @@ val deactivate_personalization_design :
   body:Expire_authorization_body.t ->
   unit ->
   Issuing_personalization_design.t Openapi_runtime.op
-(** Deactivate a testmode personalization design.
+(** Deactivate a personalization design in a sandbox.
 
-Updates the [status] of the specified testmode personalization design object to [inactive].
+Updates the [status] of the specified personalization design object in a sandbox to [inactive].
 
 {b Request:} [POST /v1/test_helpers/issuing/personalization_designs/{personalization_design}/deactivate]
 
@@ -9261,9 +9451,9 @@ val reject_personalization_design :
   body:Reject_personalization_design_body.t ->
   unit ->
   Issuing_personalization_design.t Openapi_runtime.op
-(** Reject a testmode personalization design.
+(** Reject a personalization design in a sandbox.
 
-Updates the [status] of the specified testmode personalization design object to [rejected].
+Updates the [status] of the specified personalization design object in a sandbox to [rejected].
 
 {b Request:} [POST /v1/test_helpers/issuing/personalization_designs/{personalization_design}/reject]
 
@@ -9273,7 +9463,7 @@ val create_force_capture_transaction :
   body:Create_force_capture_transaction_body.t ->
   unit ->
   Issuing_transaction.t Openapi_runtime.op
-(** Create a test-mode force capture.
+(** Create a force capture in a sandbox.
 
 Allows the user to capture an arbitrary amount, also known as a forced capture.
 
@@ -9283,7 +9473,7 @@ val create_unlinked_refund_transaction :
   body:Create_unlinked_refund_transaction_body.t ->
   unit ->
   Issuing_transaction.t Openapi_runtime.op
-(** Create a test-mode unlinked refund.
+(** Create an unlinked refund in a sandbox.
 
 Allows the user to refund an arbitrary amount, also known as a unlinked refund.
 
@@ -9294,9 +9484,9 @@ val refund_transaction :
   body:Refund_transaction_body.t ->
   unit ->
   Issuing_transaction.t Openapi_runtime.op
-(** Refund a test-mode transaction.
+(** Refund a transaction in a sandbox.
 
-Refund a test-mode Transaction.
+Refund a Transaction in a sandbox.
 
 {b Request:} [POST /v1/test_helpers/issuing/transactions/{transaction}/refund]
 
@@ -9319,7 +9509,7 @@ val present_payment_method_reader :
   reader:string ->
   body:Present_payment_method_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Present_payment_method_reader_response.t Openapi_runtime.op
 (** Simulate presenting a payment method.
 
 Presents a payment method on a simulated reader. Can be used to simulate accepting a payment, saving a card or refunding a transaction.
@@ -9419,7 +9609,7 @@ val advance_test_clock :
   Test_helpers_test_clock.t Openapi_runtime.op
 (** Advance a test clock.
 
-Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to [Ready].
+Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to [ready].
 
 {b Request:} [POST /v1/test_helpers/test_clocks/{test_clock}/advance]
 

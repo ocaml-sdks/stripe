@@ -297,6 +297,50 @@ module Payment_method_us_bank_account_account_type = struct
       ~enc:to_string Jsont.string
 end
 
+module Vipps_internal_card = struct
+  type t = {
+    brand : string option;
+    country : string option;
+    exp_month : int option;
+    exp_year : int option;
+    last4 : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Vipps_internal_card"
+      (fun brand country exp_month exp_year last4 ->
+        { brand; country; exp_month; exp_year; last4 })
+    |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_month)
+    |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_year)
+    |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brand ?country ?exp_month ?exp_year ?last4 () =
+    { brand; country; exp_month; exp_year; last4 }
+end
+
+module Payment_method_details_vipps = struct
+  type t = { card : Vipps_internal_card.t option; reference : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Payment_method_details_vipps" (fun card reference ->
+        { card; reference })
+    |> Jsont.Object.mem "card" (Jsont.option Vipps_internal_card.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.card)
+    |> Jsont.Object.mem "reference" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?card ?reference () = { card; reference }
+end
+
 module Payment_method_details_wechat = struct
   type t = Jsont.json
 
@@ -329,6 +373,12 @@ module Payment_method_details_wechat_pay = struct
 
   let make ?fingerprint ?location ?reader ?transaction_id () =
     { fingerprint; location; reader; transaction_id }
+end
+
+module Payment_method_details_wero = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
 end
 
 module Payment_method_details_zip = struct
@@ -3940,58 +3990,4 @@ module Payment_intent_next_action_klarna_display_qr_code = struct
 
   let make ~data ?expires_at ~image_url_png ~image_url_svg () =
     { data; expires_at; image_url_png; image_url_svg }
-end
-
-module Payment_intent_next_action_konbini_familymart = struct
-  type t = { confirmation_number : string option; payment_code : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Payment_intent_next_action_konbini_familymart"
-      (fun confirmation_number payment_code ->
-        { confirmation_number; payment_code })
-    |> Jsont.Object.mem "confirmation_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirmation_number)
-    |> Jsont.Object.mem "payment_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payment_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?confirmation_number ~payment_code () =
-    { confirmation_number; payment_code }
-end
-
-module Payment_intent_next_action_konbini_lawson = struct
-  type t = { confirmation_number : string option; payment_code : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Payment_intent_next_action_konbini_lawson"
-      (fun confirmation_number payment_code ->
-        { confirmation_number; payment_code })
-    |> Jsont.Object.mem "confirmation_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirmation_number)
-    |> Jsont.Object.mem "payment_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payment_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?confirmation_number ~payment_code () =
-    { confirmation_number; payment_code }
-end
-
-module Payment_intent_next_action_konbini_ministop = struct
-  type t = { confirmation_number : string option; payment_code : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Payment_intent_next_action_konbini_ministop"
-      (fun confirmation_number payment_code ->
-        { confirmation_number; payment_code })
-    |> Jsont.Object.mem "confirmation_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirmation_number)
-    |> Jsont.Object.mem "payment_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payment_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?confirmation_number ~payment_code () =
-    { confirmation_number; payment_code }
 end

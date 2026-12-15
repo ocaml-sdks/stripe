@@ -2,6 +2,12 @@
 
 [@@@warning "-30"]
 
+module Payment_method_details_card_wallet_google_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module Setup_attempt_payment_method_details_card_wallet_type = struct
   type t = Apple_pay | Google_pay | Link | Other of string
 
@@ -26,8 +32,7 @@ module Setup_attempt_payment_method_details_card_wallet = struct
   type t = {
     apple_pay :
       Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t option;
-    google_pay :
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t option;
+    google_pay : Payment_method_details_card_wallet_google_pay.t option;
     type_ : Setup_attempt_payment_method_details_card_wallet_type.t;
   }
 
@@ -41,9 +46,7 @@ module Setup_attempt_payment_method_details_card_wallet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.apple_pay)
     |> Jsont.Object.mem "google_pay"
-         (Jsont.option
-            Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
-            .jsont)
+         (Jsont.option Payment_method_details_card_wallet_google_pay.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.google_pay)
     |> Jsont.Object.mem "type"
@@ -493,6 +496,7 @@ module Api_errors_code = struct
     | Bank_account_unusable
     | Bank_account_unverified
     | Bank_account_verification_failed
+    | Billing_cycle_anchor_invalid_timestamp
     | Billing_invalid_mandate
     | Bitcoin_upgrade_required
     | Capability_not_active
@@ -708,6 +712,8 @@ module Api_errors_code = struct
     | "bank_account_unusable" -> Bank_account_unusable
     | "bank_account_unverified" -> Bank_account_unverified
     | "bank_account_verification_failed" -> Bank_account_verification_failed
+    | "billing_cycle_anchor_invalid_timestamp" ->
+        Billing_cycle_anchor_invalid_timestamp
     | "billing_invalid_mandate" -> Billing_invalid_mandate
     | "bitcoin_upgrade_required" -> Bitcoin_upgrade_required
     | "capability_not_active" -> Capability_not_active
@@ -970,6 +976,8 @@ module Api_errors_code = struct
     | Bank_account_unusable -> "bank_account_unusable"
     | Bank_account_unverified -> "bank_account_unverified"
     | Bank_account_verification_failed -> "bank_account_verification_failed"
+    | Billing_cycle_anchor_invalid_timestamp ->
+        "billing_cycle_anchor_invalid_timestamp"
     | Billing_invalid_mandate -> "billing_invalid_mandate"
     | Bitcoin_upgrade_required -> "bitcoin_upgrade_required"
     | Capability_not_active -> "capability_not_active"
@@ -2177,7 +2185,9 @@ module Setup_intent_excluded_payment_method_types_item = struct
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
 
@@ -2235,7 +2245,9 @@ module Setup_intent_excluded_payment_method_types_item = struct
     | "twint" -> Twint
     | "upi" -> Upi
     | "us_bank_account" -> Us_bank_account
+    | "vipps" -> Vipps
     | "wechat_pay" -> Wechat_pay
+    | "wero" -> Wero
     | "zip" -> Zip
     | s -> Other s
 
@@ -2293,7 +2305,9 @@ module Setup_intent_excluded_payment_method_types_item = struct
     | Twint -> "twint"
     | Upi -> "upi"
     | Us_bank_account -> "us_bank_account"
+    | Vipps -> "vipps"
     | Wechat_pay -> "wechat_pay"
+    | Wero -> "wero"
     | Zip -> "zip"
     | Other s -> s
 
@@ -3913,26 +3927,4 @@ module Dispute_enhanced_evidence_mastercard_compliance = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~fee_acknowledged () = { fee_acknowledged }
-end
-
-module
-  Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-struct
-  type t = Merchandise | Services | Other of string
-
-  let of_string = function
-    | "merchandise" -> Merchandise
-    | "services" -> Services
-    | s -> Other s
-
-  let to_string = function
-    | Merchandise -> "merchandise"
-    | Services -> "services"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services"
-      ~dec:of_string ~enc:to_string Jsont.string
 end

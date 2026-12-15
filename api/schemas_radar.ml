@@ -36,6 +36,74 @@ module Deleted_radar_value_list_item = struct
   let make ~deleted ~id () = { deleted; id; object_ = "radar.value_list_item" }
 end
 
+module Insights_resources_payment_evaluation_name_verification_outcome = struct
+  type t =
+    | Fail
+    | Not_provided
+    | Partial_match
+    | Pass
+    | Unavailable
+    | Other of string
+
+  let of_string = function
+    | "fail" -> Fail
+    | "not_provided" -> Not_provided
+    | "partial_match" -> Partial_match
+    | "pass" -> Pass
+    | "unavailable" -> Unavailable
+    | s -> Other s
+
+  let to_string = function
+    | Fail -> "fail"
+    | Not_provided -> "not_provided"
+    | Partial_match -> "partial_match"
+    | Pass -> "pass"
+    | Unavailable -> "unavailable"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"Insights_resources_payment_evaluation_name_verification_outcome"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Insights_resources_payment_evaluation_name_verification = struct
+  type t = {
+    outcome : Insights_resources_payment_evaluation_name_verification_outcome.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Insights_resources_payment_evaluation_name_verification"
+      (fun outcome -> { outcome })
+    |> Jsont.Object.mem "outcome"
+         Insights_resources_payment_evaluation_name_verification_outcome.jsont
+         ~enc:(fun (r : t) -> r.outcome)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outcome () = { outcome }
+end
+
+module Insights_resources_payment_evaluation_additional_details = struct
+  type t = {
+    name_verification :
+      Insights_resources_payment_evaluation_name_verification.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Insights_resources_payment_evaluation_additional_details"
+      (fun name_verification -> { name_verification })
+    |> Jsont.Object.mem "name_verification"
+         (Jsont.option
+            Insights_resources_payment_evaluation_name_verification.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name_verification)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name_verification () = { name_verification }
+end
+
 module Insights_resources_payment_evaluation_client_device_metadata = struct
   type t = { radar_session : string }
 
@@ -1076,7 +1144,9 @@ struct
                    "type";
                    "upi";
                    "us_bank_account";
+                   "vipps";
                    "wechat_pay";
+                   "wero";
                    "zip";
                  ],
                  [
@@ -1306,6 +1376,8 @@ end
 
 module Insights_resources_payment_evaluation_signals = struct
   type t = {
+    bot : Insights_resources_payment_evaluation_signal_v2.t option;
+    card_testing : Insights_resources_payment_evaluation_signal_v2.t option;
     early_fraud_warning :
       Insights_resources_payment_evaluation_signal_v2.t option;
     fraudulent_dispute :
@@ -1315,8 +1387,28 @@ module Insights_resources_payment_evaluation_signals = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Insights_resources_payment_evaluation_signals"
-      (fun early_fraud_warning fraudulent_dispute fraudulent_payment ->
-        { early_fraud_warning; fraudulent_dispute; fraudulent_payment })
+      (fun
+        bot
+        card_testing
+        early_fraud_warning
+        fraudulent_dispute
+        fraudulent_payment
+      ->
+        {
+          bot;
+          card_testing;
+          early_fraud_warning;
+          fraudulent_dispute;
+          fraudulent_payment;
+        })
+    |> Jsont.Object.mem "bot"
+         (Jsont.option Insights_resources_payment_evaluation_signal_v2.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bot)
+    |> Jsont.Object.mem "card_testing"
+         (Jsont.option Insights_resources_payment_evaluation_signal_v2.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.card_testing)
     |> Jsont.Object.mem "early_fraud_warning"
          (Jsont.option Insights_resources_payment_evaluation_signal_v2.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -1330,12 +1422,21 @@ module Insights_resources_payment_evaluation_signals = struct
          ~enc:(fun (r : t) -> r.fraudulent_payment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?early_fraud_warning ?fraudulent_dispute ~fraudulent_payment () =
-    { early_fraud_warning; fraudulent_dispute; fraudulent_payment }
+  let make ?bot ?card_testing ?early_fraud_warning ?fraudulent_dispute
+      ~fraudulent_payment () =
+    {
+      bot;
+      card_testing;
+      early_fraud_warning;
+      fraudulent_dispute;
+      fraudulent_payment;
+    }
 end
 
 module Radar_payment_evaluation = struct
   type t = {
+    additional_details :
+      Insights_resources_payment_evaluation_additional_details.t option;
     client_device_metadata_details :
       Insights_resources_payment_evaluation_client_device_metadata.t option;
     created_at : Ptime.t option;
@@ -1356,6 +1457,7 @@ module Radar_payment_evaluation = struct
   let jsont =
     Jsont.Object.map ~kind:"Radar_payment_evaluation"
       (fun
+        additional_details
         client_device_metadata_details
         created_at
         customer_details
@@ -1370,6 +1472,7 @@ module Radar_payment_evaluation = struct
         signals
       ->
         {
+          additional_details;
           client_device_metadata_details;
           created_at;
           customer_details;
@@ -1383,6 +1486,11 @@ module Radar_payment_evaluation = struct
           recommended_action;
           signals;
         })
+    |> Jsont.Object.mem "additional_details"
+         (Jsont.option
+            Insights_resources_payment_evaluation_additional_details.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.additional_details)
     |> Jsont.Object.mem "client_device_metadata_details"
          (Jsont.option
             Insights_resources_payment_evaluation_client_device_metadata.jsont)
@@ -1429,10 +1537,11 @@ module Radar_payment_evaluation = struct
          ~enc:(fun (r : t) -> r.signals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?client_device_metadata_details ?created_at ?customer_details ?events
-      ~id ~livemode ?metadata ?outcome ?payment_details ~recommended_action
-      ~signals () =
+  let make ?additional_details ?client_device_metadata_details ?created_at
+      ?customer_details ?events ~id ~livemode ?metadata ?outcome
+      ?payment_details ~recommended_action ~signals () =
     {
+      additional_details;
       client_device_metadata_details;
       created_at;
       customer_details;

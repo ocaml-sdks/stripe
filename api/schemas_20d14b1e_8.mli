@@ -2,6 +2,54 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Type of the [familymart] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_konbini_familymart *)
+module Payment_intent_next_action_konbini_familymart : sig
+  type t = {
+    confirmation_number : string option;  (** The confirmation number. *)
+    payment_code : string;  (** The payment code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [lawson] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_konbini_lawson *)
+module Payment_intent_next_action_konbini_lawson : sig
+  type t = {
+    confirmation_number : string option;  (** The confirmation number. *)
+    payment_code : string;  (** The payment code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [ministop] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_konbini_ministop *)
+module Payment_intent_next_action_konbini_ministop : sig
+  type t = {
+    confirmation_number : string option;  (** The confirmation number. *)
+    payment_code : string;  (** The payment code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [seicomart] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
 
 @canonical Stripe_api.Payment_intent_next_action_konbini_seicomart *)
@@ -23,14 +71,11 @@ end
 @canonical Stripe_api.Payment_intent_next_action_konbini_stores *)
 module Payment_intent_next_action_konbini_stores : sig
   type t = {
-    familymart :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart.t option;
+    familymart : Payment_intent_next_action_konbini_familymart.t option;
         (** FamilyMart instruction details. *)
-    lawson :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson.t option;
+    lawson : Payment_intent_next_action_konbini_lawson.t option;
         (** Lawson instruction details. *)
-    ministop :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop.t option;
+    ministop : Payment_intent_next_action_konbini_ministop.t option;
         (** Ministop instruction details. *)
     seicomart : Payment_intent_next_action_konbini_seicomart.t option;
         (** Seicomart instruction details. *)
@@ -40,10 +85,9 @@ module Payment_intent_next_action_konbini_stores : sig
   (** JSON codec. *)
 
   val make :
-    ?familymart:
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart.t ->
-    ?lawson:Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson.t ->
-    ?ministop:Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop.t ->
+    ?familymart:Payment_intent_next_action_konbini_familymart.t ->
+    ?lawson:Payment_intent_next_action_konbini_lawson.t ->
+    ?ministop:Payment_intent_next_action_konbini_ministop.t ->
     ?seicomart:Payment_intent_next_action_konbini_seicomart.t ->
     unit ->
     t
@@ -159,15 +203,14 @@ end
 @canonical Stripe_api.Payment_intent_next_action_pix_display_qr_code *)
 module Payment_intent_next_action_pix_display_qr_code : sig
   type t = {
-    data : string option;
+    data : string;
         (** The raw data string used to generate QR code, it should be used together with QR code library. *)
-    expires_at : int64 option;
-        (** The date (unix timestamp) when the PIX expires. *)
-    hosted_instructions_url : string option;
+    expires_at : int64;  (** The date (unix timestamp) when the PIX expires. *)
+    hosted_instructions_url : string;
         (** The URL to the hosted pix instructions page, which allows customers to view the pix QR code. *)
-    image_url_png : string option;
+    image_url_png : string;
         (** The image_url_png string used to render png QR code *)
-    image_url_svg : string option;
+    image_url_svg : string;
         (** The image_url_svg string used to render svg QR code *)
   }
 
@@ -175,11 +218,11 @@ module Payment_intent_next_action_pix_display_qr_code : sig
   (** JSON codec. *)
 
   val make :
-    ?data:string ->
-    ?expires_at:int64 ->
-    ?hosted_instructions_url:string ->
-    ?image_url_png:string ->
-    ?image_url_svg:string ->
+    data:string ->
+    expires_at:int64 ->
+    hosted_instructions_url:string ->
+    image_url_png:string ->
+    image_url_svg:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2479,7 +2522,7 @@ module Payment_method_options_card_mandate_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+(** Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn’t guarantee that the payment will process on the requested network.
 
 @canonical Stripe_api.Payment_intent_payment_method_options_card_network *)
 module Payment_intent_payment_method_options_card_network : sig
@@ -2660,7 +2703,7 @@ For more information, see the {{:https://docs.stripe.com/payments/installments} 
     mandate_options : Payment_method_options_card_mandate_options.t option;
         (** Configuration options for setting up an eMandate for cards issued in India. *)
     network : Payment_intent_payment_method_options_card_network.t option;
-        (** Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time. *)
+        (** Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn’t guarantee that the payment will process on the requested network. *)
     request_extended_authorization :
       Payment_intent_payment_method_options_card_request_extended_authorization
       .t
@@ -2793,84 +2836,5 @@ module Payment_method_options_card_present_routing : sig
       Payment_method_options_card_present_routing_requested_priority.t ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [card_present] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
-
-@canonical Stripe_api.Payment_method_options_card_present *)
-module Payment_method_options_card_present : sig
-  type t = {
-    capture_method :
-      Payment_method_options_card_present_capture_method.t option;
-        (** Controls when the funds will be captured from the customer's account. *)
-    request_extended_authorization : bool option;
-        (** Request ability to capture this payment beyond the standard {{:https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity} authorization validity window} *)
-    request_incremental_authorization_support : bool option;
-        (** Request ability to {{:https://docs.stripe.com/terminal/features/incremental-authorizations} increment} this PaymentIntent if the combination of MCC and card brand is eligible. Check {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported} incremental_authorization_supported} in the {{:https://docs.stripe.com/api/payment_intents/confirm} Confirm} response to verify support. *)
-    routing : Payment_method_options_card_present_routing.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?capture_method:Payment_method_options_card_present_capture_method.t ->
-    ?request_extended_authorization:bool ->
-    ?request_incremental_authorization_support:bool ->
-    ?routing:Payment_method_options_card_present_routing.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [cashapp] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
-
-@canonical Stripe_api.Payment_method_options_cashapp *)
-module Payment_method_options_cashapp : sig
-  type t = {
-    capture_method : string option;
-        (** Controls when the funds will be captured from the customer's account. *)
-    setup_future_usage :
-      Payment_method_options_boleto_setup_future_usage.t option;
-        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
-
-If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
-
-If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
-
-When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?capture_method:string ->
-    ?setup_future_usage:Payment_method_options_boleto_setup_future_usage.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [crypto] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
-
-@canonical Stripe_api.Payment_method_options_crypto *)
-module Payment_method_options_crypto : sig
-  type t = {
-    setup_future_usage : string option;
-        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
-
-If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
-
-If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
-
-When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?setup_future_usage:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

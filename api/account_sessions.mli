@@ -159,7 +159,7 @@ module Create_body_components_documents_features : sig
   (** JSON codec. *)
 end
 
-(** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report} balance report} embedded component. *)
+(** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/balance-report/} balance report} embedded component. *)
 module Create_body_components_balance_report : sig
   type t = {
     enabled : bool;  (** Whether the embedded component is enabled. *)
@@ -620,7 +620,7 @@ module Create_body_components_payment_disputes_features : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/} payment disputes} embedded component. *)
+(** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/} payment disputes} embedded component. *)
 module Create_body_components_payment_disputes : sig
   type t = {
     enabled : bool;  (** Whether the embedded component is enabled. *)
@@ -710,7 +710,7 @@ module Create_body_components_payout_details : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report} payout reconciliation report} embedded component. *)
+(** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/} payout reconciliation report} embedded component. *)
 module Create_body_components_payout_reconciliation_report : sig
   type t = {
     enabled : bool;  (** Whether the embedded component is enabled. *)
@@ -870,7 +870,7 @@ module Create_body_components : sig
     account_onboarding : Create_body_components_account_onboarding.t option;
         (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/account-onboarding/} account onboarding} embedded component. *)
     balance_report : Create_body_components_balance_report.t option;
-        (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report} balance report} embedded component. *)
+        (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/balance-report/} balance report} embedded component. *)
     balances : Create_body_components_balances.t option;
         (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/balances/} balances} embedded component. *)
     disputes_list : Create_body_components_disputes_list.t option;
@@ -894,7 +894,7 @@ module Create_body_components : sig
     payment_details : Create_body_components_payment_details.t option;
         (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payment-details/} payment details} embedded component. *)
     payment_disputes : Create_body_components_payment_disputes.t option;
-        (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/} payment disputes} embedded component. *)
+        (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/} payment disputes} embedded component. *)
     payment_method_settings :
       Create_body_components_payment_method_settings.t option;
         (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payment-method-settings/} payment method settings} embedded component. *)
@@ -904,7 +904,7 @@ module Create_body_components : sig
         (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payout-details/} payout details} embedded component. *)
     payout_reconciliation_report :
       Create_body_components_payout_reconciliation_report.t option;
-        (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report} payout reconciliation report} embedded component. *)
+        (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/} payout reconciliation report} embedded component. *)
     payouts : Create_body_components_payouts.t option;
         (** Configuration for the {{:https://docs.stripe.com/connect/supported-embedded-components/payouts/} payouts} embedded component. *)
     payouts_list : Create_body_components_payouts_list.t option;

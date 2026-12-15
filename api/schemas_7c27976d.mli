@@ -126,7 +126,7 @@ module Balance_settings_resource_payouts : sig
     minimum_balance_by_currency : int64 Openapi_runtime.String_map.t option;
         (** The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the {{:https://docs.stripe.com/payouts/minimum-balances-for-automatic-payouts} minimum balances for automatic payouts}. *)
     schedule : Balance_settings_resource_payout_schedule.t option;
-        (** Details on when funds from charges are available, and when they are paid out to an external account. See our {{:https://docs.stripe.com/connect/bank-transfers#payout-information} Setting Bank and Debit Card Payouts} documentation for details. *)
+        (** Details on when funds from charges are available, and when they are paid out to an external account. For details, see {{:https://docs.stripe.com/connect/manage-payout-schedule} Manage payout schedule}. *)
     statement_descriptor : string option;
         (** The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard. *)
     status : Balance_settings_resource_payouts_status.t;
@@ -147,6 +147,26 @@ module Balance_settings_resource_payouts : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [settlement_currencies] member of {!Stripe_api.Balance_settings_resource_payments.t}.
+
+@canonical Stripe_api.Balance_settings_resource_payments_settlement_currencies_value *)
+module Balance_settings_resource_payments_settlement_currencies_value : sig
+  type t =
+    | Disabled
+    | Enabled
+    | Restricted_by_application
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Type of the [start_of_day] member of {!Stripe_api.Balance_settings_resource_settlement_timing.t}.
@@ -201,8 +221,15 @@ module Balance_settings_resource_payments : sig
   type t = {
     debit_negative_balances : bool option;
         (** A Boolean indicating if Stripe should try to reclaim negative balances from an attached bank account. See {{:https://docs.stripe.com/connect/account-balances} Understanding Connect account balances} for details. The default value is [false] when {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, otherwise [true]. *)
+    default_settlement_currency : string;
+        (** The default settlement currency for the account. *)
     payouts : Balance_settings_resource_payouts.t option;
         (** Settings specific to the account's payouts. *)
+    settlement_currencies :
+      Balance_settings_resource_payments_settlement_currencies_value.t
+      Openapi_runtime.String_map.t
+      option;
+        (** A hash of settlement currencies and their states. Each key is an ISO 4217 currency code, and the value is one of [enabled], [disabled], or [restricted_by_application]. *)
     settlement_timing : Balance_settings_resource_settlement_timing.t;
   }
 
@@ -211,7 +238,11 @@ module Balance_settings_resource_payments : sig
 
   val make :
     ?debit_negative_balances:bool ->
+    default_settlement_currency:string ->
     ?payouts:Balance_settings_resource_payouts.t ->
+    ?settlement_currencies:
+      Balance_settings_resource_payments_settlement_currencies_value.t
+      Openapi_runtime.String_map.t ->
     settlement_timing:Balance_settings_resource_settlement_timing.t ->
     unit ->
     t

@@ -120,7 +120,7 @@ end
 module Create_body_product_inline_product_params_tax_details : sig
   type t = {
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
   }

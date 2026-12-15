@@ -32,6 +32,7 @@ module Portal_after_expiration = Schemas_e0984418.Portal_after_expiration
 module Portal_after_expiration_customer_login =
   Schemas_e0984418.Portal_after_expiration_customer_login
 
+module Portal_browser_binding = Schemas_e0984418.Portal_browser_binding
 module Portal_business_profile = Schemas_e0984418.Portal_business_profile
 module Portal_customer_update = Schemas_e0984418.Portal_customer_update
 
@@ -169,6 +170,19 @@ module Create_configuration_body_business_profile = struct
 
   let make ?headline ?privacy_policy_url ?terms_of_service_url () =
     { headline; privacy_policy_url; terms_of_service_url }
+end
+
+module Create_configuration_body_features_browser_binding = struct
+  type t = { enabled : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_configuration_body_features_browser_binding"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 module Create_configuration_body_features_customer_update_allowed_updates_1_item =
@@ -1100,6 +1114,8 @@ end
 
 module Create_configuration_body_features = struct
   type t = {
+    browser_binding :
+      Create_configuration_body_features_browser_binding.t option;
     customer_update :
       Create_configuration_body_features_customer_update.t option;
     invoice_history :
@@ -1117,6 +1133,7 @@ module Create_configuration_body_features = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_configuration_body_features"
       (fun
+        browser_binding
         customer_update
         invoice_history
         payment_method_update
@@ -1125,6 +1142,7 @@ module Create_configuration_body_features = struct
         subscription_update
       ->
         {
+          browser_binding;
           customer_update;
           invoice_history;
           payment_method_update;
@@ -1132,6 +1150,10 @@ module Create_configuration_body_features = struct
           subscription_pause;
           subscription_update;
         })
+    |> Jsont.Object.mem "browser_binding"
+         (Jsont.option Create_configuration_body_features_browser_binding.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.browser_binding)
     |> Jsont.Object.mem "customer_update"
          (Jsont.option Create_configuration_body_features_customer_update.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1162,9 +1184,11 @@ module Create_configuration_body_features = struct
          ~enc:(fun (r : t) -> r.subscription_update)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?customer_update ?invoice_history ?payment_method_update
-      ?subscription_cancel ?subscription_pause ?subscription_update () =
+  let make ?browser_binding ?customer_update ?invoice_history
+      ?payment_method_update ?subscription_cancel ?subscription_pause
+      ?subscription_update () =
     {
+      browser_binding;
       customer_update;
       invoice_history;
       payment_method_update;
@@ -1561,6 +1585,8 @@ end
 
 module Update_configuration_body_features = struct
   type t = {
+    browser_binding :
+      Create_configuration_body_features_browser_binding.t option;
     customer_update :
       Update_configuration_body_features_customer_update.t option;
     invoice_history :
@@ -1578,6 +1604,7 @@ module Update_configuration_body_features = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_configuration_body_features"
       (fun
+        browser_binding
         customer_update
         invoice_history
         payment_method_update
@@ -1586,6 +1613,7 @@ module Update_configuration_body_features = struct
         subscription_update
       ->
         {
+          browser_binding;
           customer_update;
           invoice_history;
           payment_method_update;
@@ -1593,6 +1621,10 @@ module Update_configuration_body_features = struct
           subscription_pause;
           subscription_update;
         })
+    |> Jsont.Object.mem "browser_binding"
+         (Jsont.option Create_configuration_body_features_browser_binding.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.browser_binding)
     |> Jsont.Object.mem "customer_update"
          (Jsont.option Update_configuration_body_features_customer_update.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1623,9 +1655,11 @@ module Update_configuration_body_features = struct
          ~enc:(fun (r : t) -> r.subscription_update)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?customer_update ?invoice_history ?payment_method_update
-      ?subscription_cancel ?subscription_pause ?subscription_update () =
+  let make ?browser_binding ?customer_update ?invoice_history
+      ?payment_method_update ?subscription_cancel ?subscription_pause
+      ?subscription_update () =
     {
+      browser_binding;
       customer_update;
       invoice_history;
       payment_method_update;

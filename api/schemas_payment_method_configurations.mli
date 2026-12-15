@@ -157,7 +157,7 @@ module Payment_method_configuration : sig
     kr_card : Payment_method_config_resource_payment_method_properties.t option;
     link : Payment_method_config_resource_payment_method_properties.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     mb_way : Payment_method_config_resource_payment_method_properties.t option;
     mobilepay :
       Payment_method_config_resource_payment_method_properties.t option;
@@ -204,8 +204,10 @@ Always ["payment_method_configuration"]: [make] sets it. *)
     upi : Payment_method_config_resource_payment_method_properties.t option;
     us_bank_account :
       Payment_method_config_resource_payment_method_properties.t option;
+    vipps : Payment_method_config_resource_payment_method_properties.t option;
     wechat_pay :
       Payment_method_config_resource_payment_method_properties.t option;
+    wero : Payment_method_config_resource_payment_method_properties.t option;
     zip : Payment_method_config_resource_payment_method_properties.t option;
   }
 
@@ -279,7 +281,9 @@ Always ["payment_method_configuration"]: [make] sets it. *)
     ?twint:Payment_method_config_resource_payment_method_properties.t ->
     ?upi:Payment_method_config_resource_payment_method_properties.t ->
     ?us_bank_account:Payment_method_config_resource_payment_method_properties.t ->
+    ?vipps:Payment_method_config_resource_payment_method_properties.t ->
     ?wechat_pay:Payment_method_config_resource_payment_method_properties.t ->
+    ?wero:Payment_method_config_resource_payment_method_properties.t ->
     ?zip:Payment_method_config_resource_payment_method_properties.t ->
     unit ->
     t

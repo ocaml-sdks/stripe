@@ -1006,7 +1006,9 @@ module Three_d_secure_authentication_payment_method = struct
                    "type";
                    "upi";
                    "us_bank_account";
+                   "vipps";
                    "wechat_pay";
+                   "wero";
                    "zip";
                  ],
                  [

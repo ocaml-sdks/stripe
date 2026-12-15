@@ -177,6 +177,27 @@ module Balance_settings_resource_payouts = struct
     }
 end
 
+module Balance_settings_resource_payments_settlement_currencies_value = struct
+  type t = Disabled | Enabled | Restricted_by_application | Other of string
+
+  let of_string = function
+    | "disabled" -> Disabled
+    | "enabled" -> Enabled
+    | "restricted_by_application" -> Restricted_by_application
+    | s -> Other s
+
+  let to_string = function
+    | Disabled -> "disabled"
+    | Enabled -> "enabled"
+    | Restricted_by_application -> "restricted_by_application"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"Balance_settings_resource_payments_settlement_currencies_value"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Balance_settings_resource_start_of_day = struct
   type t = { hour : int; minutes : int; timezone : string }
 
@@ -222,27 +243,61 @@ end
 module Balance_settings_resource_payments = struct
   type t = {
     debit_negative_balances : bool option;
+    default_settlement_currency : string;
     payouts : Balance_settings_resource_payouts.t option;
+    settlement_currencies :
+      Balance_settings_resource_payments_settlement_currencies_value.t
+      Openapi_runtime.String_map.t
+      option;
     settlement_timing : Balance_settings_resource_settlement_timing.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Balance_settings_resource_payments"
-      (fun debit_negative_balances payouts settlement_timing ->
-        { debit_negative_balances; payouts; settlement_timing })
+      (fun
+        debit_negative_balances
+        default_settlement_currency
+        payouts
+        settlement_currencies
+        settlement_timing
+      ->
+        {
+          debit_negative_balances;
+          default_settlement_currency;
+          payouts;
+          settlement_currencies;
+          settlement_timing;
+        })
     |> Jsont.Object.mem "debit_negative_balances" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.debit_negative_balances)
+    |> Jsont.Object.mem "default_settlement_currency"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.default_settlement_currency)
     |> Jsont.Object.mem "payouts"
          (Jsont.option Balance_settings_resource_payouts.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payouts)
+    |> Jsont.Object.mem "settlement_currencies"
+         (Jsont.option
+            (Jsont.Object.as_string_map
+               Balance_settings_resource_payments_settlement_currencies_value
+               .jsont))
+         ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.settlement_currencies)
     |> Jsont.Object.mem "settlement_timing"
          Balance_settings_resource_settlement_timing.jsont ~enc:(fun (r : t) ->
            r.settlement_timing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?debit_negative_balances ?payouts ~settlement_timing () =
-    { debit_negative_balances; payouts; settlement_timing }
+  let make ?debit_negative_balances ~default_settlement_currency ?payouts
+      ?settlement_currencies ~settlement_timing () =
+    {
+      debit_negative_balances;
+      default_settlement_currency;
+      payouts;
+      settlement_currencies;
+      settlement_timing;
+    }
 end
 
 module Balance_settings = struct

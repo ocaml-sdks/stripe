@@ -153,7 +153,7 @@ end
 module Confirmation_token_payment_method_preview_card_wallet : sig
   type t = {
     amex_express_checkout :
-      Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t
+      Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout.t
       option;
     apple_pay :
       Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.t option;
@@ -177,7 +177,7 @@ module Confirmation_token_payment_method_preview_card_wallet : sig
 
   val make :
     ?amex_express_checkout:
-      Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t ->
+      Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout.t ->
     ?apple_pay:Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.t ->
     ?dynamic_last4:string ->
     ?google_pay:Schemas_20d14b1e_11.Payment_method_card_wallet_google_pay.t ->
@@ -225,11 +225,11 @@ module Confirmation_token_payment_method_preview_card : sig
     issuer : string option;
         (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
     last4 : string;  (** The last four digits of the card. *)
-    networks : Schemas_20d14b1e_10.Networks.t option;
+    networks : Schemas_20d14b1e_11.Networks.t option;
         (** Contains information about card networks that can be used to process the payment. *)
     regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
         (** Status of a card based on the card issuer. *)
-    three_d_secure_usage : Schemas_20d14b1e_10.Three_d_secure_usage.t option;
+    three_d_secure_usage : Schemas_20d14b1e_11.Three_d_secure_usage.t option;
         (** Contains details on how this Card may be used for 3D Secure authentication. *)
     wallet : Confirmation_token_payment_method_preview_card_wallet.t option;
         (** If this Card is part of a card wallet, this contains the details of the card wallet. *)
@@ -252,9 +252,9 @@ module Confirmation_token_payment_method_preview_card : sig
     ?iin:string ->
     ?issuer:string ->
     last4:string ->
-    ?networks:Schemas_20d14b1e_10.Networks.t ->
+    ?networks:Schemas_20d14b1e_11.Networks.t ->
     ?regulated_status:Schemas_20d14b1e_2.Card_regulated_status.t ->
-    ?three_d_secure_usage:Schemas_20d14b1e_10.Three_d_secure_usage.t ->
+    ?three_d_secure_usage:Schemas_20d14b1e_11.Three_d_secure_usage.t ->
     ?wallet:Confirmation_token_payment_method_preview_card_wallet.t ->
     unit ->
     t
@@ -354,7 +354,9 @@ module Confirmation_tokens_resource_payment_method_preview : sig
     upi : Schemas_20d14b1e_11.Payment_method_upi.t option;
     us_bank_account :
       Schemas_20d14b1e_11.Payment_method_us_bank_account.t option;
+    vipps : Schemas_20d14b1e_11.Payment_method_vipps.t option;
     wechat_pay : Schemas_20d14b1e_11.Payment_method_wechat_pay.t option;
+    wero : Schemas_20d14b1e_11.Payment_method_wero.t option;
     zip : Schemas_20d14b1e_11.Payment_method_zip.t option;
   }
 
@@ -423,7 +425,9 @@ module Confirmation_tokens_resource_payment_method_preview : sig
     type_:Schemas_20d14b1e_11.Payment_method_type.t ->
     ?upi:Schemas_20d14b1e_11.Payment_method_upi.t ->
     ?us_bank_account:Schemas_20d14b1e_11.Payment_method_us_bank_account.t ->
+    ?vipps:Schemas_20d14b1e_11.Payment_method_vipps.t ->
     ?wechat_pay:Schemas_20d14b1e_11.Payment_method_wechat_pay.t ->
+    ?wero:Schemas_20d14b1e_11.Payment_method_wero.t ->
     ?zip:Schemas_20d14b1e_11.Payment_method_zip.t ->
     unit ->
     t
@@ -475,6 +479,8 @@ end
 
 (** ConfirmationTokens help transport client side data collected by Stripe JS over to your server for confirming a PaymentIntent or SetupIntent. If the confirmation is successful, values present on the ConfirmationToken are written onto the Intent.
 
+If unused, the ConfirmationToken expires 12 hours after creation.
+
 To learn more about how to use ConfirmationToken, visit the related guides:
 
 {ul
@@ -487,10 +493,10 @@ module Confirmation_token : sig
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
     expires_at : Ptime.t option;
-        (** Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. *)
+        (** Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     mandate_data : Confirmation_tokens_resource_mandate_data.t option;
         (** Data used for generating a Mandate. *)
     metadata : string Openapi_runtime.String_map.t option;

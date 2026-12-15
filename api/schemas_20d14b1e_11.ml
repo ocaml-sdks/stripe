@@ -2,6 +2,384 @@
 
 [@@@warning "-30"]
 
+module Setup_intent_payment_method_options_sepa_debit = struct
+  type t = {
+    mandate_options :
+      Schemas_20d14b1e_10
+      .Setup_intent_payment_method_options_mandate_options_sepa_debit
+      .t
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Setup_intent_payment_method_options_sepa_debit"
+      (fun mandate_options -> { mandate_options })
+    |> Jsont.Object.mem "mandate_options"
+         (Jsont.option
+            Schemas_20d14b1e_10
+            .Setup_intent_payment_method_options_mandate_options_sepa_debit
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mandate_options)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mandate_options () = { mandate_options }
+end
+
+module Payment_method_options_mandate_options_upi = struct
+  type t = {
+    amount : int64 option;
+    amount_type : Schemas_20d14b1e_2.Mandate_upi_amount_type.t option;
+    description : string option;
+    end_date : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Payment_method_options_mandate_options_upi"
+      (fun amount amount_type description end_date ->
+        { amount; amount_type; description; end_date })
+    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.mem "amount_type"
+         (Jsont.option Schemas_20d14b1e_2.Mandate_upi_amount_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_type)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "end_date"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_date)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?amount ?amount_type ?description ?end_date () =
+    { amount; amount_type; description; end_date }
+end
+
+module Setup_intent_payment_method_options_upi = struct
+  type t = {
+    mandate_options : Payment_method_options_mandate_options_upi.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Setup_intent_payment_method_options_upi"
+      (fun mandate_options -> { mandate_options })
+    |> Jsont.Object.mem "mandate_options"
+         (Jsont.option Payment_method_options_mandate_options_upi.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mandate_options)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mandate_options () = { mandate_options }
+end
+
+module Setup_intent_payment_method_options_us_bank_account = struct
+  type t = {
+    financial_connections :
+      Schemas_20d14b1e_9.Linked_account_options_common.t option;
+    mandate_options :
+      Schemas_20d14b1e_9.Payment_method_options_us_bank_account_mandate_options
+      .t
+      option;
+    verification_method :
+      Schemas_20d14b1e_8
+      .Invoice_payment_method_options_acss_debit_verification_method
+      .t
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Setup_intent_payment_method_options_us_bank_account"
+      (fun financial_connections mandate_options verification_method ->
+        { financial_connections; mandate_options; verification_method })
+    |> Jsont.Object.mem "financial_connections"
+         (Jsont.option Schemas_20d14b1e_9.Linked_account_options_common.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.financial_connections)
+    |> Jsont.Object.mem "mandate_options"
+         (Jsont.option
+            Schemas_20d14b1e_9
+            .Payment_method_options_us_bank_account_mandate_options
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mandate_options)
+    |> Jsont.Object.mem "verification_method"
+         (Jsont.option
+            Schemas_20d14b1e_8
+            .Invoice_payment_method_options_acss_debit_verification_method
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verification_method)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?financial_connections ?mandate_options ?verification_method () =
+    { financial_connections; mandate_options; verification_method }
+end
+
+module Setup_intent_payment_method_options = struct
+  type t = {
+    acss_debit :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit.t
+      option;
+    amazon_pay :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_amazon_pay.t
+      option;
+    bacs_debit :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_bacs_debit.t
+      option;
+    bizum :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_bizum.t option;
+    blik :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_blik.t option;
+    card :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_card.t option;
+    card_present :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_card_present.t
+      option;
+    klarna :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_klarna.t option;
+    link :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_link.t option;
+    paypal :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_paypal.t option;
+    payto :
+      Schemas_20d14b1e_10.Setup_intent_payment_method_options_payto.t option;
+    pix : Schemas_20d14b1e_10.Setup_intent_payment_method_options_pix.t option;
+    sepa_debit : Setup_intent_payment_method_options_sepa_debit.t option;
+    upi : Setup_intent_payment_method_options_upi.t option;
+    us_bank_account :
+      Setup_intent_payment_method_options_us_bank_account.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Setup_intent_payment_method_options"
+      (fun
+        acss_debit
+        amazon_pay
+        bacs_debit
+        bizum
+        blik
+        card
+        card_present
+        klarna
+        link
+        paypal
+        payto
+        pix
+        sepa_debit
+        upi
+        us_bank_account
+      ->
+        {
+          acss_debit;
+          amazon_pay;
+          bacs_debit;
+          bizum;
+          blik;
+          card;
+          card_present;
+          klarna;
+          link;
+          paypal;
+          payto;
+          pix;
+          sepa_debit;
+          upi;
+          us_bank_account;
+        })
+    |> Jsont.Object.mem "acss_debit"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.acss_debit)
+    |> Jsont.Object.mem "amazon_pay"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_amazon_pay
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.amazon_pay)
+    |> Jsont.Object.mem "bacs_debit"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_bacs_debit
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bacs_debit)
+    |> Jsont.Object.mem "bizum"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_bizum.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bizum)
+    |> Jsont.Object.mem "blik"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_blik.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.blik)
+    |> Jsont.Object.mem "card"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_card.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.card)
+    |> Jsont.Object.mem "card_present"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_card_present
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.card_present)
+    |> Jsont.Object.mem "klarna"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_klarna.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.klarna)
+    |> Jsont.Object.mem "link"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_link.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.link)
+    |> Jsont.Object.mem "paypal"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_paypal.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.paypal)
+    |> Jsont.Object.mem "payto"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_payto.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.payto)
+    |> Jsont.Object.mem "pix"
+         (Jsont.option
+            Schemas_20d14b1e_10.Setup_intent_payment_method_options_pix.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pix)
+    |> Jsont.Object.mem "sepa_debit"
+         (Jsont.option Setup_intent_payment_method_options_sepa_debit.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sepa_debit)
+    |> Jsont.Object.mem "upi"
+         (Jsont.option Setup_intent_payment_method_options_upi.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.upi)
+    |> Jsont.Object.mem "us_bank_account"
+         (Jsont.option Setup_intent_payment_method_options_us_bank_account.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.us_bank_account)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?acss_debit ?amazon_pay ?bacs_debit ?bizum ?blik ?card ?card_present
+      ?klarna ?link ?paypal ?payto ?pix ?sepa_debit ?upi ?us_bank_account () =
+    {
+      acss_debit;
+      amazon_pay;
+      bacs_debit;
+      bizum;
+      blik;
+      card;
+      card_present;
+      klarna;
+      link;
+      paypal;
+      payto;
+      pix;
+      sepa_debit;
+      upi;
+      us_bank_account;
+    }
+end
+
+module Setup_intent_status = struct
+  type t =
+    | Canceled
+    | Processing
+    | Requires_action
+    | Requires_confirmation
+    | Requires_payment_method
+    | Succeeded
+    | Other of string
+
+  let of_string = function
+    | "canceled" -> Canceled
+    | "processing" -> Processing
+    | "requires_action" -> Requires_action
+    | "requires_confirmation" -> Requires_confirmation
+    | "requires_payment_method" -> Requires_payment_method
+    | "succeeded" -> Succeeded
+    | s -> Other s
+
+  let to_string = function
+    | Canceled -> "canceled"
+    | Processing -> "processing"
+    | Requires_action -> "requires_action"
+    | Requires_confirmation -> "requires_confirmation"
+    | Requires_payment_method -> "requires_payment_method"
+    | Succeeded -> "succeeded"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Setup_intent_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Api_errors_type = struct
+  type t =
+    | Api_error
+    | Card_error
+    | Idempotency_error
+    | Invalid_request_error
+    | Other of string
+
+  let of_string = function
+    | "api_error" -> Api_error
+    | "card_error" -> Card_error
+    | "idempotency_error" -> Idempotency_error
+    | "invalid_request_error" -> Invalid_request_error
+    | s -> Other s
+
+  let to_string = function
+    | Api_error -> "api_error"
+    | Card_error -> "card_error"
+    | Idempotency_error -> "idempotency_error"
+    | Invalid_request_error -> "invalid_request_error"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Api_errors_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Networks = struct
+  type t = { available : string list; preferred : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Networks" (fun available preferred ->
+        { available; preferred })
+    |> Jsont.Object.mem "available"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.available)
+    |> Jsont.Object.mem "preferred" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.preferred)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~available ?preferred () = { available; preferred }
+end
+
+module Three_d_secure_usage = struct
+  type t = { supported : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Three_d_secure_usage" (fun supported ->
+        { supported })
+    |> Jsont.Object.mem "supported" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.supported)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~supported () = { supported }
+end
+
+module Payment_method_card_wallet_amex_express_checkout = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module Payment_method_card_wallet_apple_pay = struct
   type t = Jsont.json
 
@@ -85,8 +463,7 @@ end
 module Payment_method_card_wallet = struct
   type t = {
     amex_express_checkout :
-      Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t
-      option;
+      Payment_method_card_wallet_amex_express_checkout.t option;
     apple_pay : Payment_method_card_wallet_apple_pay.t option;
     dynamic_last4 : string option;
     google_pay : Payment_method_card_wallet_google_pay.t option;
@@ -122,9 +499,7 @@ module Payment_method_card_wallet = struct
           visa_checkout;
         })
     |> Jsont.Object.mem "amex_express_checkout"
-         (Jsont.option
-            Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
-            .jsont)
+         (Jsont.option Payment_method_card_wallet_amex_express_checkout.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.amex_express_checkout)
     |> Jsont.Object.mem "apple_pay"
@@ -1298,7 +1673,9 @@ module Payment_method_type = struct
     | Twint
     | Upi
     | Us_bank_account
+    | Vipps
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
 
@@ -1360,7 +1737,9 @@ module Payment_method_type = struct
     | "twint" -> Twint
     | "upi" -> Upi
     | "us_bank_account" -> Us_bank_account
+    | "vipps" -> Vipps
     | "wechat_pay" -> Wechat_pay
+    | "wero" -> Wero
     | "zip" -> Zip
     | s -> Other s
 
@@ -1422,7 +1801,9 @@ module Payment_method_type = struct
     | Twint -> "twint"
     | Upi -> "upi"
     | Us_bank_account -> "us_bank_account"
+    | Vipps -> "vipps"
     | Wechat_pay -> "wechat_pay"
+    | Wero -> "wero"
     | Zip -> "zip"
     | Other s -> s
 
@@ -1690,7 +2071,19 @@ module Payment_method_us_bank_account = struct
     }
 end
 
+module Payment_method_vipps = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module Payment_method_wechat_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_wero = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
@@ -2264,24 +2657,6 @@ module Cancellation_details = struct
     { comment; feedback; feedback_option; reason }
 end
 
-module Subscription_collection_method = struct
-  type t = Charge_automatically | Send_invoice | Other of string
-
-  let of_string = function
-    | "charge_automatically" -> Charge_automatically
-    | "send_invoice" -> Send_invoice
-    | s -> Other s
-
-  let to_string = function
-    | Charge_automatically -> "charge_automatically"
-    | Send_invoice -> "send_invoice"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Subscription_collection_method" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Deleted_tax_id = struct
   type t = { deleted : bool; id : string; object_ : string }
 
@@ -2297,46 +2672,6 @@ module Deleted_tax_id = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~deleted ~id () = { deleted; id; object_ = "tax_id" }
-end
-
-module Subscription_item_billing_thresholds = struct
-  type t = { usage_gte : int64 option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Subscription_item_billing_thresholds"
-      (fun usage_gte -> { usage_gte })
-    |> Jsont.Object.mem "usage_gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.usage_gte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?usage_gte () = { usage_gte }
-end
-
-module Subscriptions_trials_resource_current_trial = struct
-  type t = {
-    end_date : Ptime.t option;
-    start_date : Ptime.t option;
-    trial_offer : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Subscriptions_trials_resource_current_trial"
-      (fun end_date start_date trial_offer ->
-        { end_date; start_date; trial_offer })
-    |> Jsont.Object.mem "end_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_date)
-    |> Jsont.Object.mem "start_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.mem "trial_offer" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trial_offer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?end_date ?start_date ~trial_offer () =
-    { end_date; start_date; trial_offer }
 end
 
 module Invoice_application = struct
@@ -2376,201 +2711,4 @@ module Invoice_application = struct
       | Other j -> j
     in
     Jsont.map ~kind:"Invoice_application" ~dec ~enc Jsont.json
-end
-
-module Automatic_tax_disabled_reason = struct
-  type t =
-    | Finalization_requires_location_inputs
-    | Finalization_system_error
-    | Other of string
-
-  let of_string = function
-    | "finalization_requires_location_inputs" ->
-        Finalization_requires_location_inputs
-    | "finalization_system_error" -> Finalization_system_error
-    | s -> Other s
-
-  let to_string = function
-    | Finalization_requires_location_inputs ->
-        "finalization_requires_location_inputs"
-    | Finalization_system_error -> "finalization_system_error"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Automatic_tax_disabled_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Automatic_tax_status = struct
-  type t = Complete | Failed | Requires_location_inputs | Other of string
-
-  let of_string = function
-    | "complete" -> Complete
-    | "failed" -> Failed
-    | "requires_location_inputs" -> Requires_location_inputs
-    | s -> Other s
-
-  let to_string = function
-    | Complete -> "complete"
-    | Failed -> "failed"
-    | Requires_location_inputs -> "requires_location_inputs"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Automatic_tax_status" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Invoice_billing_reason = struct
-  type t =
-    | Automatic_pending_invoice_item_invoice
-    | Manual
-    | Quote_accept
-    | Subscription
-    | Subscription_create
-    | Subscription_cycle
-    | Subscription_threshold
-    | Subscription_update
-    | Upcoming
-    | Other of string
-
-  let of_string = function
-    | "automatic_pending_invoice_item_invoice" ->
-        Automatic_pending_invoice_item_invoice
-    | "manual" -> Manual
-    | "quote_accept" -> Quote_accept
-    | "subscription" -> Subscription
-    | "subscription_create" -> Subscription_create
-    | "subscription_cycle" -> Subscription_cycle
-    | "subscription_threshold" -> Subscription_threshold
-    | "subscription_update" -> Subscription_update
-    | "upcoming" -> Upcoming
-    | s -> Other s
-
-  let to_string = function
-    | Automatic_pending_invoice_item_invoice ->
-        "automatic_pending_invoice_item_invoice"
-    | Manual -> "manual"
-    | Quote_accept -> "quote_accept"
-    | Subscription -> "subscription"
-    | Subscription_create -> "subscription_create"
-    | Subscription_cycle -> "subscription_cycle"
-    | Subscription_threshold -> "subscription_threshold"
-    | Subscription_update -> "subscription_update"
-    | Upcoming -> "upcoming"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Invoice_billing_reason" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Invoice_collection_method = struct
-  type t = Charge_automatically | Send_invoice | Other of string
-
-  let of_string = function
-    | "charge_automatically" -> Charge_automatically
-    | "send_invoice" -> Send_invoice
-    | s -> Other s
-
-  let to_string = function
-    | Charge_automatically -> "charge_automatically"
-    | Send_invoice -> "send_invoice"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Invoice_collection_method" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Invoices_resource_confirmation_secret = struct
-  type t = { client_secret : string; type_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Invoices_resource_confirmation_secret"
-      (fun client_secret type_ -> { client_secret; type_ })
-    |> Jsont.Object.mem "client_secret"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~client_secret ~type_ () = { client_secret; type_ }
-end
-
-module Invoice_customer_tax_exempt = struct
-  type t = Exempt | None | Reverse | Other of string
-
-  let of_string = function
-    | "exempt" -> Exempt
-    | "none" -> None
-    | "reverse" -> Reverse
-    | s -> Other s
-
-  let to_string = function
-    | Exempt -> "exempt"
-    | None -> "none"
-    | Reverse -> "reverse"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Invoice_customer_tax_exempt" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Invoices_resource_invoice_tax_id = struct
-  type t = {
-    type_ : Schemas_b702fac3.Invoices_resource_invoice_tax_id_type.t;
-    value : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Invoices_resource_invoice_tax_id"
-      (fun type_ value -> { type_; value })
-    |> Jsont.Object.mem "type"
-         Schemas_b702fac3.Invoices_resource_invoice_tax_id_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~type_ ?value () = { type_; value }
-end
-
-module Billing_bill_resource_invoicing_lines_common_credited_items = struct
-  type t = { invoice : string; invoice_line_items : string list }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Billing_bill_resource_invoicing_lines_common_credited_items"
-      (fun invoice invoice_line_items -> { invoice; invoice_line_items })
-    |> Jsont.Object.mem "invoice" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.invoice)
-    |> Jsont.Object.mem "invoice_line_items"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.invoice_line_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~invoice ~invoice_line_items () = { invoice; invoice_line_items }
-end
-
-module Billing_bill_resource_invoicing_lines_common_proration_details = struct
-  type t = {
-    credited_items :
-      Billing_bill_resource_invoicing_lines_common_credited_items.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Billing_bill_resource_invoicing_lines_common_proration_details"
-      (fun credited_items -> { credited_items })
-    |> Jsont.Object.mem "credited_items"
-         (Jsont.option
-            Billing_bill_resource_invoicing_lines_common_credited_items.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.credited_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?credited_items () = { credited_items }
 end

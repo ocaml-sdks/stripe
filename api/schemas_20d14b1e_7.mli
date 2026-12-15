@@ -292,6 +292,52 @@ module Payment_method_us_bank_account_account_type : sig
   (** JSON codec. *)
 end
 
+(** Type of the [card] member of {!Stripe_api.Payment_method_details_vipps.t}.
+
+@canonical Stripe_api.Vipps_internal_card *)
+module Vipps_internal_card : sig
+  type t = {
+    brand : string option;  (** Brand of the card used in the transaction *)
+    country : string option;
+        (** Two-letter ISO code representing the country of the card *)
+    exp_month : int option;
+        (** Two digit number representing the card's expiration month *)
+    exp_year : int option;
+        (** Two digit number representing the card's expiration year *)
+    last4 : string option;  (** The last 4 digits of the card *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?brand:string ->
+    ?country:string ->
+    ?exp_month:int ->
+    ?exp_year:int ->
+    ?last4:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [vipps] member of {!Stripe_api.Payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_vipps *)
+module Payment_method_details_vipps : sig
+  type t = {
+    card : Vipps_internal_card.t option;  (** Internal card details *)
+    reference : string option;
+        (** The order reference that will be displayed to customers in the Vipps application *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?card:Vipps_internal_card.t -> ?reference:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [wechat] member of {!Stripe_api.Payment_method_details.t}.
 
 @canonical Stripe_api.Payment_method_details_wechat *)
@@ -329,6 +375,17 @@ module Payment_method_details_wechat_pay : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [wero] member of {!Stripe_api.Payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_wero *)
+module Payment_method_details_wero : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Type of the [zip] member of {!Stripe_api.Payment_method_details.t}.
@@ -1334,6 +1391,7 @@ module Tax_i_ds_owner_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1937,7 +1995,7 @@ module Source_2 : sig
     ideal : Schemas_81db516f.Source_type_ideal.t option;
     klarna : Schemas_81db516f.Source_type_klarna.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     multibanco : Schemas_81db516f.Source_type_multibanco.t option;
@@ -2536,53 +2594,5 @@ module Payment_intent_next_action_klarna_display_qr_code : sig
     image_url_svg:string ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [familymart] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini_familymart *)
-module Payment_intent_next_action_konbini_familymart : sig
-  type t = {
-    confirmation_number : string option;  (** The confirmation number. *)
-    payment_code : string;  (** The payment code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [lawson] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini_lawson *)
-module Payment_intent_next_action_konbini_lawson : sig
-  type t = {
-    confirmation_number : string option;  (** The confirmation number. *)
-    payment_code : string;  (** The payment code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [ministop] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini_ministop *)
-module Payment_intent_next_action_konbini_ministop : sig
-  type t = {
-    confirmation_number : string option;  (** The confirmation number. *)
-    payment_code : string;  (** The payment code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
