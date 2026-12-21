@@ -2,6 +2,28 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Type of the [crypto] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_crypto *)
+module Payment_method_options_crypto : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The desired country code of the bank account information. Permitted values include: [DE], [FR], [IE], or [NL].
 
 @canonical Stripe_api.Payment_method_options_customer_balance_eu_bank_account_country *)
@@ -1578,6 +1600,28 @@ When processing card payments, Stripe uses [setup_future_usage] to help you comp
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [wero] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_wero *)
+module Payment_method_options_wero : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [zip] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
 
 @canonical Stripe_api.Payment_method_options_zip *)
@@ -1631,7 +1675,7 @@ module Payment_intent_payment_method_options : sig
     card_present :
       Schemas_20d14b1e_8.Payment_method_options_card_present.t option;
     cashapp : Schemas_20d14b1e_8.Payment_method_options_cashapp.t option;
-    crypto : Schemas_20d14b1e_8.Payment_method_options_crypto.t option;
+    crypto : Payment_method_options_crypto.t option;
     customer_balance : Payment_method_options_customer_balance.t option;
     eps : Payment_intent_payment_method_options_eps.t option;
     fpx : Payment_method_options_fpx.t option;
@@ -1682,6 +1726,7 @@ module Payment_intent_payment_method_options : sig
     us_bank_account :
       Payment_intent_payment_method_options_us_bank_account.t option;
     wechat_pay : Payment_method_options_wechat_pay.t option;
+    wero : Payment_method_options_wero.t option;
     zip : Payment_method_options_zip.t option;
   }
 
@@ -1709,7 +1754,7 @@ module Payment_intent_payment_method_options : sig
     ?card:Schemas_20d14b1e_8.Payment_intent_payment_method_options_card.t ->
     ?card_present:Schemas_20d14b1e_8.Payment_method_options_card_present.t ->
     ?cashapp:Schemas_20d14b1e_8.Payment_method_options_cashapp.t ->
-    ?crypto:Schemas_20d14b1e_8.Payment_method_options_crypto.t ->
+    ?crypto:Payment_method_options_crypto.t ->
     ?customer_balance:Payment_method_options_customer_balance.t ->
     ?eps:Payment_intent_payment_method_options_eps.t ->
     ?fpx:Payment_method_options_fpx.t ->
@@ -1753,6 +1798,7 @@ module Payment_intent_payment_method_options : sig
     ?upi:Payment_method_options_upi.t ->
     ?us_bank_account:Payment_intent_payment_method_options_us_bank_account.t ->
     ?wechat_pay:Payment_method_options_wechat_pay.t ->
+    ?wero:Payment_method_options_wero.t ->
     ?zip:Payment_method_options_zip.t ->
     unit ->
     t
@@ -2255,7 +2301,7 @@ module Payment_method_details_payment_record_boleto : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Card brand. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [jcb], [link], [mastercard], [unionpay], [visa] or [unknown].
+(** Card brand. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [interac], [jcb], [link], [mastercard], [unionpay], [visa] or [unknown].
 
 @canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_brand *)
 module
@@ -2539,7 +2585,7 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of [recurring] or [unscheduled].
+(** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of [recurring], [unscheduled], or [installment].
 
 @canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage *)
 module
@@ -2593,51 +2639,6 @@ module
     | M05
     | M06
     | M07
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The exemption requested via 3DS and accepted by the issuer at authentication time.
-
-@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator *)
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator : sig
-  type t =
-    | Low_risk
-    | None
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Additional information about why 3D Secure succeeded or failed, based on the [result].
-
-@canonical Stripe_api.Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason *)
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason : sig
-  type t =
-    | Abandoned
-    | Bypassed
-    | Canceled
-    | Card_not_enrolled
-    | Network_not_supported
-    | Protocol_error
-    | Rejected
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

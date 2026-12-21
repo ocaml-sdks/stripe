@@ -156,8 +156,13 @@ module Update_body = struct
       [
         Openapi_runtime.Query.opt_deep "expand" (Jsont.list Jsont.string)
           r.expand;
-        Openapi_runtime.Query.opt_deep "expires_at" Update_body_expires_at.jsont
-          r.expires_at;
+        (match r.expires_at with
+        | Some v ->
+            [
+              ( "expires_at",
+                Openapi_runtime.Query.json Update_body_expires_at.jsont v );
+            ]
+        | None -> []);
         Openapi_runtime.Query.opt_deep "metadata" Create_body_metadata.jsont
           r.metadata;
       ]

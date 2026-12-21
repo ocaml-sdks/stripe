@@ -139,7 +139,7 @@ module Product_catalog_trial_offer : sig
       .t;
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     nickname : string option;
         (** A brief description of the trial offer, hidden from customers. *)
     object_ : string;

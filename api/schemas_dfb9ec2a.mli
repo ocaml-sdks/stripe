@@ -41,7 +41,7 @@ module Custom_unit_amount : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed.
+(** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed.
 
 @canonical Stripe_api.Price_tax_behavior *)
 module Price_tax_behavior : sig
@@ -99,7 +99,7 @@ module Currency_option : sig
     custom_unit_amount : Custom_unit_amount.t option;
         (** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. *)
     tax_behavior : Price_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     tiers : Price_tier.t list option;
         (** Each element represents a pricing tier. This parameter requires [billing_scheme] to be set to [tiered]. See also the documentation for [billing_scheme]. *)
     unit_amount : int64 option;
@@ -251,7 +251,7 @@ module Plan_interval : sig
   (** JSON codec. *)
 end
 
-(** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] aggregates the total usage based on usage records. Defaults to [licensed].
+(** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] bills the total usage reported for the period, such as meter events sent to the {{:https://docs.stripe.com/api/billing/meter} meter} attached to the price. Defaults to [licensed].
 
 @canonical Stripe_api.Plan_usage_type *)
 module Plan_usage_type : sig
@@ -284,7 +284,7 @@ module Recurring : sig
     trial_period_days : int option;
         (** Default number of trial days when subscribing a customer to this price using {{:https://docs.stripe.com/api#create_subscription-trial_from_plan} [trial_from_plan=true]}. *)
     usage_type : Plan_usage_type.t;
-        (** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] aggregates the total usage based on usage records. Defaults to [licensed]. *)
+        (** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] bills the total usage reported for the period, such as meter events sent to the {{:https://docs.stripe.com/api/billing/meter} meter} attached to the price. Defaults to [licensed]. *)
   }
 
   val jsont : t Jsont.t
@@ -412,7 +412,7 @@ and Product : sig
     images : string list;
         (** A list of up to 8 URLs of images for this product, meant to be displayable to the customer. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     marketing_features : Product_marketing_feature.t list;
         (** A list of up to 15 marketing features for this product. These are displayed in {{:https://docs.stripe.com/payments/checkout/pricing-table} pricing tables}. *)
     metadata : string Openapi_runtime.String_map.t;
@@ -510,7 +510,7 @@ and Price : sig
         (** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     lookup_key : string option;
         (** A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters. *)
     metadata : string Openapi_runtime.String_map.t;
@@ -526,7 +526,7 @@ Always ["price"]: [make] sets it. *)
     recurring : Recurring.t option;
         (** The recurring components of a price such as [interval] and [usage_type]. *)
     tax_behavior : Price_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     tiers : Price_tier.t list option;
         (** Each element represents a pricing tier. This parameter requires [billing_scheme] to be set to [tiered]. See also the documentation for [billing_scheme]. *)
     tiers_mode : Plan_tiers_mode.t option;

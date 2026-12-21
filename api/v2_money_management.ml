@@ -865,12 +865,14 @@ module Create_inbound_transfer_body = struct
     amount : Create_inbound_transfer_body_amount.t;
     description : string option;
     from : Create_inbound_transfer_body_from.t;
+    metadata : string Openapi_runtime.String_map.t option;
     to_ : Create_inbound_transfer_body_to.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_inbound_transfer_body"
-      (fun amount description from to_ -> { amount; description; from; to_ })
+      (fun amount description from metadata to_ ->
+        { amount; description; from; metadata; to_ })
     |> Jsont.Object.mem "amount" Create_inbound_transfer_body_amount.jsont
          ~enc:(fun (r : t) -> r.amount)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -878,12 +880,16 @@ module Create_inbound_transfer_body = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "from" Create_inbound_transfer_body_from.jsont
          ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "metadata"
+         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "to" Create_inbound_transfer_body_to.jsont
          ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~amount ?description ~from ~to_ () =
-    { amount; description; from; to_ }
+  let make ~amount ?description ~from ?metadata ~to_ () =
+    { amount; description; from; metadata; to_ }
 end
 
 module List_outbound_payments_status_item = struct
@@ -1065,7 +1071,15 @@ end
 module
   Create_payout_intent_body_to_payout_method_options_bank_account_preferred_networks_item =
 struct
-  type t = Ach | Fedwire | Fps | Rtp | Sepa | Swift | Other of string
+  type t =
+    | Ach
+    | Fedwire
+    | Fps
+    | Rtp
+    | Sepa
+    | Sepa_instant
+    | Swift
+    | Other of string
 
   let of_string = function
     | "ach" -> Ach
@@ -1073,6 +1087,7 @@ struct
     | "fps" -> Fps
     | "rtp" -> Rtp
     | "sepa" -> Sepa
+    | "sepa_instant" -> Sepa_instant
     | "swift" -> Swift
     | s -> Other s
 
@@ -1082,6 +1097,7 @@ struct
     | Fps -> "fps"
     | Rtp -> "rtp"
     | Sepa -> "sepa"
+    | Sepa_instant -> "sepa_instant"
     | Swift -> "swift"
     | Other s -> s
 
@@ -1357,6 +1373,33 @@ struct
     }
 end
 
+module Create_outbound_setup_intent_body_payout_method_data_card = struct
+  type t = {
+    currency : string;
+    exp_month : string;
+    exp_year : string;
+    number : string;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Create_outbound_setup_intent_body_payout_method_data_card"
+      (fun currency exp_month exp_year number ->
+        { currency; exp_month; exp_year; number })
+    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+    |> Jsont.Object.mem "exp_month" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.exp_month)
+    |> Jsont.Object.mem "exp_year" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.exp_year)
+    |> Jsont.Object.mem "number" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.number)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~currency ~exp_month ~exp_year ~number () =
+    { currency; exp_month; exp_year; number }
+end
+
 module Create_outbound_setup_intent_body_payout_method_data_type = struct
   type t = Bank_account | Card | Other of string
 
@@ -1379,25 +1422,31 @@ module Create_outbound_setup_intent_body_payout_method_data = struct
   type t = {
     bank_account :
       Create_outbound_setup_intent_body_payout_method_data_bank_account.t option;
+    card : Create_outbound_setup_intent_body_payout_method_data_card.t option;
     type_ : Create_outbound_setup_intent_body_payout_method_data_type.t;
   }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Create_outbound_setup_intent_body_payout_method_data"
-      (fun bank_account type_ -> { bank_account; type_ })
+      (fun bank_account card type_ -> { bank_account; card; type_ })
     |> Jsont.Object.mem "bank_account"
          (Jsont.option
             Create_outbound_setup_intent_body_payout_method_data_bank_account
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bank_account)
+    |> Jsont.Object.mem "card"
+         (Jsont.option
+            Create_outbound_setup_intent_body_payout_method_data_card.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.card)
     |> Jsont.Object.mem "type"
          Create_outbound_setup_intent_body_payout_method_data_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bank_account ~type_ () = { bank_account; type_ }
+  let make ?bank_account ?card ~type_ () = { bank_account; card; type_ }
 end
 
 module Create_outbound_setup_intent_body_usage_intent = struct
@@ -1448,6 +1497,37 @@ module Create_outbound_setup_intent_body = struct
     { payout_method; payout_method_data; usage_intent }
 end
 
+module Update_outbound_setup_intent_body_payout_method_data_card = struct
+  type t = {
+    currency : string option;
+    exp_month : string option;
+    exp_year : string option;
+    number : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Update_outbound_setup_intent_body_payout_method_data_card"
+      (fun currency exp_month exp_year number ->
+        { currency; exp_month; exp_year; number })
+    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.currency)
+    |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exp_month)
+    |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exp_year)
+    |> Jsont.Object.mem "number" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.number)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?currency ?exp_month ?exp_year ?number () =
+    { currency; exp_month; exp_year; number }
+end
+
 module Update_outbound_setup_intent_body_payout_method_data_type = struct
   type t = Bank_account | Card | Other of string
 
@@ -1470,25 +1550,31 @@ module Update_outbound_setup_intent_body_payout_method_data = struct
   type t = {
     bank_account :
       Create_outbound_setup_intent_body_payout_method_data_bank_account.t option;
+    card : Update_outbound_setup_intent_body_payout_method_data_card.t option;
     type_ : Update_outbound_setup_intent_body_payout_method_data_type.t;
   }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Update_outbound_setup_intent_body_payout_method_data"
-      (fun bank_account type_ -> { bank_account; type_ })
+      (fun bank_account card type_ -> { bank_account; card; type_ })
     |> Jsont.Object.mem "bank_account"
          (Jsont.option
             Create_outbound_setup_intent_body_payout_method_data_bank_account
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bank_account)
+    |> Jsont.Object.mem "card"
+         (Jsont.option
+            Update_outbound_setup_intent_body_payout_method_data_card.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.card)
     |> Jsont.Object.mem "type"
          Update_outbound_setup_intent_body_payout_method_data_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bank_account ~type_ () = { bank_account; type_ }
+  let make ?bank_account ?card ~type_ () = { bank_account; card; type_ }
 end
 
 module Update_outbound_setup_intent_body = struct

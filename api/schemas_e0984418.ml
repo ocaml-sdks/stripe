@@ -67,6 +67,18 @@ module Portal_business_profile = struct
     { headline; privacy_policy_url; terms_of_service_url }
 end
 
+module Portal_browser_binding = struct
+  type t = { enabled : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Portal_browser_binding" (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
+end
+
 module Portal_customer_update_allowed_updates_item = struct
   type t =
     | Address
@@ -684,6 +696,7 @@ end
 
 module Portal_features = struct
   type t = {
+    browser_binding : Portal_browser_binding.t option;
     customer_update : Portal_customer_update.t;
     invoice_history : Portal_invoice_list.t;
     payment_method_update : Portal_payment_method_update.t;
@@ -695,6 +708,7 @@ module Portal_features = struct
   let jsont =
     Jsont.Object.map ~kind:"Portal_features"
       (fun
+        browser_binding
         customer_update
         invoice_history
         payment_method_update
@@ -703,6 +717,7 @@ module Portal_features = struct
         subscription_update
       ->
         {
+          browser_binding;
           customer_update;
           invoice_history;
           payment_method_update;
@@ -710,6 +725,10 @@ module Portal_features = struct
           subscription_pause;
           subscription_update;
         })
+    |> Jsont.Object.mem "browser_binding"
+         (Jsont.option Portal_browser_binding.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.browser_binding)
     |> Jsont.Object.mem "customer_update" Portal_customer_update.jsont
          ~enc:(fun (r : t) -> r.customer_update)
     |> Jsont.Object.mem "invoice_history" Portal_invoice_list.jsont
@@ -725,9 +744,11 @@ module Portal_features = struct
          ~enc:(fun (r : t) -> r.subscription_update)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~customer_update ~invoice_history ~payment_method_update
-      ~subscription_cancel ~subscription_pause ~subscription_update () =
+  let make ?browser_binding ~customer_update ~invoice_history
+      ~payment_method_update ~subscription_cancel ~subscription_pause
+      ~subscription_update () =
     {
+      browser_binding;
       customer_update;
       invoice_history;
       payment_method_update;

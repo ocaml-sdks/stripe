@@ -2,24 +2,52 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Type of the [settings] member of {!Stripe_api.Cash_balance.t}.
+
+@canonical Stripe_api.Customer_balance_customer_balance_settings *)
+module Customer_balance_customer_balance_settings : sig
+  type t = {
+    reconciliation_mode :
+      Schemas_20d14b1e
+      .Customer_balance_customer_balance_settings_reconciliation_mode
+      .t;
+        (** The configuration for how funds that land in the customer cash balance are reconciled. *)
+    using_merchant_default : bool;
+        (** A flag to indicate if reconciliation mode returned is the user's default or is specific to this customer cash balance *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    reconciliation_mode:
+      Schemas_20d14b1e
+      .Customer_balance_customer_balance_settings_reconciliation_mode
+      .t ->
+    using_merchant_default:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A customer's [Cash balance] represents real funds. Customers can add funds to their cash balance by sending a bank transfer. These funds can be used for payment and can eventually be paid out to your bank account.
 
 @canonical Stripe_api.Cash_balance *)
 module Cash_balance : sig
   type t = {
     available : int64 Openapi_runtime.String_map.t option;
-        (** A hash of all cash balances available to this customer. You cannot delete a customer with any cash balances, even if the balance is 0. Amounts are represented in the {{:https://docs.stripe.com/currencies#zero-decimal} smallest currency unit}. *)
+        (** A hash of all cash balances available to this customer. You can't delete a customer that has a positive cash balance in any currency. You can delete it after all of its cash balances are 0. Amounts are represented in the {{:https://docs.stripe.com/currencies#zero-decimal} smallest currency unit}. *)
     customer : string;
         (** The ID of the customer whose cash balance this object represents. *)
     customer_account : string option;
         (** The ID of an Account representing a customer whose cash balance this object represents. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
 Always ["cash_balance"]: [make] sets it. *)
-    settings : Schemas_20d14b1e.Customer_balance_customer_balance_settings.t;
+    settings : Customer_balance_customer_balance_settings.t;
   }
 
   val jsont : t Jsont.t
@@ -30,7 +58,7 @@ Always ["cash_balance"]: [make] sets it. *)
     customer:string ->
     ?customer_account:string ->
     livemode:bool ->
-    settings:Schemas_20d14b1e.Customer_balance_customer_balance_settings.t ->
+    settings:Customer_balance_customer_balance_settings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -928,6 +956,7 @@ module Setup_attempt_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2092,17 +2121,6 @@ end
 
 @canonical Stripe_api.Payment_method_details_card_wallet_apple_pay *)
 module Payment_method_details_card_wallet_apple_pay : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [google_pay] member of {!Stripe_api.Setup_attempt_payment_method_details_card_wallet.t}.
-
-@canonical Stripe_api.Payment_method_details_card_wallet_google_pay *)
-module Payment_method_details_card_wallet_google_pay : sig
   type t = Jsont.json
   (** Arbitrary JSON object. *)
 

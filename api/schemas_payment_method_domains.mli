@@ -86,7 +86,7 @@ module Payment_method_domain : sig
     link : Payment_method_domain_resource_payment_method_status.t;
         (** Indicates the status of a specific payment method on a payment method domain. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 

@@ -95,6 +95,428 @@ module Terminal_reader_device_type = struct
       Jsont.string
 end
 
+module Terminal_preferred_device_assets_v2_resource_android_apk = struct
+  type t = { default_launch_app : string option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Terminal_preferred_device_assets_v2_resource_android_apk"
+      (fun default_launch_app -> { default_launch_app })
+    |> Jsont.Object.mem "default_launch_app" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.default_launch_app)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_launch_app () = { default_launch_app }
+end
+
+module Terminal_preferred_device_assets_v2 = struct
+  type t = {
+    android_apk : Terminal_preferred_device_assets_v2_resource_android_apk.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_preferred_device_assets_v2"
+      (fun android_apk -> { android_apk })
+    |> Jsont.Object.mem "android_apk"
+         Terminal_preferred_device_assets_v2_resource_android_apk.jsont
+         ~enc:(fun (r : t) -> r.android_apk)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~android_apk () = { android_apk }
+end
+
+module
+  Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status =
+struct
+  type t = Compliant | Non_compliant | Unverified | Other of string
+
+  let of_string = function
+    | "compliant" -> Compliant
+    | "non_compliant" -> Non_compliant
+    | "unverified" -> Unverified
+    | s -> Other s
+
+  let to_string = function
+    | Compliant -> "compliant"
+    | Non_compliant -> "non_compliant"
+    | Unverified -> "unverified"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:
+        "Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Terminal_device_asset_version_device_asset_version_resource_app_review =
+struct
+  type t = {
+    instructions : string option;
+    p2pe_compliance_status :
+      Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+      .t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Terminal_device_asset_version_device_asset_version_resource_app_review"
+      (fun instructions p2pe_compliance_status ->
+        { instructions; p2pe_compliance_status })
+    |> Jsont.Object.mem "instructions" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.instructions)
+    |> Jsont.Object.mem "p2pe_compliance_status"
+         Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+         .jsont ~enc:(fun (r : t) -> r.p2pe_compliance_status)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?instructions ~p2pe_compliance_status () =
+    { instructions; p2pe_compliance_status }
+end
+
+module Terminal_device_asset_version_device_asset_version_resource_android_apk =
+struct
+  type t = {
+    app_review :
+      Terminal_device_asset_version_device_asset_version_resource_app_review.t;
+    version_code : int option;
+    version_name : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Terminal_device_asset_version_device_asset_version_resource_android_apk"
+      (fun app_review version_code version_name ->
+        { app_review; version_code; version_name })
+    |> Jsont.Object.mem "app_review"
+         Terminal_device_asset_version_device_asset_version_resource_app_review
+         .jsont ~enc:(fun (r : t) -> r.app_review)
+    |> Jsont.Object.mem "version_code" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version_code)
+    |> Jsont.Object.mem "version_name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~app_review ?version_code ?version_name () =
+    { app_review; version_code; version_name }
+end
+
+module Terminal_device_deploy_group_compatible_device_types_item = struct
+  type t =
+    | Stripe_s700
+    | Stripe_s700_devkit
+    | Stripe_s710
+    | Stripe_s710_devkit
+    | Stripe_t600
+    | Stripe_t600_devkit
+    | Verifone_ux700
+    | Verifone_ux700_devkit
+    | Verifone_v660p
+    | Verifone_v660p_devkit
+    | Other of string
+
+  let of_string = function
+    | "stripe_s700" -> Stripe_s700
+    | "stripe_s700_devkit" -> Stripe_s700_devkit
+    | "stripe_s710" -> Stripe_s710
+    | "stripe_s710_devkit" -> Stripe_s710_devkit
+    | "stripe_t600" -> Stripe_t600
+    | "stripe_t600_devkit" -> Stripe_t600_devkit
+    | "verifone_ux700" -> Verifone_ux700
+    | "verifone_ux700_devkit" -> Verifone_ux700_devkit
+    | "verifone_v660p" -> Verifone_v660p
+    | "verifone_v660p_devkit" -> Verifone_v660p_devkit
+    | s -> Other s
+
+  let to_string = function
+    | Stripe_s700 -> "stripe_s700"
+    | Stripe_s700_devkit -> "stripe_s700_devkit"
+    | Stripe_s710 -> "stripe_s710"
+    | Stripe_s710_devkit -> "stripe_s710_devkit"
+    | Stripe_t600 -> "stripe_t600"
+    | Stripe_t600_devkit -> "stripe_t600_devkit"
+    | Verifone_ux700 -> "verifone_ux700"
+    | Verifone_ux700_devkit -> "verifone_ux700_devkit"
+    | Verifone_v660p -> "verifone_v660p"
+    | Verifone_v660p_devkit -> "verifone_v660p_devkit"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Terminal_device_deploy_group_compatible_device_types_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Terminal_device_asset_version_status = struct
+  type t = Approved | Archived | Awaiting_review | Rejected | Other of string
+
+  let of_string = function
+    | "approved" -> Approved
+    | "archived" -> Archived
+    | "awaiting_review" -> Awaiting_review
+    | "rejected" -> Rejected
+    | s -> Other s
+
+  let to_string = function
+    | Approved -> "approved"
+    | Archived -> "archived"
+    | Awaiting_review -> "awaiting_review"
+    | Rejected -> "rejected"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Terminal_device_asset_version_status" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Terminal_device_asset_version = struct
+  type t = {
+    android_apk :
+      Terminal_device_asset_version_device_asset_version_resource_android_apk.t
+      option;
+    compatible_device_types :
+      Terminal_device_deploy_group_compatible_device_types_item.t list;
+    created : Ptime.t option;
+    device_asset : string;
+    file : string;
+    id : string;
+    livemode : bool;
+    object_ : string;
+    status : Terminal_device_asset_version_status.t;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_device_asset_version"
+      (fun
+        android_apk
+        compatible_device_types
+        created
+        device_asset
+        file
+        id
+        livemode
+        object_
+        status
+        type_
+      ->
+        {
+          android_apk;
+          compatible_device_types;
+          created;
+          device_asset;
+          file;
+          id;
+          livemode;
+          object_;
+          status;
+          type_;
+        })
+    |> Jsont.Object.mem "android_apk"
+         (Jsont.option
+            Terminal_device_asset_version_device_asset_version_resource_android_apk
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.android_apk)
+    |> Jsont.Object.mem "compatible_device_types"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Terminal_device_deploy_group_compatible_device_types_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.compatible_device_types)
+    |> Jsont.Object.mem "created"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "device_asset" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.device_asset)
+    |> Jsont.Object.mem "file" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.file)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
+    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.mem "status" Terminal_device_asset_version_status.jsont
+         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?android_apk ~compatible_device_types ?created ~device_asset ~file
+      ~id ~livemode ~status () =
+    {
+      android_apk;
+      compatible_device_types;
+      created;
+      device_asset;
+      file;
+      id;
+      livemode;
+      object_ = "terminal.device_asset_version";
+      status;
+      type_ = "android_apk";
+    }
+end
+
+module Terminal_device_deploy_group_current_device_asset_versions_item = struct
+  type t =
+    | String of string
+    | Terminal_device_asset_version of Terminal_device_asset_version.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [
+                   "android_apk";
+                   "compatible_device_types";
+                   "created";
+                   "device_asset";
+                   "file";
+                   "id";
+                   "livemode";
+                   "object";
+                   "status";
+                   "type";
+                 ],
+                 [
+                   "compatible_device_types";
+                   "created";
+                   "device_asset";
+                   "file";
+                   "id";
+                   "livemode";
+                   "object";
+                   "status";
+                   "type";
+                 ] ))
+            Terminal_device_asset_version.jsont
+            (fun x -> Terminal_device_asset_version x);
+        ]
+    in
+    let enc = function
+      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+      | Terminal_device_asset_version x ->
+          Openapi_runtime.Untagged.encode Terminal_device_asset_version.jsont x
+      | Other j -> j
+    in
+    Jsont.map
+      ~kind:"Terminal_device_deploy_group_current_device_asset_versions_item"
+      ~dec ~enc Jsont.json
+end
+
+module Terminal_device_deploy_group = struct
+  type t = {
+    compatible_device_types :
+      Terminal_device_deploy_group_compatible_device_types_item.t list;
+    connected_devices_last_24_hours_count : int;
+    created : Ptime.t option;
+    current_device_asset_versions :
+      Terminal_device_deploy_group_current_device_asset_versions_item.t list;
+    id : string;
+    is_default : bool;
+    livemode : bool;
+    name : string;
+    object_ : string;
+    preferred_device_assets : Terminal_preferred_device_assets_v2.t;
+    total_device_count : int;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_device_deploy_group"
+      (fun
+        compatible_device_types
+        connected_devices_last_24_hours_count
+        created
+        current_device_asset_versions
+        id
+        is_default
+        livemode
+        name
+        object_
+        preferred_device_assets
+        total_device_count
+      ->
+        {
+          compatible_device_types;
+          connected_devices_last_24_hours_count;
+          created;
+          current_device_asset_versions;
+          id;
+          is_default;
+          livemode;
+          name;
+          object_;
+          preferred_device_assets;
+          total_device_count;
+        })
+    |> Jsont.Object.mem "compatible_device_types"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Terminal_device_deploy_group_compatible_device_types_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.compatible_device_types)
+    |> Jsont.Object.mem "connected_devices_last_24_hours_count"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.connected_devices_last_24_hours_count)
+    |> Jsont.Object.mem "created"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "current_device_asset_versions"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Terminal_device_deploy_group_current_device_asset_versions_item
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.current_device_asset_versions)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "is_default" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.is_default)
+    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.mem "preferred_device_assets"
+         Terminal_preferred_device_assets_v2.jsont ~enc:(fun (r : t) ->
+           r.preferred_device_assets)
+    |> Jsont.Object.mem "total_device_count"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.total_device_count)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~compatible_device_types ~connected_devices_last_24_hours_count
+      ?created ~current_device_asset_versions ~id ~is_default ~livemode ~name
+      ~preferred_device_assets ~total_device_count () =
+    {
+      compatible_device_types;
+      connected_devices_last_24_hours_count;
+      created;
+      current_device_asset_versions;
+      id;
+      is_default;
+      livemode;
+      name;
+      object_ = "terminal.device_deploy_group";
+      preferred_device_assets;
+      total_device_count;
+    }
+end
+
 module Address_api_resource_terminal = struct
   type t = {
     city : string option;
@@ -133,6 +555,8 @@ module Terminal_location = struct
     address_kana : Schemas_20d14b1e.Legal_entity_japan_address.t option;
     address_kanji : Schemas_20d14b1e.Legal_entity_japan_address.t option;
     configuration_overrides : string option;
+    device_deploy_group_details : Jsont.json option;
+    device_deploy_groups : string list option;
     display_name : string;
     display_name_kana : string option;
     display_name_kanji : string option;
@@ -150,6 +574,8 @@ module Terminal_location = struct
         address_kana
         address_kanji
         configuration_overrides
+        device_deploy_group_details
+        device_deploy_groups
         display_name
         display_name_kana
         display_name_kanji
@@ -164,6 +590,8 @@ module Terminal_location = struct
           address_kana;
           address_kanji;
           configuration_overrides;
+          device_deploy_group_details;
+          device_deploy_groups;
           display_name;
           display_name_kana;
           display_name_kanji;
@@ -186,6 +614,13 @@ module Terminal_location = struct
     |> Jsont.Object.mem "configuration_overrides" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.configuration_overrides)
+    |> Jsont.Object.mem "device_deploy_group_details" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_deploy_group_details)
+    |> Jsont.Object.mem "device_deploy_groups"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_deploy_groups)
     |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "display_name_kana" (Jsont.option Jsont.string)
@@ -211,13 +646,15 @@ module Terminal_location = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~address ?address_kana ?address_kanji ?configuration_overrides
-      ~display_name ?display_name_kana ?display_name_kanji ~id ~livemode
-      ~metadata ?phone () =
+      ?device_deploy_group_details ?device_deploy_groups ~display_name
+      ?display_name_kana ?display_name_kanji ~id ~livemode ~metadata ?phone () =
     {
       address;
       address_kana;
       address_kanji;
       configuration_overrides;
+      device_deploy_group_details;
+      device_deploy_groups;
       display_name;
       display_name_kana;
       display_name_kanji;
@@ -1810,6 +2247,125 @@ module Terminal_reader_reader_resource_reader_action = struct
     }
 end
 
+module Terminal_reader_reader_resource_deployment_details_completion_status =
+struct
+  type t =
+    | Deferred_battery_insufficient
+    | Deferred_user
+    | Failed_download
+    | Failed_install
+    | Failed_unknown
+    | Pending
+    | Served
+    | Success
+    | Other of string
+
+  let of_string = function
+    | "deferred_battery_insufficient" -> Deferred_battery_insufficient
+    | "deferred_user" -> Deferred_user
+    | "failed_download" -> Failed_download
+    | "failed_install" -> Failed_install
+    | "failed_unknown" -> Failed_unknown
+    | "pending" -> Pending
+    | "served" -> Served
+    | "success" -> Success
+    | s -> Other s
+
+  let to_string = function
+    | Deferred_battery_insufficient -> "deferred_battery_insufficient"
+    | Deferred_user -> "deferred_user"
+    | Failed_download -> "failed_download"
+    | Failed_install -> "failed_install"
+    | Failed_unknown -> "failed_unknown"
+    | Pending -> "pending"
+    | Served -> "served"
+    | Success -> "success"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:
+        "Terminal_reader_reader_resource_deployment_details_completion_status"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Terminal_reader_reader_resource_deployment_details = struct
+  type t = {
+    completion_status :
+      Terminal_reader_reader_resource_deployment_details_completion_status.t;
+    latest_deploy_plan : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_deployment_details"
+      (fun completion_status latest_deploy_plan ->
+        { completion_status; latest_deploy_plan })
+    |> Jsont.Object.mem "completion_status"
+         Terminal_reader_reader_resource_deployment_details_completion_status
+         .jsont ~enc:(fun (r : t) -> r.completion_status)
+    |> Jsont.Object.mem "latest_deploy_plan"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.latest_deploy_plan)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~completion_status ~latest_deploy_plan () =
+    { completion_status; latest_deploy_plan }
+end
+
+module Terminal_reader_device_deploy_group = struct
+  type t =
+    | String of string
+    | Terminal_device_deploy_group of Terminal_device_deploy_group.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [
+                   "compatible_device_types";
+                   "connected_devices_last_24_hours_count";
+                   "created";
+                   "current_device_asset_versions";
+                   "id";
+                   "is_default";
+                   "livemode";
+                   "name";
+                   "object";
+                   "preferred_device_assets";
+                   "total_device_count";
+                 ],
+                 [
+                   "compatible_device_types";
+                   "connected_devices_last_24_hours_count";
+                   "created";
+                   "current_device_asset_versions";
+                   "id";
+                   "is_default";
+                   "livemode";
+                   "name";
+                   "object";
+                   "preferred_device_assets";
+                   "total_device_count";
+                 ] ))
+            Terminal_device_deploy_group.jsont
+            (fun x -> Terminal_device_deploy_group x);
+        ]
+    in
+    let enc = function
+      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+      | Terminal_device_deploy_group x ->
+          Openapi_runtime.Untagged.encode Terminal_device_deploy_group.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Terminal_reader_device_deploy_group" ~dec ~enc Jsont.json
+end
+
 module Terminal_reader_location = struct
   type t =
     | String of string
@@ -1830,6 +2386,8 @@ module Terminal_reader_location = struct
                    "address_kana";
                    "address_kanji";
                    "configuration_overrides";
+                   "device_deploy_group_details";
+                   "device_deploy_groups";
                    "display_name";
                    "display_name_kana";
                    "display_name_kanji";
@@ -1860,6 +2418,32 @@ module Terminal_reader_location = struct
     Jsont.map ~kind:"Terminal_reader_location" ~dec ~enc Jsont.json
 end
 
+module Terminal_reader_reader_resource_software = struct
+  type t = {
+    device_asset_versions :
+      Terminal_device_deploy_group_current_device_asset_versions_item.t list
+      option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_software"
+      (fun device_asset_versions version -> { device_asset_versions; version })
+    |> Jsont.Object.mem "device_asset_versions"
+         (Jsont.option
+            (Jsont.list
+               Terminal_device_deploy_group_current_device_asset_versions_item
+               .jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_asset_versions)
+    |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_asset_versions ~version () =
+    { device_asset_versions; version }
+end
+
 module Terminal_reader_status = struct
   type t = Offline | Online | Other of string
 
@@ -1881,17 +2465,22 @@ end
 module Terminal_reader = struct
   type t = {
     action : Terminal_reader_reader_resource_reader_action.t option;
+    deployment_details :
+      Terminal_reader_reader_resource_deployment_details.t option;
+    device_deploy_group : Terminal_reader_device_deploy_group.t option;
     device_sw_version : string option;
     device_type : Terminal_reader_device_type.t;
     id : string;
     ip_address : string option;
     label : string;
+    last_reported_at : Ptime.t option;
     last_seen_at : Ptime.t option;
     livemode : bool;
     location : Terminal_reader_location.t option;
     metadata : string Openapi_runtime.String_map.t;
     object_ : string;
     serial_number : string;
+    software : Terminal_reader_reader_resource_software.t option;
     status : Terminal_reader_status.t option;
   }
 
@@ -1899,37 +2488,53 @@ module Terminal_reader = struct
     Jsont.Object.map ~kind:"Terminal_reader"
       (fun
         action
+        deployment_details
+        device_deploy_group
         device_sw_version
         device_type
         id
         ip_address
         label
+        last_reported_at
         last_seen_at
         livemode
         location
         metadata
         object_
         serial_number
+        software
         status
       ->
         {
           action;
+          deployment_details;
+          device_deploy_group;
           device_sw_version;
           device_type;
           id;
           ip_address;
           label;
+          last_reported_at;
           last_seen_at;
           livemode;
           location;
           metadata;
           object_;
           serial_number;
+          software;
           status;
         })
     |> Jsont.Object.mem "action"
          (Jsont.option Terminal_reader_reader_resource_reader_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
+    |> Jsont.Object.mem "deployment_details"
+         (Jsont.option Terminal_reader_reader_resource_deployment_details.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.deployment_details)
+    |> Jsont.Object.mem "device_deploy_group"
+         (Jsont.option Terminal_reader_device_deploy_group.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.device_deploy_group)
     |> Jsont.Object.mem "device_sw_version" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.device_sw_version)
@@ -1941,6 +2546,10 @@ module Terminal_reader = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
     |> Jsont.Object.mem "label" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+    |> Jsont.Object.mem "last_reported_at"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_reported_at)
     |> Jsont.Object.mem "last_seen_at"
          (Openapi_runtime.optional Openapi_runtime.unix_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1959,25 +2568,33 @@ module Terminal_reader = struct
     |> Jsont.Object.mem "serial_number"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.serial_number)
+    |> Jsont.Object.mem "software"
+         (Jsont.option Terminal_reader_reader_resource_software.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.software)
     |> Jsont.Object.mem "status" (Jsont.option Terminal_reader_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?action ?device_sw_version ~device_type ~id ?ip_address ~label
-      ?last_seen_at ~livemode ?location ~metadata ~serial_number ?status () =
+  let make ?action ?deployment_details ?device_deploy_group ?device_sw_version
+      ~device_type ~id ?ip_address ~label ?last_reported_at ?last_seen_at
+      ~livemode ?location ~metadata ~serial_number ?software ?status () =
     {
       action;
+      deployment_details;
+      device_deploy_group;
       device_sw_version;
       device_type;
       id;
       ip_address;
       label;
+      last_reported_at;
       last_seen_at;
       livemode;
       location;
       metadata;
       object_ = "terminal.reader";
       serial_number;
+      software;
       status;
     }
 end

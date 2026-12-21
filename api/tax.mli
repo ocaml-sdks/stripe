@@ -221,6 +221,9 @@ module Tax_product_resource_tax_calculation_shipping_cost =
 module Tax_product_resource_tax_rate_details =
   Schemas_tax.Tax_product_resource_tax_rate_details
 
+module Tax_product_resource_tax_rate_details_rate_type =
+  Schemas_tax.Tax_product_resource_tax_rate_details_rate_type
+
 module Tax_product_resource_tax_rate_details_tax_type =
   Schemas_tax.Tax_product_resource_tax_rate_details_tax_type
 
@@ -257,7 +260,6 @@ module Tax_product_resource_tax_transaction_shipping_cost =
   Schemas_tax.Tax_product_resource_tax_transaction_shipping_cost
 
 module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
 module Tax_registration = Schemas_tax.Tax_registration
 module Tax_registration_status = Schemas_tax.Tax_registration_status
 module Tax_settings = Schemas_345d3518.Tax_settings
@@ -578,14 +580,14 @@ end
 module Create_calculation_body_line_items_item : sig
   type t = {
     amount : int64;
-        (** A positive integer representing the line item's total price in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. If [tax_behavior=inclusive], then this amount includes taxes. Otherwise, taxes are calculated on top of this amount. *)
+        (** A non-negative integer representing the line item's total price in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. If [tax_behavior=inclusive], then this amount includes taxes. Otherwise, taxes are calculated on top of this amount. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     product : string option;
         (** If provided, the product's [tax_code] will be used as the line item's [tax_code]. *)
-    quantity : int option;
+    quantity : int64 option;
         (** The number of units of the item being purchased. Used to calculate the per-unit price from the total [amount] for the line. For example, if [amount=100] and [quantity=4], the calculated unit price is 25. *)
     reference : string option;
         (** A custom identifier for this line item, which must be unique across the line items in the calculation. The reference helps identify each line item in exported {{:https://docs.stripe.com/tax/reports} tax reports}. *)
@@ -604,7 +606,7 @@ module Create_calculation_body_line_items_item : sig
     ?metadata:string Openapi_runtime.String_map.t ->
     ?performance_location:string ->
     ?product:string ->
-    ?quantity:int ->
+    ?quantity:int64 ->
     ?reference:string ->
     ?tax_behavior:Create_calculation_body_line_items_item_tax_behavior.t ->
     ?tax_code:string ->
@@ -679,7 +681,7 @@ end
 module Create_calculation_body_shipping_cost : sig
   type t = {
     amount : int64 option;
-        (** A positive integer in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit} representing the shipping charge. If [tax_behavior=inclusive], then this amount includes taxes. Otherwise, taxes are calculated on top of this amount. *)
+        (** A non-negative integer in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit} representing the shipping charge. If [tax_behavior=inclusive], then this amount includes taxes. Otherwise, taxes are calculated on top of this amount. *)
     shipping_rate : string option;
         (** If provided, the {{:https://docs.stripe.com/api/shipping_rates/object} shipping rate}'s [amount], [tax_code] and [tax_behavior] are used. If you provide a shipping rate, then you cannot pass the [amount], [tax_code], or [tax_behavior] parameters. *)
     tax_behavior : Create_calculation_body_shipping_cost_tax_behavior.t option;
@@ -737,7 +739,7 @@ Shipping cost details to be used for the calculation. *)
     tax_date : int64 option;
         (** Field [tax_date].
 
-The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window. *)
+The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window. *)
   }
 
   val to_form : t -> (string * string) list
@@ -3654,7 +3656,7 @@ Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an a
 module Create_registration_body : sig
   type t = {
     active_from : Create_registration_body_active_from.t;
-        (** Fields [active_from][...], in the deepObject style.
+        (** Field [active_from], as JSON text.
 
 Time at which the Tax Registration becomes active. It can be either [now] to indicate the current time, or a future timestamp measured in seconds since the Unix epoch. *)
     country : string;
@@ -3718,7 +3720,7 @@ Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an a
 module Update_registration_body : sig
   type t = {
     active_from : Update_registration_body_active_from.t option;
-        (** Fields [active_from][...], in the deepObject style.
+        (** Field [active_from], as JSON text.
 
 Time at which the registration becomes active. It can be either [now] to indicate the current time, or a timestamp measured in seconds since the Unix epoch. *)
     expand : string list option;
@@ -3726,7 +3728,7 @@ Time at which the registration becomes active. It can be either [now] to indicat
 
 Specifies which fields in the response should be expanded. *)
     expires_at : Update_registration_body_expires_at.t option;
-        (** Fields [expires_at][...], in the deepObject style.
+        (** Field [expires_at], as JSON text.
 
 If set, the registration stops being active at this time. If not set, the registration will be active indefinitely. It can be either [now] to indicate the current time, or a timestamp measured in seconds since the Unix epoch. *)
   }
@@ -3901,14 +3903,14 @@ end
 module Create_reversal_transaction_body_line_items_item : sig
   type t = {
     amount : int64;
-        (** The amount to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit} in negative. *)
+        (** The amount to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}, as a negative integer or zero. At least one of [amount] or [amount_tax] must be nonzero. *)
     amount_tax : int64;
-        (** The amount of tax to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit} in negative. *)
+        (** The amount of tax to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}, as a negative integer or zero. At least one of [amount] or [amount_tax] must be nonzero. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     original_line_item : string;
         (** The [id] of the line item to reverse in the original transaction. *)
-    quantity : int option;
+    quantity : int64 option;
         (** The quantity reversed. Appears in {{:https://docs.stripe.com/tax/reports} tax exports}, but does not affect the amount of tax reversed. *)
     reference : string;
         (** A custom identifier for this line item in the reversal transaction, such as 'L1-refund'. *)
@@ -3922,7 +3924,7 @@ module Create_reversal_transaction_body_line_items_item : sig
     amount_tax:int64 ->
     ?metadata:string Openapi_runtime.String_map.t ->
     original_line_item:string ->
-    ?quantity:int ->
+    ?quantity:int64 ->
     reference:string ->
     unit ->
     t
@@ -3950,9 +3952,9 @@ end
 module Create_reversal_transaction_body_shipping_cost : sig
   type t = {
     amount : int64;
-        (** The amount to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit} in negative. *)
+        (** The amount to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}, as a negative integer or zero. *)
     amount_tax : int64;
-        (** The amount of tax to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit} in negative. *)
+        (** The amount of tax to reverse, in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}, as a negative integer or zero. *)
   }
 
   val jsont : t Jsont.t

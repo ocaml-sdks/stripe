@@ -2,6 +2,24 @@
 
 [@@@warning "-30"]
 
+module Payment_intent_next_action_konbini_ministop = struct
+  type t = { confirmation_number : string option; payment_code : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Payment_intent_next_action_konbini_ministop"
+      (fun confirmation_number payment_code ->
+        { confirmation_number; payment_code })
+    |> Jsont.Object.mem "confirmation_number" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confirmation_number)
+    |> Jsont.Object.mem "payment_code" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.payment_code)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confirmation_number ~payment_code () =
+    { confirmation_number; payment_code }
+end
+
 module Payment_intent_next_action_konbini_seicomart = struct
   type t = { confirmation_number : string option; payment_code : string }
 
@@ -26,8 +44,7 @@ module Payment_intent_next_action_konbini_stores = struct
       Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart.t option;
     lawson :
       Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson.t option;
-    ministop :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop.t option;
+    ministop : Payment_intent_next_action_konbini_ministop.t option;
     seicomart : Payment_intent_next_action_konbini_seicomart.t option;
   }
 
@@ -45,8 +62,7 @@ module Payment_intent_next_action_konbini_stores = struct
             Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.lawson)
     |> Jsont.Object.mem "ministop"
-         (Jsont.option
-            Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop.jsont)
+         (Jsont.option Payment_intent_next_action_konbini_ministop.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ministop)
     |> Jsont.Object.mem "seicomart"
          (Jsont.option Payment_intent_next_action_konbini_seicomart.jsont)
@@ -170,11 +186,11 @@ end
 
 module Payment_intent_next_action_pix_display_qr_code = struct
   type t = {
-    data : string option;
-    expires_at : int64 option;
-    hosted_instructions_url : string option;
-    image_url_png : string option;
-    image_url_svg : string option;
+    data : string;
+    expires_at : int64;
+    hosted_instructions_url : string;
+    image_url_png : string;
+    image_url_svg : string;
   }
 
   let jsont =
@@ -188,25 +204,24 @@ module Payment_intent_next_action_pix_display_qr_code = struct
           image_url_png;
           image_url_svg;
         })
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "data" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.data)
+    |> Jsont.Object.mem "expires_at"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "hosted_instructions_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "hosted_instructions_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.hosted_instructions_url)
-    |> Jsont.Object.mem "image_url_png" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "image_url_png"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.image_url_png)
-    |> Jsont.Object.mem "image_url_svg" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "image_url_svg"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.image_url_svg)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?data ?expires_at ?hosted_instructions_url ?image_url_png
-      ?image_url_svg () =
+  let make ~data ~expires_at ~hosted_instructions_url ~image_url_png
+      ~image_url_svg () =
     { data; expires_at; hosted_instructions_url; image_url_png; image_url_svg }
 end
 
@@ -3840,18 +3855,4 @@ module Payment_method_options_cashapp = struct
 
   let make ?capture_method ?setup_future_usage () =
     { capture_method; setup_future_usage }
-end
-
-module Payment_method_options_crypto = struct
-  type t = { setup_future_usage : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Payment_method_options_crypto"
-      (fun setup_future_usage -> { setup_future_usage })
-    |> Jsont.Object.mem "setup_future_usage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.setup_future_usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?setup_future_usage () = { setup_future_usage }
 end

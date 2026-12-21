@@ -301,6 +301,10 @@ module
   Schemas_v2_core
   .V2_core_account_configuration_merchant_capabilities_us_bank_transfer_payments
 
+module V2_core_account_configuration_merchant_capabilities_wero_payments =
+  Schemas_v2_core
+  .V2_core_account_configuration_merchant_capabilities_wero_payments
+
 module V2_core_account_configuration_merchant_capabilities_zip_payments =
   Schemas_v2_core
   .V2_core_account_configuration_merchant_capabilities_zip_payments
@@ -394,7 +398,7 @@ module
   .V2_core_account_configuration_recipient_capabilities_bank_accounts_fedwire
 
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_fps =
-  Schemas_v2_core
+  Schemas_v2_core_2
   .V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
 
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_local =
@@ -408,6 +412,11 @@ module V2_core_account_configuration_recipient_capabilities_bank_accounts_rtp =
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa =
   Schemas_v2_core_2
   .V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa
+
+module
+  V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant =
+  Schemas_v2_core_2
+  .V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant
 
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_swift =
   Schemas_v2_core_2
@@ -455,6 +464,10 @@ module V2_core_account_defaults_profile =
 
 module V2_core_account_defaults_responsibilities =
   Schemas_v2_core_2.V2_core_account_defaults_responsibilities
+
+module V2_core_account_defaults_responsibilities_application_controller =
+  Schemas_v2_core_2
+  .V2_core_account_defaults_responsibilities_application_controller
 
 module V2_core_account_defaults_responsibilities_fees_collector =
   Schemas_v2_core_2.V2_core_account_defaults_responsibilities_fees_collector
@@ -654,13 +667,13 @@ module
   .V2_core_account_identity_individual_documents_primary_verification_front_back
 
 module V2_core_account_identity_individual_legal_gender =
-  Schemas_v2_core_2.V2_core_account_identity_individual_legal_gender
+  Schemas_v2_core_3.V2_core_account_identity_individual_legal_gender
 
 module V2_core_account_identity_individual_political_exposure =
-  Schemas_v2_core_2.V2_core_account_identity_individual_political_exposure
+  Schemas_v2_core_3.V2_core_account_identity_individual_political_exposure
 
 module V2_core_account_identity_individual_relationship =
-  Schemas_v2_core_2.V2_core_account_identity_individual_relationship
+  Schemas_v2_core_3.V2_core_account_identity_individual_relationship
 
 module V2_core_account_identity_individual_script_addresses =
   Schemas_v2_core_3.V2_core_account_identity_individual_script_addresses
@@ -783,6 +796,14 @@ module V2_core_account_person_script_names_kanji =
 
 module V2_core_account_person_token =
   Schemas_v2_core_3.V2_core_account_person_token
+
+module V2_core_account_rejection = Schemas_v2_core_3.V2_core_account_rejection
+
+module V2_core_account_rejection_platform_rejection =
+  Schemas_v2_core_3.V2_core_account_rejection_platform_rejection
+
+module V2_core_account_rejection_platform_rejection_reason =
+  Schemas_v2_core_3.V2_core_account_rejection_platform_rejection_reason
 
 module V2_core_account_requirements =
   Schemas_v2_core_3.V2_core_account_requirements
@@ -971,7 +992,7 @@ module
 module V2_core_vault_us_bank_account_verification_status =
   Schemas_v2_core_3.V2_core_vault_us_bank_account_verification_status
 
-module V2_deleted_object = Schemas_v2_core_3.V2_deleted_object
+module V2_deleted_object = Schemas_865f0f3c.V2_deleted_object
 
 module Create_account_link_body_use_case_account_dashboard = struct
   type t = { refresh_url : string }
@@ -3311,6 +3332,7 @@ module Create_account_person_body_id_numbers_item_type = struct
     | Pl_pesel
     | Pt_nif
     | Ro_cnp
+    | Rs_jmbg
     | Sa_tin
     | Se_pin
     | Sg_fin
@@ -3391,6 +3413,7 @@ module Create_account_person_body_id_numbers_item_type = struct
     | "pl_pesel" -> Pl_pesel
     | "pt_nif" -> Pt_nif
     | "ro_cnp" -> Ro_cnp
+    | "rs_jmbg" -> Rs_jmbg
     | "sa_tin" -> Sa_tin
     | "se_pin" -> Se_pin
     | "sg_fin" -> Sg_fin
@@ -3471,6 +3494,7 @@ module Create_account_person_body_id_numbers_item_type = struct
     | Pl_pesel -> "pl_pesel"
     | Pt_nif -> "pt_nif"
     | Ro_cnp -> "ro_cnp"
+    | Rs_jmbg -> "rs_jmbg"
     | Sa_tin -> "sa_tin"
     | Se_pin -> "se_pin"
     | Sg_fin -> "sg_fin"
@@ -5150,6 +5174,22 @@ struct
   let make ~requested () = { requested }
 end
 
+module Create_account_body_configuration_merchant_capabilities_wero_payments =
+struct
+  type t = { requested : bool }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_account_body_configuration_merchant_capabilities_wero_payments"
+      (fun requested -> { requested })
+    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~requested () = { requested }
+end
+
 module Create_account_body_configuration_merchant_capabilities_zip_payments =
 struct
   type t = { requested : bool }
@@ -5349,6 +5389,9 @@ module Create_account_body_configuration_merchant_capabilities = struct
       Create_account_body_configuration_merchant_capabilities_us_bank_transfer_payments
       .t
       option;
+    wero_payments :
+      Create_account_body_configuration_merchant_capabilities_wero_payments.t
+      option;
     zip_payments :
       Create_account_body_configuration_merchant_capabilities_zip_payments.t
       option;
@@ -5410,6 +5453,7 @@ module Create_account_body_configuration_merchant_capabilities = struct
         swish_payments
         twint_payments
         us_bank_transfer_payments
+        wero_payments
         zip_payments
       ->
         {
@@ -5465,6 +5509,7 @@ module Create_account_body_configuration_merchant_capabilities = struct
           swish_payments;
           twint_payments;
           us_bank_transfer_payments;
+          wero_payments;
           zip_payments;
         })
     |> Jsont.Object.mem "ach_debit_payments"
@@ -5779,6 +5824,12 @@ module Create_account_body_configuration_merchant_capabilities = struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.us_bank_transfer_payments)
+    |> Jsont.Object.mem "wero_payments"
+         (Jsont.option
+            Create_account_body_configuration_merchant_capabilities_wero_payments
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero_payments)
     |> Jsont.Object.mem "zip_payments"
          (Jsont.option
             Create_account_body_configuration_merchant_capabilities_zip_payments
@@ -5802,7 +5853,8 @@ module Create_account_body_configuration_merchant_capabilities = struct
       ?pix_payments ?promptpay_payments ?revolut_pay_payments
       ?samsung_pay_payments ?satispay_payments ?sepa_bank_transfer_payments
       ?sepa_debit_payments ?sequra_payments ?sunbit_payments ?swish_payments
-      ?twint_payments ?us_bank_transfer_payments ?zip_payments () =
+      ?twint_payments ?us_bank_transfer_payments ?wero_payments ?zip_payments ()
+      =
     {
       ach_debit_payments;
       acss_debit_payments;
@@ -5856,6 +5908,7 @@ module Create_account_body_configuration_merchant_capabilities = struct
       swish_payments;
       twint_payments;
       us_bank_transfer_payments;
+      wero_payments;
       zip_payments;
     }
 end
@@ -6595,6 +6648,23 @@ struct
 end
 
 module
+  Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant =
+struct
+  type t = { requested : bool }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant"
+      (fun requested -> { requested })
+    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~requested () = { requested }
+end
+
+module
   Create_account_body_configuration_recipient_capabilities_bank_accounts_swift =
 struct
   type t = { requested : bool }
@@ -6638,6 +6708,10 @@ struct
       Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa
       .t
       option;
+    sepa_instant :
+      Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t
+      option;
     swift :
       Create_account_body_configuration_recipient_capabilities_bank_accounts_swift
       .t
@@ -6648,8 +6722,8 @@ struct
     Jsont.Object.map
       ~kind:
         "Create_account_body_configuration_recipient_capabilities_bank_accounts"
-      (fun ach fedwire fps local rtp sepa swift ->
-        { ach; fedwire; fps; local; rtp; sepa; swift })
+      (fun ach fedwire fps local rtp sepa sepa_instant swift ->
+        { ach; fedwire; fps; local; rtp; sepa; sepa_instant; swift })
     |> Jsont.Object.mem "ach"
          (Jsont.option
             Create_account_body_configuration_recipient_capabilities_bank_accounts_ach
@@ -6686,6 +6760,12 @@ struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sepa)
+    |> Jsont.Object.mem "sepa_instant"
+         (Jsont.option
+            Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sepa_instant)
     |> Jsont.Object.mem "swift"
          (Jsont.option
             Create_account_body_configuration_recipient_capabilities_bank_accounts_swift
@@ -6694,8 +6774,8 @@ struct
          ~enc:(fun (r : t) -> r.swift)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ach ?fedwire ?fps ?local ?rtp ?sepa ?swift () =
-    { ach; fedwire; fps; local; rtp; sepa; swift }
+  let make ?ach ?fedwire ?fps ?local ?rtp ?sepa ?sepa_instant ?swift () =
+    { ach; fedwire; fps; local; rtp; sepa; sepa_instant; swift }
 end
 
 module Create_account_body_configuration_recipient_capabilities_cards = struct
@@ -10716,6 +10796,23 @@ struct
   let make ?requested () = { requested }
 end
 
+module Update_account_body_configuration_merchant_capabilities_wero_payments =
+struct
+  type t = { requested : bool option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Update_account_body_configuration_merchant_capabilities_wero_payments"
+      (fun requested -> { requested })
+    |> Jsont.Object.mem "requested" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?requested () = { requested }
+end
+
 module Update_account_body_configuration_merchant_capabilities_zip_payments =
 struct
   type t = { requested : bool option }
@@ -10916,6 +11013,9 @@ module Update_account_body_configuration_merchant_capabilities = struct
       Update_account_body_configuration_merchant_capabilities_us_bank_transfer_payments
       .t
       option;
+    wero_payments :
+      Update_account_body_configuration_merchant_capabilities_wero_payments.t
+      option;
     zip_payments :
       Update_account_body_configuration_merchant_capabilities_zip_payments.t
       option;
@@ -10977,6 +11077,7 @@ module Update_account_body_configuration_merchant_capabilities = struct
         swish_payments
         twint_payments
         us_bank_transfer_payments
+        wero_payments
         zip_payments
       ->
         {
@@ -11032,6 +11133,7 @@ module Update_account_body_configuration_merchant_capabilities = struct
           swish_payments;
           twint_payments;
           us_bank_transfer_payments;
+          wero_payments;
           zip_payments;
         })
     |> Jsont.Object.mem "ach_debit_payments"
@@ -11346,6 +11448,12 @@ module Update_account_body_configuration_merchant_capabilities = struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.us_bank_transfer_payments)
+    |> Jsont.Object.mem "wero_payments"
+         (Jsont.option
+            Update_account_body_configuration_merchant_capabilities_wero_payments
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero_payments)
     |> Jsont.Object.mem "zip_payments"
          (Jsont.option
             Update_account_body_configuration_merchant_capabilities_zip_payments
@@ -11369,7 +11477,8 @@ module Update_account_body_configuration_merchant_capabilities = struct
       ?pix_payments ?promptpay_payments ?revolut_pay_payments
       ?samsung_pay_payments ?satispay_payments ?sepa_bank_transfer_payments
       ?sepa_debit_payments ?sequra_payments ?sunbit_payments ?swish_payments
-      ?twint_payments ?us_bank_transfer_payments ?zip_payments () =
+      ?twint_payments ?us_bank_transfer_payments ?wero_payments ?zip_payments ()
+      =
     {
       ach_debit_payments;
       acss_debit_payments;
@@ -11423,6 +11532,7 @@ module Update_account_body_configuration_merchant_capabilities = struct
       swish_payments;
       twint_payments;
       us_bank_transfer_payments;
+      wero_payments;
       zip_payments;
     }
 end
@@ -11833,6 +11943,24 @@ struct
 end
 
 module
+  Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant =
+struct
+  type t = { requested : bool option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant"
+      (fun requested -> { requested })
+    |> Jsont.Object.mem "requested" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?requested () = { requested }
+end
+
+module
   Update_account_body_configuration_recipient_capabilities_bank_accounts_swift =
 struct
   type t = { requested : bool option }
@@ -11877,6 +12005,10 @@ struct
       Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa
       .t
       option;
+    sepa_instant :
+      Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t
+      option;
     swift :
       Update_account_body_configuration_recipient_capabilities_bank_accounts_swift
       .t
@@ -11887,8 +12019,8 @@ struct
     Jsont.Object.map
       ~kind:
         "Update_account_body_configuration_recipient_capabilities_bank_accounts"
-      (fun ach fedwire fps local rtp sepa swift ->
-        { ach; fedwire; fps; local; rtp; sepa; swift })
+      (fun ach fedwire fps local rtp sepa sepa_instant swift ->
+        { ach; fedwire; fps; local; rtp; sepa; sepa_instant; swift })
     |> Jsont.Object.mem "ach"
          (Jsont.option
             Update_account_body_configuration_recipient_capabilities_bank_accounts_ach
@@ -11925,6 +12057,12 @@ struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sepa)
+    |> Jsont.Object.mem "sepa_instant"
+         (Jsont.option
+            Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sepa_instant)
     |> Jsont.Object.mem "swift"
          (Jsont.option
             Update_account_body_configuration_recipient_capabilities_bank_accounts_swift
@@ -11933,8 +12071,8 @@ struct
          ~enc:(fun (r : t) -> r.swift)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ach ?fedwire ?fps ?local ?rtp ?sepa ?swift () =
-    { ach; fedwire; fps; local; rtp; sepa; swift }
+  let make ?ach ?fedwire ?fps ?local ?rtp ?sepa ?sepa_instant ?swift () =
+    { ach; fedwire; fps; local; rtp; sepa; sepa_instant; swift }
 end
 
 module Update_account_body_configuration_recipient_capabilities_cards = struct
@@ -12717,6 +12855,84 @@ module Close_account_body = struct
   let make ?applied_configurations () = { applied_configurations }
 end
 
+module Reject_account_body_reason = struct
+  type t =
+    | Credit
+    | Fraud_no_intent_to_fulfill
+    | Fraud_other
+    | Fraud_payment_method_casher
+    | Fraud_payment_method_tester
+    | Other_2
+    | Terms_of_service
+    | Other of string
+
+  let of_string = function
+    | "credit" -> Credit
+    | "fraud_no_intent_to_fulfill" -> Fraud_no_intent_to_fulfill
+    | "fraud_other" -> Fraud_other
+    | "fraud_payment_method_casher" -> Fraud_payment_method_casher
+    | "fraud_payment_method_tester" -> Fraud_payment_method_tester
+    | "other" -> Other_2
+    | "terms_of_service" -> Terms_of_service
+    | s -> Other s
+
+  let to_string = function
+    | Credit -> "credit"
+    | Fraud_no_intent_to_fulfill -> "fraud_no_intent_to_fulfill"
+    | Fraud_other -> "fraud_other"
+    | Fraud_payment_method_casher -> "fraud_payment_method_casher"
+    | Fraud_payment_method_tester -> "fraud_payment_method_tester"
+    | Other_2 -> "other"
+    | Terms_of_service -> "terms_of_service"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Reject_account_body_reason" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Reject_account_body = struct
+  type t = {
+    include_ : Get_account_include_item.t list option;
+    preserve_operations : string list option;
+    reason : Reject_account_body_reason.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Reject_account_body"
+      (fun include_ preserve_operations reason ->
+        { include_; preserve_operations; reason })
+    |> Jsont.Object.mem "include"
+         (Jsont.option (Jsont.list Get_account_include_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_)
+    |> Jsont.Object.mem "preserve_operations"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.preserve_operations)
+    |> Jsont.Object.mem "reason" Reject_account_body_reason.jsont
+         ~enc:(fun (r : t) -> r.reason)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?include_ ?preserve_operations ~reason () =
+    { include_; preserve_operations; reason }
+end
+
+module Unreject_account_body = struct
+  type t = { include_ : Get_account_include_item.t list option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Unreject_account_body" (fun include_ ->
+        { include_ })
+    |> Jsont.Object.mem "include"
+         (Jsont.option (Jsont.list Get_account_include_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?include_ () = { include_ }
+end
+
 module Create_claimable_sandbox_body_channel = struct
   type t = Public | Testing | Other of string
 
@@ -12922,6 +13138,24 @@ module Create_event_destination_body_include_item = struct
       ~enc:to_string Jsont.string
 end
 
+module Create_event_destination_body_status = struct
+  type t = Disabled | Enabled | Other of string
+
+  let of_string = function
+    | "disabled" -> Disabled
+    | "enabled" -> Enabled
+    | s -> Other s
+
+  let to_string = function
+    | Disabled -> "disabled"
+    | Enabled -> "enabled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_event_destination_body_status" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Create_event_destination_body_type = struct
   type t =
     | Amazon_eventbridge
@@ -12972,6 +13206,7 @@ module Create_event_destination_body = struct
     metadata : string Openapi_runtime.String_map.t option;
     name : string;
     snapshot_api_version : string option;
+    status : Create_event_destination_body_status.t option;
     type_ : Create_event_destination_body_type.t;
     webhook_endpoint : Create_event_destination_body_webhook_endpoint.t option;
   }
@@ -12989,6 +13224,7 @@ module Create_event_destination_body = struct
         metadata
         name
         snapshot_api_version
+        status
         type_
         webhook_endpoint
       ->
@@ -13003,6 +13239,7 @@ module Create_event_destination_body = struct
           metadata;
           name;
           snapshot_api_version;
+          status;
           type_;
           webhook_endpoint;
         })
@@ -13042,6 +13279,10 @@ module Create_event_destination_body = struct
     |> Jsont.Object.mem "snapshot_api_version" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_api_version)
+    |> Jsont.Object.mem "status"
+         (Jsont.option Create_event_destination_body_status.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "type" Create_event_destination_body_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "webhook_endpoint"
@@ -13052,7 +13293,7 @@ module Create_event_destination_body = struct
 
   let make ?amazon_eventbridge ?azure_event_grid ?description ~enabled_events
       ~event_payload ?events_from ?include_ ?metadata ~name
-      ?snapshot_api_version ~type_ ?webhook_endpoint () =
+      ?snapshot_api_version ?status ~type_ ?webhook_endpoint () =
     {
       amazon_eventbridge;
       azure_event_grid;
@@ -13064,6 +13305,7 @@ module Create_event_destination_body = struct
       metadata;
       name;
       snapshot_api_version;
+      status;
       type_;
       webhook_endpoint;
     }
@@ -13544,6 +13786,30 @@ let close_account ~id ~body () =
            "/close";
          ])
     ~body:(Openapi_runtime.Json_body (Close_account_body.jsont, body))
+    ~response:(Openapi_runtime.Json V2_core_account.jsont) ()
+
+let reject_account ~id ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v2/core/accounts/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id id);
+           "/reject";
+         ])
+    ~body:(Openapi_runtime.Json_body (Reject_account_body.jsont, body))
+    ~response:(Openapi_runtime.Json V2_core_account.jsont) ()
+
+let unreject_account ~id ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v2/core/accounts/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id id);
+           "/unreject";
+         ])
+    ~body:(Openapi_runtime.Json_body (Unreject_account_body.jsont, body))
     ~response:(Openapi_runtime.Json V2_core_account.jsont) ()
 
 let create_claimable_sandbox ~body () =

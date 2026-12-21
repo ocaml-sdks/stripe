@@ -17,21 +17,3 @@ module Tax_rate_flat_amount = struct
 
   let make ~amount ~currency () = { amount; currency }
 end
-
-module Tax_rate_rate_type = struct
-  type t = Flat_amount | Percentage | Other of string
-
-  let of_string = function
-    | "flat_amount" -> Flat_amount
-    | "percentage" -> Percentage
-    | s -> Other s
-
-  let to_string = function
-    | Flat_amount -> "flat_amount"
-    | Percentage -> "percentage"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Tax_rate_rate_type" ~dec:of_string ~enc:to_string
-      Jsont.string
-end

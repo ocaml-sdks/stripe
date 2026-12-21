@@ -114,7 +114,7 @@ module Plan : sig
     interval_count : int;
         (** The number of intervals (specified in the [interval] attribute) between subscription billings. For example, [interval=month] and [interval_count=3] bills every 3 months. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     meter : string option;
@@ -136,7 +136,7 @@ Always ["plan"]: [make] sets it. *)
     trial_period_days : int option;
         (** Default number of trial days when subscribing a customer to this plan using {{:https://docs.stripe.com/api#create_subscription-trial_from_plan} [trial_from_plan=true]}. *)
     usage_type : Schemas_dfb9ec2a.Plan_usage_type.t;
-        (** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] aggregates the total usage based on usage records. Defaults to [licensed]. *)
+        (** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] bills the total usage reported for the period, such as meter events sent to the {{:https://docs.stripe.com/api/billing/meter} meter} attached to the price. Defaults to [licensed]. *)
   }
 
   val jsont : t Jsont.t

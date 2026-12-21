@@ -19,7 +19,7 @@ module V2_billing_meter_event : sig
 
 Always ["v2.billing.meter_event"]: [make] sets it. *)
     payload : string Openapi_runtime.String_map.t;
-        (** The payload of the event. This must contain the fields corresponding to a meter's [customer_mapping.event_payload_key] (default is [stripe_customer_id]) and [value_settings.event_payload_key] (default is [value]). Read more about the {{:https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides} payload}.. *)
+        (** The payload of the event. This must contain the fields corresponding to a meter's [customer_mapping.event_payload_key] (default is [stripe_customer_id]) and [value_settings.event_payload_key] (default is [value]). Read more about the {{:https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes} payload}. *)
     timestamp : Ptime.t option;
         (** The time of the event. Must be within the past 35 calendar days or up to 5 minutes in the future. Defaults to current timestamp if not specified. *)
   }
@@ -74,7 +74,7 @@ module V2_billing_meter_event_adjustment_status : sig
   (** JSON codec. *)
 end
 
-(** A Meter Event Adjustment is used to cancel or modify previously recorded meter events. Meter Event Adjustments allow you to correct billing data by canceling individual events or event ranges, with tracking of adjustment status and creation time.
+(** A Meter Event Adjustment cancels a previously recorded meter event. Meter Event Adjustments let you correct billing data by canceling individual events, with tracking of adjustment status and creation time.
 
 @canonical Stripe_api.V2_billing_meter_event_adjustment *)
 module V2_billing_meter_event_adjustment : sig

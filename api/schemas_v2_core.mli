@@ -47,7 +47,10 @@ end
 @canonical Stripe_api.V2_core_account_configuration_customer_automatic_indirect_tax_location *)
 module V2_core_account_configuration_customer_automatic_indirect_tax_location : sig
   type t = {
-    country : string option;  (** The identified tax country of the customer. *)
+    country : string option;
+        (** The identified tax country of the customer.
+
+Example: [US]. *)
     state : string option;
         (** The identified tax state, county, province, or region of the customer. *)
   }
@@ -194,7 +197,7 @@ module V2_core_account_configuration_customer_billing_invoice : sig
       V2_core_account_configuration_customer_billing_invoice_custom_fields_item
       .t
       list;
-        (** The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields. *)
+        (** The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields. *)
     footer : string option;  (** Default invoice footer. *)
     next_sequence : int option;
         (** Sequence number to use on the customer account's next invoice. Defaults to 1. *)
@@ -413,7 +416,9 @@ module V2_core_account_configuration_customer_shipping_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2114,6 +2119,35 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
+(** Allow the merchant to process Wero payments.
+
+@canonical Stripe_api.V2_core_account_configuration_merchant_capabilities_wero_payments *)
+module V2_core_account_configuration_merchant_capabilities_wero_payments : sig
+  type t = {
+    status :
+      V2_core_account_configuration_recipient_capabilities_cards_status.t;
+        (** The status of the Capability. *)
+    status_details :
+      V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list;
+        (** Additional details about the capability's status. This value is empty when [status] is [active]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    status:V2_core_account_configuration_recipient_capabilities_cards_status.t ->
+    status_details:
+      V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Allow the merchant to process Zip payments.
 
 @canonical Stripe_api.V2_core_account_configuration_merchant_capabilities_zip_payments *)
@@ -2360,6 +2394,9 @@ module V2_core_account_configuration_merchant_capabilities : sig
       .t
       option;
         (** Allow the merchant to process US bank transfer payments. *)
+    wero_payments :
+      V2_core_account_configuration_merchant_capabilities_wero_payments.t option;
+        (** Allow the merchant to process Wero payments. *)
     zip_payments :
       V2_core_account_configuration_merchant_capabilities_zip_payments.t option;
         (** Allow the merchant to process Zip payments. *)
@@ -2485,6 +2522,8 @@ module V2_core_account_configuration_merchant_capabilities : sig
     ?us_bank_transfer_payments:
       V2_core_account_configuration_merchant_capabilities_us_bank_transfer_payments
       .t ->
+    ?wero_payments:
+      V2_core_account_configuration_merchant_capabilities_wero_payments.t ->
     ?zip_payments:
       V2_core_account_configuration_merchant_capabilities_zip_payments.t ->
     unit ->
@@ -2858,7 +2897,9 @@ module V2_core_account_configuration_merchant_support_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -3010,35 +3051,6 @@ end
 @canonical Stripe_api.V2_core_account_configuration_recipient_capabilities_bank_accounts_fedwire *)
 module
   V2_core_account_configuration_recipient_capabilities_bank_accounts_fedwire : sig
-  type t = {
-    status :
-      V2_core_account_configuration_recipient_capabilities_cards_status.t;
-        (** The status of the Capability. *)
-    status_details :
-      V2_core_account_configuration_recipient_capabilities_cards_status_details_item
-      .t
-      list;
-        (** Additional details about the capability's status. This value is empty when [status] is [active]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    status:V2_core_account_configuration_recipient_capabilities_cards_status.t ->
-    status_details:
-      V2_core_account_configuration_recipient_capabilities_cards_status_details_item
-      .t
-      list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Enables this Account to receive OutboundPayments to linked bank accounts over FPS rails.
-
-@canonical Stripe_api.V2_core_account_configuration_recipient_capabilities_bank_accounts_fps *)
-module V2_core_account_configuration_recipient_capabilities_bank_accounts_fps : sig
   type t = {
     status :
       V2_core_account_configuration_recipient_capabilities_cards_status.t;

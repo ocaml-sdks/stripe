@@ -2,6 +2,84 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** The individual's gender (International regulations require either "male" or "female").
+
+@canonical Stripe_api.V2_core_account_identity_individual_legal_gender *)
+module V2_core_account_identity_individual_legal_gender : sig
+  type t =
+    | Female
+    | Male
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Indicates if the individual or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.
+
+@canonical Stripe_api.V2_core_account_identity_individual_political_exposure *)
+module V2_core_account_identity_individual_political_exposure : sig
+  type t =
+    | Existing
+    | None
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The relationship that this individual has with the Account's identity.
+
+@canonical Stripe_api.V2_core_account_identity_individual_relationship *)
+module V2_core_account_identity_individual_relationship : sig
+  type t = {
+    authorizer : bool option;
+        (** Whether the individual is an authorizer of the Account's identity. *)
+    director : bool option;
+        (** Whether the individual is a director of the Account's identity. Directors are typically members of the governing board of the company or are responsible for making sure that the company meets its regulatory obligations. *)
+    executive : bool option;
+        (** Whether the individual has significant responsibility to control, manage, or direct the organization. *)
+    legal_guardian : bool option;
+        (** Whether the individual is the legal guardian of the Account's representative. *)
+    owner : bool option;
+        (** Whether the individual is an owner of the Account's identity. *)
+    percent_ownership : string option;
+        (** The percentage of the Account's identity that the individual owns. *)
+    representative : bool option;
+        (** Whether the individual is authorized as the primary representative of the Account. This is the person nominated by the business to provide information about themselves, and general information about the account. There can only be one representative at any given time. At the time the account is created, this person should be set to the person responsible for opening the account. *)
+    title : string option;
+        (** The individual's title (e.g., CEO, Support Engineer). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?authorizer:bool ->
+    ?director:bool ->
+    ?executive:bool ->
+    ?legal_guardian:bool ->
+    ?owner:bool ->
+    ?percent_ownership:string ->
+    ?representative:bool ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The script addresses (e.g., non-Latin characters) associated with the individual.
 
 @canonical Stripe_api.V2_core_account_identity_individual_script_addresses *)
@@ -118,9 +196,7 @@ module V2_core_account_identity_individual : sig
     id_numbers :
       Schemas_v2_core_2.V2_core_account_person_id_numbers_item.t list option;
         (** The identification numbers (e.g., SSN) associated with the individual. *)
-    legal_gender :
-      Schemas_v2_core_2.V2_core_account_identity_individual_legal_gender.t
-      option;
+    legal_gender : V2_core_account_identity_individual_legal_gender.t option;
         (** The individual's gender (International regulations require either "male" or "female"). *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
@@ -130,12 +206,9 @@ module V2_core_account_identity_individual : sig
         (** String representing the object's type. Objects of the same type share the same value. *)
     phone : string option;  (** The individual's phone number. *)
     political_exposure :
-      Schemas_v2_core_2.V2_core_account_identity_individual_political_exposure.t
-      option;
+      V2_core_account_identity_individual_political_exposure.t option;
         (** Indicates if the individual or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction. *)
-    relationship :
-      Schemas_v2_core_2.V2_core_account_identity_individual_relationship.t
-      option;
+    relationship : V2_core_account_identity_individual_relationship.t option;
         (** The relationship that this individual has with the Account's identity. *)
     script_addresses :
       V2_core_account_identity_individual_script_addresses.t option;
@@ -168,16 +241,13 @@ module V2_core_account_identity_individual : sig
     ?given_name:string ->
     id:string ->
     ?id_numbers:Schemas_v2_core_2.V2_core_account_person_id_numbers_item.t list ->
-    ?legal_gender:
-      Schemas_v2_core_2.V2_core_account_identity_individual_legal_gender.t ->
+    ?legal_gender:V2_core_account_identity_individual_legal_gender.t ->
     ?metadata:string Openapi_runtime.String_map.t ->
     ?nationalities:string list ->
     object_:string ->
     ?phone:string ->
-    ?political_exposure:
-      Schemas_v2_core_2.V2_core_account_identity_individual_political_exposure.t ->
-    ?relationship:
-      Schemas_v2_core_2.V2_core_account_identity_individual_relationship.t ->
+    ?political_exposure:V2_core_account_identity_individual_political_exposure.t ->
+    ?relationship:V2_core_account_identity_individual_relationship.t ->
     ?script_addresses:V2_core_account_identity_individual_script_addresses.t ->
     ?script_names:V2_core_account_identity_individual_script_names.t ->
     ?surname:string ->
@@ -199,7 +269,9 @@ module V2_core_account_identity : sig
       Schemas_v2_core_2.V2_core_account_identity_business_details.t option;
         (** Information about the company or business. *)
     country : string option;
-        (** The country in which the account holder resides, or in which the business is legally established. This should be an {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2} country code. *)
+        (** The country in which the account holder resides, or in which the business is legally established. This should be an {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2} country code.
+
+Example: [US]. *)
     entity_type :
       Schemas_v2_core_2.V2_core_account_identity_entity_type.t option;
         (** The entity type represented by the Account. Ensure this field is accurate before adding configurations that rely on identity information, as it determines which identity fields apply and how the Account is validated. *)
@@ -217,6 +289,67 @@ module V2_core_account_identity : sig
     ?country:string ->
     ?entity_type:Schemas_v2_core_2.V2_core_account_identity_entity_type.t ->
     ?individual:V2_core_account_identity_individual.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The reason the platform rejected the Account.
+
+@canonical Stripe_api.V2_core_account_rejection_platform_rejection_reason *)
+module V2_core_account_rejection_platform_rejection_reason : sig
+  type t =
+    | Credit
+    | Fraud
+    | Fraud_no_intent_to_fulfill
+    | Fraud_other
+    | Fraud_payment_method_casher
+    | Fraud_payment_method_tester
+    | Other_2
+    | Terms_of_service
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.
+
+@canonical Stripe_api.V2_core_account_rejection_platform_rejection *)
+module V2_core_account_rejection_platform_rejection : sig
+  type t = {
+    reason : V2_core_account_rejection_platform_rejection_reason.t;
+        (** The reason the platform rejected the Account. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    reason:V2_core_account_rejection_platform_rejection_reason.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Information about the rejection of the Account. Null if the platform has not rejected the Account.
+
+@canonical Stripe_api.V2_core_account_rejection *)
+module V2_core_account_rejection : sig
+  type t = {
+    platform_rejection : V2_core_account_rejection_platform_rejection.t option;
+        (** Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?platform_rejection:V2_core_account_rejection_platform_rejection.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -288,6 +421,8 @@ module V2_core_account : sig
         (** String representing the object's type. Objects of the same type share the same value of the object field.
 
 Always ["v2.core.account"]: [make] sets it. *)
+    rejection : V2_core_account_rejection.t option;
+        (** Information about the rejection of the Account. Null if the platform has not rejected the Account. *)
     requirements : V2_core_account_requirements.t option;
         (** Information about the active requirements for the Account, including what information needs to be collected, and by when. *)
   }
@@ -311,6 +446,7 @@ Always ["v2.core.account"]: [make] sets it. *)
     ?identity:V2_core_account_identity.t ->
     livemode:bool ->
     ?metadata:string Openapi_runtime.String_map.t ->
+    ?rejection:V2_core_account_rejection.t ->
     ?requirements:V2_core_account_requirements.t ->
     unit ->
     t
@@ -630,7 +766,9 @@ module V2_core_account_person_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -1052,7 +1190,9 @@ end
 module V2_core_claimable_sandbox_prefill : sig
   type t = {
     country : string;
-        (** Country in which the account holder resides, or in which the business is legally established. Use two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Country in which the account holder resides, or in which the business is legally established. Use two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     email : string;
         (** Email address of the user who will claim the sandbox. Stripe sends this address an invitation to claim the sandbox and a reminder before the unclaimed sandbox expires. *)
     name : string;  (** Name for the sandbox. *)
@@ -1365,7 +1505,7 @@ module V2_core_event_related_object : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Events are generated to keep you informed of activity in your business account. APIs in the /v2 namespace generate {{:https://docs.stripe.com/event-destinations#benefits-of-thin-events} thin events} which have small, unversioned payloads that include a reference to the ID of the object that has changed. The Events v2 API returns these new thin events. {{:https://docs.stripe.com/event-destinations#fetch-data} Retrieve the event object} for additional data about the event. Use the related object ID in the event payload to {{:https://docs.stripe.com/event-destinations#retrieve-the-object-associated-with-thin-events} fetch the API resource} of the object associated with the event. Comparatively, events generated by most API v1 include a versioned snapshot of an API object in their payload. You can access events through the {{:https://docs.stripe.com/api/v2/core/events/retrieve} Retrieve Event API} for 30 days.
+(** Events are generated to keep you informed of activity in your business account. APIs in the /v2 namespace generate {{:https://docs.stripe.com/events/how-events-work#thin-events} thin events} which have small, unversioned payloads that include a reference to the ID of the object that has changed. The Events v2 API returns these new thin events. {{:https://docs.stripe.com/events/how-events-work#fetch-data} Retrieve the event object} for additional data about the event. Use the related object ID in the event payload to {{:https://docs.stripe.com/events/how-events-work#fetch-data} fetch the API resource} of the object associated with the event. Comparatively, events generated by most API v1 include a versioned snapshot of an API object in their payload. You can access events through the {{:https://docs.stripe.com/api/v2/core/events/retrieve} Retrieve Event API} for 30 days.
 
 @canonical Stripe_api.V2_core_event *)
 module V2_core_event : sig
@@ -1795,7 +1935,7 @@ module V2_core_vault_us_bank_account_bank_account_type : sig
   (** JSON codec. *)
 end
 
-(** Microdeposit type can be amounts or descriptor_type.
+(** Microdeposit type can be [amounts] or [descriptor_code].
 
 @canonical Stripe_api.V2_core_vault_us_bank_account_verification_microdeposit_verification_details_microdeposit_type *)
 module
@@ -1826,7 +1966,7 @@ module
     microdeposit_type :
       V2_core_vault_us_bank_account_verification_microdeposit_verification_details_microdeposit_type
       .t;
-        (** Microdeposit type can be amounts or descriptor_type. *)
+        (** Microdeposit type can be [amounts] or [descriptor_code]. *)
     sent : Ptime.t option;  (** Time when microdeposits were sent. *)
   }
 
@@ -1944,20 +2084,5 @@ Always ["v2.core.vault.us_bank_account"]: [make] sets it. *)
     verification:V2_core_vault_us_bank_account_verification.t ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Stripe_api.V2_deleted_object *)
-module V2_deleted_object : sig
-  type t = {
-    id : string;  (** The ID of the object that's being deleted. *)
-    object_ : string option;
-        (** String representing the type of the object that has been deleted. Objects of the same type share the same value of the object field. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> ?object_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

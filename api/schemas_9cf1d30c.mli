@@ -219,7 +219,7 @@ module Invoiceitem_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -236,7 +236,7 @@ Related guides: {{:https://docs.stripe.com/invoicing/integration} Integrate with
 module Invoiceitem : sig
   type t = {
     amount : int64;
-        (** Amount (in the [currency] specified) of the invoice item. This should always be equal to [unit_amount * quantity]. *)
+        (** Amount (in the [currency] specified) of the invoice item. *)
     currency : string;
         (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
     customer : Invoiceitem_customer.t;
@@ -259,7 +259,7 @@ module Invoiceitem : sig
     invoicing_rules : Invoicing_rule.t list option;
         (** The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     net_amount : int64 option;

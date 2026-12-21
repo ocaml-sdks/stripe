@@ -15,6 +15,10 @@ module Balance_settings_resource_automatic_transfer_rule_type =
 module Balance_settings_resource_payments =
   Schemas_7c27976d.Balance_settings_resource_payments
 
+module Balance_settings_resource_payments_settlement_currencies_value =
+  Schemas_7c27976d
+  .Balance_settings_resource_payments_settlement_currencies_value
+
 module Balance_settings_resource_payout_schedule =
   Schemas_7c27976d.Balance_settings_resource_payout_schedule
 
@@ -173,7 +177,7 @@ module Update_body_payments_payouts_schedule_weekly_payout_days_item : sig
   (** JSON codec. *)
 end
 
-(** Details on when funds from charges are available, and when they are paid out to an external account. For details, see our {{:https://docs.stripe.com/connect/bank-transfers#payout-information} Setting Bank and Debit Card Payouts} documentation. *)
+(** Details on when funds from charges are available, and when they are paid out to an external account. For details, see {{:https://docs.stripe.com/connect/manage-payout-schedule} Manage payout schedule}. *)
 module Update_body_payments_payouts_schedule : sig
   type t = {
     interval : Update_body_payments_payouts_schedule_interval.t option;
@@ -209,7 +213,7 @@ module Update_body_payments_payouts : sig
       Update_body_payments_payouts_minimum_balance_by_currency.t option;
         (** The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the {{:https://docs.stripe.com/payouts/minimum-balances-for-automatic-payouts} minimum balances for automatic payouts}. *)
     schedule : Update_body_payments_payouts_schedule.t option;
-        (** Details on when funds from charges are available, and when they are paid out to an external account. For details, see our {{:https://docs.stripe.com/connect/bank-transfers#payout-information} Setting Bank and Debit Card Payouts} documentation. *)
+        (** Details on when funds from charges are available, and when they are paid out to an external account. For details, see {{:https://docs.stripe.com/connect/manage-payout-schedule} Manage payout schedule}. *)
     statement_descriptor : string option;
         (** The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard. *)
   }
@@ -227,6 +231,23 @@ module Update_body_payments_payouts : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [settlement_currencies] member of {!Update_body_payments.t}. *)
+module Update_body_payments_settlement_currencies_value : sig
+  type t =
+    | Disabled
+    | Enabled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Change [delay_days] for this account, which determines the number of days charge funds are held before becoming available. The maximum value is 31. Passing an empty string to [delay_days_override] will return [delay_days] to the default, which is the lowest available value for the account. {{:https://docs.stripe.com/connect/manage-payout-schedule} Learn more about controlling delay days}. *)
@@ -300,6 +321,11 @@ module Update_body_payments : sig
         (** A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see {{:https://docs.stripe.com/connect/account-balances} Understanding Connect Account Balances}. *)
     payouts : Update_body_payments_payouts.t option;
         (** Settings specific to the account's payouts. *)
+    settlement_currencies :
+      Update_body_payments_settlement_currencies_value.t
+      Openapi_runtime.String_map.t
+      option;
+        (** A hash of settlement currencies to update. Each key is an ISO 4217 currency code, and the value is either [enabled] or [disabled]. *)
     settlement_timing : Update_body_payments_settlement_timing.t option;
         (** Settings related to the account's balance settlement timing. *)
   }
@@ -310,6 +336,9 @@ module Update_body_payments : sig
   val make :
     ?debit_negative_balances:bool ->
     ?payouts:Update_body_payments_payouts.t ->
+    ?settlement_currencies:
+      Update_body_payments_settlement_currencies_value.t
+      Openapi_runtime.String_map.t ->
     ?settlement_timing:Update_body_payments_settlement_timing.t ->
     unit ->
     t

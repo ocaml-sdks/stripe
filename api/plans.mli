@@ -120,7 +120,7 @@ end
 module Create_body_product_inline_product_params_tax_details : sig
   type t = {
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
   }
@@ -132,7 +132,7 @@ module Create_body_product_inline_product_params_tax_details : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a {{:https://docs.stripe.com/api#product_object-type} service product}. *)
+(** The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a {{:https://docs.stripe.com/api/products/object} product}. *)
 module Create_body_product_inline_product_params : sig
   type t = {
     active : bool option;
@@ -184,7 +184,7 @@ end
 module Create_body_product : sig
   type t =
     | Inline_product_params of Create_body_product_inline_product_params.t
-        (** The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a {{:https://docs.stripe.com/api#product_object-type} service product}. *)
+        (** The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a {{:https://docs.stripe.com/api/products/object} product}. *)
     | String of string
         (** The ID of the product whose pricing the created plan will represent. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -283,7 +283,7 @@ module Create_body_transform_usage : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] aggregates the total usage based on usage records. Defaults to [licensed]. *)
+(** Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] bills the total usage reported for the period, such as meter events sent to the {{:https://docs.stripe.com/api/billing/meter} meter} attached to the price. Defaults to [licensed]. *)
 module Create_body_usage_type : sig
   type t =
     | Licensed
@@ -374,7 +374,7 @@ Default number of trial days when subscribing a customer to this plan using {{:h
     usage_type : Create_body_usage_type.t option;
         (** Field [usage_type].
 
-Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] aggregates the total usage based on usage records. Defaults to [licensed]. *)
+Configures how the quantity per period should be determined. Can be either [metered] or [licensed]. [licensed] automatically bills the [quantity] set when adding it to a subscription. [metered] bills the total usage reported for the period, such as meter events sent to the {{:https://docs.stripe.com/api/billing/meter} meter} attached to the price. Defaults to [licensed]. *)
   }
 
   val to_form : t -> (string * string) list

@@ -2,6 +2,26 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Categorization of disputed payment.
+
+@canonical Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services *)
+module
+  Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services : sig
+  type t =
+    | Merchandise
+    | Services
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [shipping_address] member of {!Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction.t}.
 
 @canonical Stripe_api.Dispute_transaction_shipping_address *)
@@ -50,8 +70,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction : sig
     customer_purchase_ip : string option;
         (** The IP address that the customer used when making the purchase. *)
     merchandise_or_services :
-      Schemas_20d14b1e_3
-      .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
+      Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
       .t
       option;
         (** Categorization of disputed payment. *)
@@ -71,8 +90,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction : sig
     ?customer_email_address:string ->
     ?customer_purchase_ip:string ->
     ?merchandise_or_services:
-      Schemas_20d14b1e_3
-      .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
+      Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
       .t ->
     ?product_description:string ->
     ?shipping_address:Dispute_transaction_shipping_address.t ->
@@ -379,6 +397,27 @@ module Dispute_evidence : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart Disputes, or not submitted.
+
+@canonical Stripe_api.Dispute_evidence_details_appeal_method *)
+module Dispute_evidence_details_appeal_method : sig
+  type t =
+    | Manual
+    | Not_applicable
+    | Not_submitted
+    | Smart_disputes
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Mastercard compliance eligibility status.
 
 @canonical Stripe_api.Dispute_enhanced_eligibility_mastercard_compliance_status *)
@@ -574,6 +613,8 @@ end
 @canonical Stripe_api.Dispute_evidence_details *)
 module Dispute_evidence_details : sig
   type t = {
+    appeal_method : Dispute_evidence_details_appeal_method.t option;
+        (** If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart Disputes, or not submitted. *)
     due_by : Ptime.t option;
         (** Date by which evidence must be submitted in order to successfully challenge dispute. Will be 0 if the customer's bank or credit card company doesn't allow a response for this particular dispute. *)
     enhanced_eligibility : Dispute_enhanced_eligibility.t;
@@ -591,6 +632,7 @@ module Dispute_evidence_details : sig
   (** JSON codec. *)
 
   val make :
+    ?appeal_method:Dispute_evidence_details_appeal_method.t ->
     ?due_by:Ptime.t ->
     enhanced_eligibility:Dispute_enhanced_eligibility.t ->
     has_evidence:bool ->
@@ -719,6 +761,7 @@ module Dispute_payment_method_details_klarna : sig
   type t = {
     chargeback_loss_reason_code : string option;
         (** Chargeback loss reason mapped by Stripe from Klarna's chargeback loss reason *)
+    dispute_id : string option;  (** The ID of the dispute in Klarna. *)
     reason_code : string option;
         (** The reason for the dispute as defined by Klarna *)
   }
@@ -727,7 +770,11 @@ module Dispute_payment_method_details_klarna : sig
   (** JSON codec. *)
 
   val make :
-    ?chargeback_loss_reason_code:string -> ?reason_code:string -> unit -> t
+    ?chargeback_loss_reason_code:string ->
+    ?dispute_id:string ->
+    ?reason_code:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1643,7 +1690,7 @@ module Issuing_cardholder : sig
     individual : Issuing_cardholder_individual.t option;
         (** Additional information about an [individual] cardholder. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     name : string;
@@ -1934,7 +1981,7 @@ module Issuing_physical_bundle : sig
     features : Issuing_physical_bundle_features.t;
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     name : string;  (** Friendly display name. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
@@ -2104,7 +2151,7 @@ module Issuing_personalization_design : sig
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     lookup_key : string option;
         (** A lookup key used to retrieve personalization designs dynamically from a static string. This may be up to 200 characters. *)
     metadata : string Openapi_runtime.String_map.t;
@@ -2249,6 +2296,7 @@ end
 @canonical Stripe_api.Issuing_card_shipping_carrier *)
 module Issuing_card_shipping_carrier : sig
   type t =
+    | Australia_post
     | Correos
     | Dhl
     | Fedex
@@ -2367,7 +2415,7 @@ module Issuing_card_shipping : sig
     phone_number : string option;
         (** The phone number of the receiver of the shipment. Our courier partners will use this number to contact you in the event of card delivery issues. For individual shipments to the EU/UK, if this field is empty, we will provide them with the phone number provided when the cardholder was initially created. *)
     require_signature : bool option;
-        (** Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true. *)
+        (** Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to [false] for [standard], [express], and [priority] shipping; set it to [true] to require a signature for [express] or [priority] shipments. *)
     service : Issuing_card_shipping_service.t;
         (** Shipment service, such as [standard] or [express]. *)
     shipped_at : Ptime.t option;
@@ -2680,7 +2728,7 @@ Related guide: {{:https://docs.stripe.com/issuing/cards/virtual/issue-cards#crea
     lifecycle_controls : Issuing_card_lifecycle_controls.t option;
         (** Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our {{:https://docs.stripe.com/issuing/controls/lifecycle-controls} documentation} for more details. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     number : string option;

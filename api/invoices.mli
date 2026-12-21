@@ -232,6 +232,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -349,7 +352,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -388,11 +391,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -649,7 +652,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -864,6 +867,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -923,7 +929,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -996,7 +1002,7 @@ module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1182,7 +1188,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1808,7 +1814,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2250,7 +2256,7 @@ module Payment_intent_next_action_konbini_lawson =
   Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2453,7 +2459,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2591,7 +2597,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2879,6 +2885,9 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
 
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
+
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
 
@@ -2953,6 +2962,9 @@ module Payment_method_details_wechat =
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3056,7 +3068,7 @@ module Payment_method_options_cashapp =
   Schemas_20d14b1e_8.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3184,6 +3196,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3241,6 +3256,7 @@ module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3251,6 +3267,21 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3357,12 +3388,12 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3823,7 +3854,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3908,7 +3939,7 @@ module Setup_intent_payment_method_options_us_bank_account =
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -3997,7 +4028,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4010,7 +4041,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4059,10 +4090,10 @@ module Subscription_payment_method_options_upi =
   Schemas_20d14b1e_12.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4071,7 +4102,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4289,6 +4320,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4306,17 +4346,20 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4325,7 +4368,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4338,7 +4381,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4376,7 +4419,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Test_helpers_test_clock = Schemas_20d14b1e_12.Test_helpers_test_clock
 
@@ -4406,7 +4449,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -6878,7 +6921,7 @@ module Update_line_body_period : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+(** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
 module Create_preview_body_invoice_items_item_tax_behavior : sig
   type t =
     | Exclusive
@@ -6904,7 +6947,7 @@ module Create_preview_body_invoice_items_item_price_data : sig
     product : string;
         (** The ID of the {{:https://docs.stripe.com/api/products} Product} that this {{:https://docs.stripe.com/api/prices} Price} will belong to. *)
     tax_behavior : Create_preview_body_invoice_items_item_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     unit_amount : int64 option;
         (** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. *)
     unit_amount_decimal : string option;
@@ -6963,7 +7006,7 @@ module Create_preview_body_invoice_items_item : sig
     quantity_decimal : string option;
         (** Non-negative decimal with at most 12 decimal places. The quantity of units for the invoice item. *)
     tax_behavior : Create_preview_body_invoice_items_item_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
     tax_rates : Create_preview_body_invoice_items_item_tax_rates.t option;
@@ -7749,7 +7792,7 @@ module
     product : string;
         (** The ID of the {{:https://docs.stripe.com/api/products} Product} that this {{:https://docs.stripe.com/api/prices} Price} will belong to. *)
     tax_behavior : Create_preview_body_invoice_items_item_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     unit_amount : int64 option;
         (** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge or a negative integer representing the amount to credit to the customer. *)
     unit_amount_decimal : string option;
@@ -7918,7 +7961,7 @@ module Create_preview_body_schedule_details_phases_item_collection_method : sig
   (** JSON codec. *)
 end
 
-(** A list of {{:https://docs.stripe.com/api/tax_rates} Tax Rate} ids. These Tax Rates will set the Subscription's {{:https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates} [default_tax_rates]}, which means they will be the Invoice's {{:https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates} [default_tax_rates]} for any Invoices issued by the Subscription during this Phase. *)
+(** A list of {{:https://docs.stripe.com/api/tax_rates} Tax Rate} ids. These Tax Rates will set the Subscription's {{:https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates} [default_tax_rates]}, which means they will be the Invoice's {{:https://docs.stripe.com/api/invoices/create#create-default_tax_rates} [default_tax_rates]} for any Invoices issued by the Subscription during this Phase. *)
 module Create_preview_body_schedule_details_phases_item_default_tax_rates : sig
   type t =
     | List of string list
@@ -8032,7 +8075,7 @@ module Create_preview_body_schedule_details_phases_item_invoice_settings : sig
       option;
         (** The account tax IDs associated with this phase of the subscription schedule. Will be set on invoices generated by this phase of the subscription schedule. *)
     days_until_due : int option;
-        (** Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be [null] for subscription schedules where [billing=charge_automatically]. *)
+        (** Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be [null] for subscription schedules where [collection_method=charge_automatically]. *)
     issuer : Create_body_issuer.t option;
         (** The connected account that issues the invoice. The invoice is presented with the branding and support information of the specified account. *)
   }
@@ -8146,7 +8189,7 @@ module Create_preview_body_schedule_details_phases_item_items_item_price_data : 
       Create_preview_body_subscription_details_items_item_price_data_recurring.t;
         (** The recurring components of a price such as [interval] and [interval_count]. *)
     tax_behavior : Create_preview_body_invoice_items_item_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     unit_amount : int64 option;
         (** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. *)
     unit_amount_decimal : string option;
@@ -8291,7 +8334,7 @@ module Create_preview_body_schedule_details_phases_item : sig
       option;
         (** A list of prices and quantities that will generate invoice items appended to the next invoice for this phase. You may pass up to 20 items. *)
     application_fee_percent : float option;
-        (** A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees {{:https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions} documentation}. *)
+        (** A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees {{:https://docs.stripe.com/connect/subscriptions#collect-fees} documentation}. *)
     automatic_tax :
       Create_preview_body_schedule_details_phases_item_automatic_tax.t option;
         (** Automatic tax settings for this phase. *)
@@ -8314,7 +8357,7 @@ module Create_preview_body_schedule_details_phases_item : sig
     default_tax_rates :
       Create_preview_body_schedule_details_phases_item_default_tax_rates.t
       option;
-        (** A list of {{:https://docs.stripe.com/api/tax_rates} Tax Rate} ids. These Tax Rates will set the Subscription's {{:https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates} [default_tax_rates]}, which means they will be the Invoice's {{:https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates} [default_tax_rates]} for any Invoices issued by the Subscription during this Phase. *)
+        (** A list of {{:https://docs.stripe.com/api/tax_rates} Tax Rate} ids. These Tax Rates will set the Subscription's {{:https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates} [default_tax_rates]}, which means they will be the Invoice's {{:https://docs.stripe.com/api/invoices/create#create-default_tax_rates} [default_tax_rates]} for any Invoices issued by the Subscription during this Phase. *)
     description : string option;
         (** Subscription description, meant to be displayable to the customer. Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs. *)
     discounts :
@@ -8465,7 +8508,7 @@ end
 module Create_preview_body_subscription_details_billing_cycle_anchor : sig
   type t = {
     timestamp : Ptime.t option;
-        (** A timestamp to use as the subscription's billing cycle anchor. Only valid when [type] is [timestamp]. *)
+        (** A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a new subscription, the timestamp must be in the future. For an existing subscription, the timestamp must be within one price interval of the current time. If the existing subscription has multiple items, Stripe considers the smallest interval among the recurring prices in the preview. Only valid when [type] is [timestamp]. *)
     type_ : Create_preview_body_subscription_details_billing_cycle_anchor_type.t;
         (** Determines how the subscription's billing cycle anchor behaves for the invoice preview. *)
   }
@@ -8718,7 +8761,7 @@ module Create_preview_body_subscription_details_items_item_price_data : sig
       Create_preview_body_subscription_details_items_item_price_data_recurring.t;
         (** The recurring components of a price such as [interval] and [interval_count]. *)
     tax_behavior : Create_preview_body_invoice_items_item_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     unit_amount : int64 option;
         (** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. *)
     unit_amount_decimal : string option;
@@ -9358,7 +9401,7 @@ The discounts that will apply to the invoice. Pass an empty string to remove pre
 
 The date on which payment for this invoice is due. Only valid for invoices where [collection_method=send_invoice]. This field can only be updated on [draft] invoices. *)
     effective_at : Update_body_effective_at.t option;
-        (** Fields [effective_at][...], in the deepObject style.
+        (** Field [effective_at], as JSON text.
 
 The date when this invoice is in effect. Same as [finalized_at] unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the invoice PDF and receipt. *)
     expand : string list option;
@@ -9462,7 +9505,7 @@ end
 module Update_line_body_price_data_product_data_tax_details : sig
   type t = {
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
   }
@@ -9519,7 +9562,7 @@ module Update_line_body_price_data : sig
     product_data : Update_line_body_price_data_product_data.t option;
         (** Data used to generate a new {{:https://docs.stripe.com/api/products} Product} object inline. One of [product] or [product_data] is required. *)
     tax_behavior : Create_preview_body_invoice_items_item_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     unit_amount : int64 option;
         (** A non-negative integer in cents (or local equivalent) representing how much to charge. One of [unit_amount] or [unit_amount_decimal] is required. *)
     unit_amount_decimal : string option;
@@ -9722,7 +9765,7 @@ Stripe automatically creates or reuses a TaxRate object for each tax amount. If 
   (** A {!type-t}, from its fields. *)
 end
 
-(** A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
+(** A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
 module Update_line_body_tax_amounts : sig
   type t =
     | List of Update_line_body_tax_amounts_1_item.t list
@@ -9770,7 +9813,7 @@ module Create_add_line_body_lines_item : sig
     quantity_decimal : string option;
         (** Non-negative decimal with at most 12 decimal places. The quantity of units for the line item. *)
     tax_amounts : Update_line_body_tax_amounts.t option;
-        (** A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
+        (** A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
     tax_rates : Update_line_body_tax_rates.t option;
         (** The tax rates which apply to the line item. When set, the [default_tax_rates] on the invoice do not apply to this line item. Pass an empty string to remove previously-defined tax rates. *)
   }
@@ -9881,7 +9924,7 @@ Specifies which fields in the response should be expanded. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For {{:https://docs.stripe.com/api/invoices/line_item} type=subscription} line items, the incoming metadata specified on the request is directly used to set this value, in contrast to {{:https://docs.stripe.com/api/invoices/line_item} type=invoiceitem} line items, where any existing metadata on the invoice line is merged with the incoming data. *)
+(** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For line items whose {{:https://docs.stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type} parent.type} is [subscription_item_details] and that weren't generated from an invoice item, the incoming metadata specified on the request is directly used to set this value, in contrast to line items generated from an invoice item ([parent.type] is [invoice_item_details], or [parent.subscription_item_details.invoice_item] is set, as for prorations), where any existing metadata on the invoice line is merged with the incoming data. *)
 module Update_line_body_metadata : sig
   type t =
     | Map of string Openapi_runtime.String_map.t
@@ -9920,7 +9963,7 @@ Specifies which fields in the response should be expanded. *)
     metadata : Update_line_body_metadata.t option;
         (** Fields [metadata][...], in the deepObject style.
 
-Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For {{:https://docs.stripe.com/api/invoices/line_item} type=subscription} line items, the incoming metadata specified on the request is directly used to set this value, in contrast to {{:https://docs.stripe.com/api/invoices/line_item} type=invoiceitem} line items, where any existing metadata on the invoice line is merged with the incoming data. *)
+Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For line items whose {{:https://docs.stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type} parent.type} is [subscription_item_details] and that weren't generated from an invoice item, the incoming metadata specified on the request is directly used to set this value, in contrast to line items generated from an invoice item ([parent.type] is [invoice_item_details], or [parent.subscription_item_details.invoice_item] is set, as for prorations), where any existing metadata on the invoice line is merged with the incoming data. *)
     period : Update_line_body_period.t option;
         (** Fields [period][...], in the deepObject style.
 
@@ -9944,7 +9987,7 @@ Non-negative decimal with at most 12 decimal places. The quantity of units for t
     tax_amounts : Update_line_body_tax_amounts.t option;
         (** Fields [tax_amounts][...], in the deepObject style.
 
-A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
+A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
     tax_rates : Update_line_body_tax_rates.t option;
         (** Fields [tax_rates][...], in the deepObject style.
 
@@ -10111,17 +10154,6 @@ The line items to remove. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-type} type=subscription} line items, the incoming metadata specified on the request is directly used to set this value, in contrast to {{:api/invoices/line_item#invoice_line_item_object-type} type=invoiceitem} line items, where any existing metadata on the invoice line is merged with the incoming data. *)
-module Create_update_line_body_invoice_metadata : sig
-  type t =
-    | Map of string Openapi_runtime.String_map.t
-    | Empty
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [lines] part of {!Create_update_line_body.t}. *)
 module Create_update_line_body_lines_item : sig
   type t = {
@@ -10134,8 +10166,8 @@ module Create_update_line_body_lines_item : sig
     discounts : Update_line_body_discounts.t option;
         (** The coupons, promotion codes & existing discounts which apply to the line item. Item discounts are applied before invoice discounts. Pass an empty string to remove previously-defined discounts. *)
     id : string;  (** ID of an existing line item on the invoice. *)
-    metadata : Create_update_line_body_invoice_metadata.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-type} type=subscription} line items, the incoming metadata specified on the request is directly used to set this value, in contrast to {{:api/invoices/line_item#invoice_line_item_object-type} type=invoiceitem} line items, where any existing metadata on the invoice line is merged with the incoming data. *)
+    metadata : Update_line_body_metadata.t option;
+        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For line items whose {{:https://docs.stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type} parent.type} is [subscription_item_details] and that weren't generated from an invoice item, the incoming metadata specified on the request is directly used to set this value, in contrast to line items generated from an invoice item ([parent.type] is [invoice_item_details], or [parent.subscription_item_details.invoice_item] is set, as for prorations), where any existing metadata on the invoice line is merged with the incoming data. *)
     period : Update_line_body_period.t option;
         (** The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have {{:https://docs.stripe.com/revenue-recognition} Stripe Revenue Recognition} enabled, the period will be used to recognize and defer revenue. See the {{:https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing} Revenue Recognition documentation} for details. *)
     price_data : Update_line_body_price_data.t option;
@@ -10147,7 +10179,7 @@ module Create_update_line_body_lines_item : sig
     quantity_decimal : string option;
         (** Non-negative decimal with at most 12 decimal places. The quantity of units for the line item. *)
     tax_amounts : Update_line_body_tax_amounts.t option;
-        (** A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
+        (** A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has {{:https://docs.stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates} tax_rates} or if the invoice has {{:https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates} default_tax_rates} or uses {{:https://docs.stripe.com/tax/invoicing} automatic tax}. Pass an empty string to remove previously defined tax amounts. *)
     tax_rates : Update_line_body_tax_rates.t option;
         (** The tax rates which apply to the line item. When set, the [default_tax_rates] on the invoice do not apply to this line item. Pass an empty string to remove previously-defined tax rates. *)
   }
@@ -10161,7 +10193,7 @@ module Create_update_line_body_lines_item : sig
     ?discountable:bool ->
     ?discounts:Update_line_body_discounts.t ->
     id:string ->
-    ?metadata:Create_update_line_body_invoice_metadata.t ->
+    ?metadata:Update_line_body_metadata.t ->
     ?period:Update_line_body_period.t ->
     ?price_data:Update_line_body_price_data.t ->
     ?pricing:Update_line_body_pricing.t ->
@@ -10183,10 +10215,10 @@ module Create_update_line_body : sig
         (** Fields [expand][...], in the deepObject style.
 
 Specifies which fields in the response should be expanded. *)
-    invoice_metadata : Create_update_line_body_invoice_metadata.t option;
+    invoice_metadata : Create_body_metadata.t option;
         (** Fields [invoice_metadata][...], in the deepObject style.
 
-Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. For {{:https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-type} type=subscription} line items, the incoming metadata specified on the request is directly used to set this value, in contrast to {{:api/invoices/line_item#invoice_line_item_object-type} type=invoiceitem} line items, where any existing metadata on the invoice line is merged with the incoming data. *)
+Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to [metadata]. *)
     lines : Create_update_line_body_lines_item.t list;
         (** Fields [lines][...], in the deepObject style.
 
@@ -10198,7 +10230,7 @@ The line items to update. *)
 
   val make :
     ?expand:string list ->
-    ?invoice_metadata:Create_update_line_body_invoice_metadata.t ->
+    ?invoice_metadata:Create_body_metadata.t ->
     lines:Create_update_line_body_lines_item.t list ->
     unit ->
     t
@@ -10245,7 +10277,7 @@ You can list all invoices, or list the invoices for a specific customer. The inv
 
 @param starting_after A cursor for use in pagination. [starting_after] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with [obj_foo], your subsequent call can include [starting_after=obj_foo] in order to fetch the next page of the list.
 
-@param status The status of the invoice, one of [draft], [open], [paid], [uncollectible], or [void]. {{:https://docs.stripe.com/billing/invoices/workflow#workflow-overview} Learn more}
+@param status The status of the invoice, one of [draft], [open], [paid], [uncollectible], or [void]. {{:https://docs.stripe.com/invoicing/overview#invoice-statuses} Learn more}
 
 @param subscription Only return invoices for the subscription specified by this subscription ID. *)
 
@@ -10309,7 +10341,7 @@ val update :
   invoice:string -> body:Update_body.t -> unit -> Invoice.t Openapi_runtime.op
 (** Update an invoice.
 
-Draft invoices are fully editable. Once an invoice is {{:https://docs.stripe.com/docs/billing/invoices/workflow#finalized} finalized}, you can no longer change most of its details, including monetary values and [collection_method]. For most invoices, this also includes [description].
+Draft invoices are fully editable. Once an invoice is {{:https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized} finalized}, you can no longer change most of its details, including monetary values and [collection_method]. For most invoices, this also includes [description].
 
 If you would like to stop the Stripe Billing engine from automatically finalizing, reattempting payments on, sending reminders for, or {{:https://docs.stripe.com/docs/billing/invoices/reconciliation} automatically reconciling} invoices, pass [auto_advance=false].
 
@@ -10453,7 +10485,7 @@ val send :
 
 Stripe will automatically send invoices to customers according to your {{:https://dashboard.stripe.com/account/billing/automatic} subscriptions settings}. However, if you’d like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
 
-Requests made in test-mode result in no emails being sent, despite sending an [invoice.sent] event.
+Requests made in a sandbox result in no emails being sent, despite sending an [invoice.sent] event.
 
 {b Request:} [POST /v1/invoices/{invoice}/send]
 

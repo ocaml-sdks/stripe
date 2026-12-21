@@ -2,6 +2,33 @@
 
 [@@@warning "-30"]
 
+module Checkout_payto_payment_method_options = struct
+  type t = {
+    mandate_options : Schemas_85cf5f99.Mandate_options_payto.t option;
+    setup_future_usage :
+      Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Checkout_payto_payment_method_options"
+      (fun mandate_options setup_future_usage ->
+        { mandate_options; setup_future_usage })
+    |> Jsont.Object.mem "mandate_options"
+         (Jsont.option Schemas_85cf5f99.Mandate_options_payto.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mandate_options)
+    |> Jsont.Object.mem "setup_future_usage"
+         (Jsont.option
+            Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.setup_future_usage)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mandate_options ?setup_future_usage () =
+    { mandate_options; setup_future_usage }
+end
+
 module Checkout_pix_payment_method_options = struct
   type t = {
     amount_includes_iof :
@@ -569,7 +596,7 @@ module Checkout_session_payment_method_options = struct
     payco : Schemas_85cf5f99.Checkout_payco_payment_method_options.t option;
     paynow : Schemas_85cf5f99.Checkout_paynow_payment_method_options.t option;
     paypal : Schemas_85cf5f99.Checkout_paypal_payment_method_options.t option;
-    payto : Schemas_85cf5f99.Checkout_payto_payment_method_options.t option;
+    payto : Checkout_payto_payment_method_options.t option;
     pix : Checkout_pix_payment_method_options.t option;
     revolut_pay : Checkout_revolut_pay_payment_method_options.t option;
     samsung_pay : Checkout_samsung_pay_payment_method_options.t option;
@@ -849,8 +876,7 @@ module Checkout_session_payment_method_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.paypal)
     |> Jsont.Object.mem "payto"
-         (Jsont.option
-            Schemas_85cf5f99.Checkout_payto_payment_method_options.jsont)
+         (Jsont.option Checkout_payto_payment_method_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payto)
     |> Jsont.Object.mem "pix"
@@ -1513,6 +1539,7 @@ module Checkout_session_subscription = struct
                    "cancel_at_period_end";
                    "canceled_at";
                    "cancellation_details";
+                   "collection_details";
                    "collection_method";
                    "created";
                    "currency";
@@ -1824,7 +1851,7 @@ module Checkout_session = struct
     livemode : bool;
     locale : Schemas_85cf5f99.Checkout_session_locale.t option;
     managed_payments :
-      Schemas_9dd5bb72.Payment_pages_checkout_session_managed_payments.t option;
+      Schemas_85cf5f99.Payment_pages_checkout_session_managed_payments.t option;
     metadata : string Openapi_runtime.String_map.t option;
     mode : Schemas_85cf5f99.Checkout_session_mode.t;
     name_collection :
@@ -2150,7 +2177,7 @@ module Checkout_session = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.locale)
     |> Jsont.Object.mem "managed_payments"
          (Jsont.option
-            Schemas_9dd5bb72.Payment_pages_checkout_session_managed_payments
+            Schemas_85cf5f99.Payment_pages_checkout_session_managed_payments
             .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.managed_payments)
     |> Jsont.Object.mem "metadata"

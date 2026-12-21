@@ -2,6 +2,109 @@
 
 [@@@warning "-30"]
 
+module V2_core_account_identity_individual_legal_gender = struct
+  type t = Female | Male | Other of string
+
+  let of_string = function "female" -> Female | "male" -> Male | s -> Other s
+  let to_string = function Female -> "female" | Male -> "male" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"V2_core_account_identity_individual_legal_gender"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module V2_core_account_identity_individual_political_exposure = struct
+  type t = Existing | None | Other of string
+
+  let of_string = function
+    | "existing" -> Existing
+    | "none" -> None
+    | s -> Other s
+
+  let to_string = function
+    | Existing -> "existing"
+    | None -> "none"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"V2_core_account_identity_individual_political_exposure"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module V2_core_account_identity_individual_relationship = struct
+  type t = {
+    authorizer : bool option;
+    director : bool option;
+    executive : bool option;
+    legal_guardian : bool option;
+    owner : bool option;
+    percent_ownership : string option;
+    representative : bool option;
+    title : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"V2_core_account_identity_individual_relationship"
+      (fun
+        authorizer
+        director
+        executive
+        legal_guardian
+        owner
+        percent_ownership
+        representative
+        title
+      ->
+        {
+          authorizer;
+          director;
+          executive;
+          legal_guardian;
+          owner;
+          percent_ownership;
+          representative;
+          title;
+        })
+    |> Jsont.Object.mem "authorizer" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.authorizer)
+    |> Jsont.Object.mem "director" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.director)
+    |> Jsont.Object.mem "executive" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.executive)
+    |> Jsont.Object.mem "legal_guardian" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.legal_guardian)
+    |> Jsont.Object.mem "owner" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.owner)
+    |> Jsont.Object.mem "percent_ownership" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.percent_ownership)
+    |> Jsont.Object.mem "representative" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.representative)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorizer ?director ?executive ?legal_guardian ?owner
+      ?percent_ownership ?representative ?title () =
+    {
+      authorizer;
+      director;
+      executive;
+      legal_guardian;
+      owner;
+      percent_ownership;
+      representative;
+      title;
+    }
+end
+
 module V2_core_account_identity_individual_script_addresses = struct
   type t = {
     kana :
@@ -112,19 +215,14 @@ module V2_core_account_identity_individual = struct
     id : string;
     id_numbers :
       Schemas_v2_core_2.V2_core_account_person_id_numbers_item.t list option;
-    legal_gender :
-      Schemas_v2_core_2.V2_core_account_identity_individual_legal_gender.t
-      option;
+    legal_gender : V2_core_account_identity_individual_legal_gender.t option;
     metadata : string Openapi_runtime.String_map.t option;
     nationalities : string list option;
     object_ : string;
     phone : string option;
     political_exposure :
-      Schemas_v2_core_2.V2_core_account_identity_individual_political_exposure.t
-      option;
-    relationship :
-      Schemas_v2_core_2.V2_core_account_identity_individual_relationship.t
-      option;
+      V2_core_account_identity_individual_political_exposure.t option;
+    relationship : V2_core_account_identity_individual_relationship.t option;
     script_addresses :
       V2_core_account_identity_individual_script_addresses.t option;
     script_names : V2_core_account_identity_individual_script_names.t option;
@@ -242,9 +340,7 @@ module V2_core_account_identity_individual = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id_numbers)
     |> Jsont.Object.mem "legal_gender"
-         (Jsont.option
-            Schemas_v2_core_2.V2_core_account_identity_individual_legal_gender
-            .jsont)
+         (Jsont.option V2_core_account_identity_individual_legal_gender.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.legal_gender)
     |> Jsont.Object.mem "metadata"
@@ -262,15 +358,11 @@ module V2_core_account_identity_individual = struct
          ~enc:(fun (r : t) -> r.phone)
     |> Jsont.Object.mem "political_exposure"
          (Jsont.option
-            Schemas_v2_core_2
-            .V2_core_account_identity_individual_political_exposure
-            .jsont)
+            V2_core_account_identity_individual_political_exposure.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.political_exposure)
     |> Jsont.Object.mem "relationship"
-         (Jsont.option
-            Schemas_v2_core_2.V2_core_account_identity_individual_relationship
-            .jsont)
+         (Jsont.option V2_core_account_identity_individual_relationship.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.relationship)
     |> Jsont.Object.mem "script_addresses"
@@ -368,6 +460,76 @@ module V2_core_account_identity = struct
     { attestations; business_details; country; entity_type; individual }
 end
 
+module V2_core_account_rejection_platform_rejection_reason = struct
+  type t =
+    | Credit
+    | Fraud
+    | Fraud_no_intent_to_fulfill
+    | Fraud_other
+    | Fraud_payment_method_casher
+    | Fraud_payment_method_tester
+    | Other_2
+    | Terms_of_service
+    | Other of string
+
+  let of_string = function
+    | "credit" -> Credit
+    | "fraud" -> Fraud
+    | "fraud_no_intent_to_fulfill" -> Fraud_no_intent_to_fulfill
+    | "fraud_other" -> Fraud_other
+    | "fraud_payment_method_casher" -> Fraud_payment_method_casher
+    | "fraud_payment_method_tester" -> Fraud_payment_method_tester
+    | "other" -> Other_2
+    | "terms_of_service" -> Terms_of_service
+    | s -> Other s
+
+  let to_string = function
+    | Credit -> "credit"
+    | Fraud -> "fraud"
+    | Fraud_no_intent_to_fulfill -> "fraud_no_intent_to_fulfill"
+    | Fraud_other -> "fraud_other"
+    | Fraud_payment_method_casher -> "fraud_payment_method_casher"
+    | Fraud_payment_method_tester -> "fraud_payment_method_tester"
+    | Other_2 -> "other"
+    | Terms_of_service -> "terms_of_service"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"V2_core_account_rejection_platform_rejection_reason"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module V2_core_account_rejection_platform_rejection = struct
+  type t = { reason : V2_core_account_rejection_platform_rejection_reason.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"V2_core_account_rejection_platform_rejection"
+      (fun reason -> { reason })
+    |> Jsont.Object.mem "reason"
+         V2_core_account_rejection_platform_rejection_reason.jsont
+         ~enc:(fun (r : t) -> r.reason)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reason () = { reason }
+end
+
+module V2_core_account_rejection = struct
+  type t = {
+    platform_rejection : V2_core_account_rejection_platform_rejection.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"V2_core_account_rejection"
+      (fun platform_rejection -> { platform_rejection })
+    |> Jsont.Object.mem "platform_rejection"
+         (Jsont.option V2_core_account_rejection_platform_rejection.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.platform_rejection)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?platform_rejection () = { platform_rejection }
+end
+
 module V2_core_account_requirements = struct
   type t = {
     alternatives :
@@ -424,6 +586,7 @@ module V2_core_account = struct
     livemode : bool;
     metadata : string Openapi_runtime.String_map.t option;
     object_ : string;
+    rejection : V2_core_account_rejection.t option;
     requirements : V2_core_account_requirements.t option;
   }
 
@@ -445,6 +608,7 @@ module V2_core_account = struct
         livemode
         metadata
         object_
+        rejection
         requirements
       ->
         {
@@ -463,6 +627,7 @@ module V2_core_account = struct
           livemode;
           metadata;
           object_;
+          rejection;
           requirements;
         })
     |> Jsont.Object.mem "applied_configurations"
@@ -517,6 +682,10 @@ module V2_core_account = struct
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.mem "rejection"
+         (Jsont.option V2_core_account_rejection.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rejection)
     |> Jsont.Object.mem "requirements"
          (Jsont.option V2_core_account_requirements.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -525,7 +694,8 @@ module V2_core_account = struct
 
   let make ~applied_configurations ?closed ?configuration ?contact_email
       ?contact_phone ?created ?dashboard ?defaults ?display_name
-      ?future_requirements ~id ?identity ~livemode ?metadata ?requirements () =
+      ?future_requirements ~id ?identity ~livemode ?metadata ?rejection
+      ?requirements () =
     {
       applied_configurations;
       closed;
@@ -542,6 +712,7 @@ module V2_core_account = struct
       livemode;
       metadata;
       object_ = "v2.core.account";
+      rejection;
       requirements;
     }
 end
@@ -2727,20 +2898,4 @@ module V2_core_vault_us_bank_account = struct
       supported_currencies;
       verification;
     }
-end
-
-module V2_deleted_object = struct
-  type t = { id : string; object_ : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"V2_deleted_object" (fun id object_ ->
-        { id; object_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ?object_ () = { id; object_ }
 end

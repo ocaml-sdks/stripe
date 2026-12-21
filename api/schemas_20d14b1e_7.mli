@@ -331,6 +331,17 @@ module Payment_method_details_wechat_pay : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [wero] member of {!Stripe_api.Payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_wero *)
+module Payment_method_details_wero : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [zip] member of {!Stripe_api.Payment_method_details.t}.
 
 @canonical Stripe_api.Payment_method_details_zip *)
@@ -1334,6 +1345,7 @@ module Tax_i_ds_owner_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1937,7 +1949,7 @@ module Source_2 : sig
     ideal : Schemas_81db516f.Source_type_ideal.t option;
     klarna : Schemas_81db516f.Source_type_klarna.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     multibanco : Schemas_81db516f.Source_type_multibanco.t option;
@@ -2559,22 +2571,6 @@ end
 
 @canonical Stripe_api.Payment_intent_next_action_konbini_lawson *)
 module Payment_intent_next_action_konbini_lawson : sig
-  type t = {
-    confirmation_number : string option;  (** The confirmation number. *)
-    payment_code : string;  (** The payment code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [ministop] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini_ministop *)
-module Payment_intent_next_action_konbini_ministop : sig
   type t = {
     confirmation_number : string option;  (** The confirmation number. *)
     payment_code : string;  (** The payment code. *)
