@@ -232,6 +232,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -349,7 +352,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -388,11 +391,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -649,7 +652,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -864,6 +867,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -923,7 +929,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -996,7 +1002,7 @@ module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1182,7 +1188,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1808,7 +1814,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2250,7 +2256,7 @@ module Payment_intent_next_action_konbini_lawson =
   Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2453,7 +2459,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2591,7 +2597,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2879,6 +2885,9 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
 
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
+
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
 
@@ -2953,6 +2962,9 @@ module Payment_method_details_wechat =
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3056,7 +3068,7 @@ module Payment_method_options_cashapp =
   Schemas_20d14b1e_8.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3184,6 +3196,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3241,6 +3256,7 @@ module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3251,6 +3267,21 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3357,12 +3388,12 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3823,7 +3854,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3908,7 +3939,7 @@ module Setup_intent_payment_method_options_us_bank_account =
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -3997,7 +4028,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4010,7 +4041,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4059,10 +4090,10 @@ module Subscription_payment_method_options_upi =
   Schemas_20d14b1e_12.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4071,7 +4102,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4289,6 +4320,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4306,17 +4346,20 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4325,7 +4368,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4338,7 +4381,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4376,7 +4419,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Test_helpers_test_clock = Schemas_20d14b1e_12.Test_helpers_test_clock
 
@@ -4406,7 +4449,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -4700,6 +4743,7 @@ module Create_body_excluded_payment_method_types_item : sig
     | Upi
     | Us_bank_account
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -5795,6 +5839,7 @@ module Create_body_payment_method_data_type : sig
     | Upi
     | Us_bank_account
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -5917,6 +5962,8 @@ module Create_body_payment_method_data_us_bank_account : sig
     financial_connections_account : string option;
         (** The ID of a Financial Connections Account to use as a payment method. *)
     routing_number : string option;  (** Routing number of the bank account. *)
+    token : string option;
+        (** The ID of a bank account {{:https://docs.stripe.com/api/tokens/object} Token} to use as a payment method. *)
   }
 
   val jsont : t Jsont.t
@@ -5929,6 +5976,7 @@ module Create_body_payment_method_data_us_bank_account : sig
     ?account_type:Create_body_payment_method_data_us_bank_account_account_type.t ->
     ?financial_connections_account:string ->
     ?routing_number:string ->
+    ?token:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5936,6 +5984,15 @@ end
 
 (** If this is an [wechat_pay] PaymentMethod, this hash contains details about the wechat_pay payment method. *)
 module Create_body_payment_method_data_wechat_pay : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. *)
+module Create_body_payment_method_data_wero : sig
   type t = Jsont.json
   (** Arbitrary JSON object. *)
 
@@ -6077,6 +6134,8 @@ module Create_body_payment_method_data : sig
         (** If this is an [us_bank_account] PaymentMethod, this hash contains details about the US bank account payment method. *)
     wechat_pay : Create_body_payment_method_data_wechat_pay.t option;
         (** If this is an [wechat_pay] PaymentMethod, this hash contains details about the wechat_pay payment method. *)
+    wero : Create_body_payment_method_data_wero.t option;
+        (** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. *)
     zip : Create_body_payment_method_data_zip.t option;
         (** If this is a [zip] PaymentMethod, this hash contains details about the Zip payment method. *)
   }
@@ -6145,6 +6204,7 @@ module Create_body_payment_method_data : sig
     ?upi:Create_body_payment_method_data_upi.t ->
     ?us_bank_account:Create_body_payment_method_data_us_bank_account.t ->
     ?wechat_pay:Create_body_payment_method_data_wechat_pay.t ->
+    ?wero:Create_body_payment_method_data_wero.t ->
     ?zip:Create_body_payment_method_data_zip.t ->
     unit ->
     t
@@ -7693,9 +7753,23 @@ module Create_body_payment_method_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Options to configure Radar. *)
+module Create_body_radar_options : sig
+  type t = {
+    is_free_trial : bool option;
+        (** Whether this transaction starts a free trial. Set to [true] for a free trial or [false] otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?is_free_trial:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** If you populate this hash, this SetupIntent generates a [single_use] mandate after successful completion.
 
-Single-use mandates are only valid for the following payment methods: [acss_debit], [alipay], [au_becs_debit], [bacs_debit], [bancontact], [boleto], [ideal], [link], [sepa_debit], and [us_bank_account]. *)
+Single-use mandates are only valid for the following payment methods: [acss_debit], [alipay], [au_becs_debit], [bacs_debit], [bancontact], [boleto], [ideal], [link], [nz_bank_account], [sepa_debit], and [us_bank_account]. *)
 module Create_body_single_use : sig
   type t = {
     amount : int64;
@@ -7800,7 +7874,7 @@ Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can at
     on_behalf_of : string option;
         (** Field [on_behalf_of].
 
-The Stripe account ID created for this SetupIntent. *)
+The Stripe account ID for which this SetupIntent is created. *)
     payment_method : string option;
         (** Field [payment_method].
 
@@ -7817,6 +7891,10 @@ When included, this hash creates a PaymentMethod that is set as the {{:https://d
         (** Fields [payment_method_options][...], in the deepObject style.
 
 Payment method-specific configuration for this SetupIntent. *)
+    radar_options : Create_body_radar_options.t option;
+        (** Fields [radar_options][...], in the deepObject style.
+
+Options to configure Radar. *)
     return_url : string option;
         (** Field [return_url].
 
@@ -7826,7 +7904,7 @@ The URL to redirect your customer back to after they authenticate or cancel thei
 
 If you populate this hash, this SetupIntent generates a [single_use] mandate after successful completion.
 
-Single-use mandates are only valid for the following payment methods: [acss_debit], [alipay], [au_becs_debit], [bacs_debit], [bancontact], [boleto], [ideal], [link], [sepa_debit], and [us_bank_account]. *)
+Single-use mandates are only valid for the following payment methods: [acss_debit], [alipay], [au_becs_debit], [bacs_debit], [bancontact], [boleto], [ideal], [link], [nz_bank_account], [sepa_debit], and [us_bank_account]. *)
     usage : Create_body_usage.t option;
         (** Field [usage].
 
@@ -7861,6 +7939,7 @@ Set to [true] when confirming server-side and using Stripe.js, iOS, or Android c
     ?payment_method_configuration:string ->
     ?payment_method_data:Create_body_payment_method_data.t ->
     ?payment_method_options:Create_body_payment_method_options.t ->
+    ?radar_options:Create_body_radar_options.t ->
     ?return_url:string ->
     ?single_use:Create_body_single_use.t ->
     ?usage:Create_body_usage.t ->
@@ -8144,6 +8223,10 @@ When included, this hash creates a PaymentMethod that is set as the {{:https://d
         (** Fields [payment_method_options][...], in the deepObject style.
 
 Payment method-specific configuration for this SetupIntent. *)
+    radar_options : Create_body_radar_options.t option;
+        (** Fields [radar_options][...], in the deepObject style.
+
+Options to configure Radar. *)
     return_url : string option;
         (** Field [return_url].
 
@@ -8166,6 +8249,7 @@ Set to [true] when confirming server-side and using Stripe.js, iOS, or Android c
     ?payment_method:string ->
     ?payment_method_data:Create_body_payment_method_data.t ->
     ?payment_method_options:Create_body_payment_method_options.t ->
+    ?radar_options:Create_body_radar_options.t ->
     ?return_url:string ->
     ?use_stripe_sdk:bool ->
     unit ->
@@ -8234,7 +8318,7 @@ It can only be used for this Stripe Account’s own money movement flows like In
 
 @param customer Only return SetupIntents for the customer specified by this customer ID.
 
-@param customer_account Only return SetupIntents for the account specified by this customer ID.
+@param customer_account Only return SetupIntents for the account representing the customer that this ID specifies.
 
 @param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
 

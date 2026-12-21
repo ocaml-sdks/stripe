@@ -1690,7 +1690,7 @@ module Payment_method_details_card_wallet = struct
       Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t option;
     dynamic_last4 : string option;
     google_pay :
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t option;
+      Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay.t option;
     link : Payment_method_details_card_wallet_link.t option;
     masterpass : Payment_method_details_card_wallet_masterpass.t option;
     samsung_pay : Payment_method_details_card_wallet_samsung_pay.t option;
@@ -1737,7 +1737,7 @@ module Payment_method_details_card_wallet = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dynamic_last4)
     |> Jsont.Object.mem "google_pay"
          (Jsont.option
-            Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+            Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.google_pay)
@@ -3242,8 +3242,8 @@ module Payment_method_details_pix = struct
       (fun bank_transaction_id fingerprint mandate ->
         { bank_transaction_id; fingerprint; mandate })
     |> Jsont.Object.mem "bank_transaction_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bank_transaction_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.bank_transaction_id)
     |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fingerprint)

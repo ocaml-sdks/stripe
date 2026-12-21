@@ -331,6 +331,12 @@ module Payment_method_details_wechat_pay = struct
     { fingerprint; location; reader; transaction_id }
 end
 
+module Payment_method_details_wero = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module Payment_method_details_zip = struct
   type t = Jsont.json
 
@@ -3965,24 +3971,6 @@ module Payment_intent_next_action_konbini_lawson = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Payment_intent_next_action_konbini_lawson"
-      (fun confirmation_number payment_code ->
-        { confirmation_number; payment_code })
-    |> Jsont.Object.mem "confirmation_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirmation_number)
-    |> Jsont.Object.mem "payment_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payment_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?confirmation_number ~payment_code () =
-    { confirmation_number; payment_code }
-end
-
-module Payment_intent_next_action_konbini_ministop = struct
-  type t = { confirmation_number : string option; payment_code : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Payment_intent_next_action_konbini_ministop"
       (fun confirmation_number payment_code ->
         { confirmation_number; payment_code })
     |> Jsont.Object.mem "confirmation_number" (Jsont.option Jsont.string)

@@ -171,6 +171,7 @@ module Payment_method_configuration = struct
       Payment_method_config_resource_payment_method_properties.t option;
     wechat_pay :
       Payment_method_config_resource_payment_method_properties.t option;
+    wero : Payment_method_config_resource_payment_method_properties.t option;
     zip : Payment_method_config_resource_payment_method_properties.t option;
   }
 
@@ -244,6 +245,7 @@ module Payment_method_configuration = struct
         upi
         us_bank_account
         wechat_pay
+        wero
         zip
       ->
         {
@@ -314,6 +316,7 @@ module Payment_method_configuration = struct
           upi;
           us_bank_account;
           wechat_pay;
+          wero;
           zip;
         })
     |> Jsont.Object.mem "acss_debit"
@@ -627,6 +630,11 @@ module Payment_method_configuration = struct
             Payment_method_config_resource_payment_method_properties.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wechat_pay)
+    |> Jsont.Object.mem "wero"
+         (Jsont.option
+            Payment_method_config_resource_payment_method_properties.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero)
     |> Jsont.Object.mem "zip"
          (Jsont.option
             Payment_method_config_resource_payment_method_properties.jsont)
@@ -643,7 +651,7 @@ module Payment_method_configuration = struct
       ?p24 ?parent ?pay_by_bank ?payco ?paynow ?paypal ?paypay ?payto ?pix
       ?promptpay ?revolut_pay ?samsung_pay ?satispay ?scalapay ?sepa_debit
       ?sequra ?sofort ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay
-      ?zip () =
+      ?wero ?zip () =
     {
       acss_debit;
       active;
@@ -712,6 +720,7 @@ module Payment_method_configuration = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end

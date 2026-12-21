@@ -303,6 +303,10 @@ module
   Schemas_v2_core
   .V2_core_account_configuration_merchant_capabilities_us_bank_transfer_payments
 
+module V2_core_account_configuration_merchant_capabilities_wero_payments =
+  Schemas_v2_core
+  .V2_core_account_configuration_merchant_capabilities_wero_payments
+
 module V2_core_account_configuration_merchant_capabilities_zip_payments =
   Schemas_v2_core
   .V2_core_account_configuration_merchant_capabilities_zip_payments
@@ -396,7 +400,7 @@ module
   .V2_core_account_configuration_recipient_capabilities_bank_accounts_fedwire
 
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_fps =
-  Schemas_v2_core
+  Schemas_v2_core_2
   .V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
 
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_local =
@@ -410,6 +414,11 @@ module V2_core_account_configuration_recipient_capabilities_bank_accounts_rtp =
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa =
   Schemas_v2_core_2
   .V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa
+
+module
+  V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant =
+  Schemas_v2_core_2
+  .V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant
 
 module V2_core_account_configuration_recipient_capabilities_bank_accounts_swift =
   Schemas_v2_core_2
@@ -457,6 +466,10 @@ module V2_core_account_defaults_profile =
 
 module V2_core_account_defaults_responsibilities =
   Schemas_v2_core_2.V2_core_account_defaults_responsibilities
+
+module V2_core_account_defaults_responsibilities_application_controller =
+  Schemas_v2_core_2
+  .V2_core_account_defaults_responsibilities_application_controller
 
 module V2_core_account_defaults_responsibilities_fees_collector =
   Schemas_v2_core_2.V2_core_account_defaults_responsibilities_fees_collector
@@ -656,13 +669,13 @@ module
   .V2_core_account_identity_individual_documents_primary_verification_front_back
 
 module V2_core_account_identity_individual_legal_gender =
-  Schemas_v2_core_2.V2_core_account_identity_individual_legal_gender
+  Schemas_v2_core_3.V2_core_account_identity_individual_legal_gender
 
 module V2_core_account_identity_individual_political_exposure =
-  Schemas_v2_core_2.V2_core_account_identity_individual_political_exposure
+  Schemas_v2_core_3.V2_core_account_identity_individual_political_exposure
 
 module V2_core_account_identity_individual_relationship =
-  Schemas_v2_core_2.V2_core_account_identity_individual_relationship
+  Schemas_v2_core_3.V2_core_account_identity_individual_relationship
 
 module V2_core_account_identity_individual_script_addresses =
   Schemas_v2_core_3.V2_core_account_identity_individual_script_addresses
@@ -785,6 +798,14 @@ module V2_core_account_person_script_names_kanji =
 
 module V2_core_account_person_token =
   Schemas_v2_core_3.V2_core_account_person_token
+
+module V2_core_account_rejection = Schemas_v2_core_3.V2_core_account_rejection
+
+module V2_core_account_rejection_platform_rejection =
+  Schemas_v2_core_3.V2_core_account_rejection_platform_rejection
+
+module V2_core_account_rejection_platform_rejection_reason =
+  Schemas_v2_core_3.V2_core_account_rejection_platform_rejection_reason
 
 module V2_core_account_requirements =
   Schemas_v2_core_3.V2_core_account_requirements
@@ -973,7 +994,7 @@ module
 module V2_core_vault_us_bank_account_verification_status =
   Schemas_v2_core_3.V2_core_vault_us_bank_account_verification_status
 
-module V2_deleted_object = Schemas_v2_core_3.V2_deleted_object
+module V2_deleted_object = Schemas_865f0f3c.V2_deleted_object
 
 (** Hash containing configuration options for an Account Link that provides access to the account's Stripe-hosted Dashboard. *)
 module Create_account_link_body_use_case_account_dashboard : sig
@@ -1267,11 +1288,11 @@ end
 module Create_account_body_identity_attestations_persons_provided : sig
   type t = {
     directors : bool option;
-        (** Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the {{:https://docs.stripe.com/api/v2/core/accounts/createperson} Persons API}. *)
+        (** Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the {{:https://docs.stripe.com/api/v2/core/persons/create} Persons API}. *)
     executives : bool option;
-        (** Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the {{:https://docs.stripe.com/api/v2/core/accounts/createperson} Persons API}. *)
+        (** Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the {{:https://docs.stripe.com/api/v2/core/persons/create} Persons API}. *)
     owners : bool option;
-        (** Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the {{:https://docs.stripe.com/api/v2/core/accounts/createperson} Persons API}. *)
+        (** Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the {{:https://docs.stripe.com/api/v2/core/persons/create} Persons API}. *)
     ownership_exemption_reason :
       Create_account_body_identity_attestations_persons_provided_ownership_exemption_reason
       .t
@@ -1410,7 +1431,9 @@ module Create_account_body_identity_business_details_additional_addresses_item :
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -1448,7 +1471,9 @@ module Update_account_body_identity_business_details_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -1478,9 +1503,11 @@ end
 module Create_account_body_identity_business_details_annual_revenue_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -2012,7 +2039,9 @@ module Create_account_person_token_body_script_addresses_kana : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2043,7 +2072,9 @@ module Create_account_person_token_body_script_addresses_kanji : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2273,7 +2304,9 @@ module Update_account_person_body_additional_addresses_item : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2348,7 +2381,9 @@ module Update_account_body_identity_individual_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2596,6 +2631,7 @@ module Create_account_person_body_id_numbers_item_type : sig
     | Pl_pesel
     | Pt_nif
     | Ro_cnp
+    | Rs_jmbg
     | Sa_tin
     | Se_pin
     | Sg_fin
@@ -2800,7 +2836,8 @@ module Create_account_token_body_identity_individual : sig
         (** Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     nationalities : string list option;
         (** The countries where the individual is a national. Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
-    phone : string option;  (** The individual's phone number. *)
+    phone : string option;
+        (** The individual's phone number. You can include a country calling code prefixed with [+], for example [+12025550123], or omit it, for example [2025550123]. Spaces, hyphens, periods, and parentheses are optional and accepted. Numbers beginning with [+] are checked against the numbering rules for their country calling code, including valid prefixes and number lengths. *)
     political_exposure :
       Create_account_body_identity_individual_political_exposure.t option;
         (** The individual's political exposure. *)
@@ -3113,7 +3150,9 @@ module Create_account_body_configuration_customer_shipping_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -3983,6 +4022,20 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
+(** Allow the merchant to process Wero payments. *)
+module Create_account_body_configuration_merchant_capabilities_wero_payments : sig
+  type t = {
+    requested : bool;
+        (** To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : requested:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Allow the merchant to process Zip payments. *)
 module Create_account_body_configuration_merchant_capabilities_zip_payments : sig
   type t = {
@@ -4233,6 +4286,10 @@ module Create_account_body_configuration_merchant_capabilities : sig
       .t
       option;
         (** Allow the merchant to process US bank transfer payments. *)
+    wero_payments :
+      Create_account_body_configuration_merchant_capabilities_wero_payments.t
+      option;
+        (** Allow the merchant to process Wero payments. *)
     zip_payments :
       Create_account_body_configuration_merchant_capabilities_zip_payments.t
       option;
@@ -4372,6 +4429,8 @@ module Create_account_body_configuration_merchant_capabilities : sig
     ?us_bank_transfer_payments:
       Create_account_body_configuration_merchant_capabilities_us_bank_transfer_payments
       .t ->
+    ?wero_payments:
+      Create_account_body_configuration_merchant_capabilities_wero_payments.t ->
     ?zip_payments:
       Create_account_body_configuration_merchant_capabilities_zip_payments.t ->
     unit ->
@@ -4730,7 +4789,9 @@ module Create_account_body_configuration_merchant_support_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -4935,6 +4996,21 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
+(** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails. *)
+module
+  Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant : sig
+  type t = {
+    requested : bool;
+        (** To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : requested:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT. *)
 module
   Create_account_body_configuration_recipient_capabilities_bank_accounts_swift : sig
@@ -4983,6 +5059,11 @@ module Create_account_body_configuration_recipient_capabilities_bank_accounts : 
       .t
       option;
         (** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails. *)
+    sepa_instant :
+      Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t
+      option;
+        (** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails. *)
     swift :
       Create_account_body_configuration_recipient_capabilities_bank_accounts_swift
       .t
@@ -5011,6 +5092,9 @@ module Create_account_body_configuration_recipient_capabilities_bank_accounts : 
       .t ->
     ?sepa:
       Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa
+      .t ->
+    ?sepa_instant:
+      Create_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
       .t ->
     ?swift:
       Create_account_body_configuration_recipient_capabilities_bank_accounts_swift
@@ -5346,7 +5430,9 @@ end
 module Create_account_body_defaults : sig
   type t = {
     currency : string option;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     locales : Create_account_body_defaults_locales_item.t list option;
         (** The Account's preferred locales (languages), ordered by preference. *)
     profile : Create_account_body_defaults_profile.t option;
@@ -5506,7 +5592,9 @@ module Create_account_body_identity_business_details_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -5700,7 +5788,9 @@ module Create_account_person_body_script_addresses_kana : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -5731,7 +5821,9 @@ module Create_account_person_body_script_addresses_kanji : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -5871,7 +5963,9 @@ module Create_account_person_body_additional_addresses_item : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -5906,7 +6000,9 @@ module Create_account_body_identity_individual_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -6134,7 +6230,9 @@ module Create_account_body_identity : sig
     business_details : Create_account_body_identity_business_details.t option;
         (** Information about the company or business. *)
     country : string option;
-        (** The country in which the account holder resides, or in which the business is legally established. This should be an {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2} country code. *)
+        (** The country in which the account holder resides, or in which the business is legally established. This should be an {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2} country code.
+
+Example: [US]. *)
     entity_type : Create_account_body_identity_entity_type.t option;
         (** The entity type represented by the Account. Ensure this field is accurate before adding configurations that rely on identity information, as it determines which identity fields apply and how the Account is validated. *)
     individual : Create_account_body_identity_individual.t option;
@@ -6260,7 +6358,9 @@ module Create_account_person_token_body_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -6523,7 +6623,9 @@ module Create_account_person_body_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -6697,7 +6799,9 @@ module Update_account_person_body_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -7722,6 +7826,20 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
+(** Allow the merchant to process Wero payments. *)
+module Update_account_body_configuration_merchant_capabilities_wero_payments : sig
+  type t = {
+    requested : bool option;
+        (** To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?requested:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Allow the merchant to process Zip payments. *)
 module Update_account_body_configuration_merchant_capabilities_zip_payments : sig
   type t = {
@@ -7972,6 +8090,10 @@ module Update_account_body_configuration_merchant_capabilities : sig
       .t
       option;
         (** Allow the merchant to process US bank transfer payments. *)
+    wero_payments :
+      Update_account_body_configuration_merchant_capabilities_wero_payments.t
+      option;
+        (** Allow the merchant to process Wero payments. *)
     zip_payments :
       Update_account_body_configuration_merchant_capabilities_zip_payments.t
       option;
@@ -8111,6 +8233,8 @@ module Update_account_body_configuration_merchant_capabilities : sig
     ?us_bank_transfer_payments:
       Update_account_body_configuration_merchant_capabilities_us_bank_transfer_payments
       .t ->
+    ?wero_payments:
+      Update_account_body_configuration_merchant_capabilities_wero_payments.t ->
     ?zip_payments:
       Update_account_body_configuration_merchant_capabilities_zip_payments.t ->
     unit ->
@@ -8183,7 +8307,9 @@ module Update_account_body_configuration_merchant_support_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -8391,6 +8517,21 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
+(** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails. *)
+module
+  Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant : sig
+  type t = {
+    requested : bool option;
+        (** To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?requested:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT. *)
 module
   Update_account_body_configuration_recipient_capabilities_bank_accounts_swift : sig
@@ -8439,6 +8580,11 @@ module Update_account_body_configuration_recipient_capabilities_bank_accounts : 
       .t
       option;
         (** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails. *)
+    sepa_instant :
+      Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t
+      option;
+        (** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails. *)
     swift :
       Update_account_body_configuration_recipient_capabilities_bank_accounts_swift
       .t
@@ -8467,6 +8613,9 @@ module Update_account_body_configuration_recipient_capabilities_bank_accounts : 
       .t ->
     ?sepa:
       Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa
+      .t ->
+    ?sepa_instant:
+      Update_account_body_configuration_recipient_capabilities_bank_accounts_sepa_instant
       .t ->
     ?swift:
       Update_account_body_configuration_recipient_capabilities_bank_accounts_swift
@@ -8665,7 +8814,9 @@ end
 module Update_account_body_defaults : sig
   type t = {
     currency : string option;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     locales : Create_account_body_defaults_locales_item.t list option;
         (** The Account's preferred locales (languages), ordered by preference. *)
     payout_methods : string Openapi_runtime.String_map.t option;
@@ -8848,7 +8999,8 @@ module Update_account_body_identity_individual : sig
         (** Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     nationalities : string list option;
         (** The countries where the individual is a national. Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
-    phone : string option;  (** The individual's phone number. *)
+    phone : string option;
+        (** The individual's phone number. You can include a country calling code prefixed with [+], for example [+12025550123], or omit it, for example [2025550123]. Spaces, hyphens, periods, and parentheses are optional and accepted. Numbers beginning with [+] are checked against the numbering rules for their country calling code, including valid prefixes and number lengths. *)
     political_exposure :
       Create_account_body_identity_individual_political_exposure.t option;
         (** The individual's political exposure. *)
@@ -8900,7 +9052,9 @@ module Update_account_body_identity : sig
     business_details : Update_account_body_identity_business_details.t option;
         (** Information about the company or business. *)
     country : string option;
-        (** The country in which the account holder resides, or in which the business is legally established. This should be an {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2} country code. *)
+        (** The country in which the account holder resides, or in which the business is legally established. This should be an {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2} country code.
+
+Example: [US]. *)
     entity_type : Create_account_body_identity_entity_type.t option;
         (** The entity type represented by the Account. Ensure this field is accurate before adding configurations that rely on identity information, as it determines which identity fields apply and how the Account is validated. *)
     individual : Update_account_body_identity_individual.t option;
@@ -8983,6 +9137,65 @@ module Close_account_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The reason for rejecting the Account. Repeated requests replace the previously recorded reason. *)
+module Reject_account_body_reason : sig
+  type t =
+    | Credit
+    | Fraud_no_intent_to_fulfill
+    | Fraud_other
+    | Fraud_payment_method_casher
+    | Fraud_payment_method_tester
+    | Other_2
+    | Terms_of_service
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body of {!val-reject_account}. *)
+module Reject_account_body : sig
+  type t = {
+    include_ : Get_account_include_item.t list option;
+        (** Additional fields to include in the response. *)
+    preserve_operations : string list option;
+        (** Operations that remain unaffected by the rejection. Repeated requests replace the previous set; omitting this field clears any preserved operations. *)
+    reason : Reject_account_body_reason.t;
+        (** The reason for rejecting the Account. Repeated requests replace the previously recorded reason. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?include_:Get_account_include_item.t list ->
+    ?preserve_operations:string list ->
+    reason:Reject_account_body_reason.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-unreject_account}. *)
+module Unreject_account_body : sig
+  type t = {
+    include_ : Get_account_include_item.t list option;
+        (** Additional fields to include in the response. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?include_:Get_account_include_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The distribution channel used to pre-install your Stripe App on the claimable sandbox. Use [testing] to install your app's external test version or [public] to install its published version. This field defaults to [public] if omitted. *)
 module Create_claimable_sandbox_body_channel : sig
   type t =
@@ -9020,7 +9233,9 @@ end
 module Create_claimable_sandbox_body_prefill : sig
   type t = {
     country : string;
-        (** Country in which the account holder resides, or in which the business is legally established. Use two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Country in which the account holder resides, or in which the business is legally established. Use two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     email : string;
         (** Email address of the user who will claim the sandbox. Stripe sends this address an invitation to claim the sandbox and a reminder before the unclaimed sandbox expires. *)
     name : string option;  (** Name for the sandbox. *)
@@ -9170,6 +9385,23 @@ module Create_event_destination_body_include_item : sig
   (** JSON codec. *)
 end
 
+(** The initial status of the destination. Defaults to [enabled]. A destination created as [disabled] receives no delivery attempts until it is enabled. After creation, use the enable and disable actions to change the status. *)
+module Create_event_destination_body_status : sig
+  type t =
+    | Disabled
+    | Enabled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The delivery transport. Chosen when the destination is created and cannot be changed by update. *)
 module Create_event_destination_body_type : sig
   type t =
@@ -9225,6 +9457,8 @@ module Create_event_destination_body : sig
     name : string;  (** A user-defined label for identifying the destination. *)
     snapshot_api_version : string option;
         (** For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events. *)
+    status : Create_event_destination_body_status.t option;
+        (** The initial status of the destination. Defaults to [enabled]. A destination created as [disabled] receives no delivery attempts until it is enabled. After creation, use the enable and disable actions to change the status. *)
     type_ : Create_event_destination_body_type.t;
         (** The delivery transport. Chosen when the destination is created and cannot be changed by update. *)
     webhook_endpoint : Create_event_destination_body_webhook_endpoint.t option;
@@ -9245,6 +9479,7 @@ module Create_event_destination_body : sig
     ?metadata:string Openapi_runtime.String_map.t ->
     name:string ->
     ?snapshot_api_version:string ->
+    ?status:Create_event_destination_body_status.t ->
     type_:Create_event_destination_body_type.t ->
     ?webhook_endpoint:Create_event_destination_body_webhook_endpoint.t ->
     unit ->
@@ -9661,6 +9896,32 @@ Removes access to the Account and its associated resources. Closed Accounts can 
 
 @param id The ID of the Account to close. *)
 
+val reject_account :
+  id:string ->
+  body:Reject_account_body.t ->
+  unit ->
+  V2_core_account.t Openapi_runtime.op
+(** Reject an account.
+
+Rejects an Account and prevents it from operating across its configurations.
+
+{b Request:} [POST /v2/core/accounts/{id}/reject]
+
+@param id The ID of the Account to reject. *)
+
+val unreject_account :
+  id:string ->
+  body:Unreject_account_body.t ->
+  unit ->
+  V2_core_account.t Openapi_runtime.op
+(** Unreject an account.
+
+Reverses a platform rejection on an Account. Restrictions applied by Stripe or other risk controls remain in place.
+
+{b Request:} [POST /v2/core/accounts/{id}/unreject]
+
+@param id The ID of the Account to unreject. *)
+
 val create_claimable_sandbox :
   body:Create_claimable_sandbox_body.t ->
   unit ->
@@ -9916,7 +10177,7 @@ val update_us_bank_account :
   V2_core_vault_us_bank_account.t Openapi_runtime.op
 (** Update a US Bank Account.
 
-Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+Update a USBankAccount object. This is limited to supplying a previously empty [routing_number] or [fedwire_routing_number] field.
 
 {b Request:} [POST /v2/core/vault/us_bank_accounts/{id}]
 

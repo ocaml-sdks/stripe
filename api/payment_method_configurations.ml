@@ -973,6 +973,21 @@ module Create_body_wechat_pay = struct
   let make ?display_preference () = { display_preference }
 end
 
+module Create_body_wero = struct
+  type t = { display_preference : Create_body_eps_display_preference.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_wero" (fun display_preference ->
+        { display_preference })
+    |> Jsont.Object.mem "display_preference"
+         (Jsont.option Create_body_eps_display_preference.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_preference)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_preference () = { display_preference }
+end
+
 module Create_body_zip = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
@@ -1054,6 +1069,7 @@ module Create_body = struct
     upi : Create_body_upi.t option;
     us_bank_account : Create_body_us_bank_account.t option;
     wechat_pay : Create_body_wechat_pay.t option;
+    wero : Create_body_wero.t option;
     zip : Create_body_zip.t option;
   }
 
@@ -1169,6 +1185,7 @@ module Create_body = struct
           Create_body_us_bank_account.jsont r.us_bank_account;
         Openapi_runtime.Query.opt_deep "wechat_pay" Create_body_wechat_pay.jsont
           r.wechat_pay;
+        Openapi_runtime.Query.opt_deep "wero" Create_body_wero.jsont r.wero;
         Openapi_runtime.Query.opt_deep "zip" Create_body_zip.jsont r.zip;
       ]
 
@@ -1181,7 +1198,7 @@ module Create_body = struct
       ?oxxo ?p24 ?parent ?pay_by_bank ?payco ?paynow ?paypal ?paypay ?payto ?pix
       ?promptpay ?revolut_pay ?samsung_pay ?satispay ?scalapay ?sepa_debit
       ?sequra ?sofort ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay
-      ?zip () =
+      ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -1247,6 +1264,7 @@ module Create_body = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end
@@ -1317,6 +1335,7 @@ module Update_body = struct
     upi : Create_body_upi.t option;
     us_bank_account : Create_body_us_bank_account.t option;
     wechat_pay : Create_body_wechat_pay.t option;
+    wero : Create_body_wero.t option;
     zip : Create_body_zip.t option;
   }
 
@@ -1434,6 +1453,7 @@ module Update_body = struct
           Create_body_us_bank_account.jsont r.us_bank_account;
         Openapi_runtime.Query.opt_deep "wechat_pay" Create_body_wechat_pay.jsont
           r.wechat_pay;
+        Openapi_runtime.Query.opt_deep "wero" Create_body_wero.jsont r.wero;
         Openapi_runtime.Query.opt_deep "zip" Create_body_zip.jsont r.zip;
       ]
 
@@ -1446,7 +1466,7 @@ module Update_body = struct
       ?nz_bank_account ?oxxo ?p24 ?pay_by_bank ?payco ?paynow ?paypal ?paypay
       ?payto ?pix ?promptpay ?revolut_pay ?samsung_pay ?satispay ?scalapay
       ?sepa_debit ?sequra ?sofort ?sunbit ?swish ?twint ?upi ?us_bank_account
-      ?wechat_pay ?zip () =
+      ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       active;
@@ -1512,6 +1532,7 @@ module Update_body = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end

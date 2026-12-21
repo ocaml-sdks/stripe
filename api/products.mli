@@ -109,7 +109,7 @@ module Create_body_default_price_data_custom_unit_amount : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+(** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
 module Create_body_default_price_data_tax_behavior : sig
   type t =
     | Exclusive
@@ -176,7 +176,7 @@ module Create_body_default_price_data_currency_options_value : sig
       Create_body_default_price_data_custom_unit_amount.t option;
         (** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. *)
     tax_behavior : Create_body_default_price_data_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     tiers :
       Create_body_default_price_data_currency_options_value_tiers_item.t list
       option;
@@ -259,7 +259,7 @@ module Create_body_default_price_data : sig
     recurring : Create_body_default_price_data_recurring.t option;
         (** The recurring components of a price such as [interval] and [interval_count]. *)
     tax_behavior : Create_body_default_price_data_tax_behavior.t option;
-        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
+        (** Only required if a {{:https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior} default tax behavior} was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of [inclusive], [exclusive], or [unspecified]. Once specified as either [inclusive] or [exclusive], it cannot be changed. *)
     unit_amount : int64 option;
         (** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of [unit_amount], [unit_amount_decimal], or [custom_unit_amount] is required. *)
     unit_amount_decimal : string option;
@@ -325,7 +325,7 @@ end
 module Create_body_tax_details : sig
   type t = {
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
   }
@@ -533,7 +533,7 @@ end
 module Update_body_tax_details_tax_details : sig
   type t = {
     performance_location : string option;
-        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance} tax code}, this is required, optional, or not supported. *)
+        (** A tax location ID. Depending on the {{:https://docs.stripe.com/tax/tax-codes} tax code}, this is required, optional, or not supported. *)
     tax_code : string option;
         (** A {{:https://docs.stripe.com/tax/tax-categories} tax code} ID. *)
   }
@@ -844,5 +844,7 @@ val delete_feature :
 Deletes the feature attachment to a product
 
 {b Request:} [DELETE /v1/products/{product}/features/{id}]
+
+@param product Unique identifier for the object.
 
 @param id Unique identifier for the object. *)

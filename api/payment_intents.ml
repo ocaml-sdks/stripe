@@ -230,6 +230,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -347,7 +350,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -386,11 +389,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -647,7 +650,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -862,6 +865,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -921,7 +927,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -994,7 +1000,7 @@ module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1180,7 +1186,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1806,7 +1812,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2248,7 +2254,7 @@ module Payment_intent_next_action_konbini_lawson =
   Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2451,7 +2457,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2589,7 +2595,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2877,6 +2883,9 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
 
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
+
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
 
@@ -2951,6 +2960,9 @@ module Payment_method_details_wechat =
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3054,7 +3066,7 @@ module Payment_method_options_cashapp =
   Schemas_20d14b1e_8.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3182,6 +3194,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3239,6 +3254,7 @@ module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3249,6 +3265,21 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3355,12 +3386,12 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3821,7 +3852,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3906,7 +3937,7 @@ module Setup_intent_payment_method_options_us_bank_account =
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -3995,7 +4026,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4008,7 +4039,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4057,10 +4088,10 @@ module Subscription_payment_method_options_upi =
   Schemas_20d14b1e_12.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4069,7 +4100,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4287,6 +4318,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4304,17 +4344,20 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4323,7 +4366,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4336,7 +4379,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4374,7 +4417,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Test_helpers_test_clock = Schemas_20d14b1e_12.Test_helpers_test_clock
 
@@ -4404,7 +4447,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -5479,6 +5522,7 @@ module Create_body_excluded_payment_method_types_item = struct
     | Upi
     | Us_bank_account
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
 
@@ -5537,6 +5581,7 @@ module Create_body_excluded_payment_method_types_item = struct
     | "upi" -> Upi
     | "us_bank_account" -> Us_bank_account
     | "wechat_pay" -> Wechat_pay
+    | "wero" -> Wero
     | "zip" -> Zip
     | s -> Other s
 
@@ -5595,6 +5640,7 @@ module Create_body_excluded_payment_method_types_item = struct
     | Upi -> "upi"
     | Us_bank_account -> "us_bank_account"
     | Wechat_pay -> "wechat_pay"
+    | Wero -> "wero"
     | Zip -> "zip"
     | Other s -> s
 
@@ -8669,6 +8715,7 @@ module Create_body_payment_method_data_type = struct
     | Upi
     | Us_bank_account
     | Wechat_pay
+    | Wero
     | Zip
     | Other of string
 
@@ -8727,6 +8774,7 @@ module Create_body_payment_method_data_type = struct
     | "upi" -> Upi
     | "us_bank_account" -> Us_bank_account
     | "wechat_pay" -> Wechat_pay
+    | "wero" -> Wero
     | "zip" -> Zip
     | s -> Other s
 
@@ -8785,6 +8833,7 @@ module Create_body_payment_method_data_type = struct
     | Upi -> "upi"
     | Us_bank_account -> "us_bank_account"
     | Wechat_pay -> "wechat_pay"
+    | Wero -> "wero"
     | Zip -> "zip"
     | Other s -> s
 
@@ -8915,6 +8964,7 @@ module Create_body_payment_method_data_us_bank_account = struct
       Create_body_payment_method_data_us_bank_account_account_type.t option;
     financial_connections_account : string option;
     routing_number : string option;
+    token : string option;
   }
 
   let jsont =
@@ -8925,6 +8975,7 @@ module Create_body_payment_method_data_us_bank_account = struct
         account_type
         financial_connections_account
         routing_number
+        token
       ->
         {
           account_holder_type;
@@ -8932,6 +8983,7 @@ module Create_body_payment_method_data_us_bank_account = struct
           account_type;
           financial_connections_account;
           routing_number;
+          token;
         })
     |> Jsont.Object.mem "account_holder_type"
          (Jsont.option
@@ -8954,20 +9006,30 @@ module Create_body_payment_method_data_us_bank_account = struct
     |> Jsont.Object.mem "routing_number" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.routing_number)
+    |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?account_holder_type ?account_number ?account_type
-      ?financial_connections_account ?routing_number () =
+      ?financial_connections_account ?routing_number ?token () =
     {
       account_holder_type;
       account_number;
       account_type;
       financial_connections_account;
       routing_number;
+      token;
     }
 end
 
 module Create_body_payment_method_data_wechat_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Create_body_payment_method_data_wero = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
@@ -9043,6 +9105,7 @@ module Create_body_payment_method_data = struct
     upi : Create_body_payment_method_data_upi.t option;
     us_bank_account : Create_body_payment_method_data_us_bank_account.t option;
     wechat_pay : Create_body_payment_method_data_wechat_pay.t option;
+    wero : Create_body_payment_method_data_wero.t option;
     zip : Create_body_payment_method_data_zip.t option;
   }
 
@@ -9109,6 +9172,7 @@ module Create_body_payment_method_data = struct
         upi
         us_bank_account
         wechat_pay
+        wero
         zip
       ->
         {
@@ -9172,6 +9236,7 @@ module Create_body_payment_method_data = struct
           upi;
           us_bank_account;
           wechat_pay;
+          wero;
           zip;
         })
     |> Jsont.Object.mem "acss_debit"
@@ -9412,6 +9477,10 @@ module Create_body_payment_method_data = struct
          (Jsont.option Create_body_payment_method_data_wechat_pay.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wechat_pay)
+    |> Jsont.Object.mem "wero"
+         (Jsont.option Create_body_payment_method_data_wero.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero)
     |> Jsont.Object.mem "zip"
          (Jsont.option Create_body_payment_method_data_zip.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -9426,7 +9495,7 @@ module Create_body_payment_method_data = struct
       ?naver_pay ?nz_bank_account ?oxxo ?p24 ?pay_by_bank ?payco ?paynow ?paypal
       ?paypay ?payto ?pix ?promptpay ?radar_options ?revolut_pay ?samsung_pay
       ?satispay ?scalapay ?sepa_debit ?sequra ?sofort ?sunbit ?swish ?twint
-      ~type_ ?upi ?us_bank_account ?wechat_pay ?zip () =
+      ~type_ ?upi ?us_bank_account ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -9488,6 +9557,7 @@ module Create_body_payment_method_data = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end
@@ -16401,6 +16471,56 @@ module Create_body_payment_method_options_wechat_pay = struct
       Jsont.json
 end
 
+module Create_body_payment_method_options_wero_payment_method_options_param =
+struct
+  type t = { setup_future_usage : string option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_body_payment_method_options_wero_payment_method_options_param"
+      (fun setup_future_usage -> { setup_future_usage })
+    |> Jsont.Object.mem "setup_future_usage" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.setup_future_usage)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?setup_future_usage () = { setup_future_usage }
+end
+
+module Create_body_payment_method_options_wero = struct
+  type t =
+    | Payment_method_options_param of
+        Create_body_payment_method_options_wero_payment_method_options_param.t
+    | Empty
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object ([ "setup_future_usage" ], []))
+            Create_body_payment_method_options_wero_payment_method_options_param
+            .jsont
+            (fun x -> Payment_method_options_param x);
+          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
+            Jsont.string (fun _ -> Empty);
+        ]
+    in
+    let enc = function
+      | Payment_method_options_param x ->
+          Openapi_runtime.Untagged.encode
+            Create_body_payment_method_options_wero_payment_method_options_param
+            .jsont x
+      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body_payment_method_options_wero" ~dec ~enc
+      Jsont.json
+end
+
 module Create_body_payment_method_options_zip = struct
   type t =
     | Payment_method_options_param of
@@ -16498,6 +16618,7 @@ module Create_body_payment_method_options = struct
     us_bank_account :
       Create_body_payment_method_options_us_bank_account.t option;
     wechat_pay : Create_body_payment_method_options_wechat_pay.t option;
+    wero : Create_body_payment_method_options_wero.t option;
     zip : Create_body_payment_method_options_zip.t option;
   }
 
@@ -16561,6 +16682,7 @@ module Create_body_payment_method_options = struct
         upi
         us_bank_account
         wechat_pay
+        wero
         zip
       ->
         {
@@ -16621,6 +16743,7 @@ module Create_body_payment_method_options = struct
           upi;
           us_bank_account;
           wechat_pay;
+          wero;
           zip;
         })
     |> Jsont.Object.mem "acss_debit"
@@ -16852,6 +16975,10 @@ module Create_body_payment_method_options = struct
          (Jsont.option Create_body_payment_method_options_wechat_pay.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wechat_pay)
+    |> Jsont.Object.mem "wero"
+         (Jsont.option Create_body_payment_method_options_wero.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero)
     |> Jsont.Object.mem "zip"
          (Jsont.option Create_body_payment_method_options_zip.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -16865,7 +16992,7 @@ module Create_body_payment_method_options = struct
       ?link ?mb_way ?mobilepay ?multibanco ?naver_pay ?nz_bank_account ?oxxo
       ?p24 ?pay_by_bank ?payco ?paynow ?paypal ?paypay ?payto ?pix ?promptpay
       ?revolut_pay ?samsung_pay ?satispay ?scalapay ?sepa_debit ?sequra ?sofort
-      ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay ?zip () =
+      ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -16924,16 +17051,25 @@ module Create_body_payment_method_options = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end
 
 module Create_body_radar_options = struct
-  type t = { referrer : string option; session : string option }
+  type t = {
+    is_free_trial : bool option;
+    referrer : string option;
+    session : string option;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_radar_options" (fun referrer session ->
-        { referrer; session })
+    Jsont.Object.map ~kind:"Create_body_radar_options"
+      (fun is_free_trial referrer session ->
+        { is_free_trial; referrer; session })
+    |> Jsont.Object.mem "is_free_trial" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_free_trial)
     |> Jsont.Object.mem "referrer" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.referrer)
@@ -16942,7 +17078,8 @@ module Create_body_radar_options = struct
          ~enc:(fun (r : t) -> r.session)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?referrer ?session () = { referrer; session }
+  let make ?is_free_trial ?referrer ?session () =
+    { is_free_trial; referrer; session }
 end
 
 module Create_body_setup_future_usage = struct
@@ -17215,8 +17352,13 @@ module Create_body = struct
         Openapi_runtime.Query.opt_deep "metadata"
           (Jsont.Object.as_string_map Jsont.string)
           r.metadata;
-        Openapi_runtime.Query.opt_deep "off_session"
-          Create_body_off_session.jsont r.off_session;
+        (match r.off_session with
+        | Some v ->
+            [
+              ( "off_session",
+                Openapi_runtime.Query.json Create_body_off_session.jsont v );
+            ]
+        | None -> []);
         (match r.on_behalf_of with
         | Some v -> [ ("on_behalf_of", v) ]
         | None -> []);
@@ -17616,6 +17758,7 @@ module Update_body_payment_method_options = struct
     us_bank_account :
       Create_body_payment_method_options_us_bank_account.t option;
     wechat_pay : Create_body_payment_method_options_wechat_pay.t option;
+    wero : Create_body_payment_method_options_wero.t option;
     zip : Create_body_payment_method_options_zip.t option;
   }
 
@@ -17679,6 +17822,7 @@ module Update_body_payment_method_options = struct
         upi
         us_bank_account
         wechat_pay
+        wero
         zip
       ->
         {
@@ -17739,6 +17883,7 @@ module Update_body_payment_method_options = struct
           upi;
           us_bank_account;
           wechat_pay;
+          wero;
           zip;
         })
     |> Jsont.Object.mem "acss_debit"
@@ -17970,6 +18115,10 @@ module Update_body_payment_method_options = struct
          (Jsont.option Create_body_payment_method_options_wechat_pay.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wechat_pay)
+    |> Jsont.Object.mem "wero"
+         (Jsont.option Create_body_payment_method_options_wero.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero)
     |> Jsont.Object.mem "zip"
          (Jsont.option Create_body_payment_method_options_zip.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -17983,7 +18132,7 @@ module Update_body_payment_method_options = struct
       ?link ?mb_way ?mobilepay ?multibanco ?naver_pay ?nz_bank_account ?oxxo
       ?p24 ?pay_by_bank ?payco ?paynow ?paypal ?paypay ?payto ?pix ?promptpay
       ?revolut_pay ?samsung_pay ?satispay ?scalapay ?sepa_debit ?sequra ?sofort
-      ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay ?zip () =
+      ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -18042,6 +18191,7 @@ module Update_body_payment_method_options = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end
@@ -18204,8 +18354,14 @@ module Update_body = struct
         | None -> []);
         Openapi_runtime.Query.opt_deep "amount_details"
           Update_body_amount_details.jsont r.amount_details;
-        Openapi_runtime.Query.opt_deep "application_fee_amount"
-          Update_body_application_fee_amount.jsont r.application_fee_amount;
+        (match r.application_fee_amount with
+        | Some v ->
+            [
+              ( "application_fee_amount",
+                Openapi_runtime.Query.json
+                  Update_body_application_fee_amount.jsont v );
+            ]
+        | None -> []);
         (match r.capture_method with
         | Some v ->
             [ ("capture_method", Create_body_capture_method.to_string v) ]
@@ -18703,8 +18859,13 @@ module Confirm_body = struct
         (match r.mandate with Some v -> [ ("mandate", v) ] | None -> []);
         Openapi_runtime.Query.opt_deep "mandate_data"
           Confirm_body_mandate_data.jsont r.mandate_data;
-        Openapi_runtime.Query.opt_deep "off_session"
-          Confirm_body_off_session.jsont r.off_session;
+        (match r.off_session with
+        | Some v ->
+            [
+              ( "off_session",
+                Openapi_runtime.Query.json Confirm_body_off_session.jsont v );
+            ]
+        | None -> []);
         Openapi_runtime.Query.opt_deep "payment_details"
           Update_body_payment_details.jsont r.payment_details;
         (match r.payment_method with

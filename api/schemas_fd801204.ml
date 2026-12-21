@@ -750,6 +750,7 @@ module Quote_subscription = struct
                    "cancel_at_period_end";
                    "canceled_at";
                    "cancellation_details";
+                   "collection_details";
                    "collection_method";
                    "created";
                    "currency";

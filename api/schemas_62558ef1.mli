@@ -18,22 +18,3 @@ module Tax_rate_flat_amount : sig
   val make : amount:int64 -> currency:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-
-(** Indicates the type of tax rate applied to the taxable amount. This value can be [null] when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
-
-@canonical Stripe_api.Tax_rate_rate_type *)
-module Tax_rate_rate_type : sig
-  type t =
-    | Flat_amount
-    | Percentage
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end

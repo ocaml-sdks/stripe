@@ -13,6 +13,10 @@ module Balance_settings_resource_automatic_transfer_rule_type =
 module Balance_settings_resource_payments =
   Schemas_7c27976d.Balance_settings_resource_payments
 
+module Balance_settings_resource_payments_settlement_currencies_value =
+  Schemas_7c27976d
+  .Balance_settings_resource_payments_settlement_currencies_value
+
 module Balance_settings_resource_payout_schedule =
   Schemas_7c27976d.Balance_settings_resource_payout_schedule
 
@@ -360,6 +364,24 @@ module Update_body_payments_payouts = struct
     }
 end
 
+module Update_body_payments_settlement_currencies_value = struct
+  type t = Disabled | Enabled | Other of string
+
+  let of_string = function
+    | "disabled" -> Disabled
+    | "enabled" -> Enabled
+    | s -> Other s
+
+  let to_string = function
+    | Disabled -> "disabled"
+    | Enabled -> "enabled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_body_payments_settlement_currencies_value"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Update_body_payments_settlement_timing_delay_days_override = struct
   type t = Int of int64 | Empty | Other of Jsont.json
 
@@ -468,13 +490,27 @@ module Update_body_payments = struct
   type t = {
     debit_negative_balances : bool option;
     payouts : Update_body_payments_payouts.t option;
+    settlement_currencies :
+      Update_body_payments_settlement_currencies_value.t
+      Openapi_runtime.String_map.t
+      option;
     settlement_timing : Update_body_payments_settlement_timing.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body_payments"
-      (fun debit_negative_balances payouts settlement_timing ->
-        { debit_negative_balances; payouts; settlement_timing })
+      (fun
+        debit_negative_balances
+        payouts
+        settlement_currencies
+        settlement_timing
+      ->
+        {
+          debit_negative_balances;
+          payouts;
+          settlement_currencies;
+          settlement_timing;
+        })
     |> Jsont.Object.mem "debit_negative_balances" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.debit_negative_balances)
@@ -482,14 +518,26 @@ module Update_body_payments = struct
          (Jsont.option Update_body_payments_payouts.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payouts)
+    |> Jsont.Object.mem "settlement_currencies"
+         (Jsont.option
+            (Jsont.Object.as_string_map
+               Update_body_payments_settlement_currencies_value.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.settlement_currencies)
     |> Jsont.Object.mem "settlement_timing"
          (Jsont.option Update_body_payments_settlement_timing.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settlement_timing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?debit_negative_balances ?payouts ?settlement_timing () =
-    { debit_negative_balances; payouts; settlement_timing }
+  let make ?debit_negative_balances ?payouts ?settlement_currencies
+      ?settlement_timing () =
+    {
+      debit_negative_balances;
+      payouts;
+      settlement_currencies;
+      settlement_timing;
+    }
 end
 
 module Update_body = struct

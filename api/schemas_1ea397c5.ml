@@ -143,7 +143,7 @@ end
 module Confirmation_token_payment_method_preview_card_wallet = struct
   type t = {
     amex_express_checkout :
-      Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t
+      Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout.t
       option;
     apple_pay :
       Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.t option;
@@ -187,7 +187,7 @@ module Confirmation_token_payment_method_preview_card_wallet = struct
         })
     |> Jsont.Object.mem "amex_express_checkout"
          (Jsont.option
-            Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+            Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.amex_express_checkout)
@@ -259,9 +259,9 @@ module Confirmation_token_payment_method_preview_card = struct
     iin : string option;
     issuer : string option;
     last4 : string;
-    networks : Schemas_20d14b1e_10.Networks.t option;
+    networks : Schemas_20d14b1e_11.Networks.t option;
     regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
-    three_d_secure_usage : Schemas_20d14b1e_10.Three_d_secure_usage.t option;
+    three_d_secure_usage : Schemas_20d14b1e_11.Three_d_secure_usage.t option;
     wallet : Confirmation_token_payment_method_preview_card_wallet.t option;
   }
 
@@ -339,13 +339,13 @@ module Confirmation_token_payment_method_preview_card = struct
     |> Jsont.Object.mem "last4" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.last4)
     |> Jsont.Object.mem "networks"
-         (Jsont.option Schemas_20d14b1e_10.Networks.jsont)
+         (Jsont.option Schemas_20d14b1e_11.Networks.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.mem "regulated_status"
          (Jsont.option Schemas_20d14b1e_2.Card_regulated_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.regulated_status)
     |> Jsont.Object.mem "three_d_secure_usage"
-         (Jsont.option Schemas_20d14b1e_10.Three_d_secure_usage.jsont)
+         (Jsont.option Schemas_20d14b1e_11.Three_d_secure_usage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.three_d_secure_usage)
     |> Jsont.Object.mem "wallet"
@@ -465,6 +465,7 @@ module Confirmation_tokens_resource_payment_method_preview = struct
     us_bank_account :
       Schemas_20d14b1e_11.Payment_method_us_bank_account.t option;
     wechat_pay : Schemas_20d14b1e_11.Payment_method_wechat_pay.t option;
+    wero : Schemas_20d14b1e_11.Payment_method_wero.t option;
     zip : Schemas_20d14b1e_11.Payment_method_zip.t option;
   }
 
@@ -533,6 +534,7 @@ module Confirmation_tokens_resource_payment_method_preview = struct
         upi
         us_bank_account
         wechat_pay
+        wero
         zip
       ->
         {
@@ -598,6 +600,7 @@ module Confirmation_tokens_resource_payment_method_preview = struct
           upi;
           us_bank_account;
           wechat_pay;
+          wero;
           zip;
         })
     |> Jsont.Object.mem "acss_debit"
@@ -844,6 +847,10 @@ module Confirmation_tokens_resource_payment_method_preview = struct
          (Jsont.option Schemas_20d14b1e_11.Payment_method_wechat_pay.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wechat_pay)
+    |> Jsont.Object.mem "wero"
+         (Jsont.option Schemas_20d14b1e_11.Payment_method_wero.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wero)
     |> Jsont.Object.mem "zip"
          (Jsont.option Schemas_20d14b1e_11.Payment_method_zip.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -858,7 +865,7 @@ module Confirmation_tokens_resource_payment_method_preview = struct
       ?mobilepay ?multibanco ?naver_pay ?nz_bank_account ?oxxo ?p24 ?pay_by_bank
       ?payco ?paynow ?paypal ?paypay ?payto ?pix ?promptpay ?revolut_pay
       ?samsung_pay ?satispay ?scalapay ?sepa_debit ?sequra ?sofort ?sunbit
-      ?swish ?twint ~type_ ?upi ?us_bank_account ?wechat_pay ?zip () =
+      ?swish ?twint ~type_ ?upi ?us_bank_account ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -922,6 +929,7 @@ module Confirmation_tokens_resource_payment_method_preview = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end

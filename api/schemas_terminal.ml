@@ -19,6 +19,24 @@ module Deleted_terminal_configuration = struct
   let make ~deleted ~id () = { deleted; id; object_ = "terminal.configuration" }
 end
 
+module Deleted_terminal_device_deploy_group = struct
+  type t = { deleted : bool; id : string; object_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deleted_terminal_device_deploy_group"
+      (fun deleted id object_ -> { deleted; id; object_ })
+    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted ~id () =
+    { deleted; id; object_ = "terminal.device_deploy_group" }
+end
+
 module Deleted_terminal_location = struct
   type t = { deleted : bool; id : string; object_ : string }
 
@@ -34,37 +52,6 @@ module Deleted_terminal_location = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~deleted ~id () = { deleted; id; object_ = "terminal.location" }
-end
-
-module Deleted_terminal_reader = struct
-  type t = {
-    deleted : bool;
-    device_type : Schemas_8d56feb3.Terminal_reader_device_type.t;
-    id : string;
-    object_ : string;
-    serial_number : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Deleted_terminal_reader"
-      (fun deleted device_type id object_ serial_number ->
-        { deleted; device_type; id; object_; serial_number })
-    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "device_type"
-         Schemas_8d56feb3.Terminal_reader_device_type.jsont ~enc:(fun (r : t) ->
-           r.device_type)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "serial_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~deleted ~device_type ~id ~serial_number () =
-    { deleted; device_type; id; object_ = "terminal.reader"; serial_number }
 end
 
 module
@@ -939,6 +926,519 @@ module Terminal_connection_token = struct
 
   let make ?location ~secret () =
     { location; object_ = "terminal.connection_token"; secret }
+end
+
+module Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info = struct
+  type t = {
+    completed_at : Ptime.t option;
+    connected_device_count : int;
+    cumulative_served_device_count : int;
+    rollout_percent : int;
+    served_device_count : int;
+    started_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info"
+      (fun
+        completed_at
+        connected_device_count
+        cumulative_served_device_count
+        rollout_percent
+        served_device_count
+        started_at
+      ->
+        {
+          completed_at;
+          connected_device_count;
+          cumulative_served_device_count;
+          rollout_percent;
+          served_device_count;
+          started_at;
+        })
+    |> Jsont.Object.mem "completed_at"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.completed_at)
+    |> Jsont.Object.mem "connected_device_count"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.connected_device_count)
+    |> Jsont.Object.mem "cumulative_served_device_count"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.cumulative_served_device_count)
+    |> Jsont.Object.mem "rollout_percent" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.rollout_percent)
+    |> Jsont.Object.mem "served_device_count"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.served_device_count)
+    |> Jsont.Object.mem "started_at"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_at ~connected_device_count ~cumulative_served_device_count
+      ~rollout_percent ~served_device_count ?started_at () =
+    {
+      completed_at;
+      connected_device_count;
+      cumulative_served_device_count;
+      rollout_percent;
+      served_device_count;
+      started_at;
+    }
+end
+
+module Terminal_deploy_plan_deploy_plan_resource_progress = struct
+  type t = { applied : int; error : int; pending : int; served : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_deploy_plan_deploy_plan_resource_progress"
+      (fun applied error pending served -> { applied; error; pending; served })
+    |> Jsont.Object.mem "applied" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.applied)
+    |> Jsont.Object.mem "error" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.error)
+    |> Jsont.Object.mem "pending" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.pending)
+    |> Jsont.Object.mem "served" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.served)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applied ~error ~pending ~served () =
+    { applied; error; pending; served }
+end
+
+module Terminal_deploy_plan_deploy_plan_resource_installation_status = struct
+  type t = {
+    device_asset_version : string;
+    progress : Terminal_deploy_plan_deploy_plan_resource_progress.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Terminal_deploy_plan_deploy_plan_resource_installation_status"
+      (fun device_asset_version progress -> { device_asset_version; progress })
+    |> Jsont.Object.mem "device_asset_version"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.device_asset_version)
+    |> Jsont.Object.mem "progress"
+         Terminal_deploy_plan_deploy_plan_resource_progress.jsont
+         ~enc:(fun (r : t) -> r.progress)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~device_asset_version ~progress () =
+    { device_asset_version; progress }
+end
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration =
+struct
+  type t = { mandatory_at : Ptime.t option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration"
+      (fun mandatory_at -> { mandatory_at })
+    |> Jsont.Object.mem "mandatory_at"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mandatory_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mandatory_at () = { mandatory_at }
+end
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type =
+struct
+  type t = Deferred | Immediate | Never | Other of string
+
+  let of_string = function
+    | "deferred" -> Deferred
+    | "immediate" -> Immediate
+    | "never" -> Never
+    | s -> Other s
+
+  let to_string = function
+    | Deferred -> "deferred"
+    | Immediate -> "immediate"
+    | Never -> "never"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:
+        "Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2 =
+struct
+  type t = {
+    deferred :
+      Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration
+      .t
+      option;
+    immediate : Jsont.json option;
+    never : Jsont.json option;
+    type_ :
+      Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type
+      .t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2"
+      (fun deferred immediate never type_ ->
+        { deferred; immediate; never; type_ })
+    |> Jsont.Object.mem "deferred"
+         (Jsont.option
+            Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deferred)
+    |> Jsont.Object.mem "immediate" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.immediate)
+    |> Jsont.Object.mem "never" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.never)
+    |> Jsont.Object.mem "type"
+         Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type
+         .jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deferred ?immediate ?never ~type_ () =
+    { deferred; immediate; never; type_ }
+end
+
+module Terminal_deploy_plan_status = struct
+  type t =
+    | Active
+    | Canceled
+    | Completed
+    | Paused
+    | Submitted
+    | Other of string
+
+  let of_string = function
+    | "active" -> Active
+    | "canceled" -> Canceled
+    | "completed" -> Completed
+    | "paused" -> Paused
+    | "submitted" -> Submitted
+    | s -> Other s
+
+  let to_string = function
+    | Active -> "active"
+    | Canceled -> "canceled"
+    | Completed -> "completed"
+    | Paused -> "paused"
+    | Submitted -> "submitted"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Terminal_deploy_plan_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress =
+struct
+  type t = { applied : int; error : int; pending : int; served : int }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress"
+      (fun applied error pending served -> { applied; error; pending; served })
+    |> Jsont.Object.mem "applied" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.applied)
+    |> Jsont.Object.mem "error" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.error)
+    |> Jsont.Object.mem "pending" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.pending)
+    |> Jsont.Object.mem "served" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.served)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applied ~error ~pending ~served () =
+    { applied; error; pending; served }
+end
+
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status = struct
+  type t = {
+    device_asset : string;
+    progress :
+      Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Terminal_deploy_plan_deploy_plan_resource_uninstallation_status"
+      (fun device_asset progress -> { device_asset; progress })
+    |> Jsont.Object.mem "device_asset" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.device_asset)
+    |> Jsont.Object.mem "progress"
+         Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress
+         .jsont ~enc:(fun (r : t) -> r.progress)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~device_asset ~progress () = { device_asset; progress }
+end
+
+module Terminal_deploy_plan = struct
+  type t = {
+    activated_rollout_stages :
+      Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.t list;
+    created : Ptime.t option;
+    current_rollout_stage :
+      Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.t;
+    description : string option;
+    device_asset_versions_to_install : string list;
+    device_assets_to_uninstall : string list;
+    device_deploy_group : string;
+    id : string;
+    install_deploy_statuses :
+      Terminal_deploy_plan_deploy_plan_resource_installation_status.t list;
+    livemode : bool;
+    mandatory_update_configuration :
+      Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2
+      .t;
+    name : string;
+    object_ : string;
+    preferred_device_assets :
+      Schemas_8d56feb3.Terminal_preferred_device_assets_v2.t;
+    rollout_percentages : int64 list;
+    status : Terminal_deploy_plan_status.t;
+    total_device_count : int;
+    uninstall_deploy_statuses :
+      Terminal_deploy_plan_deploy_plan_resource_uninstallation_status.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_deploy_plan"
+      (fun
+        activated_rollout_stages
+        created
+        current_rollout_stage
+        description
+        device_asset_versions_to_install
+        device_assets_to_uninstall
+        device_deploy_group
+        id
+        install_deploy_statuses
+        livemode
+        mandatory_update_configuration
+        name
+        object_
+        preferred_device_assets
+        rollout_percentages
+        status
+        total_device_count
+        uninstall_deploy_statuses
+      ->
+        {
+          activated_rollout_stages;
+          created;
+          current_rollout_stage;
+          description;
+          device_asset_versions_to_install;
+          device_assets_to_uninstall;
+          device_deploy_group;
+          id;
+          install_deploy_statuses;
+          livemode;
+          mandatory_update_configuration;
+          name;
+          object_;
+          preferred_device_assets;
+          rollout_percentages;
+          status;
+          total_device_count;
+          uninstall_deploy_statuses;
+        })
+    |> Jsont.Object.mem "activated_rollout_stages"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.activated_rollout_stages)
+    |> Jsont.Object.mem "created"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "current_rollout_stage"
+         Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info.jsont
+         ~enc:(fun (r : t) -> r.current_rollout_stage)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "device_asset_versions_to_install"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.device_asset_versions_to_install)
+    |> Jsont.Object.mem "device_assets_to_uninstall"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.device_assets_to_uninstall)
+    |> Jsont.Object.mem "device_deploy_group"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.device_deploy_group)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "install_deploy_statuses"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Terminal_deploy_plan_deploy_plan_resource_installation_status
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.install_deploy_statuses)
+    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
+    |> Jsont.Object.mem "mandatory_update_configuration"
+         Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2
+         .jsont ~enc:(fun (r : t) -> r.mandatory_update_configuration)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.mem "preferred_device_assets"
+         Schemas_8d56feb3.Terminal_preferred_device_assets_v2.jsont
+         ~enc:(fun (r : t) -> r.preferred_device_assets)
+    |> Jsont.Object.mem "rollout_percentages"
+         (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.rollout_percentages)
+    |> Jsont.Object.mem "status" Terminal_deploy_plan_status.jsont
+         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "total_device_count"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.total_device_count)
+    |> Jsont.Object.mem "uninstall_deploy_statuses"
+         (Openapi_runtime.lenient []
+            (Jsont.list
+               Terminal_deploy_plan_deploy_plan_resource_uninstallation_status
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.uninstall_deploy_statuses)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~activated_rollout_stages ?created ~current_rollout_stage
+      ?description ~device_asset_versions_to_install ~device_assets_to_uninstall
+      ~device_deploy_group ~id ~install_deploy_statuses ~livemode
+      ~mandatory_update_configuration ~name ~preferred_device_assets
+      ~rollout_percentages ~status ~total_device_count
+      ~uninstall_deploy_statuses () =
+    {
+      activated_rollout_stages;
+      created;
+      current_rollout_stage;
+      description;
+      device_asset_versions_to_install;
+      device_assets_to_uninstall;
+      device_deploy_group;
+      id;
+      install_deploy_statuses;
+      livemode;
+      mandatory_update_configuration;
+      name;
+      object_ = "terminal.deploy_plan";
+      preferred_device_assets;
+      rollout_percentages;
+      status;
+      total_device_count;
+      uninstall_deploy_statuses;
+    }
+end
+
+module Terminal_device_asset_device_asset_resource_android_apk = struct
+  type t = { package_name : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Terminal_device_asset_device_asset_resource_android_apk"
+      (fun package_name -> { package_name })
+    |> Jsont.Object.mem "package_name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.package_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~package_name () = { package_name }
+end
+
+module Terminal_device_asset_status = struct
+  type t = Active | Archived | Other of string
+
+  let of_string = function
+    | "active" -> Active
+    | "archived" -> Archived
+    | s -> Other s
+
+  let to_string = function
+    | Active -> "active"
+    | Archived -> "archived"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Terminal_device_asset_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Terminal_device_asset = struct
+  type t = {
+    android_apk :
+      Terminal_device_asset_device_asset_resource_android_apk.t option;
+    created : Ptime.t option;
+    id : string;
+    livemode : bool;
+    name : string;
+    object_ : string;
+    status : Terminal_device_asset_status.t;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Terminal_device_asset"
+      (fun android_apk created id livemode name object_ status type_ ->
+        { android_apk; created; id; livemode; name; object_; status; type_ })
+    |> Jsont.Object.mem "android_apk"
+         (Jsont.option
+            Terminal_device_asset_device_asset_resource_android_apk.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.android_apk)
+    |> Jsont.Object.mem "created"
+         (Openapi_runtime.optional Openapi_runtime.unix_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+    |> Jsont.Object.mem "status" Terminal_device_asset_status.jsont
+         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?android_apk ?created ~id ~livemode ~name ~status () =
+    {
+      android_apk;
+      created;
+      id;
+      livemode;
+      name;
+      object_ = "terminal.device_asset";
+      status;
+      type_ = "android_apk";
+    }
 end
 
 module Terminal_onboarding_link_apple_terms_and_conditions = struct

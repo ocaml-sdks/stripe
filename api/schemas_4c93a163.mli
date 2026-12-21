@@ -627,7 +627,7 @@ module Three_d_secure_standalone_resource_outcome_details_protocol_version : sig
   (** JSON codec. *)
 end
 
-(** The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons for example).
+(** The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example).
 
 @canonical Stripe_api.Three_d_secure_standalone_resource_outcome_details_requestor_challenge_indicator *)
 module
@@ -706,7 +706,7 @@ module Three_d_secure_standalone_resource_outcome_details : sig
       Three_d_secure_standalone_resource_outcome_details_requestor_challenge_indicator
       .t
       option;
-        (** The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons for example). *)
+        (** The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example). *)
     rreq : string option;
         (** The Results Request Message (RReq) communicates the results of the authentication or verification. *)
     rreq_trans_status :
@@ -866,7 +866,7 @@ module Three_d_secure_authentication : sig
         (** Contains information about the future authorisations related to this authentication *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     message_category : Three_d_secure_authentication_message_category.t;
         (** Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case. *)
     metadata : string Openapi_runtime.String_map.t option;
