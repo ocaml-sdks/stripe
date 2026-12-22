@@ -18,8 +18,10 @@ module Billing_alert_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Billing_alert_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Billing_alert_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Thresholds_resource_usage_alert_filter_customer = struct
@@ -29,69 +31,72 @@ module Thresholds_resource_usage_alert_filter_customer = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "address";
-                   "balance";
-                   "business_name";
-                   "cash_balance";
-                   "created";
-                   "currency";
-                   "customer_account";
-                   "default_source";
-                   "delinquent";
-                   "description";
-                   "discount";
-                   "email";
-                   "id";
-                   "individual_name";
-                   "invoice_credit_balance";
-                   "invoice_prefix";
-                   "invoice_settings";
-                   "livemode";
-                   "metadata";
-                   "name";
-                   "next_invoice_sequence";
-                   "object";
-                   "phone";
-                   "preferred_locales";
-                   "shipping";
-                   "sources";
-                   "subscriptions";
-                   "tax";
-                   "tax_exempt";
-                   "tax_ids";
-                   "test_clock";
-                 ],
-                 [
-                   "created";
-                   "default_source";
-                   "description";
-                   "email";
-                   "id";
-                   "livemode";
-                   "object";
-                   "shipping";
-                 ] ))
-            Schemas_20d14b1e_13.Customer.jsont
-            (fun x -> Customer x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Customer x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Customer.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Thresholds_resource_usage_alert_filter_customer" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "address";
+                        "balance";
+                        "business_name";
+                        "cash_balance";
+                        "created";
+                        "currency";
+                        "customer_account";
+                        "default_source";
+                        "delinquent";
+                        "description";
+                        "discount";
+                        "email";
+                        "id";
+                        "individual_name";
+                        "invoice_credit_balance";
+                        "invoice_prefix";
+                        "invoice_settings";
+                        "livemode";
+                        "metadata";
+                        "name";
+                        "next_invoice_sequence";
+                        "object";
+                        "phone";
+                        "preferred_locales";
+                        "shipping";
+                        "sources";
+                        "subscriptions";
+                        "tax";
+                        "tax_exempt";
+                        "tax_ids";
+                        "test_clock";
+                      ],
+                      [
+                        "created";
+                        "default_source";
+                        "description";
+                        "email";
+                        "id";
+                        "livemode";
+                        "object";
+                        "shipping";
+                      ] ))
+                 Schemas_20d14b1e_13.Customer.jsont
+                 (fun x -> Customer x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Customer x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Customer.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Thresholds_resource_usage_alert_filter_customer" ~dec
+           ~enc Jsont.json))
 end
 
 module Thresholds_resource_usage_alert_filter = struct
@@ -101,14 +106,16 @@ module Thresholds_resource_usage_alert_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Thresholds_resource_usage_alert_filter"
-      (fun customer type_ -> { customer; type_ })
-    |> Jsont.Object.mem "customer"
-         (Jsont.option Thresholds_resource_usage_alert_filter_customer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Thresholds_resource_usage_alert_filter"
+           (fun customer type_ -> { customer; type_ })
+        |> Jsont.Object.mem "customer"
+             (Jsont.option Thresholds_resource_usage_alert_filter_customer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?customer () = { customer; type_ = "customer" }
 end
@@ -117,14 +124,17 @@ module Billing_meter_resource_customer_mapping_settings = struct
   type t = { event_payload_key : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_meter_resource_customer_mapping_settings"
-      (fun event_payload_key type_ -> { event_payload_key; type_ })
-    |> Jsont.Object.mem "event_payload_key"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.event_payload_key)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Billing_meter_resource_customer_mapping_settings"
+           (fun event_payload_key type_ -> { event_payload_key; type_ })
+        |> Jsont.Object.mem "event_payload_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_payload_key)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event_payload_key () = { event_payload_key; type_ = "by_id" }
 end
@@ -145,20 +155,24 @@ module Billing_meter_resource_aggregation_settings_formula = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Billing_meter_resource_aggregation_settings_formula"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Billing_meter_resource_aggregation_settings_formula"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Billing_meter_resource_aggregation_settings = struct
   type t = { formula : Billing_meter_resource_aggregation_settings_formula.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_meter_resource_aggregation_settings"
-      (fun formula -> { formula })
-    |> Jsont.Object.mem "formula"
-         Billing_meter_resource_aggregation_settings_formula.jsont
-         ~enc:(fun (r : t) -> r.formula)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_meter_resource_aggregation_settings"
+           (fun formula -> { formula })
+        |> Jsont.Object.mem "formula"
+             Billing_meter_resource_aggregation_settings_formula.jsont
+             ~enc:(fun (r : t) -> r.formula)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~formula () = { formula }
 end
@@ -170,8 +184,10 @@ module Billing_meter_event_time_window = struct
   let to_string = function Day -> "day" | Hour -> "hour" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Billing_meter_event_time_window" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Billing_meter_event_time_window" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Billing_meter_status = struct
@@ -188,22 +204,26 @@ module Billing_meter_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Billing_meter_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Billing_meter_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Billing_meter_resource_billing_meter_status_transitions = struct
   type t = { deactivated_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Billing_meter_resource_billing_meter_status_transitions"
-      (fun deactivated_at -> { deactivated_at })
-    |> Jsont.Object.mem "deactivated_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deactivated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Billing_meter_resource_billing_meter_status_transitions"
+           (fun deactivated_at -> { deactivated_at })
+        |> Jsont.Object.mem "deactivated_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deactivated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deactivated_at () = { deactivated_at }
 end
@@ -212,12 +232,14 @@ module Billing_meter_resource_billing_meter_value = struct
   type t = { event_payload_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_meter_resource_billing_meter_value"
-      (fun event_payload_key -> { event_payload_key })
-    |> Jsont.Object.mem "event_payload_key"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.event_payload_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_meter_resource_billing_meter_value"
+           (fun event_payload_key -> { event_payload_key })
+        |> Jsont.Object.mem "event_payload_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_payload_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event_payload_key () = { event_payload_key }
 end
@@ -241,74 +263,79 @@ module Billing_meter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_meter"
-      (fun
-        created
-        customer_mapping
-        default_aggregation
-        display_name
-        event_name
-        event_time_window
-        id
-        livemode
-        object_
-        status
-        status_transitions
-        updated
-        value_settings
-      ->
-        {
-          created;
-          customer_mapping;
-          default_aggregation;
-          display_name;
-          event_name;
-          event_time_window;
-          id;
-          livemode;
-          object_;
-          status;
-          status_transitions;
-          updated;
-          value_settings;
-        })
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "customer_mapping"
-         Billing_meter_resource_customer_mapping_settings.jsont
-         ~enc:(fun (r : t) -> r.customer_mapping)
-    |> Jsont.Object.mem "default_aggregation"
-         Billing_meter_resource_aggregation_settings.jsont ~enc:(fun (r : t) ->
-           r.default_aggregation)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "event_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event_name)
-    |> Jsont.Object.mem "event_time_window"
-         (Jsont.option Billing_meter_event_time_window.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.event_time_window)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "status" Billing_meter_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "status_transitions"
-         Billing_meter_resource_billing_meter_status_transitions.jsont
-         ~enc:(fun (r : t) -> r.status_transitions)
-    |> Jsont.Object.mem "updated"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.mem "value_settings"
-         Billing_meter_resource_billing_meter_value.jsont ~enc:(fun (r : t) ->
-           r.value_settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_meter"
+           (fun
+             created
+             customer_mapping
+             default_aggregation
+             display_name
+             event_name
+             event_time_window
+             id
+             livemode
+             object_
+             status
+             status_transitions
+             updated
+             value_settings
+           ->
+             {
+               created;
+               customer_mapping;
+               default_aggregation;
+               display_name;
+               event_name;
+               event_time_window;
+               id;
+               livemode;
+               object_;
+               status;
+               status_transitions;
+               updated;
+               value_settings;
+             })
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "customer_mapping"
+             Billing_meter_resource_customer_mapping_settings.jsont
+             ~enc:(fun (r : t) -> r.customer_mapping)
+        |> Jsont.Object.mem "default_aggregation"
+             Billing_meter_resource_aggregation_settings.jsont
+             ~enc:(fun (r : t) -> r.default_aggregation)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "event_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_name)
+        |> Jsont.Object.mem "event_time_window"
+             (Jsont.option Billing_meter_event_time_window.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.event_time_window)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "status" Billing_meter_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_transitions"
+             Billing_meter_resource_billing_meter_status_transitions.jsont
+             ~enc:(fun (r : t) -> r.status_transitions)
+        |> Jsont.Object.mem "updated"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.mem "value_settings"
+             Billing_meter_resource_billing_meter_value.jsont
+             ~enc:(fun (r : t) -> r.value_settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ~customer_mapping ~default_aggregation ~display_name
       ~event_name ?event_time_window ~id ~livemode ~status ~status_transitions
@@ -337,55 +364,58 @@ module Thresholds_resource_usage_threshold_config_meter = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "customer_mapping";
-                   "default_aggregation";
-                   "display_name";
-                   "event_name";
-                   "event_time_window";
-                   "id";
-                   "livemode";
-                   "object";
-                   "status";
-                   "status_transitions";
-                   "updated";
-                   "value_settings";
-                 ],
-                 [
-                   "created";
-                   "customer_mapping";
-                   "default_aggregation";
-                   "display_name";
-                   "event_name";
-                   "event_time_window";
-                   "id";
-                   "livemode";
-                   "object";
-                   "status";
-                   "status_transitions";
-                   "updated";
-                   "value_settings";
-                 ] ))
-            Billing_meter.jsont
-            (fun x -> Billing_meter x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Billing_meter x -> Openapi_runtime.Untagged.encode Billing_meter.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Thresholds_resource_usage_threshold_config_meter" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "customer_mapping";
+                        "default_aggregation";
+                        "display_name";
+                        "event_name";
+                        "event_time_window";
+                        "id";
+                        "livemode";
+                        "object";
+                        "status";
+                        "status_transitions";
+                        "updated";
+                        "value_settings";
+                      ],
+                      [
+                        "created";
+                        "customer_mapping";
+                        "default_aggregation";
+                        "display_name";
+                        "event_name";
+                        "event_time_window";
+                        "id";
+                        "livemode";
+                        "object";
+                        "status";
+                        "status_transitions";
+                        "updated";
+                        "value_settings";
+                      ] ))
+                 Billing_meter.jsont
+                 (fun x -> Billing_meter x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Billing_meter x ->
+               Openapi_runtime.Untagged.encode Billing_meter.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Thresholds_resource_usage_threshold_config_meter" ~dec
+           ~enc Jsont.json))
 end
 
 module Thresholds_resource_usage_threshold_config = struct
@@ -397,21 +427,26 @@ module Thresholds_resource_usage_threshold_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Thresholds_resource_usage_threshold_config"
-      (fun filters gte meter recurrence -> { filters; gte; meter; recurrence })
-    |> Jsont.Object.mem "filters"
-         (Jsont.option
-            (Jsont.list Thresholds_resource_usage_alert_filter.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "gte" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "meter"
-         Thresholds_resource_usage_threshold_config_meter.jsont
-         ~enc:(fun (r : t) -> r.meter)
-    |> Jsont.Object.mem "recurrence" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.recurrence)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Thresholds_resource_usage_threshold_config"
+           (fun filters gte meter recurrence ->
+             { filters; gte; meter; recurrence })
+        |> Jsont.Object.mem "filters"
+             (Jsont.option
+                (Jsont.list Thresholds_resource_usage_alert_filter.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.mem "gte"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "meter"
+             Thresholds_resource_usage_threshold_config_meter.jsont
+             ~enc:(fun (r : t) -> r.meter)
+        |> Jsont.Object.mem "recurrence"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.recurrence)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filters ~gte ~meter () =
     { filters; gte; meter; recurrence = "one_time" }
@@ -429,25 +464,38 @@ module Billing_alert = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_alert"
-      (fun alert_type id livemode object_ status title usage_threshold ->
-        { alert_type; id; livemode; object_; status; title; usage_threshold })
-    |> Jsont.Object.mem "alert_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alert_type)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "status" (Jsont.option Billing_alert_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "usage_threshold"
-         (Jsont.option Thresholds_resource_usage_threshold_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.usage_threshold)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_alert"
+           (fun alert_type id livemode object_ status title usage_threshold ->
+             {
+               alert_type;
+               id;
+               livemode;
+               object_;
+               status;
+               title;
+               usage_threshold;
+             })
+        |> Jsont.Object.mem "alert_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.alert_type)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "status" (Jsont.option Billing_alert_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "usage_threshold"
+             (Jsont.option Thresholds_resource_usage_threshold_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.usage_threshold)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~livemode ?status ~title ?usage_threshold () =
     {

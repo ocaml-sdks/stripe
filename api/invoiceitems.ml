@@ -4496,21 +4496,23 @@ module List_created_range_query_specs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_created_range_query_specs"
-      (fun gt gte lt lte -> { gt; gte; lt; lte })
-    |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_created_range_query_specs"
+           (fun gt gte lt lte -> { gt; gte; lt; lte })
+        |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gt ?gte ?lt ?lte () = { gt; gte; lt; lte }
 end
@@ -4522,25 +4524,29 @@ module List_created = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "gt"; "gte"; "lt"; "lte" ], []))
-            List_created_range_query_specs.jsont
-            (fun x -> Range_query_specs x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Range_query_specs x ->
-          Openapi_runtime.Untagged.encode List_created_range_query_specs.jsont x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_created" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "gt"; "gte"; "lt"; "lte" ], []))
+                 List_created_range_query_specs.jsont
+                 (fun x -> Range_query_specs x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Range_query_specs x ->
+               Openapi_runtime.Untagged.encode
+                 List_created_range_query_specs.jsont x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_created" ~dec ~enc Jsont.json))
 end
 
 module Create_body_discounts_1_item = struct
@@ -4551,19 +4557,21 @@ module Create_body_discounts_1_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_discounts_1_item"
-      (fun coupon discount promotion_code ->
-        { coupon; discount; promotion_code })
-    |> Jsont.Object.mem "coupon" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.coupon)
-    |> Jsont.Object.mem "discount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discount)
-    |> Jsont.Object.mem "promotion_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.promotion_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_discounts_1_item"
+           (fun coupon discount promotion_code ->
+             { coupon; discount; promotion_code })
+        |> Jsont.Object.mem "coupon" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.coupon)
+        |> Jsont.Object.mem "discount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discount)
+        |> Jsont.Object.mem "promotion_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.promotion_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?coupon ?discount ?promotion_code () =
     { coupon; discount; promotion_code }
@@ -4576,25 +4584,29 @@ module Create_body_discounts = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Create_body_discounts_1_item.jsont) (fun x -> List x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | List x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list Create_body_discounts_1_item.jsont)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_discounts" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Create_body_discounts_1_item.jsont) (fun x ->
+                   List x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.list Create_body_discounts_1_item.jsont)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_discounts" ~dec ~enc Jsont.json))
 end
 
 module Create_body_metadata = struct
@@ -4604,42 +4616,47 @@ module Create_body_metadata = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Map x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.Object.as_string_map Jsont.string)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_metadata" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Map x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.Object.as_string_map Jsont.string)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_metadata" ~dec ~enc Jsont.json))
 end
 
 module Create_body_period = struct
   type t = { end_ : Ptime.t option; start : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_period" (fun end_ start ->
-        { end_; start })
-    |> Jsont.Object.mem "end"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_period" (fun end_ start ->
+             { end_; start })
+        |> Jsont.Object.mem "end"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "start"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_ ?start () = { end_; start }
 end
@@ -4660,8 +4677,10 @@ module Create_body_tax_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_tax_behavior" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_tax_behavior" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_price_data = struct
@@ -4674,24 +4693,32 @@ module Create_body_price_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_price_data"
-      (fun currency product tax_behavior unit_amount unit_amount_decimal ->
-        { currency; product; tax_behavior; unit_amount; unit_amount_decimal })
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "tax_behavior"
-         (Jsont.option Create_body_tax_behavior.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_behavior)
-    |> Jsont.Object.mem "unit_amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit_amount)
-    |> Jsont.Object.mem "unit_amount_decimal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit_amount_decimal)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_price_data"
+           (fun currency product tax_behavior unit_amount unit_amount_decimal ->
+             {
+               currency;
+               product;
+               tax_behavior;
+               unit_amount;
+               unit_amount_decimal;
+             })
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "tax_behavior"
+             (Jsont.option Create_body_tax_behavior.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_behavior)
+        |> Jsont.Object.mem "unit_amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit_amount)
+        |> Jsont.Object.mem "unit_amount_decimal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit_amount_decimal)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~currency ~product ?tax_behavior ?unit_amount ?unit_amount_decimal ()
       =
@@ -4702,11 +4729,13 @@ module Create_body_pricing = struct
   type t = { price : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_pricing" (fun price -> { price })
-    |> Jsont.Object.mem "price" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_pricing" (fun price -> { price })
+        |> Jsont.Object.mem "price" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?price () = { price }
 end
@@ -4820,47 +4849,55 @@ module Update_body_discounts = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Create_body_discounts_1_item.jsont) (fun x -> List x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | List x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list Create_body_discounts_1_item.jsont)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_discounts" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Create_body_discounts_1_item.jsont) (fun x ->
+                   List x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.list Create_body_discounts_1_item.jsont)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_discounts" ~dec ~enc Jsont.json))
 end
 
 module Update_body_tax_rates = struct
   type t = List of string list | Empty | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_tax_rates" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_tax_rates" ~dec ~enc Jsont.json))
 end
 
 module Update_body = struct

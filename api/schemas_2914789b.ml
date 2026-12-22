@@ -10,18 +10,20 @@ module Balance_amount_by_source_type = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_amount_by_source_type"
-      (fun bank_account card fpx -> { bank_account; card; fpx })
-    |> Jsont.Object.mem "bank_account" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bank_account)
-    |> Jsont.Object.mem "card" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.card)
-    |> Jsont.Object.mem "fpx" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fpx)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_amount_by_source_type"
+           (fun bank_account card fpx -> { bank_account; card; fpx })
+        |> Jsont.Object.mem "bank_account" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bank_account)
+        |> Jsont.Object.mem "card" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.card)
+        |> Jsont.Object.mem "fpx" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fpx)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bank_account ?card ?fpx () = { bank_account; card; fpx }
 end
@@ -34,18 +36,21 @@ module Balance_amount_available = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_amount_available"
-      (fun amount currency source_types -> { amount; currency; source_types })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "source_types"
-         (Jsont.option Balance_amount_by_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_amount_available"
+           (fun amount currency source_types ->
+             { amount; currency; source_types })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "source_types"
+             (Jsont.option Balance_amount_by_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~currency ?source_types () =
     { amount; currency; source_types }
@@ -59,18 +64,21 @@ module Balance_amount = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_amount" (fun amount currency source_types ->
-        { amount; currency; source_types })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "source_types"
-         (Jsont.option Balance_amount_by_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_amount"
+           (fun amount currency source_types ->
+             { amount; currency; source_types })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "source_types"
+             (Jsont.option Balance_amount_by_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~currency ?source_types () =
     { amount; currency; source_types }
@@ -84,19 +92,22 @@ module Balance_net_available = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_net_available"
-      (fun amount destination source_types ->
-        { amount; destination; source_types })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "destination" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "source_types"
-         (Jsont.option Balance_amount_by_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_net_available"
+           (fun amount destination source_types ->
+             { amount; destination; source_types })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "destination"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "source_types"
+             (Jsont.option Balance_amount_by_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~destination ?source_types () =
     { amount; destination; source_types }
@@ -111,23 +122,25 @@ module Balance_amount_net = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_amount_net"
-      (fun amount currency net_available source_types ->
-        { amount; currency; net_available; source_types })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "net_available"
-         (Jsont.option (Jsont.list Balance_net_available.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.net_available)
-    |> Jsont.Object.mem "source_types"
-         (Jsont.option Balance_amount_by_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_amount_net"
+           (fun amount currency net_available source_types ->
+             { amount; currency; net_available; source_types })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "net_available"
+             (Jsont.option (Jsont.list Balance_net_available.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.net_available)
+        |> Jsont.Object.mem "source_types"
+             (Jsont.option Balance_amount_by_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~currency ?net_available ?source_types () =
     { amount; currency; net_available; source_types }
@@ -137,12 +150,15 @@ module Balance_detail = struct
   type t = { available : Balance_amount.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_detail" (fun available -> { available })
-    |> Jsont.Object.mem "available"
-         (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.available)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_detail" (fun available ->
+             { available })
+        |> Jsont.Object.mem "available"
+             (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~available () = { available }
 end
@@ -154,17 +170,19 @@ module Balance_detail_ungated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_detail_ungated" (fun available pending ->
-        { available; pending })
-    |> Jsont.Object.mem "available"
-         (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.available)
-    |> Jsont.Object.mem "pending"
-         (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.pending)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_detail_ungated"
+           (fun available pending -> { available; pending })
+        |> Jsont.Object.mem "available"
+             (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.mem "pending"
+             (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pending)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~available ~pending () = { available; pending }
 end
@@ -182,56 +200,59 @@ module Balance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance"
-      (fun
-        available
-        connect_reserved
-        instant_available
-        issuing
-        livemode
-        object_
-        pending
-        refund_and_dispute_prefunding
-      ->
-        {
-          available;
-          connect_reserved;
-          instant_available;
-          issuing;
-          livemode;
-          object_;
-          pending;
-          refund_and_dispute_prefunding;
-        })
-    |> Jsont.Object.mem "available"
-         (Openapi_runtime.lenient []
-            (Jsont.list Balance_amount_available.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.available)
-    |> Jsont.Object.mem "connect_reserved"
-         (Jsont.option (Jsont.list Balance_amount.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connect_reserved)
-    |> Jsont.Object.mem "instant_available"
-         (Jsont.option (Jsont.list Balance_amount_net.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instant_available)
-    |> Jsont.Object.mem "issuing" (Jsont.option Balance_detail.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuing)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "pending"
-         (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.pending)
-    |> Jsont.Object.mem "refund_and_dispute_prefunding"
-         (Jsont.option Balance_detail_ungated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_and_dispute_prefunding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance"
+           (fun
+             available
+             connect_reserved
+             instant_available
+             issuing
+             livemode
+             object_
+             pending
+             refund_and_dispute_prefunding
+           ->
+             {
+               available;
+               connect_reserved;
+               instant_available;
+               issuing;
+               livemode;
+               object_;
+               pending;
+               refund_and_dispute_prefunding;
+             })
+        |> Jsont.Object.mem "available"
+             (Openapi_runtime.lenient []
+                (Jsont.list Balance_amount_available.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.mem "connect_reserved"
+             (Jsont.option (Jsont.list Balance_amount.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connect_reserved)
+        |> Jsont.Object.mem "instant_available"
+             (Jsont.option (Jsont.list Balance_amount_net.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instant_available)
+        |> Jsont.Object.mem "issuing" (Jsont.option Balance_detail.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuing)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "pending"
+             (Openapi_runtime.lenient [] (Jsont.list Balance_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pending)
+        |> Jsont.Object.mem "refund_and_dispute_prefunding"
+             (Jsont.option Balance_detail_ungated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_and_dispute_prefunding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~available ?connect_reserved ?instant_available ?issuing ~livemode
       ~pending ?refund_and_dispute_prefunding () =

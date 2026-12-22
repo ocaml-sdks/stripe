@@ -408,8 +408,10 @@ module Create_body_api_version = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_api_version" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_api_version" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_enabled_events_item = struct
@@ -1360,8 +1362,10 @@ module Create_body_enabled_events_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_enabled_events_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_enabled_events_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_metadata = struct
@@ -1371,25 +1375,28 @@ module Create_body_metadata = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Map x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.Object.as_string_map Jsont.string)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_metadata" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Map x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.Object.as_string_map Jsont.string)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_metadata" ~dec ~enc Jsont.json))
 end
 
 module Create_body = struct

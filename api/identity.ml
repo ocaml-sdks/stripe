@@ -157,21 +157,24 @@ module List_verification_reports_created_range_query_specs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_verification_reports_created_range_query_specs"
-      (fun gt gte lt lte -> { gt; gte; lt; lte })
-    |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_verification_reports_created_range_query_specs"
+           (fun gt gte lt lte -> { gt; gte; lt; lte })
+        |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gt ?gte ?lt ?lte () = { gt; gte; lt; lte }
 end
@@ -183,26 +186,30 @@ module List_verification_reports_created = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "gt"; "gte"; "lt"; "lte" ], []))
-            List_verification_reports_created_range_query_specs.jsont
-            (fun x -> Range_query_specs x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Range_query_specs x ->
-          Openapi_runtime.Untagged.encode
-            List_verification_reports_created_range_query_specs.jsont x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_verification_reports_created" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "gt"; "gte"; "lt"; "lte" ], []))
+                 List_verification_reports_created_range_query_specs.jsont
+                 (fun x -> Range_query_specs x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Range_query_specs x ->
+               Openapi_runtime.Untagged.encode
+                 List_verification_reports_created_range_query_specs.jsont x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_verification_reports_created" ~dec ~enc
+           Jsont.json))
 end
 
 module List_verification_reports_type = struct
@@ -219,8 +226,10 @@ module List_verification_reports_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_verification_reports_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_verification_reports_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_verification_sessions_status = struct
@@ -241,8 +250,10 @@ module List_verification_sessions_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_verification_sessions_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_verification_sessions_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module
@@ -263,10 +274,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_verification_session_body_options_document_document_options_allowed_types_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_verification_session_body_options_document_document_options_allowed_types_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_verification_session_body_options_document_document_options =
@@ -283,37 +296,40 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_verification_session_body_options_document_document_options"
-      (fun
-        allowed_types
-        require_id_number
-        require_live_capture
-        require_matching_selfie
-      ->
-        {
-          allowed_types;
-          require_id_number;
-          require_live_capture;
-          require_matching_selfie;
-        })
-    |> Jsont.Object.mem "allowed_types"
-         (Jsont.option
-            (Jsont.list
-               Create_verification_session_body_options_document_document_options_allowed_types_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_types)
-    |> Jsont.Object.mem "require_id_number" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_id_number)
-    |> Jsont.Object.mem "require_live_capture" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_live_capture)
-    |> Jsont.Object.mem "require_matching_selfie" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_matching_selfie)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Create_verification_session_body_options_document_document_options"
+           (fun
+             allowed_types
+             require_id_number
+             require_live_capture
+             require_matching_selfie
+           ->
+             {
+               allowed_types;
+               require_id_number;
+               require_live_capture;
+               require_matching_selfie;
+             })
+        |> Jsont.Object.mem "allowed_types"
+             (Jsont.option
+                (Jsont.list
+                   Create_verification_session_body_options_document_document_options_allowed_types_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_types)
+        |> Jsont.Object.mem "require_id_number" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_id_number)
+        |> Jsont.Object.mem "require_live_capture" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_live_capture)
+        |> Jsont.Object.mem "require_matching_selfie" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_matching_selfie)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_types ?require_id_number ?require_live_capture
       ?require_matching_selfie () =
@@ -333,36 +349,39 @@ module Create_verification_session_body_options_document = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_types";
-                   "require_id_number";
-                   "require_live_capture";
-                   "require_matching_selfie";
-                 ],
-                 [] ))
-            Create_verification_session_body_options_document_document_options
-            .jsont
-            (fun x -> Document_options x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Document_options x ->
-          Openapi_runtime.Untagged.encode
-            Create_verification_session_body_options_document_document_options
-            .jsont x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_verification_session_body_options_document" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_types";
+                        "require_id_number";
+                        "require_live_capture";
+                        "require_matching_selfie";
+                      ],
+                      [] ))
+                 Create_verification_session_body_options_document_document_options
+                 .jsont
+                 (fun x -> Document_options x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Document_options x ->
+               Openapi_runtime.Untagged.encode
+                 Create_verification_session_body_options_document_document_options
+                 .jsont x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_verification_session_body_options_document"
+           ~dec ~enc Jsont.json))
 end
 
 module Create_verification_session_body_options = struct
@@ -371,13 +390,16 @@ module Create_verification_session_body_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_verification_session_body_options"
-      (fun document -> { document })
-    |> Jsont.Object.mem "document"
-         (Jsont.option Create_verification_session_body_options_document.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_verification_session_body_options"
+           (fun document -> { document })
+        |> Jsont.Object.mem "document"
+             (Jsont.option
+                Create_verification_session_body_options_document.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?document () = { document }
 end
@@ -386,15 +408,18 @@ module Create_verification_session_body_provided_details = struct
   type t = { email : string option; phone : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_verification_session_body_provided_details"
-      (fun email phone -> { email; phone })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_verification_session_body_provided_details"
+           (fun email phone -> { email; phone })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?phone () = { email; phone }
 end
@@ -403,13 +428,16 @@ module Create_verification_session_body_related_person = struct
   type t = { account : string; person : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_verification_session_body_related_person"
-      (fun account person -> { account; person })
-    |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "person" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.person)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_verification_session_body_related_person"
+           (fun account person -> { account; person })
+        |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "person" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.person)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~person () = { account; person }
 end
@@ -428,8 +456,10 @@ module Create_verification_session_body_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_verification_session_body_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_verification_session_body_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_verification_session_body = struct
@@ -504,15 +534,18 @@ module Update_verification_session_body_provided_details = struct
   type t = { email : string option; phone : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_verification_session_body_provided_details"
-      (fun email phone -> { email; phone })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_verification_session_body_provided_details"
+           (fun email phone -> { email; phone })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?phone () = { email; phone }
 end
@@ -531,8 +564,10 @@ module Update_verification_session_body_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_verification_session_body_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_verification_session_body_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_verification_session_body = struct

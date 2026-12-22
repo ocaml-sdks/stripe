@@ -10,18 +10,20 @@ module Exchange_rate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Exchange_rate" (fun id object_ rates ->
-        { id; object_; rates })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "rates"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.rates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Exchange_rate" (fun id object_ rates ->
+             { id; object_; rates })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "rates"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.rates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~rates () = { id; object_ = "exchange_rate"; rates }
 end

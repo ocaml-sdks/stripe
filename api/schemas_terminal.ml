@@ -6,15 +6,17 @@ module Deleted_terminal_configuration = struct
   type t = { deleted : bool; id : string; object_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_terminal_configuration"
-      (fun deleted id object_ -> { deleted; id; object_ })
-    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_terminal_configuration"
+           (fun deleted id object_ -> { deleted; id; object_ })
+        |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted ~id () = { deleted; id; object_ = "terminal.configuration" }
 end
@@ -23,15 +25,17 @@ module Deleted_terminal_location = struct
   type t = { deleted : bool; id : string; object_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_terminal_location"
-      (fun deleted id object_ -> { deleted; id; object_ })
-    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_terminal_location"
+           (fun deleted id object_ -> { deleted; id; object_ })
+        |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted ~id () = { deleted; id; object_ = "terminal.location" }
 end
@@ -46,22 +50,24 @@ module Deleted_terminal_reader = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_terminal_reader"
-      (fun deleted device_type id object_ serial_number ->
-        { deleted; device_type; id; object_; serial_number })
-    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "device_type"
-         Schemas_8d56feb3.Terminal_reader_device_type.jsont ~enc:(fun (r : t) ->
-           r.device_type)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "serial_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_terminal_reader"
+           (fun deleted device_type id object_ serial_number ->
+             { deleted; device_type; id; object_; serial_number })
+        |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "device_type"
+             Schemas_8d56feb3.Terminal_reader_device_type.jsont
+             ~enc:(fun (r : t) -> r.device_type)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "serial_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.serial_number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted ~device_type ~id ~serial_number () =
     { deleted; device_type; id; object_ = "terminal.reader"; serial_number }
@@ -76,52 +82,55 @@ struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "expires_at";
-                   "filename";
-                   "id";
-                   "links";
-                   "object";
-                   "purpose";
-                   "size";
-                   "title";
-                   "type";
-                   "url";
-                 ],
-                 [
-                   "created";
-                   "expires_at";
-                   "filename";
-                   "id";
-                   "object";
-                   "purpose";
-                   "size";
-                   "title";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_a8fb6bb2.File.jsont
-            (fun x -> File x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | File x -> Openapi_runtime.Untagged.encode Schemas_a8fb6bb2.File.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Terminal_configuration_configuration_resource_device_type_specific_config_splashscreen"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "expires_at";
+                        "filename";
+                        "id";
+                        "links";
+                        "object";
+                        "purpose";
+                        "size";
+                        "title";
+                        "type";
+                        "url";
+                      ],
+                      [
+                        "created";
+                        "expires_at";
+                        "filename";
+                        "id";
+                        "object";
+                        "purpose";
+                        "size";
+                        "title";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_a8fb6bb2.File.jsont
+                 (fun x -> File x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | File x ->
+               Openapi_runtime.Untagged.encode Schemas_a8fb6bb2.File.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_device_type_specific_config_splashscreen"
+           ~dec ~enc Jsont.json))
 end
 
 module Terminal_configuration_configuration_resource_device_type_specific_config =
@@ -134,17 +143,19 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Terminal_configuration_configuration_resource_device_type_specific_config"
-      (fun splashscreen -> { splashscreen })
-    |> Jsont.Object.mem "splashscreen"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config_splashscreen
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.splashscreen)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_device_type_specific_config"
+           (fun splashscreen -> { splashscreen })
+        |> Jsont.Object.mem "splashscreen"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config_splashscreen
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.splashscreen)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?splashscreen () = { splashscreen }
 end
@@ -153,12 +164,14 @@ module Terminal_configuration_configuration_resource_cellular_config = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_cellular_config"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_configuration_configuration_resource_cellular_config"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -167,12 +180,14 @@ module Terminal_configuration_configuration_resource_offline_config = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_offline_config"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_configuration_configuration_resource_offline_config"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -182,14 +197,16 @@ struct
   type t = { admin_menu_passcode : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Terminal_configuration_configuration_resource_reader_security_config"
-      (fun admin_menu_passcode -> { admin_menu_passcode })
-    |> Jsont.Object.mem "admin_menu_passcode"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.admin_menu_passcode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_reader_security_config"
+           (fun admin_menu_passcode -> { admin_menu_passcode })
+        |> Jsont.Object.mem "admin_menu_passcode"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.admin_menu_passcode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~admin_menu_passcode () = { admin_menu_passcode }
 end
@@ -198,14 +215,16 @@ module Terminal_configuration_configuration_resource_reboot_window = struct
   type t = { end_hour : int; start_hour : int }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_reboot_window"
-      (fun end_hour start_hour -> { end_hour; start_hour })
-    |> Jsont.Object.mem "end_hour" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.end_hour)
-    |> Jsont.Object.mem "start_hour" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.start_hour)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_configuration_configuration_resource_reboot_window"
+           (fun end_hour start_hour -> { end_hour; start_hour })
+        |> Jsont.Object.mem "end_hour" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.end_hour)
+        |> Jsont.Object.mem "start_hour" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.start_hour)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~end_hour ~start_hour () = { end_hour; start_hour }
 end
@@ -219,24 +238,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Terminal_configuration_configuration_resource_currency_specific_config"
-      (fun fixed_amounts percentages smart_tip_threshold ->
-        { fixed_amounts; percentages; smart_tip_threshold })
-    |> Jsont.Object.mem "fixed_amounts"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fixed_amounts)
-    |> Jsont.Object.mem "percentages"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percentages)
-    |> Jsont.Object.mem "smart_tip_threshold"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.smart_tip_threshold)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_currency_specific_config"
+           (fun fixed_amounts percentages smart_tip_threshold ->
+             { fixed_amounts; percentages; smart_tip_threshold })
+        |> Jsont.Object.mem "fixed_amounts"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fixed_amounts)
+        |> Jsont.Object.mem "percentages"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.percentages)
+        |> Jsont.Object.mem "smart_tip_threshold"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.smart_tip_threshold)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fixed_amounts ?percentages ?smart_tip_threshold () =
     { fixed_amounts; percentages; smart_tip_threshold }
@@ -310,181 +331,183 @@ module Terminal_configuration_configuration_resource_tipping = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_tipping"
-      (fun
-        aed
-        aud
-        cad
-        chf
-        czk
-        dkk
-        eur
-        gbp
-        gip
-        hkd
-        huf
-        jpy
-        mxn
-        myr
-        nok
-        nzd
-        pln
-        ron
-        sek
-        sgd
-        usd
-      ->
-        {
-          aed;
-          aud;
-          cad;
-          chf;
-          czk;
-          dkk;
-          eur;
-          gbp;
-          gip;
-          hkd;
-          huf;
-          jpy;
-          mxn;
-          myr;
-          nok;
-          nzd;
-          pln;
-          ron;
-          sek;
-          sgd;
-          usd;
-        })
-    |> Jsont.Object.mem "aed"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aed)
-    |> Jsont.Object.mem "aud"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "cad"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cad)
-    |> Jsont.Object.mem "chf"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chf)
-    |> Jsont.Object.mem "czk"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.czk)
-    |> Jsont.Object.mem "dkk"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dkk)
-    |> Jsont.Object.mem "eur"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eur)
-    |> Jsont.Object.mem "gbp"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gbp)
-    |> Jsont.Object.mem "gip"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gip)
-    |> Jsont.Object.mem "hkd"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hkd)
-    |> Jsont.Object.mem "huf"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.huf)
-    |> Jsont.Object.mem "jpy"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jpy)
-    |> Jsont.Object.mem "mxn"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mxn)
-    |> Jsont.Object.mem "myr"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.myr)
-    |> Jsont.Object.mem "nok"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nok)
-    |> Jsont.Object.mem "nzd"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nzd)
-    |> Jsont.Object.mem "pln"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pln)
-    |> Jsont.Object.mem "ron"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ron)
-    |> Jsont.Object.mem "sek"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sek)
-    |> Jsont.Object.mem "sgd"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sgd)
-    |> Jsont.Object.mem "usd"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_currency_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usd)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_configuration_configuration_resource_tipping"
+           (fun
+             aed
+             aud
+             cad
+             chf
+             czk
+             dkk
+             eur
+             gbp
+             gip
+             hkd
+             huf
+             jpy
+             mxn
+             myr
+             nok
+             nzd
+             pln
+             ron
+             sek
+             sgd
+             usd
+           ->
+             {
+               aed;
+               aud;
+               cad;
+               chf;
+               czk;
+               dkk;
+               eur;
+               gbp;
+               gip;
+               hkd;
+               huf;
+               jpy;
+               mxn;
+               myr;
+               nok;
+               nzd;
+               pln;
+               ron;
+               sek;
+               sgd;
+               usd;
+             })
+        |> Jsont.Object.mem "aed"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aed)
+        |> Jsont.Object.mem "aud"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aud)
+        |> Jsont.Object.mem "cad"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cad)
+        |> Jsont.Object.mem "chf"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chf)
+        |> Jsont.Object.mem "czk"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.czk)
+        |> Jsont.Object.mem "dkk"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dkk)
+        |> Jsont.Object.mem "eur"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eur)
+        |> Jsont.Object.mem "gbp"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gbp)
+        |> Jsont.Object.mem "gip"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gip)
+        |> Jsont.Object.mem "hkd"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hkd)
+        |> Jsont.Object.mem "huf"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.huf)
+        |> Jsont.Object.mem "jpy"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jpy)
+        |> Jsont.Object.mem "mxn"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mxn)
+        |> Jsont.Object.mem "myr"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.myr)
+        |> Jsont.Object.mem "nok"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nok)
+        |> Jsont.Object.mem "nzd"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nzd)
+        |> Jsont.Object.mem "pln"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pln)
+        |> Jsont.Object.mem "ron"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ron)
+        |> Jsont.Object.mem "sek"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sek)
+        |> Jsont.Object.mem "sgd"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sgd)
+        |> Jsont.Object.mem "usd"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_currency_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usd)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aed ?aud ?cad ?chf ?czk ?dkk ?eur ?gbp ?gip ?hkd ?huf ?jpy ?mxn ?myr
       ?nok ?nzd ?pln ?ron ?sek ?sgd ?usd () =
@@ -523,20 +546,23 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_enterprise_peap_wifi"
-      (fun ca_certificate_file password ssid username ->
-        { ca_certificate_file; password; ssid; username })
-    |> Jsont.Object.mem "ca_certificate_file" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ca_certificate_file)
-    |> Jsont.Object.mem "password" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "ssid" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ssid)
-    |> Jsont.Object.mem "username" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_enterprise_peap_wifi"
+           (fun ca_certificate_file password ssid username ->
+             { ca_certificate_file; password; ssid; username })
+        |> Jsont.Object.mem "ca_certificate_file" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ca_certificate_file)
+        |> Jsont.Object.mem "password" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "ssid" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ssid)
+        |> Jsont.Object.mem "username" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ca_certificate_file ~password ~ssid ~username () =
     { ca_certificate_file; password; ssid; username }
@@ -553,37 +579,41 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_enterprise_tls_wifi"
-      (fun
-        ca_certificate_file
-        client_certificate_file
-        private_key_file
-        private_key_file_password
-        ssid
-      ->
-        {
-          ca_certificate_file;
-          client_certificate_file;
-          private_key_file;
-          private_key_file_password;
-          ssid;
-        })
-    |> Jsont.Object.mem "ca_certificate_file" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ca_certificate_file)
-    |> Jsont.Object.mem "client_certificate_file"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_certificate_file)
-    |> Jsont.Object.mem "private_key_file"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.private_key_file)
-    |> Jsont.Object.mem "private_key_file_password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_key_file_password)
-    |> Jsont.Object.mem "ssid" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ssid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_enterprise_tls_wifi"
+           (fun
+             ca_certificate_file
+             client_certificate_file
+             private_key_file
+             private_key_file_password
+             ssid
+           ->
+             {
+               ca_certificate_file;
+               client_certificate_file;
+               private_key_file;
+               private_key_file_password;
+               ssid;
+             })
+        |> Jsont.Object.mem "ca_certificate_file" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ca_certificate_file)
+        |> Jsont.Object.mem "client_certificate_file"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_certificate_file)
+        |> Jsont.Object.mem "private_key_file"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.private_key_file)
+        |> Jsont.Object.mem "private_key_file_password"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_key_file_password)
+        |> Jsont.Object.mem "ssid" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ssid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ca_certificate_file ~client_certificate_file ~private_key_file
       ?private_key_file_password ~ssid () =
@@ -600,14 +630,17 @@ module Terminal_configuration_configuration_resource_personal_psk_wifi = struct
   type t = { password : string; ssid : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_personal_psk_wifi"
-      (fun password ssid -> { password; ssid })
-    |> Jsont.Object.mem "password" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "ssid" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ssid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_personal_psk_wifi"
+           (fun password ssid -> { password; ssid })
+        |> Jsont.Object.mem "password" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "ssid" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ssid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~password ~ssid () = { password; ssid }
 end
@@ -632,9 +665,12 @@ module Terminal_configuration_configuration_resource_wifi_config_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Terminal_configuration_configuration_resource_wifi_config_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Terminal_configuration_configuration_resource_wifi_config_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_configuration_configuration_resource_wifi_config = struct
@@ -650,32 +686,34 @@ module Terminal_configuration_configuration_resource_wifi_config = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_configuration_configuration_resource_wifi_config"
-      (fun enterprise_eap_peap enterprise_eap_tls personal_psk type_ ->
-        { enterprise_eap_peap; enterprise_eap_tls; personal_psk; type_ })
-    |> Jsont.Object.mem "enterprise_eap_peap"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_enterprise_peap_wifi
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_eap_peap)
-    |> Jsont.Object.mem "enterprise_eap_tls"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_enterprise_tls_wifi
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_eap_tls)
-    |> Jsont.Object.mem "personal_psk"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_personal_psk_wifi
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.personal_psk)
-    |> Jsont.Object.mem "type"
-         Terminal_configuration_configuration_resource_wifi_config_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_configuration_configuration_resource_wifi_config"
+           (fun enterprise_eap_peap enterprise_eap_tls personal_psk type_ ->
+             { enterprise_eap_peap; enterprise_eap_tls; personal_psk; type_ })
+        |> Jsont.Object.mem "enterprise_eap_peap"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_enterprise_peap_wifi
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise_eap_peap)
+        |> Jsont.Object.mem "enterprise_eap_tls"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_enterprise_tls_wifi
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise_eap_tls)
+        |> Jsont.Object.mem "personal_psk"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_personal_psk_wifi
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.personal_psk)
+        |> Jsont.Object.mem "type"
+             Terminal_configuration_configuration_resource_wifi_config_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise_eap_peap ?enterprise_eap_tls ?personal_psk ~type_ () =
     { enterprise_eap_peap; enterprise_eap_tls; personal_psk; type_ }
@@ -742,156 +780,162 @@ module Terminal_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_configuration"
-      (fun
-        bbpos_wisepad3
-        bbpos_wisepos_e
-        cellular
-        id
-        is_account_default
-        livemode
-        name
-        object_
-        offline
-        reader_security
-        reboot_window
-        stripe_s700
-        stripe_s710
-        stripe_t600
-        tipping
-        verifone_m425
-        verifone_p400
-        verifone_p630
-        verifone_ux700
-        verifone_v660p
-        wifi
-      ->
-        {
-          bbpos_wisepad3;
-          bbpos_wisepos_e;
-          cellular;
-          id;
-          is_account_default;
-          livemode;
-          name;
-          object_;
-          offline;
-          reader_security;
-          reboot_window;
-          stripe_s700;
-          stripe_s710;
-          stripe_t600;
-          tipping;
-          verifone_m425;
-          verifone_p400;
-          verifone_p630;
-          verifone_ux700;
-          verifone_v660p;
-          wifi;
-        })
-    |> Jsont.Object.mem "bbpos_wisepad3"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bbpos_wisepad3)
-    |> Jsont.Object.mem "bbpos_wisepos_e"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bbpos_wisepos_e)
-    |> Jsont.Object.mem "cellular"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_cellular_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cellular)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_account_default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.is_account_default)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "offline"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_offline_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offline)
-    |> Jsont.Object.mem "reader_security"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_reader_security_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reader_security)
-    |> Jsont.Object.mem "reboot_window"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_reboot_window.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reboot_window)
-    |> Jsont.Object.mem "stripe_s700"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe_s700)
-    |> Jsont.Object.mem "stripe_s710"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe_s710)
-    |> Jsont.Object.mem "stripe_t600"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe_t600)
-    |> Jsont.Object.mem "tipping"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_tipping.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tipping)
-    |> Jsont.Object.mem "verifone_m425"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verifone_m425)
-    |> Jsont.Object.mem "verifone_p400"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verifone_p400)
-    |> Jsont.Object.mem "verifone_p630"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verifone_p630)
-    |> Jsont.Object.mem "verifone_ux700"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verifone_ux700)
-    |> Jsont.Object.mem "verifone_v660p"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_device_type_specific_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verifone_v660p)
-    |> Jsont.Object.mem "wifi"
-         (Jsont.option
-            Terminal_configuration_configuration_resource_wifi_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wifi)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_configuration"
+           (fun
+             bbpos_wisepad3
+             bbpos_wisepos_e
+             cellular
+             id
+             is_account_default
+             livemode
+             name
+             object_
+             offline
+             reader_security
+             reboot_window
+             stripe_s700
+             stripe_s710
+             stripe_t600
+             tipping
+             verifone_m425
+             verifone_p400
+             verifone_p630
+             verifone_ux700
+             verifone_v660p
+             wifi
+           ->
+             {
+               bbpos_wisepad3;
+               bbpos_wisepos_e;
+               cellular;
+               id;
+               is_account_default;
+               livemode;
+               name;
+               object_;
+               offline;
+               reader_security;
+               reboot_window;
+               stripe_s700;
+               stripe_s710;
+               stripe_t600;
+               tipping;
+               verifone_m425;
+               verifone_p400;
+               verifone_p630;
+               verifone_ux700;
+               verifone_v660p;
+               wifi;
+             })
+        |> Jsont.Object.mem "bbpos_wisepad3"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bbpos_wisepad3)
+        |> Jsont.Object.mem "bbpos_wisepos_e"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bbpos_wisepos_e)
+        |> Jsont.Object.mem "cellular"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_cellular_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cellular)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_account_default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.is_account_default)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "offline"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_offline_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offline)
+        |> Jsont.Object.mem "reader_security"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_reader_security_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reader_security)
+        |> Jsont.Object.mem "reboot_window"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_reboot_window
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reboot_window)
+        |> Jsont.Object.mem "stripe_s700"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe_s700)
+        |> Jsont.Object.mem "stripe_s710"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe_s710)
+        |> Jsont.Object.mem "stripe_t600"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe_t600)
+        |> Jsont.Object.mem "tipping"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_tipping.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tipping)
+        |> Jsont.Object.mem "verifone_m425"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verifone_m425)
+        |> Jsont.Object.mem "verifone_p400"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verifone_p400)
+        |> Jsont.Object.mem "verifone_p630"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verifone_p630)
+        |> Jsont.Object.mem "verifone_ux700"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verifone_ux700)
+        |> Jsont.Object.mem "verifone_v660p"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_device_type_specific_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verifone_v660p)
+        |> Jsont.Object.mem "wifi"
+             (Jsont.option
+                Terminal_configuration_configuration_resource_wifi_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wifi)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bbpos_wisepad3 ?bbpos_wisepos_e ?cellular ~id ?is_account_default
       ~livemode ?name ?offline ?reader_security ?reboot_window ?stripe_s700
@@ -926,16 +970,18 @@ module Terminal_connection_token = struct
   type t = { location : string option; object_ : string; secret : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_connection_token"
-      (fun location object_ secret -> { location; object_; secret })
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "secret" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_connection_token"
+           (fun location object_ secret -> { location; object_; secret })
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "secret" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?location ~secret () =
     { location; object_ = "terminal.connection_token"; secret }
@@ -945,15 +991,19 @@ module Terminal_onboarding_link_apple_terms_and_conditions = struct
   type t = { allow_relinking : bool option; merchant_display_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_onboarding_link_apple_terms_and_conditions"
-      (fun allow_relinking merchant_display_name ->
-        { allow_relinking; merchant_display_name })
-    |> Jsont.Object.mem "allow_relinking" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.allow_relinking)
-    |> Jsont.Object.mem "merchant_display_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.merchant_display_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_onboarding_link_apple_terms_and_conditions"
+           (fun allow_relinking merchant_display_name ->
+             { allow_relinking; merchant_display_name })
+        |> Jsont.Object.mem "allow_relinking" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.allow_relinking)
+        |> Jsont.Object.mem "merchant_display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.merchant_display_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_relinking ~merchant_display_name () =
     { allow_relinking; merchant_display_name }
@@ -966,13 +1016,16 @@ module Terminal_onboarding_link_link_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_onboarding_link_link_options"
-      (fun apple_terms_and_conditions -> { apple_terms_and_conditions })
-    |> Jsont.Object.mem "apple_terms_and_conditions"
-         (Jsont.option Terminal_onboarding_link_apple_terms_and_conditions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.apple_terms_and_conditions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_onboarding_link_link_options"
+           (fun apple_terms_and_conditions -> { apple_terms_and_conditions })
+        |> Jsont.Object.mem "apple_terms_and_conditions"
+             (Jsont.option
+                Terminal_onboarding_link_apple_terms_and_conditions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.apple_terms_and_conditions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?apple_terms_and_conditions () = { apple_terms_and_conditions }
 end
@@ -987,21 +1040,25 @@ module Terminal_onboarding_link = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_onboarding_link"
-      (fun link_options link_type object_ on_behalf_of redirect_url ->
-        { link_options; link_type; object_; on_behalf_of; redirect_url })
-    |> Jsont.Object.mem "link_options"
-         Terminal_onboarding_link_link_options.jsont ~enc:(fun (r : t) ->
-           r.link_options)
-    |> Jsont.Object.mem "link_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.link_type)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "on_behalf_of" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.on_behalf_of)
-    |> Jsont.Object.mem "redirect_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.redirect_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_onboarding_link"
+           (fun link_options link_type object_ on_behalf_of redirect_url ->
+             { link_options; link_type; object_; on_behalf_of; redirect_url })
+        |> Jsont.Object.mem "link_options"
+             Terminal_onboarding_link_link_options.jsont ~enc:(fun (r : t) ->
+               r.link_options)
+        |> Jsont.Object.mem "link_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.link_type)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "on_behalf_of" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.on_behalf_of)
+        |> Jsont.Object.mem "redirect_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.redirect_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~link_options ?on_behalf_of ~redirect_url () =
     {

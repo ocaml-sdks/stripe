@@ -18,8 +18,10 @@ module Create_body_collect = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_collect" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_collect" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_collection_options_fields = struct
@@ -36,8 +38,10 @@ module Create_body_collection_options_fields = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_collection_options_fields" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_collection_options_fields" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_collection_options_future_requirements = struct
@@ -54,8 +58,10 @@ module Create_body_collection_options_future_requirements = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_collection_options_future_requirements"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_collection_options_future_requirements"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_collection_options = struct
@@ -66,17 +72,20 @@ module Create_body_collection_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_collection_options"
-      (fun fields future_requirements -> { fields; future_requirements })
-    |> Jsont.Object.mem "fields"
-         (Jsont.option Create_body_collection_options_fields.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "future_requirements"
-         (Jsont.option Create_body_collection_options_future_requirements.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.future_requirements)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_collection_options"
+           (fun fields future_requirements -> { fields; future_requirements })
+        |> Jsont.Object.mem "fields"
+             (Jsont.option Create_body_collection_options_fields.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "future_requirements"
+             (Jsont.option
+                Create_body_collection_options_future_requirements.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.future_requirements)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fields ?future_requirements () = { fields; future_requirements }
 end
@@ -95,8 +104,10 @@ module Create_body_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct

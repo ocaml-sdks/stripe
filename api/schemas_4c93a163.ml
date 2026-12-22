@@ -13,42 +13,45 @@ module Three_d_secure_standalone_resource_acquirer_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_acquirer_details"
-      (fun
-        acquirer_bin
-        acquirer_country
-        acquirer_merchant_id
-        mcc
-        merchant_name
-        requestor_id
-      ->
-        {
-          acquirer_bin;
-          acquirer_country;
-          acquirer_merchant_id;
-          mcc;
-          merchant_name;
-          requestor_id;
-        })
-    |> Jsont.Object.mem "acquirer_bin" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acquirer_bin)
-    |> Jsont.Object.mem "acquirer_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acquirer_country)
-    |> Jsont.Object.mem "acquirer_merchant_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acquirer_merchant_id)
-    |> Jsont.Object.mem "mcc" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcc)
-    |> Jsont.Object.mem "merchant_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.merchant_name)
-    |> Jsont.Object.mem "requestor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requestor_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_acquirer_details"
+           (fun
+             acquirer_bin
+             acquirer_country
+             acquirer_merchant_id
+             mcc
+             merchant_name
+             requestor_id
+           ->
+             {
+               acquirer_bin;
+               acquirer_country;
+               acquirer_merchant_id;
+               mcc;
+               merchant_name;
+               requestor_id;
+             })
+        |> Jsont.Object.mem "acquirer_bin" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acquirer_bin)
+        |> Jsont.Object.mem "acquirer_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acquirer_country)
+        |> Jsont.Object.mem "acquirer_merchant_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acquirer_merchant_id)
+        |> Jsont.Object.mem "mcc" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcc)
+        |> Jsont.Object.mem "merchant_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.merchant_name)
+        |> Jsont.Object.mem "requestor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requestor_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?acquirer_bin ?acquirer_country ?acquirer_merchant_id ?mcc
       ?merchant_name ?requestor_id () =
@@ -77,59 +80,64 @@ module Three_d_secure_standalone_resource_browser_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_browser_details"
-      (fun
-        accept_header
-        color_depth
-        ip_address
-        java_enabled
-        javascript_enabled
-        language
-        screen_height
-        screen_width
-        timezone_offset
-        user_agent
-      ->
-        {
-          accept_header;
-          color_depth;
-          ip_address;
-          java_enabled;
-          javascript_enabled;
-          language;
-          screen_height;
-          screen_width;
-          timezone_offset;
-          user_agent;
-        })
-    |> Jsont.Object.mem "accept_header"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.accept_header)
-    |> Jsont.Object.mem "color_depth" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_depth)
-    |> Jsont.Object.mem "ip_address" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "java_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.java_enabled)
-    |> Jsont.Object.mem "javascript_enabled"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.javascript_enabled)
-    |> Jsont.Object.mem "language" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "screen_height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screen_height)
-    |> Jsont.Object.mem "screen_width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screen_width)
-    |> Jsont.Object.mem "timezone_offset" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timezone_offset)
-    |> Jsont.Object.mem "user_agent" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_agent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_browser_details"
+           (fun
+             accept_header
+             color_depth
+             ip_address
+             java_enabled
+             javascript_enabled
+             language
+             screen_height
+             screen_width
+             timezone_offset
+             user_agent
+           ->
+             {
+               accept_header;
+               color_depth;
+               ip_address;
+               java_enabled;
+               javascript_enabled;
+               language;
+               screen_height;
+               screen_width;
+               timezone_offset;
+               user_agent;
+             })
+        |> Jsont.Object.mem "accept_header"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.accept_header)
+        |> Jsont.Object.mem "color_depth" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_depth)
+        |> Jsont.Object.mem "ip_address"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "java_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.java_enabled)
+        |> Jsont.Object.mem "javascript_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.javascript_enabled)
+        |> Jsont.Object.mem "language" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "screen_height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screen_height)
+        |> Jsont.Object.mem "screen_width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screen_width)
+        |> Jsont.Object.mem "timezone_offset" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timezone_offset)
+        |> Jsont.Object.mem "user_agent"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_agent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accept_header ?color_depth ~ip_address ?java_enabled
       ~javascript_enabled ~language ?screen_height ?screen_width
@@ -171,8 +179,11 @@ module Three_d_secure_standalone_resource_three_ri_details_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_three_ri_details_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Three_d_secure_standalone_resource_three_ri_details_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_three_ri_details = struct
@@ -182,15 +193,19 @@ module Three_d_secure_standalone_resource_three_ri_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_three_ri_details"
-      (fun previous_authentication type_ -> { previous_authentication; type_ })
-    |> Jsont.Object.mem "previous_authentication"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.previous_authentication)
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_three_ri_details_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_three_ri_details"
+           (fun previous_authentication type_ ->
+             { previous_authentication; type_ })
+        |> Jsont.Object.mem "previous_authentication"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.previous_authentication)
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_three_ri_details_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~previous_authentication ~type_ () =
     { previous_authentication; type_ }
@@ -210,8 +225,10 @@ module Three_d_secure_standalone_resource_channel_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_channel_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_standalone_resource_channel_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_channel = struct
@@ -222,20 +239,24 @@ module Three_d_secure_standalone_resource_channel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_channel"
-      (fun browser three_r_i type_ -> { browser; three_r_i; type_ })
-    |> Jsont.Object.mem "browser"
-         (Jsont.option Three_d_secure_standalone_resource_browser_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.browser)
-    |> Jsont.Object.mem "three_r_i"
-         (Jsont.option Three_d_secure_standalone_resource_three_ri_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.three_r_i)
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_channel_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_channel"
+           (fun browser three_r_i type_ -> { browser; three_r_i; type_ })
+        |> Jsont.Object.mem "browser"
+             (Jsont.option
+                Three_d_secure_standalone_resource_browser_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.browser)
+        |> Jsont.Object.mem "three_r_i"
+             (Jsont.option
+                Three_d_secure_standalone_resource_three_ri_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.three_r_i)
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_channel_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?browser ?three_r_i ~type_ () = { browser; three_r_i; type_ }
 end
@@ -266,8 +287,10 @@ module Three_d_secure_authentication_directory_server = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_authentication_directory_server"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_authentication_directory_server"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_challenge_details_type = struct
@@ -284,8 +307,11 @@ module Three_d_secure_standalone_resource_challenge_details_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_challenge_details_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Three_d_secure_standalone_resource_challenge_details_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_challenge_details = struct
@@ -294,13 +320,15 @@ module Three_d_secure_standalone_resource_challenge_details = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Three_d_secure_standalone_resource_challenge_details" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_challenge_details_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_challenge_details"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_challenge_details_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -319,8 +347,11 @@ module Three_d_secure_standalone_resource_data_share_details_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_data_share_details_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Three_d_secure_standalone_resource_data_share_details_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_data_share_details = struct
@@ -329,13 +360,15 @@ module Three_d_secure_standalone_resource_data_share_details = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Three_d_secure_standalone_resource_data_share_details"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_data_share_details_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_data_share_details"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_data_share_details_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -354,9 +387,11 @@ module Three_d_secure_standalone_resource_frictionless_details_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Three_d_secure_standalone_resource_frictionless_details_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Three_d_secure_standalone_resource_frictionless_details_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_frictionless_details = struct
@@ -365,13 +400,15 @@ module Three_d_secure_standalone_resource_frictionless_details = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Three_d_secure_standalone_resource_frictionless_details"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_frictionless_details_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_frictionless_details"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_frictionless_details_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -392,8 +429,11 @@ module Three_d_secure_standalone_resource_flow_preference_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_flow_preference_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Three_d_secure_standalone_resource_flow_preference_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_flow_preference = struct
@@ -406,28 +446,31 @@ module Three_d_secure_standalone_resource_flow_preference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_flow_preference"
-      (fun challenge data_share frictionless type_ ->
-        { challenge; data_share; frictionless; type_ })
-    |> Jsont.Object.mem "challenge"
-         (Jsont.option
-            Three_d_secure_standalone_resource_challenge_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.challenge)
-    |> Jsont.Object.mem "data_share"
-         (Jsont.option
-            Three_d_secure_standalone_resource_data_share_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_share)
-    |> Jsont.Object.mem "frictionless"
-         (Jsont.option
-            Three_d_secure_standalone_resource_frictionless_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frictionless)
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_flow_preference_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_flow_preference"
+           (fun challenge data_share frictionless type_ ->
+             { challenge; data_share; frictionless; type_ })
+        |> Jsont.Object.mem "challenge"
+             (Jsont.option
+                Three_d_secure_standalone_resource_challenge_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.challenge)
+        |> Jsont.Object.mem "data_share"
+             (Jsont.option
+                Three_d_secure_standalone_resource_data_share_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_share)
+        |> Jsont.Object.mem "frictionless"
+             (Jsont.option
+                Three_d_secure_standalone_resource_frictionless_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frictionless)
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_flow_preference_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?challenge ?data_share ?frictionless ~type_ () =
     { challenge; data_share; frictionless; type_ }
@@ -440,8 +483,10 @@ module Three_d_secure_standalone_resource_expiry_type = struct
   let to_string = function Date -> "date" | Never -> "never" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_expiry_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_standalone_resource_expiry_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_expiry = struct
@@ -451,15 +496,17 @@ module Three_d_secure_standalone_resource_expiry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_expiry"
-      (fun date type_ -> { date; type_ })
-    |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_expiry_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_expiry"
+           (fun date type_ -> { date; type_ })
+        |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_expiry_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date ~type_ () = { date; type_ }
 end
@@ -474,21 +521,25 @@ module Three_d_secure_standalone_resource_installment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_installment"
-      (fun amount expiry interval interval_count number ->
-        { amount; expiry; interval; interval_count; number })
-    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "expiry" Three_d_secure_standalone_resource_expiry.jsont
-         ~enc:(fun (r : t) -> r.expiry)
-    |> Jsont.Object.mem "interval" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_installment"
+           (fun amount expiry interval interval_count number ->
+             { amount; expiry; interval; interval_count; number })
+        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "expiry"
+             Three_d_secure_standalone_resource_expiry.jsont
+             ~enc:(fun (r : t) -> r.expiry)
+        |> Jsont.Object.mem "interval" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount ~expiry ~interval_count ~number () =
     { amount; expiry; interval = "day"; interval_count; number }
@@ -503,19 +554,23 @@ module Three_d_secure_standalone_resource_recurring = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_recurring"
-      (fun amount expiry interval interval_count ->
-        { amount; expiry; interval; interval_count })
-    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "expiry" Three_d_secure_standalone_resource_expiry.jsont
-         ~enc:(fun (r : t) -> r.expiry)
-    |> Jsont.Object.mem "interval" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_recurring"
+           (fun amount expiry interval interval_count ->
+             { amount; expiry; interval; interval_count })
+        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "expiry"
+             Three_d_secure_standalone_resource_expiry.jsont
+             ~enc:(fun (r : t) -> r.expiry)
+        |> Jsont.Object.mem "interval" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount ~expiry ~interval_count () =
     { amount; expiry; interval = "day"; interval_count }
@@ -537,8 +592,10 @@ module Three_d_secure_standalone_resource_future_usage_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_standalone_resource_future_usage_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_standalone_resource_future_usage_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_future_usage = struct
@@ -549,20 +606,24 @@ module Three_d_secure_standalone_resource_future_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_future_usage"
-      (fun installment recurring type_ -> { installment; recurring; type_ })
-    |> Jsont.Object.mem "installment"
-         (Jsont.option Three_d_secure_standalone_resource_installment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installment)
-    |> Jsont.Object.mem "recurring"
-         (Jsont.option Three_d_secure_standalone_resource_recurring.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recurring)
-    |> Jsont.Object.mem "type"
-         Three_d_secure_standalone_resource_future_usage_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_future_usage"
+           (fun installment recurring type_ ->
+             { installment; recurring; type_ })
+        |> Jsont.Object.mem "installment"
+             (Jsont.option Three_d_secure_standalone_resource_installment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installment)
+        |> Jsont.Object.mem "recurring"
+             (Jsont.option Three_d_secure_standalone_resource_recurring.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recurring)
+        |> Jsont.Object.mem "type"
+             Three_d_secure_standalone_resource_future_usage_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?installment ?recurring ~type_ () = { installment; recurring; type_ }
 end
@@ -584,8 +645,10 @@ module Three_d_secure_authentication_message_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_authentication_message_category"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_authentication_message_category"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_authentication_outcome = struct
@@ -632,8 +695,10 @@ module Three_d_secure_authentication_outcome = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_authentication_outcome" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_authentication_outcome" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_outcome_details_ares_trans_status =
@@ -665,10 +730,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Three_d_secure_standalone_resource_outcome_details_ares_trans_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Three_d_secure_standalone_resource_outcome_details_ares_trans_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_cartes_bancaires = struct
@@ -679,15 +746,19 @@ module Three_d_secure_standalone_resource_cartes_bancaires = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_cartes_bancaires"
-      (fun avalgo cb_exemption cb_score -> { avalgo; cb_exemption; cb_score })
-    |> Jsont.Object.mem "avalgo" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.avalgo)
-    |> Jsont.Object.mem "cb_exemption" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cb_exemption)
-    |> Jsont.Object.mem "cb_score" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cb_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_cartes_bancaires"
+           (fun avalgo cb_exemption cb_score ->
+             { avalgo; cb_exemption; cb_score })
+        |> Jsont.Object.mem "avalgo" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.avalgo)
+        |> Jsont.Object.mem "cb_exemption" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cb_exemption)
+        |> Jsont.Object.mem "cb_score" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cb_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~avalgo ?cb_exemption ?cb_score () =
     { avalgo; cb_exemption; cb_score }
@@ -700,13 +771,17 @@ module Three_d_secure_standalone_resource_network_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_network_details"
-      (fun cartes_bancaires -> { cartes_bancaires })
-    |> Jsont.Object.mem "cartes_bancaires"
-         (Jsont.option Three_d_secure_standalone_resource_cartes_bancaires.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cartes_bancaires)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_network_details"
+           (fun cartes_bancaires -> { cartes_bancaires })
+        |> Jsont.Object.mem "cartes_bancaires"
+             (Jsont.option
+                Three_d_secure_standalone_resource_cartes_bancaires.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cartes_bancaires)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cartes_bancaires () = { cartes_bancaires }
 end
@@ -728,10 +803,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Three_d_secure_standalone_resource_outcome_details_protocol_version"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Three_d_secure_standalone_resource_outcome_details_protocol_version"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -758,10 +835,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Three_d_secure_standalone_resource_outcome_details_requestor_challenge_indicator"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Three_d_secure_standalone_resource_outcome_details_requestor_challenge_indicator"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_outcome_details_rreq_trans_status =
@@ -793,10 +872,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Three_d_secure_standalone_resource_outcome_details_rreq_trans_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Three_d_secure_standalone_resource_outcome_details_rreq_trans_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_outcome_details = struct
@@ -825,82 +906,86 @@ module Three_d_secure_standalone_resource_outcome_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_outcome_details"
-      (fun
-        acs_transaction_id
-        ares
-        ares_trans_status
-        cryptogram
-        ds_transaction_id
-        eci
-        network_details
-        protocol_version
-        requestor_challenge_indicator
-        rreq
-        rreq_trans_status
-        three_ds_server_transaction_id
-      ->
-        {
-          acs_transaction_id;
-          ares;
-          ares_trans_status;
-          cryptogram;
-          ds_transaction_id;
-          eci;
-          network_details;
-          protocol_version;
-          requestor_challenge_indicator;
-          rreq;
-          rreq_trans_status;
-          three_ds_server_transaction_id;
-        })
-    |> Jsont.Object.mem "acs_transaction_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acs_transaction_id)
-    |> Jsont.Object.mem "ares" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ares)
-    |> Jsont.Object.mem "ares_trans_status"
-         (Jsont.option
-            Three_d_secure_standalone_resource_outcome_details_ares_trans_status
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ares_trans_status)
-    |> Jsont.Object.mem "cryptogram" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cryptogram)
-    |> Jsont.Object.mem "ds_transaction_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ds_transaction_id)
-    |> Jsont.Object.mem "eci" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eci)
-    |> Jsont.Object.mem "network_details"
-         (Jsont.option Three_d_secure_standalone_resource_network_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_details)
-    |> Jsont.Object.mem "protocol_version"
-         Three_d_secure_standalone_resource_outcome_details_protocol_version
-         .jsont ~enc:(fun (r : t) -> r.protocol_version)
-    |> Jsont.Object.mem "requestor_challenge_indicator"
-         (Jsont.option
-            Three_d_secure_standalone_resource_outcome_details_requestor_challenge_indicator
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requestor_challenge_indicator)
-    |> Jsont.Object.mem "rreq" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rreq)
-    |> Jsont.Object.mem "rreq_trans_status"
-         (Jsont.option
-            Three_d_secure_standalone_resource_outcome_details_rreq_trans_status
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rreq_trans_status)
-    |> Jsont.Object.mem "three_ds_server_transaction_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.three_ds_server_transaction_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_outcome_details"
+           (fun
+             acs_transaction_id
+             ares
+             ares_trans_status
+             cryptogram
+             ds_transaction_id
+             eci
+             network_details
+             protocol_version
+             requestor_challenge_indicator
+             rreq
+             rreq_trans_status
+             three_ds_server_transaction_id
+           ->
+             {
+               acs_transaction_id;
+               ares;
+               ares_trans_status;
+               cryptogram;
+               ds_transaction_id;
+               eci;
+               network_details;
+               protocol_version;
+               requestor_challenge_indicator;
+               rreq;
+               rreq_trans_status;
+               three_ds_server_transaction_id;
+             })
+        |> Jsont.Object.mem "acs_transaction_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acs_transaction_id)
+        |> Jsont.Object.mem "ares" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ares)
+        |> Jsont.Object.mem "ares_trans_status"
+             (Jsont.option
+                Three_d_secure_standalone_resource_outcome_details_ares_trans_status
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ares_trans_status)
+        |> Jsont.Object.mem "cryptogram" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cryptogram)
+        |> Jsont.Object.mem "ds_transaction_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ds_transaction_id)
+        |> Jsont.Object.mem "eci" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eci)
+        |> Jsont.Object.mem "network_details"
+             (Jsont.option
+                Three_d_secure_standalone_resource_network_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_details)
+        |> Jsont.Object.mem "protocol_version"
+             Three_d_secure_standalone_resource_outcome_details_protocol_version
+             .jsont ~enc:(fun (r : t) -> r.protocol_version)
+        |> Jsont.Object.mem "requestor_challenge_indicator"
+             (Jsont.option
+                Three_d_secure_standalone_resource_outcome_details_requestor_challenge_indicator
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requestor_challenge_indicator)
+        |> Jsont.Object.mem "rreq" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rreq)
+        |> Jsont.Object.mem "rreq_trans_status"
+             (Jsont.option
+                Three_d_secure_standalone_resource_outcome_details_rreq_trans_status
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rreq_trans_status)
+        |> Jsont.Object.mem "three_ds_server_transaction_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.three_ds_server_transaction_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?acs_transaction_id ?ares ?ares_trans_status ?cryptogram
       ?ds_transaction_id ?eci ?network_details ~protocol_version
@@ -929,110 +1014,112 @@ module Three_d_secure_authentication_payment_method = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "acss_debit";
-                   "affirm";
-                   "afterpay_clearpay";
-                   "alipay";
-                   "allow_redisplay";
-                   "alma";
-                   "amazon_pay";
-                   "au_becs_debit";
-                   "bacs_debit";
-                   "bancontact";
-                   "billie";
-                   "billing_details";
-                   "bizum";
-                   "blik";
-                   "boleto";
-                   "card";
-                   "card_present";
-                   "cashapp";
-                   "created";
-                   "crypto";
-                   "custom";
-                   "customer";
-                   "customer_account";
-                   "customer_balance";
-                   "eps";
-                   "fpx";
-                   "giropay";
-                   "grabpay";
-                   "id";
-                   "ideal";
-                   "interac_present";
-                   "kakao_pay";
-                   "klarna";
-                   "konbini";
-                   "kr_card";
-                   "link";
-                   "livemode";
-                   "mb_way";
-                   "metadata";
-                   "mobilepay";
-                   "multibanco";
-                   "naver_pay";
-                   "nz_bank_account";
-                   "object";
-                   "oxxo";
-                   "p24";
-                   "pay_by_bank";
-                   "payco";
-                   "paynow";
-                   "paypal";
-                   "paypay";
-                   "payto";
-                   "pix";
-                   "promptpay";
-                   "radar_options";
-                   "revolut_pay";
-                   "samsung_pay";
-                   "satispay";
-                   "scalapay";
-                   "sepa_debit";
-                   "sequra";
-                   "sofort";
-                   "sunbit";
-                   "swish";
-                   "twint";
-                   "type";
-                   "upi";
-                   "us_bank_account";
-                   "wechat_pay";
-                   "zip";
-                 ],
-                 [
-                   "billing_details";
-                   "created";
-                   "customer";
-                   "customer_account";
-                   "id";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "type";
-                 ] ))
-            Schemas_20d14b1e_13.Payment_method.jsont
-            (fun x -> Payment_method x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Payment_method x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_13.Payment_method.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Three_d_secure_authentication_payment_method" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "acss_debit";
+                        "affirm";
+                        "afterpay_clearpay";
+                        "alipay";
+                        "allow_redisplay";
+                        "alma";
+                        "amazon_pay";
+                        "au_becs_debit";
+                        "bacs_debit";
+                        "bancontact";
+                        "billie";
+                        "billing_details";
+                        "bizum";
+                        "blik";
+                        "boleto";
+                        "card";
+                        "card_present";
+                        "cashapp";
+                        "created";
+                        "crypto";
+                        "custom";
+                        "customer";
+                        "customer_account";
+                        "customer_balance";
+                        "eps";
+                        "fpx";
+                        "giropay";
+                        "grabpay";
+                        "id";
+                        "ideal";
+                        "interac_present";
+                        "kakao_pay";
+                        "klarna";
+                        "konbini";
+                        "kr_card";
+                        "link";
+                        "livemode";
+                        "mb_way";
+                        "metadata";
+                        "mobilepay";
+                        "multibanco";
+                        "naver_pay";
+                        "nz_bank_account";
+                        "object";
+                        "oxxo";
+                        "p24";
+                        "pay_by_bank";
+                        "payco";
+                        "paynow";
+                        "paypal";
+                        "paypay";
+                        "payto";
+                        "pix";
+                        "promptpay";
+                        "radar_options";
+                        "revolut_pay";
+                        "samsung_pay";
+                        "satispay";
+                        "scalapay";
+                        "sepa_debit";
+                        "sequra";
+                        "sofort";
+                        "sunbit";
+                        "swish";
+                        "twint";
+                        "type";
+                        "upi";
+                        "us_bank_account";
+                        "wechat_pay";
+                        "zip";
+                      ],
+                      [
+                        "billing_details";
+                        "created";
+                        "customer";
+                        "customer_account";
+                        "id";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "type";
+                      ] ))
+                 Schemas_20d14b1e_13.Payment_method.jsont
+                 (fun x -> Payment_method x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Payment_method x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Payment_method.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Three_d_secure_authentication_payment_method" ~dec
+           ~enc Jsont.json))
 end
 
 module Three_d_secure_authentication_reason = struct
@@ -1061,8 +1148,10 @@ module Three_d_secure_authentication_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_authentication_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_authentication_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_standalone_resource_shipping_address = struct
@@ -1076,28 +1165,31 @@ module Three_d_secure_standalone_resource_shipping_address = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_standalone_resource_shipping_address"
-      (fun city country line1 line2 postal_code state ->
-        { city; country; line1; line2; postal_code; state })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line1)
-    |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line2)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Three_d_secure_standalone_resource_shipping_address"
+           (fun city country line1 line2 postal_code state ->
+             { city; country; line1; line2; postal_code; state })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line1)
+        |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line2)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country ?line1 ?line2 ?postal_code ?state () =
     { city; country; line1; line2; postal_code; state }
@@ -1132,8 +1224,10 @@ module Three_d_secure_authentication_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Three_d_secure_authentication_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Three_d_secure_authentication_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Three_d_secure_authentication = struct
@@ -1166,122 +1260,129 @@ module Three_d_secure_authentication = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Three_d_secure_authentication"
-      (fun
-        acquirer_details
-        amount
-        challenge_url
-        channel
-        created
-        currency
-        directory_server
-        fingerprinting_url
-        flow_preference
-        future_usage
-        id
-        livemode
-        message_category
-        metadata
-        object_
-        outcome
-        outcome_details
-        payment_method
-        reason
-        shipping_address
-        status
-      ->
-        {
-          acquirer_details;
-          amount;
-          challenge_url;
-          channel;
-          created;
-          currency;
-          directory_server;
-          fingerprinting_url;
-          flow_preference;
-          future_usage;
-          id;
-          livemode;
-          message_category;
-          metadata;
-          object_;
-          outcome;
-          outcome_details;
-          payment_method;
-          reason;
-          shipping_address;
-          status;
-        })
-    |> Jsont.Object.mem "acquirer_details"
-         (Jsont.option Three_d_secure_standalone_resource_acquirer_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acquirer_details)
-    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "challenge_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.challenge_url)
-    |> Jsont.Object.mem "channel"
-         Three_d_secure_standalone_resource_channel.jsont ~enc:(fun (r : t) ->
-           r.channel)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "directory_server"
-         Three_d_secure_authentication_directory_server.jsont
-         ~enc:(fun (r : t) -> r.directory_server)
-    |> Jsont.Object.mem "fingerprinting_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprinting_url)
-    |> Jsont.Object.mem "flow_preference"
-         (Jsont.option Three_d_secure_standalone_resource_flow_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flow_preference)
-    |> Jsont.Object.mem "future_usage"
-         (Jsont.option Three_d_secure_standalone_resource_future_usage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.future_usage)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "message_category"
-         Three_d_secure_authentication_message_category.jsont
-         ~enc:(fun (r : t) -> r.message_category)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "outcome"
-         (Jsont.option Three_d_secure_authentication_outcome.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outcome)
-    |> Jsont.Object.mem "outcome_details"
-         (Jsont.option Three_d_secure_standalone_resource_outcome_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outcome_details)
-    |> Jsont.Object.mem "payment_method"
-         Three_d_secure_authentication_payment_method.jsont ~enc:(fun (r : t) ->
-           r.payment_method)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Three_d_secure_authentication_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "shipping_address"
-         (Jsont.option Three_d_secure_standalone_resource_shipping_address.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_address)
-    |> Jsont.Object.mem "status" Three_d_secure_authentication_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Three_d_secure_authentication"
+           (fun
+             acquirer_details
+             amount
+             challenge_url
+             channel
+             created
+             currency
+             directory_server
+             fingerprinting_url
+             flow_preference
+             future_usage
+             id
+             livemode
+             message_category
+             metadata
+             object_
+             outcome
+             outcome_details
+             payment_method
+             reason
+             shipping_address
+             status
+           ->
+             {
+               acquirer_details;
+               amount;
+               challenge_url;
+               channel;
+               created;
+               currency;
+               directory_server;
+               fingerprinting_url;
+               flow_preference;
+               future_usage;
+               id;
+               livemode;
+               message_category;
+               metadata;
+               object_;
+               outcome;
+               outcome_details;
+               payment_method;
+               reason;
+               shipping_address;
+               status;
+             })
+        |> Jsont.Object.mem "acquirer_details"
+             (Jsont.option
+                Three_d_secure_standalone_resource_acquirer_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acquirer_details)
+        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "challenge_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.challenge_url)
+        |> Jsont.Object.mem "channel"
+             Three_d_secure_standalone_resource_channel.jsont
+             ~enc:(fun (r : t) -> r.channel)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "directory_server"
+             Three_d_secure_authentication_directory_server.jsont
+             ~enc:(fun (r : t) -> r.directory_server)
+        |> Jsont.Object.mem "fingerprinting_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprinting_url)
+        |> Jsont.Object.mem "flow_preference"
+             (Jsont.option
+                Three_d_secure_standalone_resource_flow_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flow_preference)
+        |> Jsont.Object.mem "future_usage"
+             (Jsont.option Three_d_secure_standalone_resource_future_usage.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.future_usage)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "message_category"
+             Three_d_secure_authentication_message_category.jsont
+             ~enc:(fun (r : t) -> r.message_category)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "outcome"
+             (Jsont.option Three_d_secure_authentication_outcome.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outcome)
+        |> Jsont.Object.mem "outcome_details"
+             (Jsont.option
+                Three_d_secure_standalone_resource_outcome_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outcome_details)
+        |> Jsont.Object.mem "payment_method"
+             Three_d_secure_authentication_payment_method.jsont
+             ~enc:(fun (r : t) -> r.payment_method)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Three_d_secure_authentication_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "shipping_address"
+             (Jsont.option
+                Three_d_secure_standalone_resource_shipping_address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_address)
+        |> Jsont.Object.mem "status" Three_d_secure_authentication_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?acquirer_details ?amount ?challenge_url ~channel ?created ?currency
       ~directory_server ?fingerprinting_url ?flow_preference ?future_usage ~id

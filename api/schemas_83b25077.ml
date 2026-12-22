@@ -6,15 +6,17 @@ module Gelato_data_document_report_date_of_birth = struct
   type t = { day : int option; month : int option; year : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_data_document_report_date_of_birth"
-      (fun day month year -> { day; month; year })
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_data_document_report_date_of_birth"
+           (fun day month year -> { day; month; year })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?day ?month ?year () = { day; month; year }
 end
@@ -39,8 +41,10 @@ module Gelato_document_report_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_document_report_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_document_report_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_document_report_error = struct
@@ -50,14 +54,16 @@ module Gelato_document_report_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_document_report_error" (fun code reason ->
-        { code; reason })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Gelato_document_report_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_document_report_error"
+           (fun code reason -> { code; reason })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Gelato_document_report_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?reason () = { code; reason }
 end
@@ -66,15 +72,17 @@ module Gelato_data_document_report_expiration_date = struct
   type t = { day : int option; month : int option; year : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_data_document_report_expiration_date"
-      (fun day month year -> { day; month; year })
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_data_document_report_expiration_date"
+           (fun day month year -> { day; month; year })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?day ?month ?year () = { day; month; year }
 end
@@ -83,15 +91,17 @@ module Gelato_data_document_report_issued_date = struct
   type t = { day : int option; month : int option; year : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_data_document_report_issued_date"
-      (fun day month year -> { day; month; year })
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_data_document_report_issued_date"
+           (fun day month year -> { day; month; year })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?day ?month ?year () = { day; month; year }
 end
@@ -114,8 +124,10 @@ module Gelato_document_report_sex = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_document_report_sex" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_document_report_sex" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_document_report_status = struct
@@ -132,8 +144,10 @@ module Gelato_document_report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_document_report_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_document_report_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_document_report_type = struct
@@ -152,8 +166,10 @@ module Gelato_document_report_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_document_report_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_document_report_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_document_report = struct
@@ -176,84 +192,91 @@ module Gelato_document_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_document_report"
-      (fun
-        address
-        dob
-        error
-        expiration_date
-        files
-        first_name
-        issued_date
-        issuing_country
-        last_name
-        number
-        sex
-        status
-        type_
-        unparsed_place_of_birth
-        unparsed_sex
-      ->
-        {
-          address;
-          dob;
-          error;
-          expiration_date;
-          files;
-          first_name;
-          issued_date;
-          issuing_country;
-          last_name;
-          number;
-          sex;
-          status;
-          type_;
-          unparsed_place_of_birth;
-          unparsed_sex;
-        })
-    |> Jsont.Object.mem "address" (Jsont.option Schemas_df129353.Address.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "dob"
-         (Jsont.option Gelato_data_document_report_date_of_birth.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dob)
-    |> Jsont.Object.mem "error"
-         (Jsont.option Gelato_document_report_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "expiration_date"
-         (Jsont.option Gelato_data_document_report_expiration_date.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_date)
-    |> Jsont.Object.mem "files"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.first_name)
-    |> Jsont.Object.mem "issued_date"
-         (Jsont.option Gelato_data_document_report_issued_date.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issued_date)
-    |> Jsont.Object.mem "issuing_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issuing_country)
-    |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "sex" (Jsont.option Gelato_document_report_sex.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sex)
-    |> Jsont.Object.mem "status" Gelato_document_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Jsont.option Gelato_document_report_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "unparsed_place_of_birth" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unparsed_place_of_birth)
-    |> Jsont.Object.mem "unparsed_sex" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unparsed_sex)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_document_report"
+           (fun
+             address
+             dob
+             error
+             expiration_date
+             files
+             first_name
+             issued_date
+             issuing_country
+             last_name
+             number
+             sex
+             status
+             type_
+             unparsed_place_of_birth
+             unparsed_sex
+           ->
+             {
+               address;
+               dob;
+               error;
+               expiration_date;
+               files;
+               first_name;
+               issued_date;
+               issuing_country;
+               last_name;
+               number;
+               sex;
+               status;
+               type_;
+               unparsed_place_of_birth;
+               unparsed_sex;
+             })
+        |> Jsont.Object.mem "address"
+             (Jsont.option Schemas_df129353.Address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "dob"
+             (Jsont.option Gelato_data_document_report_date_of_birth.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dob)
+        |> Jsont.Object.mem "error"
+             (Jsont.option Gelato_document_report_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "expiration_date"
+             (Jsont.option Gelato_data_document_report_expiration_date.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_date)
+        |> Jsont.Object.mem "files"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.first_name)
+        |> Jsont.Object.mem "issued_date"
+             (Jsont.option Gelato_data_document_report_issued_date.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issued_date)
+        |> Jsont.Object.mem "issuing_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.issuing_country)
+        |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_name)
+        |> Jsont.Object.mem "number" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "sex"
+             (Jsont.option Gelato_document_report_sex.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sex)
+        |> Jsont.Object.mem "status" Gelato_document_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Gelato_document_report_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "unparsed_place_of_birth"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unparsed_place_of_birth)
+        |> Jsont.Object.mem "unparsed_sex" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unparsed_sex)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?address ?dob ?error ?expiration_date ?files ?first_name ?issued_date
       ?issuing_country ?last_name ?number ?sex ~status ?type_
@@ -294,8 +317,10 @@ module Gelato_email_report_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_email_report_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_email_report_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_email_report_error = struct
@@ -305,14 +330,16 @@ module Gelato_email_report_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_email_report_error" (fun code reason ->
-        { code; reason })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Gelato_email_report_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_email_report_error" (fun code reason ->
+             { code; reason })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Gelato_email_report_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?reason () = { code; reason }
 end
@@ -331,8 +358,10 @@ module Gelato_email_report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_email_report_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_email_report_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_email_report = struct
@@ -343,15 +372,18 @@ module Gelato_email_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_email_report" (fun email error status ->
-        { email; error; status })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "error" (Jsont.option Gelato_email_report_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "status" Gelato_email_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_email_report" (fun email error status ->
+             { email; error; status })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "error"
+             (Jsont.option Gelato_email_report_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "status" Gelato_email_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?error ~status () = { email; error; status }
 end
@@ -360,15 +392,17 @@ module Gelato_data_id_number_report_date = struct
   type t = { day : int option; month : int option; year : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_data_id_number_report_date"
-      (fun day month year -> { day; month; year })
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_data_id_number_report_date"
+           (fun day month year -> { day; month; year })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?day ?month ?year () = { day; month; year }
 end
@@ -395,8 +429,10 @@ module Gelato_id_number_report_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_id_number_report_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_id_number_report_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_id_number_report_error = struct
@@ -406,14 +442,16 @@ module Gelato_id_number_report_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_id_number_report_error" (fun code reason ->
-        { code; reason })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Gelato_id_number_report_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_id_number_report_error"
+           (fun code reason -> { code; reason })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Gelato_id_number_report_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?reason () = { code; reason }
 end
@@ -434,8 +472,10 @@ module Gelato_id_number_report_id_number_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_id_number_report_id_number_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_id_number_report_id_number_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_id_number_report_status = struct
@@ -452,8 +492,10 @@ module Gelato_id_number_report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_id_number_report_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_id_number_report_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_id_number_report = struct
@@ -468,29 +510,41 @@ module Gelato_id_number_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_id_number_report"
-      (fun dob error first_name id_number id_number_type last_name status ->
-        { dob; error; first_name; id_number; id_number_type; last_name; status })
-    |> Jsont.Object.mem "dob"
-         (Jsont.option Gelato_data_id_number_report_date.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dob)
-    |> Jsont.Object.mem "error"
-         (Jsont.option Gelato_id_number_report_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.first_name)
-    |> Jsont.Object.mem "id_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id_number)
-    |> Jsont.Object.mem "id_number_type"
-         (Jsont.option Gelato_id_number_report_id_number_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id_number_type)
-    |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "status" Gelato_id_number_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_id_number_report"
+           (fun
+             dob error first_name id_number id_number_type last_name status ->
+             {
+               dob;
+               error;
+               first_name;
+               id_number;
+               id_number_type;
+               last_name;
+               status;
+             })
+        |> Jsont.Object.mem "dob"
+             (Jsont.option Gelato_data_id_number_report_date.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dob)
+        |> Jsont.Object.mem "error"
+             (Jsont.option Gelato_id_number_report_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.first_name)
+        |> Jsont.Object.mem "id_number" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id_number)
+        |> Jsont.Object.mem "id_number_type"
+             (Jsont.option Gelato_id_number_report_id_number_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.id_number_type)
+        |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_name)
+        |> Jsont.Object.mem "status" Gelato_id_number_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dob ?error ?first_name ?id_number ?id_number_type ?last_name ~status
       () =
@@ -513,8 +567,10 @@ module Gelato_report_document_options_allowed_types_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_report_document_options_allowed_types_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_report_document_options_allowed_types_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Gelato_report_document_options = struct
@@ -527,34 +583,37 @@ module Gelato_report_document_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_report_document_options"
-      (fun
-        allowed_types
-        require_id_number
-        require_live_capture
-        require_matching_selfie
-      ->
-        {
-          allowed_types;
-          require_id_number;
-          require_live_capture;
-          require_matching_selfie;
-        })
-    |> Jsont.Object.mem "allowed_types"
-         (Jsont.option
-            (Jsont.list Gelato_report_document_options_allowed_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_types)
-    |> Jsont.Object.mem "require_id_number" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_id_number)
-    |> Jsont.Object.mem "require_live_capture" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_live_capture)
-    |> Jsont.Object.mem "require_matching_selfie" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_matching_selfie)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_report_document_options"
+           (fun
+             allowed_types
+             require_id_number
+             require_live_capture
+             require_matching_selfie
+           ->
+             {
+               allowed_types;
+               require_id_number;
+               require_live_capture;
+               require_matching_selfie;
+             })
+        |> Jsont.Object.mem "allowed_types"
+             (Jsont.option
+                (Jsont.list
+                   Gelato_report_document_options_allowed_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_types)
+        |> Jsont.Object.mem "require_id_number" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_id_number)
+        |> Jsont.Object.mem "require_live_capture" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_live_capture)
+        |> Jsont.Object.mem "require_matching_selfie" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_matching_selfie)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_types ?require_id_number ?require_live_capture
       ?require_matching_selfie () =
@@ -579,17 +638,19 @@ module Gelato_verification_report_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_verification_report_options"
-      (fun document id_number -> { document; id_number })
-    |> Jsont.Object.mem "document"
-         (Jsont.option Gelato_report_document_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document)
-    |> Jsont.Object.mem "id_number"
-         (Jsont.option Gelato_report_id_number_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_verification_report_options"
+           (fun document id_number -> { document; id_number })
+        |> Jsont.Object.mem "document"
+             (Jsont.option Gelato_report_document_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document)
+        |> Jsont.Object.mem "id_number"
+             (Jsont.option Gelato_report_id_number_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id_number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?document ?id_number () = { document; id_number }
 end
@@ -611,8 +672,10 @@ module Gelato_phone_report_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_phone_report_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_phone_report_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_phone_report_error = struct
@@ -622,14 +685,16 @@ module Gelato_phone_report_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_phone_report_error" (fun code reason ->
-        { code; reason })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Gelato_phone_report_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_phone_report_error" (fun code reason ->
+             { code; reason })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Gelato_phone_report_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?reason () = { code; reason }
 end
@@ -648,8 +713,10 @@ module Gelato_phone_report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_phone_report_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_phone_report_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_phone_report = struct
@@ -660,15 +727,18 @@ module Gelato_phone_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_phone_report" (fun error phone status ->
-        { error; phone; status })
-    |> Jsont.Object.mem "error" (Jsont.option Gelato_phone_report_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.mem "status" Gelato_phone_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_phone_report" (fun error phone status ->
+             { error; phone; status })
+        |> Jsont.Object.mem "error"
+             (Jsont.option Gelato_phone_report_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.mem "status" Gelato_phone_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ?phone ~status () = { error; phone; status }
 end
@@ -696,8 +766,10 @@ module Gelato_selfie_report_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_selfie_report_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_selfie_report_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_selfie_report_error = struct
@@ -707,14 +779,16 @@ module Gelato_selfie_report_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_selfie_report_error" (fun code reason ->
-        { code; reason })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Gelato_selfie_report_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_selfie_report_error" (fun code reason ->
+             { code; reason })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Gelato_selfie_report_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?reason () = { code; reason }
 end
@@ -733,8 +807,10 @@ module Gelato_selfie_report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_selfie_report_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_selfie_report_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_selfie_report = struct
@@ -746,17 +822,21 @@ module Gelato_selfie_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_selfie_report"
-      (fun document error selfie status -> { document; error; selfie; status })
-    |> Jsont.Object.mem "document" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.document)
-    |> Jsont.Object.mem "error" (Jsont.option Gelato_selfie_report_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "selfie" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.selfie)
-    |> Jsont.Object.mem "status" Gelato_selfie_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_selfie_report"
+           (fun document error selfie status ->
+             { document; error; selfie; status })
+        |> Jsont.Object.mem "document" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.document)
+        |> Jsont.Object.mem "error"
+             (Jsont.option Gelato_selfie_report_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "selfie" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.selfie)
+        |> Jsont.Object.mem "status" Gelato_selfie_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?document ?error ?selfie ~status () =
     { document; error; selfie; status }
@@ -778,8 +858,10 @@ module Identity_verification_report_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Identity_verification_report_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Identity_verification_report_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Identity_verification_report = struct
@@ -801,80 +883,85 @@ module Identity_verification_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Identity_verification_report"
-      (fun
-        client_reference_id
-        created
-        document
-        email
-        id
-        id_number
-        livemode
-        object_
-        options
-        phone
-        selfie
-        type_
-        verification_flow
-        verification_session
-      ->
-        {
-          client_reference_id;
-          created;
-          document;
-          email;
-          id;
-          id_number;
-          livemode;
-          object_;
-          options;
-          phone;
-          selfie;
-          type_;
-          verification_flow;
-          verification_session;
-        })
-    |> Jsont.Object.mem "client_reference_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.client_reference_id)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "document" (Jsont.option Gelato_document_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document)
-    |> Jsont.Object.mem "email" (Jsont.option Gelato_email_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "id_number" (Jsont.option Gelato_id_number_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id_number)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "options"
-         (Jsont.option Gelato_verification_report_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.mem "phone" (Jsont.option Gelato_phone_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.mem "selfie" (Jsont.option Gelato_selfie_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selfie)
-    |> Jsont.Object.mem "type" Identity_verification_report_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "verification_flow" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification_flow)
-    |> Jsont.Object.mem "verification_session" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.verification_session)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Identity_verification_report"
+           (fun
+             client_reference_id
+             created
+             document
+             email
+             id
+             id_number
+             livemode
+             object_
+             options
+             phone
+             selfie
+             type_
+             verification_flow
+             verification_session
+           ->
+             {
+               client_reference_id;
+               created;
+               document;
+               email;
+               id;
+               id_number;
+               livemode;
+               object_;
+               options;
+               phone;
+               selfie;
+               type_;
+               verification_flow;
+               verification_session;
+             })
+        |> Jsont.Object.mem "client_reference_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.client_reference_id)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "document"
+             (Jsont.option Gelato_document_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document)
+        |> Jsont.Object.mem "email" (Jsont.option Gelato_email_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "id_number"
+             (Jsont.option Gelato_id_number_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id_number)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "options"
+             (Jsont.option Gelato_verification_report_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.mem "phone" (Jsont.option Gelato_phone_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.mem "selfie" (Jsont.option Gelato_selfie_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selfie)
+        |> Jsont.Object.mem "type" Identity_verification_report_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "verification_flow" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification_flow)
+        |> Jsont.Object.mem "verification_session" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.verification_session)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_reference_id ?created ?document ?email ~id ?id_number
       ~livemode ?options ?phone ?selfie ~type_ ?verification_flow
@@ -967,8 +1054,10 @@ module Gelato_session_last_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_session_last_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_session_last_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_session_last_error = struct
@@ -978,14 +1067,16 @@ module Gelato_session_last_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_session_last_error" (fun code reason ->
-        { code; reason })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Gelato_session_last_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_session_last_error" (fun code reason ->
+             { code; reason })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Gelato_session_last_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?reason () = { code; reason }
 end
@@ -997,51 +1088,55 @@ module Identity_verification_session_last_verification_report = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "client_reference_id";
-                   "created";
-                   "document";
-                   "email";
-                   "id";
-                   "id_number";
-                   "livemode";
-                   "object";
-                   "options";
-                   "phone";
-                   "selfie";
-                   "type";
-                   "verification_flow";
-                   "verification_session";
-                 ],
-                 [
-                   "client_reference_id";
-                   "created";
-                   "id";
-                   "livemode";
-                   "object";
-                   "type";
-                   "verification_session";
-                 ] ))
-            Identity_verification_report.jsont
-            (fun x -> Identity_verification_report x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Identity_verification_report x ->
-          Openapi_runtime.Untagged.encode Identity_verification_report.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Identity_verification_session_last_verification_report"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "client_reference_id";
+                        "created";
+                        "document";
+                        "email";
+                        "id";
+                        "id_number";
+                        "livemode";
+                        "object";
+                        "options";
+                        "phone";
+                        "selfie";
+                        "type";
+                        "verification_flow";
+                        "verification_session";
+                      ],
+                      [
+                        "client_reference_id";
+                        "created";
+                        "id";
+                        "livemode";
+                        "object";
+                        "type";
+                        "verification_session";
+                      ] ))
+                 Identity_verification_report.jsont
+                 (fun x -> Identity_verification_report x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Identity_verification_report x ->
+               Openapi_runtime.Untagged.encode
+                 Identity_verification_report.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Identity_verification_session_last_verification_report" ~dec
+           ~enc Jsont.json))
 end
 
 module Gelato_session_document_options = struct
@@ -1054,34 +1149,37 @@ module Gelato_session_document_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_session_document_options"
-      (fun
-        allowed_types
-        require_id_number
-        require_live_capture
-        require_matching_selfie
-      ->
-        {
-          allowed_types;
-          require_id_number;
-          require_live_capture;
-          require_matching_selfie;
-        })
-    |> Jsont.Object.mem "allowed_types"
-         (Jsont.option
-            (Jsont.list Gelato_report_document_options_allowed_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_types)
-    |> Jsont.Object.mem "require_id_number" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_id_number)
-    |> Jsont.Object.mem "require_live_capture" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_live_capture)
-    |> Jsont.Object.mem "require_matching_selfie" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_matching_selfie)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_session_document_options"
+           (fun
+             allowed_types
+             require_id_number
+             require_live_capture
+             require_matching_selfie
+           ->
+             {
+               allowed_types;
+               require_id_number;
+               require_live_capture;
+               require_matching_selfie;
+             })
+        |> Jsont.Object.mem "allowed_types"
+             (Jsont.option
+                (Jsont.list
+                   Gelato_report_document_options_allowed_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_types)
+        |> Jsont.Object.mem "require_id_number" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_id_number)
+        |> Jsont.Object.mem "require_live_capture" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_live_capture)
+        |> Jsont.Object.mem "require_matching_selfie" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_matching_selfie)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_types ?require_id_number ?require_live_capture
       ?require_matching_selfie () =
@@ -1097,12 +1195,14 @@ module Gelato_session_email_options = struct
   type t = { require_verification : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_session_email_options"
-      (fun require_verification -> { require_verification })
-    |> Jsont.Object.mem "require_verification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_verification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_session_email_options"
+           (fun require_verification -> { require_verification })
+        |> Jsont.Object.mem "require_verification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_verification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?require_verification () = { require_verification }
 end
@@ -1127,8 +1227,10 @@ module Gelato_session_matching_options_dob = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_session_matching_options_dob" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_session_matching_options_dob" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_session_matching_options_name = struct
@@ -1145,8 +1247,10 @@ module Gelato_session_matching_options_name = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_session_matching_options_name" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_session_matching_options_name" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_session_matching_options = struct
@@ -1156,17 +1260,19 @@ module Gelato_session_matching_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_session_matching_options" (fun dob name ->
-        { dob; name })
-    |> Jsont.Object.mem "dob"
-         (Jsont.option Gelato_session_matching_options_dob.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dob)
-    |> Jsont.Object.mem "name"
-         (Jsont.option Gelato_session_matching_options_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_session_matching_options"
+           (fun dob name -> { dob; name })
+        |> Jsont.Object.mem "dob"
+             (Jsont.option Gelato_session_matching_options_dob.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dob)
+        |> Jsont.Object.mem "name"
+             (Jsont.option Gelato_session_matching_options_name.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dob ?name () = { dob; name }
 end
@@ -1175,12 +1281,14 @@ module Gelato_session_phone_options = struct
   type t = { require_verification : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_session_phone_options"
-      (fun require_verification -> { require_verification })
-    |> Jsont.Object.mem "require_verification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_verification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_session_phone_options"
+           (fun require_verification -> { require_verification })
+        |> Jsont.Object.mem "require_verification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_verification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?require_verification () = { require_verification }
 end
@@ -1195,30 +1303,32 @@ module Gelato_verification_session_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_verification_session_options"
-      (fun document email id_number matching phone ->
-        { document; email; id_number; matching; phone })
-    |> Jsont.Object.mem "document"
-         (Jsont.option Gelato_session_document_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document)
-    |> Jsont.Object.mem "email"
-         (Jsont.option Gelato_session_email_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "id_number"
-         (Jsont.option Gelato_session_id_number_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id_number)
-    |> Jsont.Object.mem "matching"
-         (Jsont.option Gelato_session_matching_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matching)
-    |> Jsont.Object.mem "phone"
-         (Jsont.option Gelato_session_phone_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_verification_session_options"
+           (fun document email id_number matching phone ->
+             { document; email; id_number; matching; phone })
+        |> Jsont.Object.mem "document"
+             (Jsont.option Gelato_session_document_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document)
+        |> Jsont.Object.mem "email"
+             (Jsont.option Gelato_session_email_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "id_number"
+             (Jsont.option Gelato_session_id_number_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id_number)
+        |> Jsont.Object.mem "matching"
+             (Jsont.option Gelato_session_matching_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matching)
+        |> Jsont.Object.mem "phone"
+             (Jsont.option Gelato_session_phone_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?document ?email ?id_number ?matching ?phone () =
     { document; email; id_number; matching; phone }
@@ -1228,15 +1338,17 @@ module Gelato_provided_details = struct
   type t = { email : string option; phone : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_provided_details" (fun email phone ->
-        { email; phone })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_provided_details" (fun email phone ->
+             { email; phone })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?phone () = { email; phone }
 end
@@ -1257,19 +1369,23 @@ module Verification_session_redaction_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Verification_session_redaction_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Verification_session_redaction_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Verification_session_redaction = struct
   type t = { status : Verification_session_redaction_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Verification_session_redaction" (fun status ->
-        { status })
-    |> Jsont.Object.mem "status" Verification_session_redaction_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Verification_session_redaction" (fun status ->
+             { status })
+        |> Jsont.Object.mem "status" Verification_session_redaction_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end
@@ -1278,13 +1394,15 @@ module Gelato_related_person = struct
   type t = { account : string; person : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_related_person" (fun account person ->
-        { account; person })
-    |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "person" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.person)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_related_person" (fun account person ->
+             { account; person })
+        |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "person" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.person)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~person () = { account; person }
 end
@@ -1307,8 +1425,10 @@ module Identity_verification_session_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Identity_verification_session_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Identity_verification_session_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Identity_verification_session_type = struct
@@ -1327,23 +1447,27 @@ module Identity_verification_session_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Identity_verification_session_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Identity_verification_session_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_data_verified_outputs_date = struct
   type t = { day : int option; month : int option; year : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_data_verified_outputs_date"
-      (fun day month year -> { day; month; year })
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_data_verified_outputs_date"
+           (fun day month year -> { day; month; year })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?day ?month ?year () = { day; month; year }
 end
@@ -1364,8 +1488,10 @@ module Gelato_verified_outputs_id_number_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_verified_outputs_id_number_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_verified_outputs_id_number_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_verified_outputs_sex = struct
@@ -1386,8 +1512,10 @@ module Gelato_verified_outputs_sex = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Gelato_verified_outputs_sex" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Gelato_verified_outputs_sex" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Gelato_verified_outputs = struct
@@ -1406,63 +1534,69 @@ module Gelato_verified_outputs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gelato_verified_outputs"
-      (fun
-        address
-        dob
-        email
-        first_name
-        id_number
-        id_number_type
-        last_name
-        phone
-        sex
-        unparsed_place_of_birth
-        unparsed_sex
-      ->
-        {
-          address;
-          dob;
-          email;
-          first_name;
-          id_number;
-          id_number_type;
-          last_name;
-          phone;
-          sex;
-          unparsed_place_of_birth;
-          unparsed_sex;
-        })
-    |> Jsont.Object.mem "address" (Jsont.option Schemas_df129353.Address.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "dob"
-         (Jsont.option Gelato_data_verified_outputs_date.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dob)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.first_name)
-    |> Jsont.Object.mem "id_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id_number)
-    |> Jsont.Object.mem "id_number_type"
-         (Jsont.option Gelato_verified_outputs_id_number_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id_number_type)
-    |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.mem "sex" (Jsont.option Gelato_verified_outputs_sex.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sex)
-    |> Jsont.Object.mem "unparsed_place_of_birth" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unparsed_place_of_birth)
-    |> Jsont.Object.mem "unparsed_sex" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unparsed_sex)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gelato_verified_outputs"
+           (fun
+             address
+             dob
+             email
+             first_name
+             id_number
+             id_number_type
+             last_name
+             phone
+             sex
+             unparsed_place_of_birth
+             unparsed_sex
+           ->
+             {
+               address;
+               dob;
+               email;
+               first_name;
+               id_number;
+               id_number_type;
+               last_name;
+               phone;
+               sex;
+               unparsed_place_of_birth;
+               unparsed_sex;
+             })
+        |> Jsont.Object.mem "address"
+             (Jsont.option Schemas_df129353.Address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "dob"
+             (Jsont.option Gelato_data_verified_outputs_date.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dob)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.first_name)
+        |> Jsont.Object.mem "id_number" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id_number)
+        |> Jsont.Object.mem "id_number_type"
+             (Jsont.option Gelato_verified_outputs_id_number_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.id_number_type)
+        |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_name)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.mem "sex"
+             (Jsont.option Gelato_verified_outputs_sex.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sex)
+        |> Jsont.Object.mem "unparsed_place_of_birth"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unparsed_place_of_birth)
+        |> Jsont.Object.mem "unparsed_sex" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unparsed_sex)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?address ?dob ?email ?first_name ?id_number ?id_number_type
       ?last_name ?phone ?sex ?unparsed_place_of_birth ?unparsed_sex () =
@@ -1507,112 +1641,117 @@ module Identity_verification_session = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Identity_verification_session"
-      (fun
-        client_reference_id
-        client_secret
-        created
-        id
-        last_error
-        last_verification_report
-        livemode
-        metadata
-        object_
-        options
-        provided_details
-        redaction
-        related_customer
-        related_customer_account
-        related_person
-        status
-        type_
-        url
-        verification_flow
-        verified_outputs
-      ->
-        {
-          client_reference_id;
-          client_secret;
-          created;
-          id;
-          last_error;
-          last_verification_report;
-          livemode;
-          metadata;
-          object_;
-          options;
-          provided_details;
-          redaction;
-          related_customer;
-          related_customer_account;
-          related_person;
-          status;
-          type_;
-          url;
-          verification_flow;
-          verified_outputs;
-        })
-    |> Jsont.Object.mem "client_reference_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.client_reference_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_error"
-         (Jsont.option Gelato_session_last_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_error)
-    |> Jsont.Object.mem "last_verification_report"
-         (Jsont.option
-            Identity_verification_session_last_verification_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.last_verification_report)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "options"
-         (Jsont.option Gelato_verification_session_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.mem "provided_details"
-         (Jsont.option Gelato_provided_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provided_details)
-    |> Jsont.Object.mem "redaction"
-         (Jsont.option Verification_session_redaction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redaction)
-    |> Jsont.Object.mem "related_customer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.related_customer)
-    |> Jsont.Object.mem "related_customer_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.related_customer_account)
-    |> Jsont.Object.mem "related_person"
-         (Jsont.option Gelato_related_person.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.related_person)
-    |> Jsont.Object.mem "status" Identity_verification_session_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" Identity_verification_session_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "verification_flow" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification_flow)
-    |> Jsont.Object.mem "verified_outputs"
-         (Jsont.option Gelato_verified_outputs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verified_outputs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Identity_verification_session"
+           (fun
+             client_reference_id
+             client_secret
+             created
+             id
+             last_error
+             last_verification_report
+             livemode
+             metadata
+             object_
+             options
+             provided_details
+             redaction
+             related_customer
+             related_customer_account
+             related_person
+             status
+             type_
+             url
+             verification_flow
+             verified_outputs
+           ->
+             {
+               client_reference_id;
+               client_secret;
+               created;
+               id;
+               last_error;
+               last_verification_report;
+               livemode;
+               metadata;
+               object_;
+               options;
+               provided_details;
+               redaction;
+               related_customer;
+               related_customer_account;
+               related_person;
+               status;
+               type_;
+               url;
+               verification_flow;
+               verified_outputs;
+             })
+        |> Jsont.Object.mem "client_reference_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.client_reference_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.client_secret)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_error"
+             (Jsont.option Gelato_session_last_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_error)
+        |> Jsont.Object.mem "last_verification_report"
+             (Jsont.option
+                Identity_verification_session_last_verification_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.last_verification_report)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "options"
+             (Jsont.option Gelato_verification_session_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.mem "provided_details"
+             (Jsont.option Gelato_provided_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provided_details)
+        |> Jsont.Object.mem "redaction"
+             (Jsont.option Verification_session_redaction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redaction)
+        |> Jsont.Object.mem "related_customer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.related_customer)
+        |> Jsont.Object.mem "related_customer_account"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.related_customer_account)
+        |> Jsont.Object.mem "related_person"
+             (Jsont.option Gelato_related_person.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.related_person)
+        |> Jsont.Object.mem "status" Identity_verification_session_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" Identity_verification_session_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "verification_flow" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification_flow)
+        |> Jsont.Object.mem "verified_outputs"
+             (Jsont.option Gelato_verified_outputs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verified_outputs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_reference_id ?client_secret ?created ~id ?last_error
       ?last_verification_report ~livemode ~metadata ?options ?provided_details

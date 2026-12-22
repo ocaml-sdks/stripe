@@ -4577,22 +4577,24 @@ module Get_three_dsecure_authentications_created_range_query_specs = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_three_dsecure_authentications_created_range_query_specs"
-      (fun gt gte lt lte -> { gt; gte; lt; lte })
-    |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_three_dsecure_authentications_created_range_query_specs"
+           (fun gt gte lt lte -> { gt; gte; lt; lte })
+        |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gt ?gte ?lt ?lte () = { gt; gte; lt; lte }
 end
@@ -4605,27 +4607,32 @@ module Get_three_dsecure_authentications_created = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "gt"; "gte"; "lt"; "lte" ], []))
-            Get_three_dsecure_authentications_created_range_query_specs.jsont
-            (fun x -> Range_query_specs x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Range_query_specs x ->
-          Openapi_runtime.Untagged.encode
-            Get_three_dsecure_authentications_created_range_query_specs.jsont x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_three_dsecure_authentications_created" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "gt"; "gte"; "lt"; "lte" ], []))
+                 Get_three_dsecure_authentications_created_range_query_specs
+                 .jsont
+                 (fun x -> Range_query_specs x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Range_query_specs x ->
+               Openapi_runtime.Untagged.encode
+                 Get_three_dsecure_authentications_created_range_query_specs
+                 .jsont x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_three_dsecure_authentications_created" ~dec ~enc
+           Jsont.json))
 end
 
 module Get_three_dsecure_authentications_status = struct
@@ -4657,8 +4664,10 @@ module Get_three_dsecure_authentications_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_three_dsecure_authentications_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_three_dsecure_authentications_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_acquirer_details = struct
@@ -4672,42 +4681,45 @@ module Post_three_dsecure_authentications_body_acquirer_details = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_acquirer_details"
-      (fun
-        acquirer_bin
-        acquirer_country
-        acquirer_merchant_id
-        mcc
-        merchant_name
-        requestor_id
-      ->
-        {
-          acquirer_bin;
-          acquirer_country;
-          acquirer_merchant_id;
-          mcc;
-          merchant_name;
-          requestor_id;
-        })
-    |> Jsont.Object.mem "acquirer_bin" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.acquirer_bin)
-    |> Jsont.Object.mem "acquirer_country"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.acquirer_country)
-    |> Jsont.Object.mem "acquirer_merchant_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.acquirer_merchant_id)
-    |> Jsont.Object.mem "mcc" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcc)
-    |> Jsont.Object.mem "merchant_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.merchant_name)
-    |> Jsont.Object.mem "requestor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requestor_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_acquirer_details"
+           (fun
+             acquirer_bin
+             acquirer_country
+             acquirer_merchant_id
+             mcc
+             merchant_name
+             requestor_id
+           ->
+             {
+               acquirer_bin;
+               acquirer_country;
+               acquirer_merchant_id;
+               mcc;
+               merchant_name;
+               requestor_id;
+             })
+        |> Jsont.Object.mem "acquirer_bin"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.acquirer_bin)
+        |> Jsont.Object.mem "acquirer_country"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.acquirer_country)
+        |> Jsont.Object.mem "acquirer_merchant_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.acquirer_merchant_id)
+        |> Jsont.Object.mem "mcc" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcc)
+        |> Jsont.Object.mem "merchant_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.merchant_name)
+        |> Jsont.Object.mem "requestor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requestor_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~acquirer_bin ~acquirer_country ~acquirer_merchant_id ?mcc
       ?merchant_name ?requestor_id () =
@@ -4737,65 +4749,69 @@ module Post_three_dsecure_authentications_body_channel_browser = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_channel_browser"
-      (fun
-        accept_header
-        color_depth
-        device_id
-        ip_address
-        java_enabled
-        javascript_enabled
-        language
-        screen_height
-        screen_width
-        timezone_offset
-        user_agent
-      ->
-        {
-          accept_header;
-          color_depth;
-          device_id;
-          ip_address;
-          java_enabled;
-          javascript_enabled;
-          language;
-          screen_height;
-          screen_width;
-          timezone_offset;
-          user_agent;
-        })
-    |> Jsont.Object.mem "accept_header"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.accept_header)
-    |> Jsont.Object.mem "color_depth" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_depth)
-    |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_id)
-    |> Jsont.Object.mem "ip_address" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "java_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.java_enabled)
-    |> Jsont.Object.mem "javascript_enabled"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.javascript_enabled)
-    |> Jsont.Object.mem "language" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "screen_height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screen_height)
-    |> Jsont.Object.mem "screen_width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screen_width)
-    |> Jsont.Object.mem "timezone_offset" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timezone_offset)
-    |> Jsont.Object.mem "user_agent" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_agent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_channel_browser"
+           (fun
+             accept_header
+             color_depth
+             device_id
+             ip_address
+             java_enabled
+             javascript_enabled
+             language
+             screen_height
+             screen_width
+             timezone_offset
+             user_agent
+           ->
+             {
+               accept_header;
+               color_depth;
+               device_id;
+               ip_address;
+               java_enabled;
+               javascript_enabled;
+               language;
+               screen_height;
+               screen_width;
+               timezone_offset;
+               user_agent;
+             })
+        |> Jsont.Object.mem "accept_header"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.accept_header)
+        |> Jsont.Object.mem "color_depth" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_depth)
+        |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_id)
+        |> Jsont.Object.mem "ip_address"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "java_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.java_enabled)
+        |> Jsont.Object.mem "javascript_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.javascript_enabled)
+        |> Jsont.Object.mem "language" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "screen_height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screen_height)
+        |> Jsont.Object.mem "screen_width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screen_width)
+        |> Jsont.Object.mem "timezone_offset" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timezone_offset)
+        |> Jsont.Object.mem "user_agent"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_agent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accept_header ?color_depth ?device_id ~ip_address ?java_enabled
       ~javascript_enabled ~language ?screen_height ?screen_width
@@ -4838,9 +4854,12 @@ module Post_three_dsecure_authentications_body_channel_three_r_i_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Post_three_dsecure_authentications_body_channel_three_r_i_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_channel_three_r_i_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_channel_three_r_i = struct
@@ -4850,16 +4869,19 @@ module Post_three_dsecure_authentications_body_channel_three_r_i = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_channel_three_r_i"
-      (fun previous_authentication type_ -> { previous_authentication; type_ })
-    |> Jsont.Object.mem "previous_authentication"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.previous_authentication)
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_channel_three_r_i_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_channel_three_r_i"
+           (fun previous_authentication type_ ->
+             { previous_authentication; type_ })
+        |> Jsont.Object.mem "previous_authentication"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.previous_authentication)
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_channel_three_r_i_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~previous_authentication ~type_ () =
     { previous_authentication; type_ }
@@ -4879,8 +4901,10 @@ module Post_three_dsecure_authentications_body_channel_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_channel_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Post_three_dsecure_authentications_body_channel_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_channel = struct
@@ -4892,22 +4916,25 @@ module Post_three_dsecure_authentications_body_channel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Post_three_dsecure_authentications_body_channel"
-      (fun browser three_r_i type_ -> { browser; three_r_i; type_ })
-    |> Jsont.Object.mem "browser"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_channel_browser.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.browser)
-    |> Jsont.Object.mem "three_r_i"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_channel_three_r_i.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.three_r_i)
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_channel_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_channel"
+           (fun browser three_r_i type_ -> { browser; three_r_i; type_ })
+        |> Jsont.Object.mem "browser"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_channel_browser.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.browser)
+        |> Jsont.Object.mem "three_r_i"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_channel_three_r_i.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.three_r_i)
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_channel_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?browser ?three_r_i ~type_ () = { browser; three_r_i; type_ }
 end
@@ -4938,8 +4965,11 @@ module Post_three_dsecure_authentications_body_directory_server = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_directory_server"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Post_three_dsecure_authentications_body_directory_server"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_flow_preference_challenge_type =
@@ -4957,10 +4987,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_flow_preference_challenge_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_flow_preference_challenge_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_flow_preference_challenge =
@@ -4971,13 +5003,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_flow_preference_challenge"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_flow_preference_challenge_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_flow_preference_challenge"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_flow_preference_challenge_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -4997,10 +5032,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_flow_preference_data_share_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_flow_preference_data_share_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_flow_preference_data_share =
@@ -5011,13 +5048,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_flow_preference_data_share"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_flow_preference_data_share_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_flow_preference_data_share"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_flow_preference_data_share_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -5037,10 +5077,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_flow_preference_frictionless_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_flow_preference_frictionless_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_flow_preference_frictionless =
@@ -5052,14 +5094,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_flow_preference_frictionless"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_flow_preference_frictionless_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_flow_preference_frictionless"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_flow_preference_frictionless_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -5080,9 +5124,11 @@ module Post_three_dsecure_authentications_body_flow_preference_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Post_three_dsecure_authentications_body_flow_preference_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Post_three_dsecure_authentications_body_flow_preference_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_flow_preference = struct
@@ -5099,32 +5145,34 @@ module Post_three_dsecure_authentications_body_flow_preference = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_flow_preference"
-      (fun challenge data_share frictionless type_ ->
-        { challenge; data_share; frictionless; type_ })
-    |> Jsont.Object.mem "challenge"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_flow_preference_challenge
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.challenge)
-    |> Jsont.Object.mem "data_share"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_flow_preference_data_share
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_share)
-    |> Jsont.Object.mem "frictionless"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_flow_preference_frictionless
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frictionless)
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_flow_preference_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_flow_preference"
+           (fun challenge data_share frictionless type_ ->
+             { challenge; data_share; frictionless; type_ })
+        |> Jsont.Object.mem "challenge"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_flow_preference_challenge
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.challenge)
+        |> Jsont.Object.mem "data_share"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_flow_preference_data_share
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_share)
+        |> Jsont.Object.mem "frictionless"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_flow_preference_frictionless
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frictionless)
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_flow_preference_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?challenge ?data_share ?frictionless ~type_ () =
     { challenge; data_share; frictionless; type_ }
@@ -5139,10 +5187,12 @@ struct
   let to_string = function Date -> "date" | Never -> "never" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_future_usage_recurring_expiry_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_future_usage_recurring_expiry_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_future_usage_recurring_expiry =
@@ -5155,17 +5205,19 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_future_usage_recurring_expiry"
-      (fun date type_ -> { date; type_ })
-    |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_future_usage_recurring_expiry_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_future_usage_recurring_expiry"
+           (fun date type_ -> { date; type_ })
+        |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_future_usage_recurring_expiry_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date ~type_ () = { date; type_ }
 end
@@ -5181,25 +5233,28 @@ module Post_three_dsecure_authentications_body_future_usage_installment = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_future_usage_installment"
-      (fun amount expiry interval interval_count number ->
-        { amount; expiry; interval; interval_count; number })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "expiry"
-         Post_three_dsecure_authentications_body_future_usage_recurring_expiry
-         .jsont ~enc:(fun (r : t) -> r.expiry)
-    |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_future_usage_installment"
+           (fun amount expiry interval interval_count number ->
+             { amount; expiry; interval; interval_count; number })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "expiry"
+             Post_three_dsecure_authentications_body_future_usage_recurring_expiry
+             .jsont ~enc:(fun (r : t) -> r.expiry)
+        |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~expiry ?interval ?interval_count ~number () =
     { amount; expiry; interval; interval_count; number }
@@ -5215,23 +5270,26 @@ module Post_three_dsecure_authentications_body_future_usage_recurring = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_future_usage_recurring"
-      (fun amount expiry interval interval_count ->
-        { amount; expiry; interval; interval_count })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "expiry"
-         Post_three_dsecure_authentications_body_future_usage_recurring_expiry
-         .jsont ~enc:(fun (r : t) -> r.expiry)
-    |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_future_usage_recurring"
+           (fun amount expiry interval interval_count ->
+             { amount; expiry; interval; interval_count })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "expiry"
+             Post_three_dsecure_authentications_body_future_usage_recurring_expiry
+             .jsont ~enc:(fun (r : t) -> r.expiry)
+        |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~expiry ?interval ?interval_count () =
     { amount; expiry; interval; interval_count }
@@ -5253,8 +5311,11 @@ module Post_three_dsecure_authentications_body_future_usage_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_future_usage_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Post_three_dsecure_authentications_body_future_usage_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_future_usage = struct
@@ -5267,24 +5328,28 @@ module Post_three_dsecure_authentications_body_future_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_future_usage"
-      (fun installment recurring type_ -> { installment; recurring; type_ })
-    |> Jsont.Object.mem "installment"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_future_usage_installment
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installment)
-    |> Jsont.Object.mem "recurring"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_future_usage_recurring.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recurring)
-    |> Jsont.Object.mem "type"
-         Post_three_dsecure_authentications_body_future_usage_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_future_usage"
+           (fun installment recurring type_ ->
+             { installment; recurring; type_ })
+        |> Jsont.Object.mem "installment"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_future_usage_installment
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installment)
+        |> Jsont.Object.mem "recurring"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_future_usage_recurring
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recurring)
+        |> Jsont.Object.mem "type"
+             Post_three_dsecure_authentications_body_future_usage_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?installment ?recurring ~type_ () = { installment; recurring; type_ }
 end
@@ -5306,8 +5371,11 @@ module Post_three_dsecure_authentications_body_message_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_message_category"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Post_three_dsecure_authentications_body_message_category"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_metadata = struct
@@ -5317,26 +5385,29 @@ module Post_three_dsecure_authentications_body_metadata = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Map x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.Object.as_string_map Jsont.string)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_metadata" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Map x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.Object.as_string_map Jsont.string)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Post_three_dsecure_authentications_body_metadata" ~dec
+           ~enc Jsont.json))
 end
 
 module
@@ -5352,30 +5423,32 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_payment_method_data_billing_details_address"
-      (fun city country line1 line2 postal_code state ->
-        { city; country; line1; line2; postal_code; state })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line1)
-    |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line2)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_payment_method_data_billing_details_address"
+           (fun city country line1 line2 postal_code state ->
+             { city; country; line1; line2; postal_code; state })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line1)
+        |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line2)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country ?line1 ?line2 ?postal_code ?state () =
     { city; country; line1; line2; postal_code; state }
@@ -5395,26 +5468,28 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_payment_method_data_billing_details"
-      (fun address email name phone -> { address; email; name; phone })
-    |> Jsont.Object.mem "address"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_payment_method_data_billing_details_address
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_payment_method_data_billing_details"
+           (fun address email name phone -> { address; email; name; phone })
+        |> Jsont.Object.mem "address"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_payment_method_data_billing_details_address
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?address ?email ?name ?phone () = { address; email; name; phone }
 end
@@ -5429,21 +5504,23 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_payment_method_data_card_card"
-      (fun cvc exp_month exp_year number ->
-        { cvc; exp_month; exp_year; number })
-    |> Jsont.Object.mem "cvc" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cvc)
-    |> Jsont.Object.mem "exp_month" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_month)
-    |> Jsont.Object.mem "exp_year" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_year)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_payment_method_data_card_card"
+           (fun cvc exp_month exp_year number ->
+             { cvc; exp_month; exp_year; number })
+        |> Jsont.Object.mem "cvc" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cvc)
+        |> Jsont.Object.mem "exp_month" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_month)
+        |> Jsont.Object.mem "exp_year" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_year)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cvc ~exp_month ~exp_year ~number () =
     { cvc; exp_month; exp_year; number }
@@ -5455,13 +5532,15 @@ struct
   type t = { token : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Post_three_dsecure_authentications_body_payment_method_data_card_card_token"
-      (fun token -> { token })
-    |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_payment_method_data_card_card_token"
+           (fun token -> { token })
+        |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~token () = { token }
 end
@@ -5476,38 +5555,41 @@ module Post_three_dsecure_authentications_body_payment_method_data_card = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "cvc"; "exp_month"; "exp_year"; "number" ],
-                 [ "exp_month"; "exp_year"; "number" ] ))
-            Post_three_dsecure_authentications_body_payment_method_data_card_card
-            .jsont
-            (fun x -> Card x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "token" ], [ "token" ]))
-            Post_three_dsecure_authentications_body_payment_method_data_card_card_token
-            .jsont
-            (fun x -> Card_token x);
-        ]
-    in
-    let enc = function
-      | Card x ->
-          Openapi_runtime.Untagged.encode
-            Post_three_dsecure_authentications_body_payment_method_data_card_card
-            .jsont x
-      | Card_token x ->
-          Openapi_runtime.Untagged.encode
-            Post_three_dsecure_authentications_body_payment_method_data_card_card_token
-            .jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Post_three_dsecure_authentications_body_payment_method_data_card"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "cvc"; "exp_month"; "exp_year"; "number" ],
+                      [ "exp_month"; "exp_year"; "number" ] ))
+                 Post_three_dsecure_authentications_body_payment_method_data_card_card
+                 .jsont
+                 (fun x -> Card x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "token" ], [ "token" ]))
+                 Post_three_dsecure_authentications_body_payment_method_data_card_card_token
+                 .jsont
+                 (fun x -> Card_token x);
+             ]
+         in
+         let enc = function
+           | Card x ->
+               Openapi_runtime.Untagged.encode
+                 Post_three_dsecure_authentications_body_payment_method_data_card_card
+                 .jsont x
+           | Card_token x ->
+               Openapi_runtime.Untagged.encode
+                 Post_three_dsecure_authentications_body_payment_method_data_card_card_token
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Post_three_dsecure_authentications_body_payment_method_data_card"
+           ~dec ~enc Jsont.json))
 end
 
 module Post_three_dsecure_authentications_body_payment_method_data = struct
@@ -5521,21 +5603,23 @@ module Post_three_dsecure_authentications_body_payment_method_data = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_payment_method_data"
-      (fun billing_details card type_ -> { billing_details; card; type_ })
-    |> Jsont.Object.mem "billing_details"
-         (Jsont.option
-            Post_three_dsecure_authentications_body_payment_method_data_billing_details
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_details)
-    |> Jsont.Object.mem "card"
-         Post_three_dsecure_authentications_body_payment_method_data_card.jsont
-         ~enc:(fun (r : t) -> r.card)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_payment_method_data"
+           (fun billing_details card type_ -> { billing_details; card; type_ })
+        |> Jsont.Object.mem "billing_details"
+             (Jsont.option
+                Post_three_dsecure_authentications_body_payment_method_data_billing_details
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_details)
+        |> Jsont.Object.mem "card"
+             Post_three_dsecure_authentications_body_payment_method_data_card
+             .jsont ~enc:(fun (r : t) -> r.card)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billing_details ~card () = { billing_details; card; type_ = "card" }
 end
@@ -5566,8 +5650,10 @@ module Post_three_dsecure_authentications_body_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Post_three_dsecure_authentications_body_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body_shipping_address = struct
@@ -5581,29 +5667,31 @@ module Post_three_dsecure_authentications_body_shipping_address = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Post_three_dsecure_authentications_body_shipping_address"
-      (fun city country line1 line2 postal_code state ->
-        { city; country; line1; line2; postal_code; state })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line1)
-    |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line2)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Post_three_dsecure_authentications_body_shipping_address"
+           (fun city country line1 line2 postal_code state ->
+             { city; country; line1; line2; postal_code; state })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line1)
+        |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line2)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country ?line1 ?line2 ?postal_code ?state () =
     { city; country; line1; line2; postal_code; state }
@@ -5625,8 +5713,10 @@ module Post_three_dsecure_authentications_body_submit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_three_dsecure_authentications_body_submit"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Post_three_dsecure_authentications_body_submit"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_three_dsecure_authentications_body = struct

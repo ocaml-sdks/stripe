@@ -37,8 +37,10 @@ module Create_body_eps_display_preference_preference = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_eps_display_preference_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_eps_display_preference_preference"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_eps_display_preference = struct
@@ -47,13 +49,15 @@ module Create_body_eps_display_preference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_eps_display_preference"
-      (fun preference -> { preference })
-    |> Jsont.Object.mem "preference"
-         (Jsont.option Create_body_eps_display_preference_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_eps_display_preference"
+           (fun preference -> { preference })
+        |> Jsont.Object.mem "preference"
+             (Jsont.option Create_body_eps_display_preference_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?preference () = { preference }
 end
@@ -62,13 +66,15 @@ module Create_body_acss_debit = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_acss_debit" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_acss_debit"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -77,13 +83,15 @@ module Create_body_affirm = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_affirm" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_affirm" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -92,13 +100,15 @@ module Create_body_afterpay_clearpay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_afterpay_clearpay"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_afterpay_clearpay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -107,13 +117,15 @@ module Create_body_alipay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_alipay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_alipay" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -122,13 +134,15 @@ module Create_body_alma = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_alma" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_alma" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -137,13 +151,15 @@ module Create_body_amazon_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_amazon_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_amazon_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -152,13 +168,15 @@ module Create_body_apple_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_apple_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_apple_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -167,13 +185,15 @@ module Create_body_apple_pay_later = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_apple_pay_later"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_apple_pay_later"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -182,13 +202,15 @@ module Create_body_au_becs_debit = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_au_becs_debit"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_au_becs_debit"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -197,13 +219,15 @@ module Create_body_bacs_debit = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_bacs_debit" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_bacs_debit"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -212,13 +236,15 @@ module Create_body_bancontact = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_bancontact" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_bancontact"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -227,13 +253,15 @@ module Create_body_billie = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_billie" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_billie" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -242,13 +270,15 @@ module Create_body_bizum = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_bizum" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_bizum" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -257,13 +287,15 @@ module Create_body_blik = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_blik" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_blik" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -272,13 +304,15 @@ module Create_body_boleto = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_boleto" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_boleto" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -287,13 +321,15 @@ module Create_body_card = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_card" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_card" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -302,13 +338,15 @@ module Create_body_cartes_bancaires = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_cartes_bancaires"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_cartes_bancaires"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -317,13 +355,15 @@ module Create_body_cashapp = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_cashapp" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_cashapp" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -332,13 +372,15 @@ module Create_body_crypto = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_crypto" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_crypto" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -347,13 +389,15 @@ module Create_body_customer_balance = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_customer_balance"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_customer_balance"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -362,13 +406,15 @@ module Create_body_eps = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_eps" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_eps" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -377,13 +423,15 @@ module Create_body_fpx = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_fpx" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_fpx" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -392,13 +440,15 @@ module Create_body_fr_meal_voucher_conecs = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_fr_meal_voucher_conecs"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_fr_meal_voucher_conecs"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -407,13 +457,15 @@ module Create_body_giropay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_giropay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_giropay" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -422,13 +474,15 @@ module Create_body_google_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_google_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_google_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -437,13 +491,15 @@ module Create_body_grabpay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_grabpay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_grabpay" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -452,13 +508,15 @@ module Create_body_ideal = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_ideal" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_ideal" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -467,13 +525,15 @@ module Create_body_jcb = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_jcb" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_jcb" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -482,13 +542,15 @@ module Create_body_kakao_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_kakao_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_kakao_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -497,13 +559,15 @@ module Create_body_klarna = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_klarna" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_klarna" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -512,13 +576,15 @@ module Create_body_konbini = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_konbini" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_konbini" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -527,13 +593,15 @@ module Create_body_kr_card = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_kr_card" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_kr_card" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -542,13 +610,15 @@ module Create_body_link = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_link" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_link" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -557,13 +627,15 @@ module Create_body_mb_way = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_mb_way" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_mb_way" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -572,13 +644,15 @@ module Create_body_mobilepay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_mobilepay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_mobilepay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -587,13 +661,15 @@ module Create_body_multibanco = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_multibanco" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_multibanco"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -602,13 +678,15 @@ module Create_body_naver_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_naver_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_naver_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -617,13 +695,15 @@ module Create_body_nz_bank_account = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_nz_bank_account"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_nz_bank_account"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -632,13 +712,15 @@ module Create_body_oxxo = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_oxxo" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_oxxo" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -647,13 +729,15 @@ module Create_body_p24 = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_p24" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_p24" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -662,13 +746,15 @@ module Create_body_pay_by_bank = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_pay_by_bank" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_pay_by_bank"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -677,13 +763,15 @@ module Create_body_payco = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_payco" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_payco" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -692,13 +780,15 @@ module Create_body_paynow = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_paynow" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_paynow" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -707,13 +797,15 @@ module Create_body_paypal = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_paypal" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_paypal" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -722,13 +814,15 @@ module Create_body_paypay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_paypay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_paypay" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -737,13 +831,15 @@ module Create_body_payto = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_payto" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_payto" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -752,13 +848,15 @@ module Create_body_pix = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_pix" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_pix" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -767,13 +865,15 @@ module Create_body_promptpay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_promptpay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_promptpay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -782,13 +882,15 @@ module Create_body_revolut_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_revolut_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_revolut_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -797,13 +899,15 @@ module Create_body_samsung_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_samsung_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_samsung_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -812,13 +916,15 @@ module Create_body_satispay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_satispay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_satispay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -827,13 +933,15 @@ module Create_body_scalapay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_scalapay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_scalapay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -842,13 +950,15 @@ module Create_body_sepa_debit = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_sepa_debit" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_sepa_debit"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -857,13 +967,15 @@ module Create_body_sequra = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_sequra" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_sequra" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -872,13 +984,15 @@ module Create_body_sofort = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_sofort" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_sofort" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -887,13 +1001,15 @@ module Create_body_sunbit = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_sunbit" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_sunbit" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -902,13 +1018,15 @@ module Create_body_swish = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_swish" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_swish" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -917,13 +1035,15 @@ module Create_body_twint = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_twint" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_twint" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -932,13 +1052,15 @@ module Create_body_upi = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_upi" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_upi" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -947,13 +1069,15 @@ module Create_body_us_bank_account = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_us_bank_account"
-      (fun display_preference -> { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_us_bank_account"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -962,13 +1086,15 @@ module Create_body_wechat_pay = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_wechat_pay" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_wechat_pay"
+           (fun display_preference -> { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end
@@ -977,13 +1103,15 @@ module Create_body_zip = struct
   type t = { display_preference : Create_body_eps_display_preference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_zip" (fun display_preference ->
-        { display_preference })
-    |> Jsont.Object.mem "display_preference"
-         (Jsont.option Create_body_eps_display_preference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_zip" (fun display_preference ->
+             { display_preference })
+        |> Jsont.Object.mem "display_preference"
+             (Jsont.option Create_body_eps_display_preference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_preference () = { display_preference }
 end

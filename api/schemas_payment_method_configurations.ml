@@ -18,9 +18,11 @@ module Payment_method_config_resource_display_preference_preference = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Payment_method_config_resource_display_preference_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Payment_method_config_resource_display_preference_preference"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Payment_method_config_resource_display_preference_value = struct
@@ -30,8 +32,11 @@ module Payment_method_config_resource_display_preference_value = struct
   let to_string = function Off -> "off" | On -> "on" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Payment_method_config_resource_display_preference_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Payment_method_config_resource_display_preference_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Payment_method_config_resource_display_preference = struct
@@ -42,17 +47,21 @@ module Payment_method_config_resource_display_preference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Payment_method_config_resource_display_preference"
-      (fun overridable preference value -> { overridable; preference; value })
-    |> Jsont.Object.mem "overridable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.overridable)
-    |> Jsont.Object.mem "preference"
-         Payment_method_config_resource_display_preference_preference.jsont
-         ~enc:(fun (r : t) -> r.preference)
-    |> Jsont.Object.mem "value"
-         Payment_method_config_resource_display_preference_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Payment_method_config_resource_display_preference"
+           (fun overridable preference value ->
+             { overridable; preference; value })
+        |> Jsont.Object.mem "overridable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.overridable)
+        |> Jsont.Object.mem "preference"
+             Payment_method_config_resource_display_preference_preference.jsont
+             ~enc:(fun (r : t) -> r.preference)
+        |> Jsont.Object.mem "value"
+             Payment_method_config_resource_display_preference_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?overridable ~preference ~value () =
     { overridable; preference; value }
@@ -65,15 +74,19 @@ module Payment_method_config_resource_payment_method_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Payment_method_config_resource_payment_method_properties"
-      (fun available display_preference -> { available; display_preference })
-    |> Jsont.Object.mem "available" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.available)
-    |> Jsont.Object.mem "display_preference"
-         Payment_method_config_resource_display_preference.jsont
-         ~enc:(fun (r : t) -> r.display_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Payment_method_config_resource_payment_method_properties"
+           (fun available display_preference ->
+             { available; display_preference })
+        |> Jsont.Object.mem "available"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.mem "display_preference"
+             Payment_method_config_resource_display_preference.jsont
+             ~enc:(fun (r : t) -> r.display_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~available ~display_preference () = { available; display_preference }
 end
@@ -175,464 +188,468 @@ module Payment_method_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Payment_method_configuration"
-      (fun
-        acss_debit
-        active
-        affirm
-        afterpay_clearpay
-        alipay
-        alma
-        amazon_pay
-        apple_pay
-        application
-        au_becs_debit
-        bacs_debit
-        bancontact
-        billie
-        bizum
-        blik
-        boleto
-        card
-        cartes_bancaires
-        cashapp
-        crypto
-        customer_balance
-        eps
-        fpx
-        giropay
-        google_pay
-        grabpay
-        id
-        ideal
-        is_default
-        jcb
-        kakao_pay
-        klarna
-        konbini
-        kr_card
-        link
-        livemode
-        mb_way
-        mobilepay
-        multibanco
-        name
-        naver_pay
-        nz_bank_account
-        object_
-        oxxo
-        p24
-        parent
-        pay_by_bank
-        payco
-        paynow
-        paypal
-        paypay
-        payto
-        pix
-        promptpay
-        revolut_pay
-        samsung_pay
-        satispay
-        scalapay
-        sepa_debit
-        sequra
-        sofort
-        sunbit
-        swish
-        twint
-        upi
-        us_bank_account
-        wechat_pay
-        zip
-      ->
-        {
-          acss_debit;
-          active;
-          affirm;
-          afterpay_clearpay;
-          alipay;
-          alma;
-          amazon_pay;
-          apple_pay;
-          application;
-          au_becs_debit;
-          bacs_debit;
-          bancontact;
-          billie;
-          bizum;
-          blik;
-          boleto;
-          card;
-          cartes_bancaires;
-          cashapp;
-          crypto;
-          customer_balance;
-          eps;
-          fpx;
-          giropay;
-          google_pay;
-          grabpay;
-          id;
-          ideal;
-          is_default;
-          jcb;
-          kakao_pay;
-          klarna;
-          konbini;
-          kr_card;
-          link;
-          livemode;
-          mb_way;
-          mobilepay;
-          multibanco;
-          name;
-          naver_pay;
-          nz_bank_account;
-          object_;
-          oxxo;
-          p24;
-          parent;
-          pay_by_bank;
-          payco;
-          paynow;
-          paypal;
-          paypay;
-          payto;
-          pix;
-          promptpay;
-          revolut_pay;
-          samsung_pay;
-          satispay;
-          scalapay;
-          sepa_debit;
-          sequra;
-          sofort;
-          sunbit;
-          swish;
-          twint;
-          upi;
-          us_bank_account;
-          wechat_pay;
-          zip;
-        })
-    |> Jsont.Object.mem "acss_debit"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acss_debit)
-    |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "affirm"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.affirm)
-    |> Jsont.Object.mem "afterpay_clearpay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.afterpay_clearpay)
-    |> Jsont.Object.mem "alipay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alipay)
-    |> Jsont.Object.mem "alma"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alma)
-    |> Jsont.Object.mem "amazon_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amazon_pay)
-    |> Jsont.Object.mem "apple_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.apple_pay)
-    |> Jsont.Object.mem "application" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "au_becs_debit"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.au_becs_debit)
-    |> Jsont.Object.mem "bacs_debit"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bacs_debit)
-    |> Jsont.Object.mem "bancontact"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bancontact)
-    |> Jsont.Object.mem "billie"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billie)
-    |> Jsont.Object.mem "bizum"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bizum)
-    |> Jsont.Object.mem "blik"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blik)
-    |> Jsont.Object.mem "boleto"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.boleto)
-    |> Jsont.Object.mem "card"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.card)
-    |> Jsont.Object.mem "cartes_bancaires"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cartes_bancaires)
-    |> Jsont.Object.mem "cashapp"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cashapp)
-    |> Jsont.Object.mem "crypto"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.crypto)
-    |> Jsont.Object.mem "customer_balance"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_balance)
-    |> Jsont.Object.mem "eps"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eps)
-    |> Jsont.Object.mem "fpx"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fpx)
-    |> Jsont.Object.mem "giropay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.giropay)
-    |> Jsont.Object.mem "google_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_pay)
-    |> Jsont.Object.mem "grabpay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grabpay)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ideal"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ideal)
-    |> Jsont.Object.mem "is_default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.is_default)
-    |> Jsont.Object.mem "jcb"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jcb)
-    |> Jsont.Object.mem "kakao_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kakao_pay)
-    |> Jsont.Object.mem "klarna"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.klarna)
-    |> Jsont.Object.mem "konbini"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.konbini)
-    |> Jsont.Object.mem "kr_card"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kr_card)
-    |> Jsont.Object.mem "link"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "mb_way"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mb_way)
-    |> Jsont.Object.mem "mobilepay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mobilepay)
-    |> Jsont.Object.mem "multibanco"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multibanco)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "naver_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.naver_pay)
-    |> Jsont.Object.mem "nz_bank_account"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nz_bank_account)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "oxxo"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oxxo)
-    |> Jsont.Object.mem "p24"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p24)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "pay_by_bank"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pay_by_bank)
-    |> Jsont.Object.mem "payco"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payco)
-    |> Jsont.Object.mem "paynow"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paynow)
-    |> Jsont.Object.mem "paypal"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paypal)
-    |> Jsont.Object.mem "paypay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paypay)
-    |> Jsont.Object.mem "payto"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payto)
-    |> Jsont.Object.mem "pix"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pix)
-    |> Jsont.Object.mem "promptpay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.promptpay)
-    |> Jsont.Object.mem "revolut_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revolut_pay)
-    |> Jsont.Object.mem "samsung_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.samsung_pay)
-    |> Jsont.Object.mem "satispay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.satispay)
-    |> Jsont.Object.mem "scalapay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scalapay)
-    |> Jsont.Object.mem "sepa_debit"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sepa_debit)
-    |> Jsont.Object.mem "sequra"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sequra)
-    |> Jsont.Object.mem "sofort"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sofort)
-    |> Jsont.Object.mem "sunbit"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sunbit)
-    |> Jsont.Object.mem "swish"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.swish)
-    |> Jsont.Object.mem "twint"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.twint)
-    |> Jsont.Object.mem "upi"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upi)
-    |> Jsont.Object.mem "us_bank_account"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.us_bank_account)
-    |> Jsont.Object.mem "wechat_pay"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wechat_pay)
-    |> Jsont.Object.mem "zip"
-         (Jsont.option
-            Payment_method_config_resource_payment_method_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_configuration"
+           (fun
+             acss_debit
+             active
+             affirm
+             afterpay_clearpay
+             alipay
+             alma
+             amazon_pay
+             apple_pay
+             application
+             au_becs_debit
+             bacs_debit
+             bancontact
+             billie
+             bizum
+             blik
+             boleto
+             card
+             cartes_bancaires
+             cashapp
+             crypto
+             customer_balance
+             eps
+             fpx
+             giropay
+             google_pay
+             grabpay
+             id
+             ideal
+             is_default
+             jcb
+             kakao_pay
+             klarna
+             konbini
+             kr_card
+             link
+             livemode
+             mb_way
+             mobilepay
+             multibanco
+             name
+             naver_pay
+             nz_bank_account
+             object_
+             oxxo
+             p24
+             parent
+             pay_by_bank
+             payco
+             paynow
+             paypal
+             paypay
+             payto
+             pix
+             promptpay
+             revolut_pay
+             samsung_pay
+             satispay
+             scalapay
+             sepa_debit
+             sequra
+             sofort
+             sunbit
+             swish
+             twint
+             upi
+             us_bank_account
+             wechat_pay
+             zip
+           ->
+             {
+               acss_debit;
+               active;
+               affirm;
+               afterpay_clearpay;
+               alipay;
+               alma;
+               amazon_pay;
+               apple_pay;
+               application;
+               au_becs_debit;
+               bacs_debit;
+               bancontact;
+               billie;
+               bizum;
+               blik;
+               boleto;
+               card;
+               cartes_bancaires;
+               cashapp;
+               crypto;
+               customer_balance;
+               eps;
+               fpx;
+               giropay;
+               google_pay;
+               grabpay;
+               id;
+               ideal;
+               is_default;
+               jcb;
+               kakao_pay;
+               klarna;
+               konbini;
+               kr_card;
+               link;
+               livemode;
+               mb_way;
+               mobilepay;
+               multibanco;
+               name;
+               naver_pay;
+               nz_bank_account;
+               object_;
+               oxxo;
+               p24;
+               parent;
+               pay_by_bank;
+               payco;
+               paynow;
+               paypal;
+               paypay;
+               payto;
+               pix;
+               promptpay;
+               revolut_pay;
+               samsung_pay;
+               satispay;
+               scalapay;
+               sepa_debit;
+               sequra;
+               sofort;
+               sunbit;
+               swish;
+               twint;
+               upi;
+               us_bank_account;
+               wechat_pay;
+               zip;
+             })
+        |> Jsont.Object.mem "acss_debit"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acss_debit)
+        |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "affirm"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.affirm)
+        |> Jsont.Object.mem "afterpay_clearpay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.afterpay_clearpay)
+        |> Jsont.Object.mem "alipay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alipay)
+        |> Jsont.Object.mem "alma"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alma)
+        |> Jsont.Object.mem "amazon_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amazon_pay)
+        |> Jsont.Object.mem "apple_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apple_pay)
+        |> Jsont.Object.mem "application" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "au_becs_debit"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.au_becs_debit)
+        |> Jsont.Object.mem "bacs_debit"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bacs_debit)
+        |> Jsont.Object.mem "bancontact"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bancontact)
+        |> Jsont.Object.mem "billie"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billie)
+        |> Jsont.Object.mem "bizum"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bizum)
+        |> Jsont.Object.mem "blik"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blik)
+        |> Jsont.Object.mem "boleto"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.boleto)
+        |> Jsont.Object.mem "card"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.card)
+        |> Jsont.Object.mem "cartes_bancaires"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cartes_bancaires)
+        |> Jsont.Object.mem "cashapp"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cashapp)
+        |> Jsont.Object.mem "crypto"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.crypto)
+        |> Jsont.Object.mem "customer_balance"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_balance)
+        |> Jsont.Object.mem "eps"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eps)
+        |> Jsont.Object.mem "fpx"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fpx)
+        |> Jsont.Object.mem "giropay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.giropay)
+        |> Jsont.Object.mem "google_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_pay)
+        |> Jsont.Object.mem "grabpay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grabpay)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ideal"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ideal)
+        |> Jsont.Object.mem "is_default"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_default)
+        |> Jsont.Object.mem "jcb"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jcb)
+        |> Jsont.Object.mem "kakao_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kakao_pay)
+        |> Jsont.Object.mem "klarna"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.klarna)
+        |> Jsont.Object.mem "konbini"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.konbini)
+        |> Jsont.Object.mem "kr_card"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kr_card)
+        |> Jsont.Object.mem "link"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "mb_way"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mb_way)
+        |> Jsont.Object.mem "mobilepay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mobilepay)
+        |> Jsont.Object.mem "multibanco"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multibanco)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "naver_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.naver_pay)
+        |> Jsont.Object.mem "nz_bank_account"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nz_bank_account)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "oxxo"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.oxxo)
+        |> Jsont.Object.mem "p24"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p24)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "pay_by_bank"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pay_by_bank)
+        |> Jsont.Object.mem "payco"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payco)
+        |> Jsont.Object.mem "paynow"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paynow)
+        |> Jsont.Object.mem "paypal"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paypal)
+        |> Jsont.Object.mem "paypay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paypay)
+        |> Jsont.Object.mem "payto"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payto)
+        |> Jsont.Object.mem "pix"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pix)
+        |> Jsont.Object.mem "promptpay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.promptpay)
+        |> Jsont.Object.mem "revolut_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revolut_pay)
+        |> Jsont.Object.mem "samsung_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.samsung_pay)
+        |> Jsont.Object.mem "satispay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.satispay)
+        |> Jsont.Object.mem "scalapay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scalapay)
+        |> Jsont.Object.mem "sepa_debit"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sepa_debit)
+        |> Jsont.Object.mem "sequra"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sequra)
+        |> Jsont.Object.mem "sofort"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sofort)
+        |> Jsont.Object.mem "sunbit"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sunbit)
+        |> Jsont.Object.mem "swish"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.swish)
+        |> Jsont.Object.mem "twint"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.twint)
+        |> Jsont.Object.mem "upi"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upi)
+        |> Jsont.Object.mem "us_bank_account"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.us_bank_account)
+        |> Jsont.Object.mem "wechat_pay"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wechat_pay)
+        |> Jsont.Object.mem "zip"
+             (Jsont.option
+                Payment_method_config_resource_payment_method_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?acss_debit ~active ?affirm ?afterpay_clearpay ?alipay ?alma
       ?amazon_pay ?apple_pay ?application ?au_becs_debit ?bacs_debit ?bancontact

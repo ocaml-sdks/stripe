@@ -16,8 +16,10 @@ module Tax_code_requirements_performance_location = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_code_requirements_performance_location" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_code_requirements_performance_location"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_code_requirements = struct
@@ -26,12 +28,14 @@ module Tax_code_requirements = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_code_requirements" (fun performance_location ->
-        { performance_location })
-    |> Jsont.Object.mem "performance_location"
-         Tax_code_requirements_performance_location.jsont ~enc:(fun (r : t) ->
-           r.performance_location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_code_requirements"
+           (fun performance_location -> { performance_location })
+        |> Jsont.Object.mem "performance_location"
+             Tax_code_requirements_performance_location.jsont
+             ~enc:(fun (r : t) -> r.performance_location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~performance_location () = { performance_location }
 end
@@ -46,21 +50,24 @@ module Tax_code = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_code"
-      (fun description id name object_ requirements ->
-        { description; id; name; object_; requirements })
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "requirements"
-         (Jsont.option Tax_code_requirements.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requirements)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_code"
+           (fun description id name object_ requirements ->
+             { description; id; name; object_; requirements })
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "requirements"
+             (Jsont.option Tax_code_requirements.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requirements)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~id ~name ?requirements () =
     { description; id; name; object_ = "tax_code"; requirements }

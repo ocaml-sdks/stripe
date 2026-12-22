@@ -6,14 +6,16 @@ module Tax_rate_flat_amount = struct
   type t = { amount : int64; currency : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_rate_flat_amount" (fun amount currency ->
-        { amount; currency })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_rate_flat_amount" (fun amount currency ->
+             { amount; currency })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~currency () = { amount; currency }
 end
@@ -32,6 +34,8 @@ module Tax_rate_rate_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_rate_rate_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_rate_rate_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end

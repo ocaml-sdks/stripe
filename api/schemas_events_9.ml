@@ -6,13 +6,15 @@ module Notification_event_data = struct
   type t = { object_ : Jsont.json; previous_attributes : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Notification_event_data"
-      (fun object_ previous_attributes -> { object_; previous_attributes })
-    |> Jsont.Object.mem "object" Jsont.json ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "previous_attributes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_attributes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Notification_event_data"
+           (fun object_ previous_attributes -> { object_; previous_attributes })
+        |> Jsont.Object.mem "object" Jsont.json ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "previous_attributes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_attributes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~object_ ?previous_attributes () = { object_; previous_attributes }
 end
@@ -21,13 +23,16 @@ module Notification_event_request = struct
   type t = { id : string option; idempotency_key : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Notification_event_request"
-      (fun id idempotency_key -> { id; idempotency_key })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "idempotency_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.idempotency_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Notification_event_request"
+           (fun id idempotency_key -> { id; idempotency_key })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "idempotency_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.idempotency_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?idempotency_key () = { id; idempotency_key }
 end
@@ -977,7 +982,9 @@ module Event_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Event_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Event_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Event = struct
@@ -996,60 +1003,65 @@ module Event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event"
-      (fun
-        account
-        api_version
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        pending_webhooks
-        request
-        type_
-      ->
-        {
-          account;
-          api_version;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          pending_webhooks;
-          request;
-          type_;
-        })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "api_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_version)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Notification_event_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "pending_webhooks" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.pending_webhooks)
-    |> Jsont.Object.mem "request"
-         (Jsont.option Notification_event_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "type" Event_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event"
+           (fun
+             account
+             api_version
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             pending_webhooks
+             request
+             type_
+           ->
+             {
+               account;
+               api_version;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               pending_webhooks;
+               request;
+               type_;
+             })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "api_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_version)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Notification_event_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "pending_webhooks"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.pending_webhooks)
+        |> Jsont.Object.mem "request"
+             (Jsont.option Notification_event_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.request)
+        |> Jsont.Object.mem "type" Event_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ?api_version ?context ?created ~data ~id ~livemode
       ~pending_webhooks ?request ~type_ () =

@@ -91,8 +91,10 @@ module Terminal_reader_device_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_device_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_device_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Address_api_resource_terminal = struct
@@ -106,22 +108,24 @@ module Address_api_resource_terminal = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Address_api_resource_terminal"
-      (fun city country line1 line2 postal_code state ->
-        { city; country; line1; line2; postal_code; state })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line1)
-    |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line2)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Address_api_resource_terminal"
+           (fun city country line1 line2 postal_code state ->
+             { city; country; line1; line2; postal_code; state })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line1)
+        |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line2)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country ?line1 ?line2 ?postal_code ?state () =
     { city; country; line1; line2; postal_code; state }
@@ -144,71 +148,76 @@ module Terminal_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_location"
-      (fun
-        address
-        address_kana
-        address_kanji
-        configuration_overrides
-        display_name
-        display_name_kana
-        display_name_kanji
-        id
-        livemode
-        metadata
-        object_
-        phone
-      ->
-        {
-          address;
-          address_kana;
-          address_kanji;
-          configuration_overrides;
-          display_name;
-          display_name_kana;
-          display_name_kanji;
-          id;
-          livemode;
-          metadata;
-          object_;
-          phone;
-        })
-    |> Jsont.Object.mem "address" Address_api_resource_terminal.jsont
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "address_kana"
-         (Jsont.option Schemas_20d14b1e.Legal_entity_japan_address.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.address_kana)
-    |> Jsont.Object.mem "address_kanji"
-         (Jsont.option Schemas_20d14b1e.Legal_entity_japan_address.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.address_kanji)
-    |> Jsont.Object.mem "configuration_overrides" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configuration_overrides)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "display_name_kana" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name_kana)
-    |> Jsont.Object.mem "display_name_kanji" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name_kanji)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_location"
+           (fun
+             address
+             address_kana
+             address_kanji
+             configuration_overrides
+             display_name
+             display_name_kana
+             display_name_kanji
+             id
+             livemode
+             metadata
+             object_
+             phone
+           ->
+             {
+               address;
+               address_kana;
+               address_kanji;
+               configuration_overrides;
+               display_name;
+               display_name_kana;
+               display_name_kanji;
+               id;
+               livemode;
+               metadata;
+               object_;
+               phone;
+             })
+        |> Jsont.Object.mem "address" Address_api_resource_terminal.jsont
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "address_kana"
+             (Jsont.option Schemas_20d14b1e.Legal_entity_japan_address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.address_kana)
+        |> Jsont.Object.mem "address_kanji"
+             (Jsont.option Schemas_20d14b1e.Legal_entity_japan_address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.address_kanji)
+        |> Jsont.Object.mem "configuration_overrides"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configuration_overrides)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "display_name_kana" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name_kana)
+        |> Jsont.Object.mem "display_name_kanji" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name_kanji)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address ?address_kana ?address_kanji ?configuration_overrides
       ~display_name ?display_name_kana ?display_name_kanji ~id ~livemode
@@ -238,18 +247,21 @@ module Terminal_reader_reader_resource_custom_text = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_custom_text"
-      (fun description skip_button submit_button title ->
-        { description; skip_button; submit_button; title })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "skip_button" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.skip_button)
-    |> Jsont.Object.mem "submit_button" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.submit_button)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_custom_text"
+           (fun description skip_button submit_button title ->
+             { description; skip_button; submit_button; title })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "skip_button" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.skip_button)
+        |> Jsont.Object.mem "submit_button" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.submit_button)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?skip_button ?submit_button ?title () =
     { description; skip_button; submit_button; title }
@@ -259,11 +271,13 @@ module Terminal_reader_reader_resource_email = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_email" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_email"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -272,11 +286,13 @@ module Terminal_reader_reader_resource_numeric = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_numeric"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_numeric"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -285,11 +301,13 @@ module Terminal_reader_reader_resource_phone = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_phone" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_phone"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -308,8 +326,10 @@ module Terminal_reader_reader_resource_choice_style = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_reader_resource_choice_style"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_reader_resource_choice_style"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_choice = struct
@@ -320,16 +340,18 @@ module Terminal_reader_reader_resource_choice = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_choice"
-      (fun id style text -> { id; style; text })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "style"
-         (Jsont.option Terminal_reader_reader_resource_choice_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.style)
-    |> Jsont.Object.mem "text" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_choice"
+           (fun id style text -> { id; style; text })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "style"
+             (Jsont.option Terminal_reader_reader_resource_choice_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.style)
+        |> Jsont.Object.mem "text" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?style ~text () = { id; style; text }
 end
@@ -342,18 +364,20 @@ module Terminal_reader_reader_resource_selection = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_selection"
-      (fun choices id text -> { choices; id; text })
-    |> Jsont.Object.mem "choices"
-         (Openapi_runtime.lenient []
-            (Jsont.list Terminal_reader_reader_resource_choice.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.choices)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_selection"
+           (fun choices id text -> { choices; id; text })
+        |> Jsont.Object.mem "choices"
+             (Openapi_runtime.lenient []
+                (Jsont.list Terminal_reader_reader_resource_choice.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.choices)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~choices ?id ?text () = { choices; id; text }
 end
@@ -362,11 +386,13 @@ module Terminal_reader_reader_resource_signature = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_signature"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_signature"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -375,11 +401,13 @@ module Terminal_reader_reader_resource_text = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_text" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_text"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -398,8 +426,10 @@ module Terminal_reader_reader_resource_toggle_default_value = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_reader_resource_toggle_default_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_reader_resource_toggle_default_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_toggle_value = struct
@@ -416,8 +446,10 @@ module Terminal_reader_reader_resource_toggle_value = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_reader_resource_toggle_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_reader_resource_toggle_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_toggle = struct
@@ -430,21 +462,24 @@ module Terminal_reader_reader_resource_toggle = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_toggle"
-      (fun default_value description title value ->
-        { default_value; description; title; value })
-    |> Jsont.Object.mem "default_value"
-         (Jsont.option
-            Terminal_reader_reader_resource_toggle_default_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.default_value)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "value"
-         (Jsont.option Terminal_reader_reader_resource_toggle_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_toggle"
+           (fun default_value description title value ->
+             { default_value; description; title; value })
+        |> Jsont.Object.mem "default_value"
+             (Jsont.option
+                Terminal_reader_reader_resource_toggle_default_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.default_value)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Terminal_reader_reader_resource_toggle_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_value ?description ?title ?value () =
     { default_value; description; title; value }
@@ -479,8 +514,10 @@ module Terminal_reader_reader_resource_input_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_reader_resource_input_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_reader_resource_input_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_input = struct
@@ -499,73 +536,76 @@ module Terminal_reader_reader_resource_input = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_input"
-      (fun
-        custom_text
-        email
-        numeric
-        phone
-        required
-        selection
-        signature
-        skipped
-        text
-        toggles
-        type_
-      ->
-        {
-          custom_text;
-          email;
-          numeric;
-          phone;
-          required;
-          selection;
-          signature;
-          skipped;
-          text;
-          toggles;
-          type_;
-        })
-    |> Jsont.Object.mem "custom_text"
-         (Jsont.option Terminal_reader_reader_resource_custom_text.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.custom_text)
-    |> Jsont.Object.mem "email"
-         (Jsont.option Terminal_reader_reader_resource_email.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "numeric"
-         (Jsont.option Terminal_reader_reader_resource_numeric.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.numeric)
-    |> Jsont.Object.mem "phone"
-         (Jsont.option Terminal_reader_reader_resource_phone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phone)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "selection"
-         (Jsont.option Terminal_reader_reader_resource_selection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selection)
-    |> Jsont.Object.mem "signature"
-         (Jsont.option Terminal_reader_reader_resource_signature.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "skipped" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skipped)
-    |> Jsont.Object.mem "text"
-         (Jsont.option Terminal_reader_reader_resource_text.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "toggles"
-         (Jsont.option
-            (Jsont.list Terminal_reader_reader_resource_toggle.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.toggles)
-    |> Jsont.Object.mem "type" Terminal_reader_reader_resource_input_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_input"
+           (fun
+             custom_text
+             email
+             numeric
+             phone
+             required
+             selection
+             signature
+             skipped
+             text
+             toggles
+             type_
+           ->
+             {
+               custom_text;
+               email;
+               numeric;
+               phone;
+               required;
+               selection;
+               signature;
+               skipped;
+               text;
+               toggles;
+               type_;
+             })
+        |> Jsont.Object.mem "custom_text"
+             (Jsont.option Terminal_reader_reader_resource_custom_text.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.custom_text)
+        |> Jsont.Object.mem "email"
+             (Jsont.option Terminal_reader_reader_resource_email.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "numeric"
+             (Jsont.option Terminal_reader_reader_resource_numeric.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.numeric)
+        |> Jsont.Object.mem "phone"
+             (Jsont.option Terminal_reader_reader_resource_phone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phone)
+        |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "selection"
+             (Jsont.option Terminal_reader_reader_resource_selection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selection)
+        |> Jsont.Object.mem "signature"
+             (Jsont.option Terminal_reader_reader_resource_signature.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "skipped" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skipped)
+        |> Jsont.Object.mem "text"
+             (Jsont.option Terminal_reader_reader_resource_text.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "toggles"
+             (Jsont.option
+                (Jsont.list Terminal_reader_reader_resource_toggle.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.toggles)
+        |> Jsont.Object.mem "type"
+             Terminal_reader_reader_resource_input_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_text ?email ?numeric ?phone ?required ?selection ?signature
       ?skipped ?text ?toggles ~type_ () =
@@ -591,19 +631,21 @@ module Terminal_reader_reader_resource_collect_inputs_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_collect_inputs_action"
-      (fun inputs metadata -> { inputs; metadata })
-    |> Jsont.Object.mem "inputs"
-         (Openapi_runtime.lenient []
-            (Jsont.list Terminal_reader_reader_resource_input.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.inputs)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_collect_inputs_action"
+           (fun inputs metadata -> { inputs; metadata })
+        |> Jsont.Object.mem "inputs"
+             (Openapi_runtime.lenient []
+                (Jsont.list Terminal_reader_reader_resource_input.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.inputs)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~inputs ?metadata () = { inputs; metadata }
 end
@@ -612,12 +654,15 @@ module Terminal_reader_reader_resource_tipping_config = struct
   type t = { amount_eligible : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_tipping_config"
-      (fun amount_eligible -> { amount_eligible })
-    |> Jsont.Object.mem "amount_eligible" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount_eligible)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_tipping_config"
+           (fun amount_eligible -> { amount_eligible })
+        |> Jsont.Object.mem "amount_eligible"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount_eligible)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount_eligible () = { amount_eligible }
 end
@@ -630,20 +675,23 @@ module Terminal_reader_reader_resource_collect_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_collect_config"
-      (fun enable_customer_cancellation skip_tipping tipping ->
-        { enable_customer_cancellation; skip_tipping; tipping })
-    |> Jsont.Object.mem "enable_customer_cancellation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_customer_cancellation)
-    |> Jsont.Object.mem "skip_tipping" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_tipping)
-    |> Jsont.Object.mem "tipping"
-         (Jsont.option Terminal_reader_reader_resource_tipping_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tipping)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_collect_config"
+           (fun enable_customer_cancellation skip_tipping tipping ->
+             { enable_customer_cancellation; skip_tipping; tipping })
+        |> Jsont.Object.mem "enable_customer_cancellation"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_customer_cancellation)
+        |> Jsont.Object.mem "skip_tipping" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_tipping)
+        |> Jsont.Object.mem "tipping"
+             (Jsont.option Terminal_reader_reader_resource_tipping_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tipping)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_customer_cancellation ?skip_tipping ?tipping () =
     { enable_customer_cancellation; skip_tipping; tipping }
@@ -658,122 +706,124 @@ struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_payment_method_types";
-                   "amount";
-                   "amount_capturable";
-                   "amount_details";
-                   "amount_received";
-                   "application";
-                   "application_fee_amount";
-                   "automatic_payment_methods";
-                   "canceled_at";
-                   "cancellation_reason";
-                   "capture_method";
-                   "client_secret";
-                   "confirmation_method";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "excluded_payment_method_types";
-                   "hooks";
-                   "id";
-                   "last_payment_error";
-                   "latest_charge";
-                   "livemode";
-                   "managed_payments";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "on_behalf_of";
-                   "payment_details";
-                   "payment_method";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "payment_record";
-                   "presentment_details";
-                   "processing";
-                   "receipt_email";
-                   "review";
-                   "setup_future_usage";
-                   "shipping";
-                   "source";
-                   "statement_descriptor";
-                   "statement_descriptor_suffix";
-                   "status";
-                   "transfer_data";
-                   "transfer_group";
-                 ],
-                 [
-                   "allowed_payment_method_types";
-                   "amount";
-                   "amount_capturable";
-                   "amount_received";
-                   "application";
-                   "application_fee_amount";
-                   "automatic_payment_methods";
-                   "canceled_at";
-                   "cancellation_reason";
-                   "capture_method";
-                   "client_secret";
-                   "confirmation_method";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "excluded_payment_method_types";
-                   "id";
-                   "last_payment_error";
-                   "latest_charge";
-                   "livemode";
-                   "managed_payments";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "on_behalf_of";
-                   "payment_method";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "payment_record";
-                   "processing";
-                   "receipt_email";
-                   "review";
-                   "setup_future_usage";
-                   "shipping";
-                   "source";
-                   "statement_descriptor";
-                   "statement_descriptor_suffix";
-                   "status";
-                   "transfer_group";
-                 ] ))
-            Schemas_20d14b1e_13.Payment_intent.jsont
-            (fun x -> Payment_intent x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Payment_intent x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_13.Payment_intent.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Terminal_reader_reader_resource_collect_payment_method_action_payment_intent"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_payment_method_types";
+                        "amount";
+                        "amount_capturable";
+                        "amount_details";
+                        "amount_received";
+                        "application";
+                        "application_fee_amount";
+                        "automatic_payment_methods";
+                        "canceled_at";
+                        "cancellation_reason";
+                        "capture_method";
+                        "client_secret";
+                        "confirmation_method";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "excluded_payment_method_types";
+                        "hooks";
+                        "id";
+                        "last_payment_error";
+                        "latest_charge";
+                        "livemode";
+                        "managed_payments";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "on_behalf_of";
+                        "payment_details";
+                        "payment_method";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "payment_record";
+                        "presentment_details";
+                        "processing";
+                        "receipt_email";
+                        "review";
+                        "setup_future_usage";
+                        "shipping";
+                        "source";
+                        "statement_descriptor";
+                        "statement_descriptor_suffix";
+                        "status";
+                        "transfer_data";
+                        "transfer_group";
+                      ],
+                      [
+                        "allowed_payment_method_types";
+                        "amount";
+                        "amount_capturable";
+                        "amount_received";
+                        "application";
+                        "application_fee_amount";
+                        "automatic_payment_methods";
+                        "canceled_at";
+                        "cancellation_reason";
+                        "capture_method";
+                        "client_secret";
+                        "confirmation_method";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "excluded_payment_method_types";
+                        "id";
+                        "last_payment_error";
+                        "latest_charge";
+                        "livemode";
+                        "managed_payments";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "on_behalf_of";
+                        "payment_method";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "payment_record";
+                        "processing";
+                        "receipt_email";
+                        "review";
+                        "setup_future_usage";
+                        "shipping";
+                        "source";
+                        "statement_descriptor";
+                        "statement_descriptor_suffix";
+                        "status";
+                        "transfer_group";
+                      ] ))
+                 Schemas_20d14b1e_13.Payment_intent.jsont
+                 (fun x -> Payment_intent x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Payment_intent x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Payment_intent.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Terminal_reader_reader_resource_collect_payment_method_action_payment_intent"
+           ~dec ~enc Jsont.json))
 end
 
 module Terminal_reader_reader_resource_collect_payment_method_action = struct
@@ -786,22 +836,24 @@ module Terminal_reader_reader_resource_collect_payment_method_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_collect_payment_method_action"
-      (fun collect_config payment_intent payment_method ->
-        { collect_config; payment_intent; payment_method })
-    |> Jsont.Object.mem "collect_config"
-         (Jsont.option Terminal_reader_reader_resource_collect_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collect_config)
-    |> Jsont.Object.mem "payment_intent"
-         Terminal_reader_reader_resource_collect_payment_method_action_payment_intent
-         .jsont ~enc:(fun (r : t) -> r.payment_intent)
-    |> Jsont.Object.mem "payment_method"
-         (Jsont.option Schemas_20d14b1e_13.Payment_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_collect_payment_method_action"
+           (fun collect_config payment_intent payment_method ->
+             { collect_config; payment_intent; payment_method })
+        |> Jsont.Object.mem "collect_config"
+             (Jsont.option Terminal_reader_reader_resource_collect_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collect_config)
+        |> Jsont.Object.mem "payment_intent"
+             Terminal_reader_reader_resource_collect_payment_method_action_payment_intent
+             .jsont ~enc:(fun (r : t) -> r.payment_intent)
+        |> Jsont.Object.mem "payment_method"
+             (Jsont.option Schemas_20d14b1e_13.Payment_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?collect_config ~payment_intent ?payment_method () =
     { collect_config; payment_intent; payment_method }
@@ -811,12 +863,14 @@ module Terminal_reader_reader_resource_confirm_config = struct
   type t = { return_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_confirm_config"
-      (fun return_url -> { return_url })
-    |> Jsont.Object.mem "return_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.return_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_confirm_config"
+           (fun return_url -> { return_url })
+        |> Jsont.Object.mem "return_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.return_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?return_url () = { return_url }
 end
@@ -830,17 +884,20 @@ module Terminal_reader_reader_resource_confirm_payment_intent_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_confirm_payment_intent_action"
-      (fun confirm_config payment_intent -> { confirm_config; payment_intent })
-    |> Jsont.Object.mem "confirm_config"
-         (Jsont.option Terminal_reader_reader_resource_confirm_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirm_config)
-    |> Jsont.Object.mem "payment_intent"
-         Terminal_reader_reader_resource_collect_payment_method_action_payment_intent
-         .jsont ~enc:(fun (r : t) -> r.payment_intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_confirm_payment_intent_action"
+           (fun confirm_config payment_intent ->
+             { confirm_config; payment_intent })
+        |> Jsont.Object.mem "confirm_config"
+             (Jsont.option Terminal_reader_reader_resource_confirm_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confirm_config)
+        |> Jsont.Object.mem "payment_intent"
+             Terminal_reader_reader_resource_collect_payment_method_action_payment_intent
+             .jsont ~enc:(fun (r : t) -> r.payment_intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confirm_config ~payment_intent () =
     { confirm_config; payment_intent }
@@ -855,21 +912,23 @@ module Terminal_reader_reader_resource_file_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_file_metadata"
-      (fun created_at filename size type_ ->
-        { created_at; filename; size; type_ })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "filename" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_file_metadata"
+           (fun created_at filename size type_ ->
+             { created_at; filename; size; type_ })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "filename" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "size"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~filename ~size ~type_ () =
     { created_at; filename; size; type_ }
@@ -882,15 +941,17 @@ module Terminal_reader_reader_resource_print_content = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_print_content"
-      (fun image type_ -> { image; type_ })
-    |> Jsont.Object.mem "image"
-         (Jsont.option Terminal_reader_reader_resource_file_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_print_content"
+           (fun image type_ -> { image; type_ })
+        |> Jsont.Object.mem "image"
+             (Jsont.option Terminal_reader_reader_resource_file_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?image () = { image; type_ = "image" }
 end
@@ -904,23 +965,26 @@ module Terminal_reader_reader_resource_process_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_process_config"
-      (fun enable_customer_cancellation return_url skip_tipping tipping ->
-        { enable_customer_cancellation; return_url; skip_tipping; tipping })
-    |> Jsont.Object.mem "enable_customer_cancellation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_customer_cancellation)
-    |> Jsont.Object.mem "return_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.return_url)
-    |> Jsont.Object.mem "skip_tipping" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_tipping)
-    |> Jsont.Object.mem "tipping"
-         (Jsont.option Terminal_reader_reader_resource_tipping_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tipping)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_process_config"
+           (fun enable_customer_cancellation return_url skip_tipping tipping ->
+             { enable_customer_cancellation; return_url; skip_tipping; tipping })
+        |> Jsont.Object.mem "enable_customer_cancellation"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_customer_cancellation)
+        |> Jsont.Object.mem "return_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.return_url)
+        |> Jsont.Object.mem "skip_tipping" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_tipping)
+        |> Jsont.Object.mem "tipping"
+             (Jsont.option Terminal_reader_reader_resource_tipping_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tipping)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_customer_cancellation ?return_url ?skip_tipping ?tipping () =
     { enable_customer_cancellation; return_url; skip_tipping; tipping }
@@ -935,17 +999,20 @@ module Terminal_reader_reader_resource_process_payment_intent_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_process_payment_intent_action"
-      (fun payment_intent process_config -> { payment_intent; process_config })
-    |> Jsont.Object.mem "payment_intent"
-         Terminal_reader_reader_resource_collect_payment_method_action_payment_intent
-         .jsont ~enc:(fun (r : t) -> r.payment_intent)
-    |> Jsont.Object.mem "process_config"
-         (Jsont.option Terminal_reader_reader_resource_process_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.process_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_process_payment_intent_action"
+           (fun payment_intent process_config ->
+             { payment_intent; process_config })
+        |> Jsont.Object.mem "payment_intent"
+             Terminal_reader_reader_resource_collect_payment_method_action_payment_intent
+             .jsont ~enc:(fun (r : t) -> r.payment_intent)
+        |> Jsont.Object.mem "process_config"
+             (Jsont.option Terminal_reader_reader_resource_process_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.process_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payment_intent ?process_config () =
     { payment_intent; process_config }
@@ -955,13 +1022,17 @@ module Terminal_reader_reader_resource_process_setup_config = struct
   type t = { enable_customer_cancellation : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_process_setup_config"
-      (fun enable_customer_cancellation -> { enable_customer_cancellation })
-    |> Jsont.Object.mem "enable_customer_cancellation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_customer_cancellation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_process_setup_config"
+           (fun enable_customer_cancellation ->
+             { enable_customer_cancellation })
+        |> Jsont.Object.mem "enable_customer_cancellation"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_customer_cancellation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_customer_cancellation () = { enable_customer_cancellation }
 end
@@ -974,87 +1045,89 @@ struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_payment_method_types";
-                   "application";
-                   "attach_to_self";
-                   "automatic_payment_methods";
-                   "cancellation_reason";
-                   "client_secret";
-                   "created";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "excluded_payment_method_types";
-                   "flow_directions";
-                   "id";
-                   "last_setup_error";
-                   "latest_attempt";
-                   "livemode";
-                   "managed_payments";
-                   "mandate";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "on_behalf_of";
-                   "payment_method";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "single_use_mandate";
-                   "status";
-                   "usage";
-                 ],
-                 [
-                   "allowed_payment_method_types";
-                   "application";
-                   "automatic_payment_methods";
-                   "cancellation_reason";
-                   "client_secret";
-                   "created";
-                   "customer";
-                   "description";
-                   "excluded_payment_method_types";
-                   "id";
-                   "last_setup_error";
-                   "latest_attempt";
-                   "livemode";
-                   "mandate";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "on_behalf_of";
-                   "payment_method";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "single_use_mandate";
-                   "status";
-                   "usage";
-                 ] ))
-            Schemas_20d14b1e_13.Setup_intent.jsont
-            (fun x -> Setup_intent x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Setup_intent x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Setup_intent.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Terminal_reader_reader_resource_process_setup_intent_action_setup_intent"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_payment_method_types";
+                        "application";
+                        "attach_to_self";
+                        "automatic_payment_methods";
+                        "cancellation_reason";
+                        "client_secret";
+                        "created";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "excluded_payment_method_types";
+                        "flow_directions";
+                        "id";
+                        "last_setup_error";
+                        "latest_attempt";
+                        "livemode";
+                        "managed_payments";
+                        "mandate";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "on_behalf_of";
+                        "payment_method";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "single_use_mandate";
+                        "status";
+                        "usage";
+                      ],
+                      [
+                        "allowed_payment_method_types";
+                        "application";
+                        "automatic_payment_methods";
+                        "cancellation_reason";
+                        "client_secret";
+                        "created";
+                        "customer";
+                        "description";
+                        "excluded_payment_method_types";
+                        "id";
+                        "last_setup_error";
+                        "latest_attempt";
+                        "livemode";
+                        "mandate";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "on_behalf_of";
+                        "payment_method";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "single_use_mandate";
+                        "status";
+                        "usage";
+                      ] ))
+                 Schemas_20d14b1e_13.Setup_intent.jsont
+                 (fun x -> Setup_intent x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Setup_intent x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Setup_intent.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Terminal_reader_reader_resource_process_setup_intent_action_setup_intent"
+           ~dec ~enc Jsont.json))
 end
 
 module Terminal_reader_reader_resource_process_setup_intent_action = struct
@@ -1067,22 +1140,24 @@ module Terminal_reader_reader_resource_process_setup_intent_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_process_setup_intent_action"
-      (fun generated_card process_config setup_intent ->
-        { generated_card; process_config; setup_intent })
-    |> Jsont.Object.mem "generated_card" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generated_card)
-    |> Jsont.Object.mem "process_config"
-         (Jsont.option
-            Terminal_reader_reader_resource_process_setup_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.process_config)
-    |> Jsont.Object.mem "setup_intent"
-         Terminal_reader_reader_resource_process_setup_intent_action_setup_intent
-         .jsont ~enc:(fun (r : t) -> r.setup_intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_process_setup_intent_action"
+           (fun generated_card process_config setup_intent ->
+             { generated_card; process_config; setup_intent })
+        |> Jsont.Object.mem "generated_card" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generated_card)
+        |> Jsont.Object.mem "process_config"
+             (Jsont.option
+                Terminal_reader_reader_resource_process_setup_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.process_config)
+        |> Jsont.Object.mem "setup_intent"
+             Terminal_reader_reader_resource_process_setup_intent_action_setup_intent
+             .jsont ~enc:(fun (r : t) -> r.setup_intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?generated_card ?process_config ~setup_intent () =
     { generated_card; process_config; setup_intent }
@@ -1095,121 +1170,124 @@ module Terminal_reader_reader_resource_refund_payment_action_charge = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "amount";
-                   "amount_captured";
-                   "amount_refunded";
-                   "application";
-                   "application_fee";
-                   "application_fee_amount";
-                   "authorization_code";
-                   "balance_transaction";
-                   "billing_details";
-                   "calculated_statement_descriptor";
-                   "captured";
-                   "created";
-                   "currency";
-                   "customer";
-                   "description";
-                   "disputed";
-                   "failure_balance_transaction";
-                   "failure_code";
-                   "failure_message";
-                   "fraud_details";
-                   "id";
-                   "level3";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "on_behalf_of";
-                   "outcome";
-                   "paid";
-                   "payment_intent";
-                   "payment_method";
-                   "payment_method_details";
-                   "presentment_details";
-                   "radar_options";
-                   "receipt_email";
-                   "receipt_number";
-                   "receipt_url";
-                   "refunded";
-                   "refunds";
-                   "review";
-                   "shipping";
-                   "source";
-                   "source_transfer";
-                   "statement_descriptor";
-                   "statement_descriptor_suffix";
-                   "status";
-                   "transfer";
-                   "transfer_data";
-                   "transfer_group";
-                 ],
-                 [
-                   "amount";
-                   "amount_captured";
-                   "amount_refunded";
-                   "application";
-                   "application_fee";
-                   "application_fee_amount";
-                   "balance_transaction";
-                   "billing_details";
-                   "calculated_statement_descriptor";
-                   "captured";
-                   "created";
-                   "currency";
-                   "customer";
-                   "description";
-                   "disputed";
-                   "failure_balance_transaction";
-                   "failure_code";
-                   "failure_message";
-                   "fraud_details";
-                   "id";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "on_behalf_of";
-                   "outcome";
-                   "paid";
-                   "payment_intent";
-                   "payment_method";
-                   "payment_method_details";
-                   "receipt_email";
-                   "receipt_number";
-                   "receipt_url";
-                   "refunded";
-                   "review";
-                   "shipping";
-                   "source";
-                   "source_transfer";
-                   "statement_descriptor";
-                   "statement_descriptor_suffix";
-                   "status";
-                   "transfer_data";
-                   "transfer_group";
-                 ] ))
-            Schemas_20d14b1e_13.Charge.jsont
-            (fun x -> Charge x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Charge x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Charge.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Terminal_reader_reader_resource_refund_payment_action_charge" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "amount";
+                        "amount_captured";
+                        "amount_refunded";
+                        "application";
+                        "application_fee";
+                        "application_fee_amount";
+                        "authorization_code";
+                        "balance_transaction";
+                        "billing_details";
+                        "calculated_statement_descriptor";
+                        "captured";
+                        "created";
+                        "currency";
+                        "customer";
+                        "description";
+                        "disputed";
+                        "failure_balance_transaction";
+                        "failure_code";
+                        "failure_message";
+                        "fraud_details";
+                        "id";
+                        "level3";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "on_behalf_of";
+                        "outcome";
+                        "paid";
+                        "payment_intent";
+                        "payment_method";
+                        "payment_method_details";
+                        "presentment_details";
+                        "radar_options";
+                        "receipt_email";
+                        "receipt_number";
+                        "receipt_url";
+                        "refunded";
+                        "refunds";
+                        "review";
+                        "shipping";
+                        "source";
+                        "source_transfer";
+                        "statement_descriptor";
+                        "statement_descriptor_suffix";
+                        "status";
+                        "transfer";
+                        "transfer_data";
+                        "transfer_group";
+                      ],
+                      [
+                        "amount";
+                        "amount_captured";
+                        "amount_refunded";
+                        "application";
+                        "application_fee";
+                        "application_fee_amount";
+                        "balance_transaction";
+                        "billing_details";
+                        "calculated_statement_descriptor";
+                        "captured";
+                        "created";
+                        "currency";
+                        "customer";
+                        "description";
+                        "disputed";
+                        "failure_balance_transaction";
+                        "failure_code";
+                        "failure_message";
+                        "fraud_details";
+                        "id";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "on_behalf_of";
+                        "outcome";
+                        "paid";
+                        "payment_intent";
+                        "payment_method";
+                        "payment_method_details";
+                        "receipt_email";
+                        "receipt_number";
+                        "receipt_url";
+                        "refunded";
+                        "review";
+                        "shipping";
+                        "source";
+                        "source_transfer";
+                        "statement_descriptor";
+                        "statement_descriptor_suffix";
+                        "status";
+                        "transfer_data";
+                        "transfer_group";
+                      ] ))
+                 Schemas_20d14b1e_13.Charge.jsont
+                 (fun x -> Charge x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Charge x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Charge.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Terminal_reader_reader_resource_refund_payment_action_charge"
+           ~dec ~enc Jsont.json))
 end
 
 module Terminal_reader_reader_resource_refund_payment_action_payment_intent =
@@ -1220,122 +1298,124 @@ struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_payment_method_types";
-                   "amount";
-                   "amount_capturable";
-                   "amount_details";
-                   "amount_received";
-                   "application";
-                   "application_fee_amount";
-                   "automatic_payment_methods";
-                   "canceled_at";
-                   "cancellation_reason";
-                   "capture_method";
-                   "client_secret";
-                   "confirmation_method";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "excluded_payment_method_types";
-                   "hooks";
-                   "id";
-                   "last_payment_error";
-                   "latest_charge";
-                   "livemode";
-                   "managed_payments";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "on_behalf_of";
-                   "payment_details";
-                   "payment_method";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "payment_record";
-                   "presentment_details";
-                   "processing";
-                   "receipt_email";
-                   "review";
-                   "setup_future_usage";
-                   "shipping";
-                   "source";
-                   "statement_descriptor";
-                   "statement_descriptor_suffix";
-                   "status";
-                   "transfer_data";
-                   "transfer_group";
-                 ],
-                 [
-                   "allowed_payment_method_types";
-                   "amount";
-                   "amount_capturable";
-                   "amount_received";
-                   "application";
-                   "application_fee_amount";
-                   "automatic_payment_methods";
-                   "canceled_at";
-                   "cancellation_reason";
-                   "capture_method";
-                   "client_secret";
-                   "confirmation_method";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "excluded_payment_method_types";
-                   "id";
-                   "last_payment_error";
-                   "latest_charge";
-                   "livemode";
-                   "managed_payments";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "on_behalf_of";
-                   "payment_method";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "payment_record";
-                   "processing";
-                   "receipt_email";
-                   "review";
-                   "setup_future_usage";
-                   "shipping";
-                   "source";
-                   "statement_descriptor";
-                   "statement_descriptor_suffix";
-                   "status";
-                   "transfer_group";
-                 ] ))
-            Schemas_20d14b1e_13.Payment_intent.jsont
-            (fun x -> Payment_intent x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Payment_intent x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_13.Payment_intent.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Terminal_reader_reader_resource_refund_payment_action_payment_intent"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_payment_method_types";
+                        "amount";
+                        "amount_capturable";
+                        "amount_details";
+                        "amount_received";
+                        "application";
+                        "application_fee_amount";
+                        "automatic_payment_methods";
+                        "canceled_at";
+                        "cancellation_reason";
+                        "capture_method";
+                        "client_secret";
+                        "confirmation_method";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "excluded_payment_method_types";
+                        "hooks";
+                        "id";
+                        "last_payment_error";
+                        "latest_charge";
+                        "livemode";
+                        "managed_payments";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "on_behalf_of";
+                        "payment_details";
+                        "payment_method";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "payment_record";
+                        "presentment_details";
+                        "processing";
+                        "receipt_email";
+                        "review";
+                        "setup_future_usage";
+                        "shipping";
+                        "source";
+                        "statement_descriptor";
+                        "statement_descriptor_suffix";
+                        "status";
+                        "transfer_data";
+                        "transfer_group";
+                      ],
+                      [
+                        "allowed_payment_method_types";
+                        "amount";
+                        "amount_capturable";
+                        "amount_received";
+                        "application";
+                        "application_fee_amount";
+                        "automatic_payment_methods";
+                        "canceled_at";
+                        "cancellation_reason";
+                        "capture_method";
+                        "client_secret";
+                        "confirmation_method";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "excluded_payment_method_types";
+                        "id";
+                        "last_payment_error";
+                        "latest_charge";
+                        "livemode";
+                        "managed_payments";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "on_behalf_of";
+                        "payment_method";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "payment_record";
+                        "processing";
+                        "receipt_email";
+                        "review";
+                        "setup_future_usage";
+                        "shipping";
+                        "source";
+                        "statement_descriptor";
+                        "statement_descriptor_suffix";
+                        "status";
+                        "transfer_group";
+                      ] ))
+                 Schemas_20d14b1e_13.Payment_intent.jsont
+                 (fun x -> Payment_intent x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Payment_intent x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Payment_intent.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Terminal_reader_reader_resource_refund_payment_action_payment_intent"
+           ~dec ~enc Jsont.json))
 end
 
 module Terminal_reader_reader_resource_refund_payment_action_reason = struct
@@ -1354,9 +1434,11 @@ module Terminal_reader_reader_resource_refund_payment_action_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Terminal_reader_reader_resource_refund_payment_action_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Terminal_reader_reader_resource_refund_payment_action_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_refund_payment_action_refund = struct
@@ -1366,88 +1448,95 @@ module Terminal_reader_reader_resource_refund_payment_action_refund = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "amount";
-                   "application";
-                   "balance_transaction";
-                   "charge";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "destination_details";
-                   "failure_balance_transaction";
-                   "failure_reason";
-                   "id";
-                   "instructions_email";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "payment_intent";
-                   "payment_method";
-                   "pending_reason";
-                   "presentment_details";
-                   "reason";
-                   "receipt_number";
-                   "source_transfer_reversal";
-                   "status";
-                   "transfer_reversal";
-                 ],
-                 [
-                   "amount";
-                   "application";
-                   "balance_transaction";
-                   "charge";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "id";
-                   "metadata";
-                   "object";
-                   "payment_intent";
-                   "payment_method";
-                   "reason";
-                   "receipt_number";
-                   "source_transfer_reversal";
-                   "status";
-                   "transfer_reversal";
-                 ] ))
-            Schemas_20d14b1e_13.Refund.jsont
-            (fun x -> Refund x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Refund x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Refund.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Terminal_reader_reader_resource_refund_payment_action_refund" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "amount";
+                        "application";
+                        "balance_transaction";
+                        "charge";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "destination_details";
+                        "failure_balance_transaction";
+                        "failure_reason";
+                        "id";
+                        "instructions_email";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "payment_intent";
+                        "payment_method";
+                        "pending_reason";
+                        "presentment_details";
+                        "reason";
+                        "receipt_number";
+                        "source_transfer_reversal";
+                        "status";
+                        "transfer_reversal";
+                      ],
+                      [
+                        "amount";
+                        "application";
+                        "balance_transaction";
+                        "charge";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "id";
+                        "metadata";
+                        "object";
+                        "payment_intent";
+                        "payment_method";
+                        "reason";
+                        "receipt_number";
+                        "source_transfer_reversal";
+                        "status";
+                        "transfer_reversal";
+                      ] ))
+                 Schemas_20d14b1e_13.Refund.jsont
+                 (fun x -> Refund x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Refund x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Refund.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Terminal_reader_reader_resource_refund_payment_action_refund"
+           ~dec ~enc Jsont.json))
 end
 
 module Terminal_reader_reader_resource_refund_payment_config = struct
   type t = { enable_customer_cancellation : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_refund_payment_config"
-      (fun enable_customer_cancellation -> { enable_customer_cancellation })
-    |> Jsont.Object.mem "enable_customer_cancellation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_customer_cancellation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_refund_payment_config"
+           (fun enable_customer_cancellation ->
+             { enable_customer_cancellation })
+        |> Jsont.Object.mem "enable_customer_cancellation"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_customer_cancellation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_customer_cancellation () = { enable_customer_cancellation }
 end
@@ -1472,70 +1561,75 @@ module Terminal_reader_reader_resource_refund_payment_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_refund_payment_action"
-      (fun
-        amount
-        charge
-        metadata
-        payment_intent
-        reason
-        refund
-        refund_application_fee
-        refund_payment_config
-        reverse_transfer
-      ->
-        {
-          amount;
-          charge;
-          metadata;
-          payment_intent;
-          reason;
-          refund;
-          refund_application_fee;
-          refund_payment_config;
-          reverse_transfer;
-        })
-    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "charge"
-         (Jsont.option
-            Terminal_reader_reader_resource_refund_payment_action_charge.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.charge)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "payment_intent"
-         (Jsont.option
-            Terminal_reader_reader_resource_refund_payment_action_payment_intent
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_intent)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option
-            Terminal_reader_reader_resource_refund_payment_action_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "refund"
-         (Jsont.option
-            Terminal_reader_reader_resource_refund_payment_action_refund.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund)
-    |> Jsont.Object.mem "refund_application_fee" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_application_fee)
-    |> Jsont.Object.mem "refund_payment_config"
-         (Jsont.option
-            Terminal_reader_reader_resource_refund_payment_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_payment_config)
-    |> Jsont.Object.mem "reverse_transfer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reverse_transfer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_refund_payment_action"
+           (fun
+             amount
+             charge
+             metadata
+             payment_intent
+             reason
+             refund
+             refund_application_fee
+             refund_payment_config
+             reverse_transfer
+           ->
+             {
+               amount;
+               charge;
+               metadata;
+               payment_intent;
+               reason;
+               refund;
+               refund_application_fee;
+               refund_payment_config;
+               reverse_transfer;
+             })
+        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "charge"
+             (Jsont.option
+                Terminal_reader_reader_resource_refund_payment_action_charge
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.charge)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "payment_intent"
+             (Jsont.option
+                Terminal_reader_reader_resource_refund_payment_action_payment_intent
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_intent)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option
+                Terminal_reader_reader_resource_refund_payment_action_reason
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "refund"
+             (Jsont.option
+                Terminal_reader_reader_resource_refund_payment_action_refund
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund)
+        |> Jsont.Object.mem "refund_application_fee" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_application_fee)
+        |> Jsont.Object.mem "refund_payment_config"
+             (Jsont.option
+                Terminal_reader_reader_resource_refund_payment_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_payment_config)
+        |> Jsont.Object.mem "reverse_transfer" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reverse_transfer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount ?charge ?metadata ?payment_intent ?reason ?refund
       ?refund_application_fee ?refund_payment_config ?reverse_transfer () =
@@ -1556,16 +1650,20 @@ module Terminal_reader_reader_resource_line_item = struct
   type t = { amount : int64; description : string; quantity : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_line_item"
-      (fun amount description quantity -> { amount; description; quantity })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_line_item"
+           (fun amount description quantity ->
+             { amount; description; quantity })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~description ~quantity () = { amount; description; quantity }
 end
@@ -1579,22 +1677,24 @@ module Terminal_reader_reader_resource_cart = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_cart"
-      (fun currency line_items tax total ->
-        { currency; line_items; tax; total })
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "line_items"
-         (Openapi_runtime.lenient []
-            (Jsont.list Terminal_reader_reader_resource_line_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.line_items)
-    |> Jsont.Object.mem "tax" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax)
-    |> Jsont.Object.mem "total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_cart"
+           (fun currency line_items tax total ->
+             { currency; line_items; tax; total })
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "line_items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Terminal_reader_reader_resource_line_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.line_items)
+        |> Jsont.Object.mem "tax" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax)
+        |> Jsont.Object.mem "total"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~currency ~line_items ?tax ~total () =
     { currency; line_items; tax; total }
@@ -1607,15 +1707,17 @@ module Terminal_reader_reader_resource_set_reader_display_action = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Terminal_reader_reader_resource_set_reader_display_action"
-      (fun cart type_ -> { cart; type_ })
-    |> Jsont.Object.mem "cart"
-         (Jsont.option Terminal_reader_reader_resource_cart.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cart)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Terminal_reader_reader_resource_set_reader_display_action"
+           (fun cart type_ -> { cart; type_ })
+        |> Jsont.Object.mem "cart"
+             (Jsont.option Terminal_reader_reader_resource_cart.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cart)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cart () = { cart; type_ = "cart" }
 end
@@ -1636,8 +1738,10 @@ module Terminal_reader_reader_resource_reader_action_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_reader_resource_reader_action_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_reader_resource_reader_action_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_reader_action_type = struct
@@ -1675,8 +1779,10 @@ module Terminal_reader_reader_resource_reader_action_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_reader_resource_reader_action_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_reader_resource_reader_action_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Terminal_reader_reader_resource_reader_action = struct
@@ -1704,90 +1810,97 @@ module Terminal_reader_reader_resource_reader_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader_reader_resource_reader_action"
-      (fun
-        api_error
-        collect_inputs
-        collect_payment_method
-        confirm_payment_intent
-        failure_code
-        failure_message
-        print_content
-        process_payment_intent
-        process_setup_intent
-        refund_payment
-        set_reader_display
-        status
-        type_
-      ->
-        {
-          api_error;
-          collect_inputs;
-          collect_payment_method;
-          confirm_payment_intent;
-          failure_code;
-          failure_message;
-          print_content;
-          process_payment_intent;
-          process_setup_intent;
-          refund_payment;
-          set_reader_display;
-          status;
-          type_;
-        })
-    |> Jsont.Object.mem "api_error"
-         (Jsont.option Schemas_20d14b1e_13.Api_errors.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_error)
-    |> Jsont.Object.mem "collect_inputs"
-         (Jsont.option
-            Terminal_reader_reader_resource_collect_inputs_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collect_inputs)
-    |> Jsont.Object.mem "collect_payment_method"
-         (Jsont.option
-            Terminal_reader_reader_resource_collect_payment_method_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collect_payment_method)
-    |> Jsont.Object.mem "confirm_payment_intent"
-         (Jsont.option
-            Terminal_reader_reader_resource_confirm_payment_intent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirm_payment_intent)
-    |> Jsont.Object.mem "failure_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.failure_code)
-    |> Jsont.Object.mem "failure_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.failure_message)
-    |> Jsont.Object.mem "print_content"
-         (Jsont.option Terminal_reader_reader_resource_print_content.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.print_content)
-    |> Jsont.Object.mem "process_payment_intent"
-         (Jsont.option
-            Terminal_reader_reader_resource_process_payment_intent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.process_payment_intent)
-    |> Jsont.Object.mem "process_setup_intent"
-         (Jsont.option
-            Terminal_reader_reader_resource_process_setup_intent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.process_setup_intent)
-    |> Jsont.Object.mem "refund_payment"
-         (Jsont.option
-            Terminal_reader_reader_resource_refund_payment_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_payment)
-    |> Jsont.Object.mem "set_reader_display"
-         (Jsont.option
-            Terminal_reader_reader_resource_set_reader_display_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_reader_display)
-    |> Jsont.Object.mem "status"
-         Terminal_reader_reader_resource_reader_action_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type"
-         Terminal_reader_reader_resource_reader_action_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader_reader_resource_reader_action"
+           (fun
+             api_error
+             collect_inputs
+             collect_payment_method
+             confirm_payment_intent
+             failure_code
+             failure_message
+             print_content
+             process_payment_intent
+             process_setup_intent
+             refund_payment
+             set_reader_display
+             status
+             type_
+           ->
+             {
+               api_error;
+               collect_inputs;
+               collect_payment_method;
+               confirm_payment_intent;
+               failure_code;
+               failure_message;
+               print_content;
+               process_payment_intent;
+               process_setup_intent;
+               refund_payment;
+               set_reader_display;
+               status;
+               type_;
+             })
+        |> Jsont.Object.mem "api_error"
+             (Jsont.option Schemas_20d14b1e_13.Api_errors.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_error)
+        |> Jsont.Object.mem "collect_inputs"
+             (Jsont.option
+                Terminal_reader_reader_resource_collect_inputs_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collect_inputs)
+        |> Jsont.Object.mem "collect_payment_method"
+             (Jsont.option
+                Terminal_reader_reader_resource_collect_payment_method_action
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collect_payment_method)
+        |> Jsont.Object.mem "confirm_payment_intent"
+             (Jsont.option
+                Terminal_reader_reader_resource_confirm_payment_intent_action
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confirm_payment_intent)
+        |> Jsont.Object.mem "failure_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.failure_code)
+        |> Jsont.Object.mem "failure_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.failure_message)
+        |> Jsont.Object.mem "print_content"
+             (Jsont.option Terminal_reader_reader_resource_print_content.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.print_content)
+        |> Jsont.Object.mem "process_payment_intent"
+             (Jsont.option
+                Terminal_reader_reader_resource_process_payment_intent_action
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.process_payment_intent)
+        |> Jsont.Object.mem "process_setup_intent"
+             (Jsont.option
+                Terminal_reader_reader_resource_process_setup_intent_action
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.process_setup_intent)
+        |> Jsont.Object.mem "refund_payment"
+             (Jsont.option
+                Terminal_reader_reader_resource_refund_payment_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_payment)
+        |> Jsont.Object.mem "set_reader_display"
+             (Jsont.option
+                Terminal_reader_reader_resource_set_reader_display_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.set_reader_display)
+        |> Jsont.Object.mem "status"
+             Terminal_reader_reader_resource_reader_action_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type"
+             Terminal_reader_reader_resource_reader_action_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?api_error ?collect_inputs ?collect_payment_method
       ?confirm_payment_intent ?failure_code ?failure_message ?print_content
@@ -1817,47 +1930,49 @@ module Terminal_reader_location = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "address";
-                   "address_kana";
-                   "address_kanji";
-                   "configuration_overrides";
-                   "display_name";
-                   "display_name_kana";
-                   "display_name_kanji";
-                   "id";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "phone";
-                 ],
-                 [
-                   "address";
-                   "display_name";
-                   "id";
-                   "livemode";
-                   "metadata";
-                   "object";
-                 ] ))
-            Terminal_location.jsont
-            (fun x -> Terminal_location x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Terminal_location x ->
-          Openapi_runtime.Untagged.encode Terminal_location.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Terminal_reader_location" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "address";
+                        "address_kana";
+                        "address_kanji";
+                        "configuration_overrides";
+                        "display_name";
+                        "display_name_kana";
+                        "display_name_kanji";
+                        "id";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "phone";
+                      ],
+                      [
+                        "address";
+                        "display_name";
+                        "id";
+                        "livemode";
+                        "metadata";
+                        "object";
+                      ] ))
+                 Terminal_location.jsont
+                 (fun x -> Terminal_location x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Terminal_location x ->
+               Openapi_runtime.Untagged.encode Terminal_location.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Terminal_reader_location" ~dec ~enc Jsont.json))
 end
 
 module Terminal_reader_status = struct
@@ -1874,8 +1989,10 @@ module Terminal_reader_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Terminal_reader_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Terminal_reader_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Terminal_reader = struct
@@ -1896,72 +2013,76 @@ module Terminal_reader = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Terminal_reader"
-      (fun
-        action
-        device_sw_version
-        device_type
-        id
-        ip_address
-        label
-        last_seen_at
-        livemode
-        location
-        metadata
-        object_
-        serial_number
-        status
-      ->
-        {
-          action;
-          device_sw_version;
-          device_type;
-          id;
-          ip_address;
-          label;
-          last_seen_at;
-          livemode;
-          location;
-          metadata;
-          object_;
-          serial_number;
-          status;
-        })
-    |> Jsont.Object.mem "action"
-         (Jsont.option Terminal_reader_reader_resource_reader_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "device_sw_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.device_sw_version)
-    |> Jsont.Object.mem "device_type" Terminal_reader_device_type.jsont
-         ~enc:(fun (r : t) -> r.device_type)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "label" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "last_seen_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen_at)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "location" (Jsont.option Terminal_reader_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "serial_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.mem "status" (Jsont.option Terminal_reader_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Terminal_reader"
+           (fun
+             action
+             device_sw_version
+             device_type
+             id
+             ip_address
+             label
+             last_seen_at
+             livemode
+             location
+             metadata
+             object_
+             serial_number
+             status
+           ->
+             {
+               action;
+               device_sw_version;
+               device_type;
+               id;
+               ip_address;
+               label;
+               last_seen_at;
+               livemode;
+               location;
+               metadata;
+               object_;
+               serial_number;
+               status;
+             })
+        |> Jsont.Object.mem "action"
+             (Jsont.option Terminal_reader_reader_resource_reader_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "device_sw_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.device_sw_version)
+        |> Jsont.Object.mem "device_type" Terminal_reader_device_type.jsont
+             ~enc:(fun (r : t) -> r.device_type)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "label" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "last_seen_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen_at)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "location"
+             (Jsont.option Terminal_reader_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "serial_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.serial_number)
+        |> Jsont.Object.mem "status" (Jsont.option Terminal_reader_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?device_sw_version ~device_type ~id ?ip_address ~label
       ?last_seen_at ~livemode ?location ~metadata ~serial_number ?status () =

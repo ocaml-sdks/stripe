@@ -52,8 +52,10 @@ module Create_recipient_verification_body_match_result = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_recipient_verification_body_match_result"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_recipient_verification_body_match_result"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_recipient_verification_body = struct
@@ -64,19 +66,21 @@ module Create_recipient_verification_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_recipient_verification_body"
-      (fun match_result payout_method recipient ->
-        { match_result; payout_method; recipient })
-    |> Jsont.Object.mem "match_result"
-         Create_recipient_verification_body_match_result.jsont
-         ~enc:(fun (r : t) -> r.match_result)
-    |> Jsont.Object.mem "payout_method"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.payout_method)
-    |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recipient)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_recipient_verification_body"
+           (fun match_result payout_method recipient ->
+             { match_result; payout_method; recipient })
+        |> Jsont.Object.mem "match_result"
+             Create_recipient_verification_body_match_result.jsont
+             ~enc:(fun (r : t) -> r.match_result)
+        |> Jsont.Object.mem "payout_method"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payout_method)
+        |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recipient)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~match_result ~payout_method ?recipient () =
     { match_result; payout_method; recipient }

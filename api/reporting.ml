@@ -23,21 +23,23 @@ module List_report_runs_created_range_query_specs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_report_runs_created_range_query_specs"
-      (fun gt gte lt lte -> { gt; gte; lt; lte })
-    |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_report_runs_created_range_query_specs"
+           (fun gt gte lt lte -> { gt; gte; lt; lte })
+        |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gt ?gte ?lt ?lte () = { gt; gte; lt; lte }
 end
@@ -49,26 +51,29 @@ module List_report_runs_created = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "gt"; "gte"; "lt"; "lte" ], []))
-            List_report_runs_created_range_query_specs.jsont
-            (fun x -> Range_query_specs x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Range_query_specs x ->
-          Openapi_runtime.Untagged.encode
-            List_report_runs_created_range_query_specs.jsont x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_report_runs_created" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "gt"; "gte"; "lt"; "lte" ], []))
+                 List_report_runs_created_range_query_specs.jsont
+                 (fun x -> Range_query_specs x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Range_query_specs x ->
+               Openapi_runtime.Untagged.encode
+                 List_report_runs_created_range_query_specs.jsont x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_report_runs_created" ~dec ~enc Jsont.json))
 end
 
 module List_report_types_response = struct
@@ -80,19 +85,23 @@ module List_report_types_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_report_types_response"
-      (fun data has_more object_ url -> { data; has_more; object_; url })
-    |> Jsont.Object.mem "data"
-         (Openapi_runtime.lenient [] (Jsont.list Reporting_report_type.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "has_more" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_report_types_response"
+           (fun data has_more object_ url -> { data; has_more; object_; url })
+        |> Jsont.Object.mem "data"
+             (Openapi_runtime.lenient []
+                (Jsont.list Reporting_report_type.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "has_more"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
@@ -219,8 +228,10 @@ module Create_report_run_body_parameters_reporting_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_report_run_body_parameters_reporting_category"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_report_run_body_parameters_reporting_category"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_report_run_body_parameters_timezone = struct
@@ -2031,8 +2042,10 @@ module Create_report_run_body_parameters_timezone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_report_run_body_parameters_timezone" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_report_run_body_parameters_timezone"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_report_run_body_parameters = struct
@@ -2050,63 +2063,65 @@ module Create_report_run_body_parameters = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_report_run_body_parameters"
-      (fun
-        columns
-        connected_account
-        currency
-        interval_end
-        interval_start
-        payout
-        reporting_category
-        tax_invoice_month
-        timezone
-      ->
-        {
-          columns;
-          connected_account;
-          currency;
-          interval_end;
-          interval_start;
-          payout;
-          reporting_category;
-          tax_invoice_month;
-          timezone;
-        })
-    |> Jsont.Object.mem "columns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "connected_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connected_account)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "interval_end"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_end)
-    |> Jsont.Object.mem "interval_start"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_start)
-    |> Jsont.Object.mem "payout" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payout)
-    |> Jsont.Object.mem "reporting_category"
-         (Jsont.option
-            Create_report_run_body_parameters_reporting_category.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reporting_category)
-    |> Jsont.Object.mem "tax_invoice_month" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_invoice_month)
-    |> Jsont.Object.mem "timezone"
-         (Jsont.option Create_report_run_body_parameters_timezone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_report_run_body_parameters"
+           (fun
+             columns
+             connected_account
+             currency
+             interval_end
+             interval_start
+             payout
+             reporting_category
+             tax_invoice_month
+             timezone
+           ->
+             {
+               columns;
+               connected_account;
+               currency;
+               interval_end;
+               interval_start;
+               payout;
+               reporting_category;
+               tax_invoice_month;
+               timezone;
+             })
+        |> Jsont.Object.mem "columns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "connected_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connected_account)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "interval_end"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_end)
+        |> Jsont.Object.mem "interval_start"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_start)
+        |> Jsont.Object.mem "payout" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payout)
+        |> Jsont.Object.mem "reporting_category"
+             (Jsont.option
+                Create_report_run_body_parameters_reporting_category.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reporting_category)
+        |> Jsont.Object.mem "tax_invoice_month" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_invoice_month)
+        |> Jsont.Object.mem "timezone"
+             (Jsont.option Create_report_run_body_parameters_timezone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timezone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?columns ?connected_account ?currency ?interval_end ?interval_start
       ?payout ?reporting_category ?tax_invoice_month ?timezone () =

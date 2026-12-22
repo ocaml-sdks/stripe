@@ -39,6 +39,6 @@
 (package
  (name stripe-api-async)
  (synopsis "Run the operations of Stripe's API with Async")
- (description "openapi-async (libcurl) with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout.")
+ (description "openapi-async with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
  (tags (stripe async))
  (depends (ocaml (>= 5.1)) dune (stripe-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0)) (async_kernel (>= v0.16))))

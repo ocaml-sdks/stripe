@@ -9,51 +9,54 @@ module Capability_account = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "business_profile";
-                   "business_type";
-                   "capabilities";
-                   "charges_enabled";
-                   "company";
-                   "controller";
-                   "country";
-                   "created";
-                   "default_currency";
-                   "details_submitted";
-                   "email";
-                   "external_accounts";
-                   "future_requirements";
-                   "groups";
-                   "id";
-                   "individual";
-                   "metadata";
-                   "object";
-                   "payouts_enabled";
-                   "requirements";
-                   "settings";
-                   "tos_acceptance";
-                   "type";
-                 ],
-                 [ "id"; "object" ] ))
-            Schemas_20d14b1e_13.Account.jsont
-            (fun x -> Account x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Account x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Account.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Capability_account" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "business_profile";
+                        "business_type";
+                        "capabilities";
+                        "charges_enabled";
+                        "company";
+                        "controller";
+                        "country";
+                        "created";
+                        "default_currency";
+                        "details_submitted";
+                        "email";
+                        "external_accounts";
+                        "future_requirements";
+                        "groups";
+                        "id";
+                        "individual";
+                        "metadata";
+                        "object";
+                        "payouts_enabled";
+                        "requirements";
+                        "settings";
+                        "tos_acceptance";
+                        "type";
+                      ],
+                      [ "id"; "object" ] ))
+                 Schemas_20d14b1e_13.Account.jsont
+                 (fun x -> Account x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Account x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Account.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Capability_account" ~dec ~enc Jsont.json))
 end
 
 module Account_capability_future_requirements_disabled_reason = struct
@@ -97,8 +100,11 @@ module Account_capability_future_requirements_disabled_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_capability_future_requirements_disabled_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Account_capability_future_requirements_disabled_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Account_capability_future_requirements = struct
@@ -116,63 +122,66 @@ module Account_capability_future_requirements = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_capability_future_requirements"
-      (fun
-        alternatives
-        current_deadline
-        currently_due
-        disabled_reason
-        errors
-        eventually_due
-        past_due
-        pending_verification
-      ->
-        {
-          alternatives;
-          current_deadline;
-          currently_due;
-          disabled_reason;
-          errors;
-          eventually_due;
-          past_due;
-          pending_verification;
-        })
-    |> Jsont.Object.mem "alternatives"
-         (Jsont.option
-            (Jsont.list
-               Schemas_20d14b1e_7.Account_requirements_alternative.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.alternatives)
-    |> Jsont.Object.mem "current_deadline"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_deadline)
-    |> Jsont.Object.mem "currently_due"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.currently_due)
-    |> Jsont.Object.mem "disabled_reason"
-         (Jsont.option
-            Account_capability_future_requirements_disabled_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_reason)
-    |> Jsont.Object.mem "errors"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_20d14b1e_2.Account_requirements_error.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "eventually_due"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.eventually_due)
-    |> Jsont.Object.mem "past_due"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.past_due)
-    |> Jsont.Object.mem "pending_verification"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.pending_verification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_capability_future_requirements"
+           (fun
+             alternatives
+             current_deadline
+             currently_due
+             disabled_reason
+             errors
+             eventually_due
+             past_due
+             pending_verification
+           ->
+             {
+               alternatives;
+               current_deadline;
+               currently_due;
+               disabled_reason;
+               errors;
+               eventually_due;
+               past_due;
+               pending_verification;
+             })
+        |> Jsont.Object.mem "alternatives"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_20d14b1e_7.Account_requirements_alternative.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.alternatives)
+        |> Jsont.Object.mem "current_deadline"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_deadline)
+        |> Jsont.Object.mem "currently_due"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.currently_due)
+        |> Jsont.Object.mem "disabled_reason"
+             (Jsont.option
+                Account_capability_future_requirements_disabled_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.disabled_reason)
+        |> Jsont.Object.mem "errors"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_20d14b1e_2.Account_requirements_error.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "eventually_due"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.eventually_due)
+        |> Jsont.Object.mem "past_due"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.past_due)
+        |> Jsont.Object.mem "pending_verification"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pending_verification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alternatives ?current_deadline ~currently_due ?disabled_reason
       ~errors ~eventually_due ~past_due ~pending_verification () =
@@ -229,8 +238,10 @@ module Account_capability_requirements_disabled_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_capability_requirements_disabled_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_capability_requirements_disabled_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Account_capability_requirements = struct
@@ -247,62 +258,65 @@ module Account_capability_requirements = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_capability_requirements"
-      (fun
-        alternatives
-        current_deadline
-        currently_due
-        disabled_reason
-        errors
-        eventually_due
-        past_due
-        pending_verification
-      ->
-        {
-          alternatives;
-          current_deadline;
-          currently_due;
-          disabled_reason;
-          errors;
-          eventually_due;
-          past_due;
-          pending_verification;
-        })
-    |> Jsont.Object.mem "alternatives"
-         (Jsont.option
-            (Jsont.list
-               Schemas_20d14b1e_7.Account_requirements_alternative.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.alternatives)
-    |> Jsont.Object.mem "current_deadline"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_deadline)
-    |> Jsont.Object.mem "currently_due"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.currently_due)
-    |> Jsont.Object.mem "disabled_reason"
-         (Jsont.option Account_capability_requirements_disabled_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_reason)
-    |> Jsont.Object.mem "errors"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_20d14b1e_2.Account_requirements_error.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "eventually_due"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.eventually_due)
-    |> Jsont.Object.mem "past_due"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.past_due)
-    |> Jsont.Object.mem "pending_verification"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.pending_verification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_capability_requirements"
+           (fun
+             alternatives
+             current_deadline
+             currently_due
+             disabled_reason
+             errors
+             eventually_due
+             past_due
+             pending_verification
+           ->
+             {
+               alternatives;
+               current_deadline;
+               currently_due;
+               disabled_reason;
+               errors;
+               eventually_due;
+               past_due;
+               pending_verification;
+             })
+        |> Jsont.Object.mem "alternatives"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_20d14b1e_7.Account_requirements_alternative.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.alternatives)
+        |> Jsont.Object.mem "current_deadline"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_deadline)
+        |> Jsont.Object.mem "currently_due"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.currently_due)
+        |> Jsont.Object.mem "disabled_reason"
+             (Jsont.option Account_capability_requirements_disabled_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.disabled_reason)
+        |> Jsont.Object.mem "errors"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_20d14b1e_2.Account_requirements_error.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "eventually_due"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.eventually_due)
+        |> Jsont.Object.mem "past_due"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.past_due)
+        |> Jsont.Object.mem "pending_verification"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pending_verification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alternatives ?current_deadline ~currently_due ?disabled_reason
       ~errors ~eventually_due ~past_due ~pending_verification () =
@@ -336,8 +350,10 @@ module Capability_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Capability_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Capability_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Capability = struct
@@ -353,50 +369,53 @@ module Capability = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Capability"
-      (fun
-        account
-        future_requirements
-        id
-        object_
-        requested
-        requested_at
-        requirements
-        status
-      ->
-        {
-          account;
-          future_requirements;
-          id;
-          object_;
-          requested;
-          requested_at;
-          requirements;
-          status;
-        })
-    |> Jsont.Object.mem "account" Capability_account.jsont ~enc:(fun (r : t) ->
-        r.account)
-    |> Jsont.Object.mem "future_requirements"
-         (Jsont.option Account_capability_future_requirements.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.future_requirements)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
-    |> Jsont.Object.mem "requested_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_at)
-    |> Jsont.Object.mem "requirements"
-         (Jsont.option Account_capability_requirements.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requirements)
-    |> Jsont.Object.mem "status" Capability_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Capability"
+           (fun
+             account
+             future_requirements
+             id
+             object_
+             requested
+             requested_at
+             requirements
+             status
+           ->
+             {
+               account;
+               future_requirements;
+               id;
+               object_;
+               requested;
+               requested_at;
+               requirements;
+               status;
+             })
+        |> Jsont.Object.mem "account" Capability_account.jsont
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "future_requirements"
+             (Jsont.option Account_capability_future_requirements.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.future_requirements)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "requested"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requested)
+        |> Jsont.Object.mem "requested_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_at)
+        |> Jsont.Object.mem "requirements"
+             (Jsont.option Account_capability_requirements.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requirements)
+        |> Jsont.Object.mem "status" Capability_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ?future_requirements ~id ~requested ?requested_at
       ?requirements ~status () =

@@ -31,11 +31,14 @@ module Create_order_body_beneficiary = struct
   type t = { public_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_order_body_beneficiary" (fun public_name ->
-        { public_name })
-    |> Jsont.Object.mem "public_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.public_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_order_body_beneficiary"
+           (fun public_name -> { public_name })
+        |> Jsont.Object.mem "public_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~public_name () = { public_name }
 end
@@ -80,11 +83,15 @@ module Update_order_body_beneficiary_beneficiary_params = struct
   type t = { public_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_order_body_beneficiary_beneficiary_params"
-      (fun public_name -> { public_name })
-    |> Jsont.Object.mem "public_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.public_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_order_body_beneficiary_beneficiary_params"
+           (fun public_name -> { public_name })
+        |> Jsont.Object.mem "public_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~public_name () = { public_name }
 end
@@ -96,27 +103,30 @@ module Update_order_body_beneficiary = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "public_name" ], [ "public_name" ]))
-            Update_order_body_beneficiary_beneficiary_params.jsont
-            (fun x -> Beneficiary_params x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Beneficiary_params x ->
-          Openapi_runtime.Untagged.encode
-            Update_order_body_beneficiary_beneficiary_params.jsont x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_order_body_beneficiary" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "public_name" ], [ "public_name" ]))
+                 Update_order_body_beneficiary_beneficiary_params.jsont
+                 (fun x -> Beneficiary_params x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Beneficiary_params x ->
+               Openapi_runtime.Untagged.encode
+                 Update_order_body_beneficiary_beneficiary_params.jsont x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_order_body_beneficiary" ~dec ~enc Jsont.json))
 end
 
 module Update_order_body = struct

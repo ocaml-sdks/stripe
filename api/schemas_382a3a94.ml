@@ -6,12 +6,15 @@ module Coupon_applies_to = struct
   type t = { products : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Coupon_applies_to" (fun products -> { products })
-    |> Jsont.Object.mem "products"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.products)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Coupon_applies_to" (fun products ->
+             { products })
+        |> Jsont.Object.mem "products"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.products)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~products () = { products }
 end
@@ -20,12 +23,14 @@ module Coupon_currency_option = struct
   type t = { amount_off : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Coupon_currency_option" (fun amount_off ->
-        { amount_off })
-    |> Jsont.Object.mem "amount_off"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_off)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Coupon_currency_option" (fun amount_off ->
+             { amount_off })
+        |> Jsont.Object.mem "amount_off"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_off)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_off () = { amount_off }
 end
@@ -46,7 +51,10 @@ module Coupon_duration = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Coupon_duration" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Coupon_duration" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Coupon = struct
@@ -72,91 +80,96 @@ module Coupon = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Coupon"
-      (fun
-        amount_off
-        applies_to
-        created
-        currency
-        currency_options
-        duration
-        duration_in_months
-        id
-        livemode
-        max_redemptions
-        metadata
-        name
-        object_
-        percent_off
-        redeem_by
-        times_redeemed
-        valid
-      ->
-        {
-          amount_off;
-          applies_to;
-          created;
-          currency;
-          currency_options;
-          duration;
-          duration_in_months;
-          id;
-          livemode;
-          max_redemptions;
-          metadata;
-          name;
-          object_;
-          percent_off;
-          redeem_by;
-          times_redeemed;
-          valid;
-        })
-    |> Jsont.Object.mem "amount_off" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_off)
-    |> Jsont.Object.mem "applies_to" (Jsont.option Coupon_applies_to.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.applies_to)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "currency_options"
-         (Jsont.option
-            (Jsont.Object.as_string_map Coupon_currency_option.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency_options)
-    |> Jsont.Object.mem "duration" Coupon_duration.jsont ~enc:(fun (r : t) ->
-        r.duration)
-    |> Jsont.Object.mem "duration_in_months" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.duration_in_months)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "max_redemptions" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_redemptions)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "percent_off" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.percent_off)
-    |> Jsont.Object.mem "redeem_by"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redeem_by)
-    |> Jsont.Object.mem "times_redeemed" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.times_redeemed)
-    |> Jsont.Object.mem "valid" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Coupon"
+           (fun
+             amount_off
+             applies_to
+             created
+             currency
+             currency_options
+             duration
+             duration_in_months
+             id
+             livemode
+             max_redemptions
+             metadata
+             name
+             object_
+             percent_off
+             redeem_by
+             times_redeemed
+             valid
+           ->
+             {
+               amount_off;
+               applies_to;
+               created;
+               currency;
+               currency_options;
+               duration;
+               duration_in_months;
+               id;
+               livemode;
+               max_redemptions;
+               metadata;
+               name;
+               object_;
+               percent_off;
+               redeem_by;
+               times_redeemed;
+               valid;
+             })
+        |> Jsont.Object.mem "amount_off" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_off)
+        |> Jsont.Object.mem "applies_to" (Jsont.option Coupon_applies_to.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.applies_to)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "currency_options"
+             (Jsont.option
+                (Jsont.Object.as_string_map Coupon_currency_option.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency_options)
+        |> Jsont.Object.mem "duration" Coupon_duration.jsont
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "duration_in_months" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.duration_in_months)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "max_redemptions" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.max_redemptions)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "percent_off" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.percent_off)
+        |> Jsont.Object.mem "redeem_by"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redeem_by)
+        |> Jsont.Object.mem "times_redeemed"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.times_redeemed)
+        |> Jsont.Object.mem "valid" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount_off ?applies_to ?created ?currency ?currency_options
       ~duration ?duration_in_months ~id ~livemode ?max_redemptions ?metadata

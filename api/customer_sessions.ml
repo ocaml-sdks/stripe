@@ -4564,11 +4564,13 @@ module Create_body_components_active_entitlements = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_active_entitlements"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_active_entitlements"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -4577,11 +4579,13 @@ module Create_body_components_buy_button = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_buy_button" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_buy_button"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -4590,11 +4594,13 @@ module Create_body_components_customer_portal = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_customer_portal"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_customer_portal"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -4617,10 +4623,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_customer_sheet_features_payment_method_remove =
@@ -4638,10 +4646,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_customer_sheet_features_payment_method_remove"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_customer_sheet_features_payment_method_remove"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_customer_sheet_features = struct
@@ -4657,23 +4667,25 @@ module Create_body_components_customer_sheet_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_customer_sheet_features"
-      (fun payment_method_allow_redisplay_filters payment_method_remove ->
-        { payment_method_allow_redisplay_filters; payment_method_remove })
-    |> Jsont.Object.mem "payment_method_allow_redisplay_filters"
-         (Jsont.option
-            (Jsont.list
-               Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_allow_redisplay_filters)
-    |> Jsont.Object.mem "payment_method_remove"
-         (Jsont.option
-            Create_body_components_customer_sheet_features_payment_method_remove
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_remove)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_customer_sheet_features"
+           (fun payment_method_allow_redisplay_filters payment_method_remove ->
+             { payment_method_allow_redisplay_filters; payment_method_remove })
+        |> Jsont.Object.mem "payment_method_allow_redisplay_filters"
+             (Jsont.option
+                (Jsont.list
+                   Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_allow_redisplay_filters)
+        |> Jsont.Object.mem "payment_method_remove"
+             (Jsont.option
+                Create_body_components_customer_sheet_features_payment_method_remove
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_remove)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?payment_method_allow_redisplay_filters ?payment_method_remove () =
     { payment_method_allow_redisplay_filters; payment_method_remove }
@@ -4686,15 +4698,17 @@ module Create_body_components_customer_sheet = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_customer_sheet"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         (Jsont.option Create_body_components_customer_sheet_features.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_customer_sheet"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             (Jsont.option Create_body_components_customer_sheet_features.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?features () = { enabled; features }
 end
@@ -4715,10 +4729,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_mobile_payment_element_features_payment_method_redisplay"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_mobile_payment_element_features_payment_method_redisplay"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -4737,10 +4753,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_mobile_payment_element_features_payment_method_remove"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_mobile_payment_element_features_payment_method_remove"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -4759,10 +4777,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_mobile_payment_element_features_payment_method_save"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_mobile_payment_element_features_payment_method_save"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -4783,10 +4803,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_mobile_payment_element_features_payment_method_save_allow_redisplay_override"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_mobile_payment_element_features_payment_method_save_allow_redisplay_override"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_mobile_payment_element_features = struct
@@ -4815,54 +4837,57 @@ module Create_body_components_mobile_payment_element_features = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_body_components_mobile_payment_element_features"
-      (fun
-        payment_method_allow_redisplay_filters
-        payment_method_redisplay
-        payment_method_remove
-        payment_method_save
-        payment_method_save_allow_redisplay_override
-      ->
-        {
-          payment_method_allow_redisplay_filters;
-          payment_method_redisplay;
-          payment_method_remove;
-          payment_method_save;
-          payment_method_save_allow_redisplay_override;
-        })
-    |> Jsont.Object.mem "payment_method_allow_redisplay_filters"
-         (Jsont.option
-            (Jsont.list
-               Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_allow_redisplay_filters)
-    |> Jsont.Object.mem "payment_method_redisplay"
-         (Jsont.option
-            Create_body_components_mobile_payment_element_features_payment_method_redisplay
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_redisplay)
-    |> Jsont.Object.mem "payment_method_remove"
-         (Jsont.option
-            Create_body_components_mobile_payment_element_features_payment_method_remove
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_remove)
-    |> Jsont.Object.mem "payment_method_save"
-         (Jsont.option
-            Create_body_components_mobile_payment_element_features_payment_method_save
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_save)
-    |> Jsont.Object.mem "payment_method_save_allow_redisplay_override"
-         (Jsont.option
-            Create_body_components_mobile_payment_element_features_payment_method_save_allow_redisplay_override
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_save_allow_redisplay_override)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_body_components_mobile_payment_element_features"
+           (fun
+             payment_method_allow_redisplay_filters
+             payment_method_redisplay
+             payment_method_remove
+             payment_method_save
+             payment_method_save_allow_redisplay_override
+           ->
+             {
+               payment_method_allow_redisplay_filters;
+               payment_method_redisplay;
+               payment_method_remove;
+               payment_method_save;
+               payment_method_save_allow_redisplay_override;
+             })
+        |> Jsont.Object.mem "payment_method_allow_redisplay_filters"
+             (Jsont.option
+                (Jsont.list
+                   Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_allow_redisplay_filters)
+        |> Jsont.Object.mem "payment_method_redisplay"
+             (Jsont.option
+                Create_body_components_mobile_payment_element_features_payment_method_redisplay
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_redisplay)
+        |> Jsont.Object.mem "payment_method_remove"
+             (Jsont.option
+                Create_body_components_mobile_payment_element_features_payment_method_remove
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_remove)
+        |> Jsont.Object.mem "payment_method_save"
+             (Jsont.option
+                Create_body_components_mobile_payment_element_features_payment_method_save
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_save)
+        |> Jsont.Object.mem "payment_method_save_allow_redisplay_override"
+             (Jsont.option
+                Create_body_components_mobile_payment_element_features_payment_method_save_allow_redisplay_override
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.payment_method_save_allow_redisplay_override)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?payment_method_allow_redisplay_filters ?payment_method_redisplay
       ?payment_method_remove ?payment_method_save
@@ -4883,16 +4908,18 @@ module Create_body_components_mobile_payment_element = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_mobile_payment_element"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         (Jsont.option
-            Create_body_components_mobile_payment_element_features.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_mobile_payment_element"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             (Jsont.option
+                Create_body_components_mobile_payment_element_features.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?features () = { enabled; features }
 end
@@ -4912,10 +4939,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_payment_element_features_payment_method_redisplay"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_payment_element_features_payment_method_redisplay"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_payment_element_features_payment_method_remove =
@@ -4933,10 +4962,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_payment_element_features_payment_method_remove"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_payment_element_features_payment_method_remove"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_payment_element_features_payment_method_save =
@@ -4954,10 +4985,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_payment_element_features_payment_method_save"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_payment_element_features_payment_method_save"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_payment_element_features_payment_method_save_usage =
@@ -4975,10 +5008,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_body_components_payment_element_features_payment_method_save_usage"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_components_payment_element_features_payment_method_save_usage"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_components_payment_element_features = struct
@@ -5005,59 +5040,62 @@ module Create_body_components_payment_element_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_payment_element_features"
-      (fun
-        payment_method_allow_redisplay_filters
-        payment_method_redisplay
-        payment_method_redisplay_limit
-        payment_method_remove
-        payment_method_save
-        payment_method_save_usage
-      ->
-        {
-          payment_method_allow_redisplay_filters;
-          payment_method_redisplay;
-          payment_method_redisplay_limit;
-          payment_method_remove;
-          payment_method_save;
-          payment_method_save_usage;
-        })
-    |> Jsont.Object.mem "payment_method_allow_redisplay_filters"
-         (Jsont.option
-            (Jsont.list
-               Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_allow_redisplay_filters)
-    |> Jsont.Object.mem "payment_method_redisplay"
-         (Jsont.option
-            Create_body_components_payment_element_features_payment_method_redisplay
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_redisplay)
-    |> Jsont.Object.mem "payment_method_redisplay_limit"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.payment_method_redisplay_limit)
-    |> Jsont.Object.mem "payment_method_remove"
-         (Jsont.option
-            Create_body_components_payment_element_features_payment_method_remove
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_remove)
-    |> Jsont.Object.mem "payment_method_save"
-         (Jsont.option
-            Create_body_components_payment_element_features_payment_method_save
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_save)
-    |> Jsont.Object.mem "payment_method_save_usage"
-         (Jsont.option
-            Create_body_components_payment_element_features_payment_method_save_usage
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_save_usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_body_components_payment_element_features"
+           (fun
+             payment_method_allow_redisplay_filters
+             payment_method_redisplay
+             payment_method_redisplay_limit
+             payment_method_remove
+             payment_method_save
+             payment_method_save_usage
+           ->
+             {
+               payment_method_allow_redisplay_filters;
+               payment_method_redisplay;
+               payment_method_redisplay_limit;
+               payment_method_remove;
+               payment_method_save;
+               payment_method_save_usage;
+             })
+        |> Jsont.Object.mem "payment_method_allow_redisplay_filters"
+             (Jsont.option
+                (Jsont.list
+                   Create_body_components_customer_sheet_features_payment_method_allow_redisplay_filters_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_allow_redisplay_filters)
+        |> Jsont.Object.mem "payment_method_redisplay"
+             (Jsont.option
+                Create_body_components_payment_element_features_payment_method_redisplay
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_redisplay)
+        |> Jsont.Object.mem "payment_method_redisplay_limit"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.payment_method_redisplay_limit)
+        |> Jsont.Object.mem "payment_method_remove"
+             (Jsont.option
+                Create_body_components_payment_element_features_payment_method_remove
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_remove)
+        |> Jsont.Object.mem "payment_method_save"
+             (Jsont.option
+                Create_body_components_payment_element_features_payment_method_save
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_save)
+        |> Jsont.Object.mem "payment_method_save_usage"
+             (Jsont.option
+                Create_body_components_payment_element_features_payment_method_save_usage
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_save_usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?payment_method_allow_redisplay_filters ?payment_method_redisplay
       ?payment_method_redisplay_limit ?payment_method_remove
@@ -5079,15 +5117,17 @@ module Create_body_components_payment_element = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_payment_element"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         (Jsont.option Create_body_components_payment_element_features.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_payment_element"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             (Jsont.option Create_body_components_payment_element_features.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?features () = { enabled; features }
 end
@@ -5096,11 +5136,13 @@ module Create_body_components_pricing_table = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components_pricing_table"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components_pricing_table"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -5118,54 +5160,56 @@ module Create_body_components = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_components"
-      (fun
-        active_entitlements
-        buy_button
-        customer_portal
-        customer_sheet
-        mobile_payment_element
-        payment_element
-        pricing_table
-      ->
-        {
-          active_entitlements;
-          buy_button;
-          customer_portal;
-          customer_sheet;
-          mobile_payment_element;
-          payment_element;
-          pricing_table;
-        })
-    |> Jsont.Object.mem "active_entitlements"
-         (Jsont.option Create_body_components_active_entitlements.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_entitlements)
-    |> Jsont.Object.mem "buy_button"
-         (Jsont.option Create_body_components_buy_button.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.buy_button)
-    |> Jsont.Object.mem "customer_portal"
-         (Jsont.option Create_body_components_customer_portal.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_portal)
-    |> Jsont.Object.mem "customer_sheet"
-         (Jsont.option Create_body_components_customer_sheet.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_sheet)
-    |> Jsont.Object.mem "mobile_payment_element"
-         (Jsont.option Create_body_components_mobile_payment_element.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mobile_payment_element)
-    |> Jsont.Object.mem "payment_element"
-         (Jsont.option Create_body_components_payment_element.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_element)
-    |> Jsont.Object.mem "pricing_table"
-         (Jsont.option Create_body_components_pricing_table.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pricing_table)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_components"
+           (fun
+             active_entitlements
+             buy_button
+             customer_portal
+             customer_sheet
+             mobile_payment_element
+             payment_element
+             pricing_table
+           ->
+             {
+               active_entitlements;
+               buy_button;
+               customer_portal;
+               customer_sheet;
+               mobile_payment_element;
+               payment_element;
+               pricing_table;
+             })
+        |> Jsont.Object.mem "active_entitlements"
+             (Jsont.option Create_body_components_active_entitlements.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_entitlements)
+        |> Jsont.Object.mem "buy_button"
+             (Jsont.option Create_body_components_buy_button.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.buy_button)
+        |> Jsont.Object.mem "customer_portal"
+             (Jsont.option Create_body_components_customer_portal.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_portal)
+        |> Jsont.Object.mem "customer_sheet"
+             (Jsont.option Create_body_components_customer_sheet.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_sheet)
+        |> Jsont.Object.mem "mobile_payment_element"
+             (Jsont.option Create_body_components_mobile_payment_element.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mobile_payment_element)
+        |> Jsont.Object.mem "payment_element"
+             (Jsont.option Create_body_components_payment_element.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_element)
+        |> Jsont.Object.mem "pricing_table"
+             (Jsont.option Create_body_components_pricing_table.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pricing_table)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_entitlements ?buy_button ?customer_portal ?customer_sheet
       ?mobile_payment_element ?payment_element ?pricing_table () =

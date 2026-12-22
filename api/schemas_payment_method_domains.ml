@@ -16,22 +16,26 @@ module Payment_method_domain_resource_payment_method_status_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Payment_method_domain_resource_payment_method_status_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Payment_method_domain_resource_payment_method_status_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Payment_method_domain_resource_payment_method_status_details = struct
   type t = { error_message : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Payment_method_domain_resource_payment_method_status_details"
-      (fun error_message -> { error_message })
-    |> Jsont.Object.mem "error_message"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Payment_method_domain_resource_payment_method_status_details"
+           (fun error_message -> { error_message })
+        |> Jsont.Object.mem "error_message"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_message () = { error_message }
 end
@@ -44,18 +48,21 @@ module Payment_method_domain_resource_payment_method_status = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Payment_method_domain_resource_payment_method_status"
-      (fun status status_details -> { status; status_details })
-    |> Jsont.Object.mem "status"
-         Payment_method_domain_resource_payment_method_status_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         (Jsont.option
-            Payment_method_domain_resource_payment_method_status_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Payment_method_domain_resource_payment_method_status"
+           (fun status status_details -> { status; status_details })
+        |> Jsont.Object.mem "status"
+             Payment_method_domain_resource_payment_method_status_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Jsont.option
+                Payment_method_domain_resource_payment_method_status_details
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status ?status_details () = { status; status_details }
 end
@@ -77,68 +84,72 @@ module Payment_method_domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Payment_method_domain"
-      (fun
-        amazon_pay
-        apple_pay
-        created
-        domain_name
-        enabled
-        google_pay
-        id
-        klarna
-        link
-        livemode
-        object_
-        paypal
-      ->
-        {
-          amazon_pay;
-          apple_pay;
-          created;
-          domain_name;
-          enabled;
-          google_pay;
-          id;
-          klarna;
-          link;
-          livemode;
-          object_;
-          paypal;
-        })
-    |> Jsont.Object.mem "amazon_pay"
-         Payment_method_domain_resource_payment_method_status.jsont
-         ~enc:(fun (r : t) -> r.amazon_pay)
-    |> Jsont.Object.mem "apple_pay"
-         Payment_method_domain_resource_payment_method_status.jsont
-         ~enc:(fun (r : t) -> r.apple_pay)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "domain_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain_name)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "google_pay"
-         Payment_method_domain_resource_payment_method_status.jsont
-         ~enc:(fun (r : t) -> r.google_pay)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "klarna"
-         Payment_method_domain_resource_payment_method_status.jsont
-         ~enc:(fun (r : t) -> r.klarna)
-    |> Jsont.Object.mem "link"
-         Payment_method_domain_resource_payment_method_status.jsont
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "paypal"
-         Payment_method_domain_resource_payment_method_status.jsont
-         ~enc:(fun (r : t) -> r.paypal)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_domain"
+           (fun
+             amazon_pay
+             apple_pay
+             created
+             domain_name
+             enabled
+             google_pay
+             id
+             klarna
+             link
+             livemode
+             object_
+             paypal
+           ->
+             {
+               amazon_pay;
+               apple_pay;
+               created;
+               domain_name;
+               enabled;
+               google_pay;
+               id;
+               klarna;
+               link;
+               livemode;
+               object_;
+               paypal;
+             })
+        |> Jsont.Object.mem "amazon_pay"
+             Payment_method_domain_resource_payment_method_status.jsont
+             ~enc:(fun (r : t) -> r.amazon_pay)
+        |> Jsont.Object.mem "apple_pay"
+             Payment_method_domain_resource_payment_method_status.jsont
+             ~enc:(fun (r : t) -> r.apple_pay)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "domain_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain_name)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "google_pay"
+             Payment_method_domain_resource_payment_method_status.jsont
+             ~enc:(fun (r : t) -> r.google_pay)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "klarna"
+             Payment_method_domain_resource_payment_method_status.jsont
+             ~enc:(fun (r : t) -> r.klarna)
+        |> Jsont.Object.mem "link"
+             Payment_method_domain_resource_payment_method_status.jsont
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "paypal"
+             Payment_method_domain_resource_payment_method_status.jsont
+             ~enc:(fun (r : t) -> r.paypal)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amazon_pay ~apple_pay ?created ~domain_name ~enabled ~google_pay ~id
       ~klarna ~link ~livemode ~paypal () =

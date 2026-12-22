@@ -16,8 +16,10 @@ module Funding_instructions_bank_transfer_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Funding_instructions_bank_transfer_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Funding_instructions_bank_transfer_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Funding_instructions_bank_transfer = struct
@@ -30,22 +32,24 @@ module Funding_instructions_bank_transfer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Funding_instructions_bank_transfer"
-      (fun country financial_addresses type_ ->
-        { country; financial_addresses; type_ })
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "financial_addresses"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Schemas_20d14b1e_7
-               .Funding_instructions_bank_transfer_financial_address
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.financial_addresses)
-    |> Jsont.Object.mem "type" Funding_instructions_bank_transfer_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Funding_instructions_bank_transfer"
+           (fun country financial_addresses type_ ->
+             { country; financial_addresses; type_ })
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "financial_addresses"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_20d14b1e_7
+                   .Funding_instructions_bank_transfer_financial_address
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.financial_addresses)
+        |> Jsont.Object.mem "type" Funding_instructions_bank_transfer_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~country ~financial_addresses ~type_ () =
     { country; financial_addresses; type_ }
@@ -61,20 +65,25 @@ module Funding_instructions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Funding_instructions"
-      (fun bank_transfer currency funding_type livemode object_ ->
-        { bank_transfer; currency; funding_type; livemode; object_ })
-    |> Jsont.Object.mem "bank_transfer" Funding_instructions_bank_transfer.jsont
-         ~enc:(fun (r : t) -> r.bank_transfer)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "funding_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.funding_type)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Funding_instructions"
+           (fun bank_transfer currency funding_type livemode object_ ->
+             { bank_transfer; currency; funding_type; livemode; object_ })
+        |> Jsont.Object.mem "bank_transfer"
+             Funding_instructions_bank_transfer.jsont ~enc:(fun (r : t) ->
+               r.bank_transfer)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "funding_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.funding_type)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bank_transfer ~currency ~livemode () =
     {

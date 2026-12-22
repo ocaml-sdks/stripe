@@ -22,6 +22,8 @@ module Transfer_schedule_weekly_payout_days_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transfer_schedule_weekly_payout_days_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transfer_schedule_weekly_payout_days_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end

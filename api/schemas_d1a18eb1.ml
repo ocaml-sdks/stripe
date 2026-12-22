@@ -6,11 +6,14 @@ module Climate_removals_beneficiary = struct
   type t = { public_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_removals_beneficiary" (fun public_name ->
-        { public_name })
-    |> Jsont.Object.mem "public_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.public_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_removals_beneficiary"
+           (fun public_name -> { public_name })
+        |> Jsont.Object.mem "public_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~public_name () = { public_name }
 end
@@ -31,8 +34,10 @@ module Climate_order_cancellation_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Climate_order_cancellation_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Climate_order_cancellation_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Climate_removals_location = struct
@@ -45,20 +50,22 @@ module Climate_removals_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_removals_location"
-      (fun city country latitude longitude region ->
-        { city; country; latitude; longitude; region })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_removals_location"
+           (fun city country latitude longitude region ->
+             { city; country; latitude; longitude; region })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ~country ?latitude ?longitude ?region () =
     { city; country; latitude; longitude; region }
@@ -87,8 +94,10 @@ module Climate_supplier_removal_pathway = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Climate_supplier_removal_pathway" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Climate_supplier_removal_pathway" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Climate_supplier = struct
@@ -103,27 +112,39 @@ module Climate_supplier = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_supplier"
-      (fun id info_url livemode locations name object_ removal_pathway ->
-        { id; info_url; livemode; locations; name; object_; removal_pathway })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "info_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.info_url)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "locations"
-         (Openapi_runtime.lenient []
-            (Jsont.list Climate_removals_location.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.locations)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "removal_pathway" Climate_supplier_removal_pathway.jsont
-         ~enc:(fun (r : t) -> r.removal_pathway)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_supplier"
+           (fun id info_url livemode locations name object_ removal_pathway ->
+             {
+               id;
+               info_url;
+               livemode;
+               locations;
+               name;
+               object_;
+               removal_pathway;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "info_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.info_url)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "locations"
+             (Openapi_runtime.lenient []
+                (Jsont.list Climate_removals_location.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.locations)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "removal_pathway"
+             Climate_supplier_removal_pathway.jsont ~enc:(fun (r : t) ->
+               r.removal_pathway)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~info_url ~livemode ~locations ~name ~removal_pathway () =
     {
@@ -147,23 +168,26 @@ module Climate_removals_order_deliveries = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_removals_order_deliveries"
-      (fun delivered_at location metric_tons registry_url supplier ->
-        { delivered_at; location; metric_tons; registry_url; supplier })
-    |> Jsont.Object.mem "delivered_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivered_at)
-    |> Jsont.Object.mem "location"
-         (Jsont.option Climate_removals_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "metric_tons" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.metric_tons)
-    |> Jsont.Object.mem "registry_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registry_url)
-    |> Jsont.Object.mem "supplier" Climate_supplier.jsont ~enc:(fun (r : t) ->
-        r.supplier)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_removals_order_deliveries"
+           (fun delivered_at location metric_tons registry_url supplier ->
+             { delivered_at; location; metric_tons; registry_url; supplier })
+        |> Jsont.Object.mem "delivered_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivered_at)
+        |> Jsont.Object.mem "location"
+             (Jsont.option Climate_removals_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "metric_tons"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.metric_tons)
+        |> Jsont.Object.mem "registry_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registry_url)
+        |> Jsont.Object.mem "supplier" Climate_supplier.jsont
+             ~enc:(fun (r : t) -> r.supplier)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delivered_at ?location ~metric_tons ?registry_url ~supplier () =
     { delivered_at; location; metric_tons; registry_url; supplier }
@@ -177,19 +201,21 @@ module Climate_removals_products_price = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_removals_products_price"
-      (fun amount_fees amount_subtotal amount_total ->
-        { amount_fees; amount_subtotal; amount_total })
-    |> Jsont.Object.mem "amount_fees"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_fees)
-    |> Jsont.Object.mem "amount_subtotal"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_subtotal)
-    |> Jsont.Object.mem "amount_total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_removals_products_price"
+           (fun amount_fees amount_subtotal amount_total ->
+             { amount_fees; amount_subtotal; amount_total })
+        |> Jsont.Object.mem "amount_fees"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_fees)
+        |> Jsont.Object.mem "amount_subtotal"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_subtotal)
+        |> Jsont.Object.mem "amount_total"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_fees ~amount_subtotal ~amount_total () =
     { amount_fees; amount_subtotal; amount_total }
@@ -210,56 +236,61 @@ module Climate_product = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_product"
-      (fun
-        created
-        current_prices_per_metric_ton
-        delivery_year
-        id
-        livemode
-        metric_tons_available
-        name
-        object_
-        suppliers
-      ->
-        {
-          created;
-          current_prices_per_metric_ton;
-          delivery_year;
-          id;
-          livemode;
-          metric_tons_available;
-          name;
-          object_;
-          suppliers;
-        })
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "current_prices_per_metric_ton"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Climate_removals_products_price.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.current_prices_per_metric_ton)
-    |> Jsont.Object.mem "delivery_year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.delivery_year)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metric_tons_available"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.metric_tons_available)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "suppliers"
-         (Openapi_runtime.lenient [] (Jsont.list Climate_supplier.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.suppliers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_product"
+           (fun
+             created
+             current_prices_per_metric_ton
+             delivery_year
+             id
+             livemode
+             metric_tons_available
+             name
+             object_
+             suppliers
+           ->
+             {
+               created;
+               current_prices_per_metric_ton;
+               delivery_year;
+               id;
+               livemode;
+               metric_tons_available;
+               name;
+               object_;
+               suppliers;
+             })
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "current_prices_per_metric_ton"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Climate_removals_products_price.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.current_prices_per_metric_ton)
+        |> Jsont.Object.mem "delivery_year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.delivery_year)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metric_tons_available"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.metric_tons_available)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "suppliers"
+             (Openapi_runtime.lenient [] (Jsont.list Climate_supplier.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.suppliers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ~current_prices_per_metric_ton ?delivery_year ~id ~livemode
       ~metric_tons_available ~name ~suppliers () =
@@ -283,47 +314,49 @@ module Climate_order_product = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "current_prices_per_metric_ton";
-                   "delivery_year";
-                   "id";
-                   "livemode";
-                   "metric_tons_available";
-                   "name";
-                   "object";
-                   "suppliers";
-                 ],
-                 [
-                   "created";
-                   "current_prices_per_metric_ton";
-                   "delivery_year";
-                   "id";
-                   "livemode";
-                   "metric_tons_available";
-                   "name";
-                   "object";
-                   "suppliers";
-                 ] ))
-            Climate_product.jsont
-            (fun x -> Climate_product x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Climate_product x ->
-          Openapi_runtime.Untagged.encode Climate_product.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Climate_order_product" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "current_prices_per_metric_ton";
+                        "delivery_year";
+                        "id";
+                        "livemode";
+                        "metric_tons_available";
+                        "name";
+                        "object";
+                        "suppliers";
+                      ],
+                      [
+                        "created";
+                        "current_prices_per_metric_ton";
+                        "delivery_year";
+                        "id";
+                        "livemode";
+                        "metric_tons_available";
+                        "name";
+                        "object";
+                        "suppliers";
+                      ] ))
+                 Climate_product.jsont
+                 (fun x -> Climate_product x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Climate_product x ->
+               Openapi_runtime.Untagged.encode Climate_product.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Climate_order_product" ~dec ~enc Jsont.json))
 end
 
 module Climate_order_status = struct
@@ -352,8 +385,10 @@ module Climate_order_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Climate_order_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Climate_order_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Climate_order = struct
@@ -383,126 +418,130 @@ module Climate_order = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Climate_order"
-      (fun
-        amount_fees
-        amount_subtotal
-        amount_total
-        beneficiary
-        canceled_at
-        cancellation_reason
-        certificate
-        confirmed_at
-        created
-        currency
-        delayed_at
-        delivered_at
-        delivery_details
-        expected_delivery_year
-        id
-        livemode
-        metadata
-        metric_tons
-        object_
-        product
-        product_substituted_at
-        status
-      ->
-        {
-          amount_fees;
-          amount_subtotal;
-          amount_total;
-          beneficiary;
-          canceled_at;
-          cancellation_reason;
-          certificate;
-          confirmed_at;
-          created;
-          currency;
-          delayed_at;
-          delivered_at;
-          delivery_details;
-          expected_delivery_year;
-          id;
-          livemode;
-          metadata;
-          metric_tons;
-          object_;
-          product;
-          product_substituted_at;
-          status;
-        })
-    |> Jsont.Object.mem "amount_fees"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_fees)
-    |> Jsont.Object.mem "amount_subtotal"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_subtotal)
-    |> Jsont.Object.mem "amount_total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_total)
-    |> Jsont.Object.mem "beneficiary"
-         (Jsont.option Climate_removals_beneficiary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.beneficiary)
-    |> Jsont.Object.mem "canceled_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.canceled_at)
-    |> Jsont.Object.mem "cancellation_reason"
-         (Jsont.option Climate_order_cancellation_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.cancellation_reason)
-    |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "confirmed_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirmed_at)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "delayed_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delayed_at)
-    |> Jsont.Object.mem "delivered_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivered_at)
-    |> Jsont.Object.mem "delivery_details"
-         (Openapi_runtime.lenient []
-            (Jsont.list Climate_removals_order_deliveries.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.delivery_details)
-    |> Jsont.Object.mem "expected_delivery_year"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.expected_delivery_year)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "metric_tons" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.metric_tons)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "product" Climate_order_product.jsont
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "product_substituted_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product_substituted_at)
-    |> Jsont.Object.mem "status" Climate_order_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Climate_order"
+           (fun
+             amount_fees
+             amount_subtotal
+             amount_total
+             beneficiary
+             canceled_at
+             cancellation_reason
+             certificate
+             confirmed_at
+             created
+             currency
+             delayed_at
+             delivered_at
+             delivery_details
+             expected_delivery_year
+             id
+             livemode
+             metadata
+             metric_tons
+             object_
+             product
+             product_substituted_at
+             status
+           ->
+             {
+               amount_fees;
+               amount_subtotal;
+               amount_total;
+               beneficiary;
+               canceled_at;
+               cancellation_reason;
+               certificate;
+               confirmed_at;
+               created;
+               currency;
+               delayed_at;
+               delivered_at;
+               delivery_details;
+               expected_delivery_year;
+               id;
+               livemode;
+               metadata;
+               metric_tons;
+               object_;
+               product;
+               product_substituted_at;
+               status;
+             })
+        |> Jsont.Object.mem "amount_fees"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_fees)
+        |> Jsont.Object.mem "amount_subtotal"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_subtotal)
+        |> Jsont.Object.mem "amount_total"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_total)
+        |> Jsont.Object.mem "beneficiary"
+             (Jsont.option Climate_removals_beneficiary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.beneficiary)
+        |> Jsont.Object.mem "canceled_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.canceled_at)
+        |> Jsont.Object.mem "cancellation_reason"
+             (Jsont.option Climate_order_cancellation_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.cancellation_reason)
+        |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "confirmed_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confirmed_at)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "delayed_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delayed_at)
+        |> Jsont.Object.mem "delivered_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivered_at)
+        |> Jsont.Object.mem "delivery_details"
+             (Openapi_runtime.lenient []
+                (Jsont.list Climate_removals_order_deliveries.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.delivery_details)
+        |> Jsont.Object.mem "expected_delivery_year"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.expected_delivery_year)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "metric_tons"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.metric_tons)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "product" Climate_order_product.jsont
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "product_substituted_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product_substituted_at)
+        |> Jsont.Object.mem "status" Climate_order_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_fees ~amount_subtotal ~amount_total ?beneficiary ?canceled_at
       ?cancellation_reason ?certificate ?confirmed_at ?created ~currency

@@ -19,63 +19,66 @@ module V2_core_claimable_sandbox_expiring = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_core_claimable_sandbox_expiring"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         Schemas_events_7.V2_core_claimable_sandbox_claimed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_core_claimable_sandbox_expiring"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             Schemas_events_7.V2_core_claimable_sandbox_claimed_related_object
+             .jsont ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -111,64 +114,67 @@ module V2_core_claimable_sandbox_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_core_claimable_sandbox_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         Schemas_events_7.V2_core_claimable_sandbox_claimed_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         Schemas_events_7.V2_core_claimable_sandbox_claimed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_core_claimable_sandbox_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             Schemas_events_7.V2_core_claimable_sandbox_claimed_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             Schemas_events_7.V2_core_claimable_sandbox_claimed_related_object
+             .jsont ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -191,15 +197,17 @@ module V2_core_event_destination_ping_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_core_event_destination_ping_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_core_event_destination_ping_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () = { id; type_ = "v2.core.event_destination"; url }
 end
@@ -220,63 +228,66 @@ module V2_core_event_destination_ping = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_core_event_destination_ping"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_core_event_destination_ping_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_core_event_destination_ping"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_core_event_destination_ping_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -299,15 +310,17 @@ module V2_money_management_adjustment_created_changes = struct
   type t = { after : Jsont.json option; before : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_adjustment_created_changes"
-      (fun after before -> { after; before })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_adjustment_created_changes"
+           (fun after before -> { after; before })
+        |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after ?before () = { after; before }
 end
@@ -316,16 +329,18 @@ module V2_money_management_adjustment_created_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_adjustment_created_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_adjustment_created_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () = { id; type_ = "v2.money_management.adjustment"; url }
 end
@@ -346,64 +361,67 @@ module V2_money_management_adjustment_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_adjustment_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_adjustment_created_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_adjustment_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_adjustment_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_adjustment_created_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_adjustment_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -426,16 +444,18 @@ module V2_money_management_financial_account_created_changes = struct
   type t = { after : Jsont.json option; before : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_financial_account_created_changes"
-      (fun after before -> { after; before })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_financial_account_created_changes"
+           (fun after before -> { after; before })
+        |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after ?before () = { after; before }
 end
@@ -444,16 +464,18 @@ module V2_money_management_financial_account_created_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_financial_account_created_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_financial_account_created_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.financial_account"; url }
@@ -476,64 +498,67 @@ module V2_money_management_financial_account_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_financial_account_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_financial_account_created_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_financial_account_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_financial_account_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_financial_account_created_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_financial_account_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -569,64 +594,67 @@ module V2_money_management_financial_account_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_financial_account_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_financial_account_created_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_financial_account_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_financial_account_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_financial_account_created_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_financial_account_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -649,16 +677,18 @@ module V2_money_management_financial_address_failed_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_financial_address_failed_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_financial_address_failed_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.financial_address"; url }
@@ -681,63 +711,67 @@ module V2_money_management_financial_address_activated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_financial_address_activated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_financial_address_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_financial_address_activated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_financial_address_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -773,63 +807,66 @@ module V2_money_management_financial_address_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_financial_address_failed"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_financial_address_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_financial_address_failed"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_financial_address_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -852,12 +889,15 @@ module V2_money_management_received_credit_available_data = struct
   type t = { transaction_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_received_credit_available_data"
-      (fun transaction_id -> { transaction_id })
-    |> Jsont.Object.mem "transaction_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.transaction_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_received_credit_available_data"
+           (fun transaction_id -> { transaction_id })
+        |> Jsont.Object.mem "transaction_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.transaction_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~transaction_id () = { transaction_id }
 end
@@ -866,16 +906,18 @@ module V2_money_management_inbound_transfer_available_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_inbound_transfer_available_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_inbound_transfer_available_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.inbound_transfer"; url }
@@ -898,64 +940,67 @@ module V2_money_management_inbound_transfer_available = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_inbound_transfer_available"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data"
-         V2_money_management_received_credit_available_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_inbound_transfer_available_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_inbound_transfer_available"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data"
+             V2_money_management_received_credit_available_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_inbound_transfer_available_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -991,64 +1036,67 @@ module V2_money_management_inbound_transfer_bank_debit_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_inbound_transfer_bank_debit_failed"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_inbound_transfer_available_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_inbound_transfer_bank_debit_failed"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_inbound_transfer_available_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1084,64 +1132,67 @@ module V2_money_management_inbound_transfer_bank_debit_processing = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_inbound_transfer_bank_debit_processing"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_inbound_transfer_available_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_inbound_transfer_bank_debit_processing"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_inbound_transfer_available_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1177,64 +1228,67 @@ module V2_money_management_inbound_transfer_bank_debit_queued = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_inbound_transfer_bank_debit_queued"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_inbound_transfer_available_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_inbound_transfer_bank_debit_queued"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_inbound_transfer_available_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1270,64 +1324,67 @@ module V2_money_management_inbound_transfer_bank_debit_returned = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_inbound_transfer_bank_debit_returned"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_inbound_transfer_available_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_inbound_transfer_bank_debit_returned"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_inbound_transfer_available_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1363,64 +1420,67 @@ module V2_money_management_inbound_transfer_bank_debit_succeeded = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_inbound_transfer_bank_debit_succeeded"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_inbound_transfer_available_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_inbound_transfer_bank_debit_succeeded"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_inbound_transfer_available_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1443,16 +1503,18 @@ module V2_money_management_outbound_payment_failed_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_outbound_payment_failed_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_outbound_payment_failed_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.outbound_payment"; url }
@@ -1475,63 +1537,66 @@ module V2_money_management_outbound_payment_canceled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_canceled"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_outbound_payment_canceled"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1567,63 +1632,66 @@ module V2_money_management_outbound_payment_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_outbound_payment_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1659,63 +1727,66 @@ module V2_money_management_outbound_payment_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_failed"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_outbound_payment_failed"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1751,63 +1822,66 @@ module V2_money_management_outbound_payment_posted = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_posted"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_outbound_payment_posted"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1843,63 +1917,66 @@ module V2_money_management_outbound_payment_returned = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_returned"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_outbound_payment_returned"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -1922,16 +1999,18 @@ module V2_money_management_outbound_payment_updated_changes = struct
   type t = { after : Jsont.json option; before : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_outbound_payment_updated_changes"
-      (fun after before -> { after; before })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_outbound_payment_updated_changes"
+           (fun after before -> { after; before })
+        |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after ?before () = { after; before }
 end
@@ -1953,64 +2032,68 @@ module V2_money_management_outbound_payment_under_review = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_under_review"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_outbound_payment_updated_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_outbound_payment_under_review"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_outbound_payment_updated_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2046,64 +2129,67 @@ module V2_money_management_outbound_payment_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_outbound_payment_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_outbound_payment_updated_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_outbound_payment_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_outbound_payment_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_outbound_payment_updated_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_outbound_payment_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2126,15 +2212,18 @@ module V2_money_management_payout_intent_posted_changes = struct
   type t = { after : Jsont.json option; before : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_posted_changes"
-      (fun after before -> { after; before })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_payout_intent_posted_changes"
+           (fun after before -> { after; before })
+        |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after ?before () = { after; before }
 end
@@ -2143,16 +2232,18 @@ module V2_money_management_payout_intent_posted_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_payout_intent_posted_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_payout_intent_posted_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.payout_intent"; url }
@@ -2174,64 +2265,67 @@ module V2_money_management_payout_intent_canceled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_canceled"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_intent_canceled"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2266,64 +2360,67 @@ module V2_money_management_payout_intent_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_intent_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2358,64 +2455,67 @@ module V2_money_management_payout_intent_pending = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_pending"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_intent_pending"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2450,64 +2550,67 @@ module V2_money_management_payout_intent_posted = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_posted"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_intent_posted"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2542,64 +2645,67 @@ module V2_money_management_payout_intent_processing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_processing"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_intent_processing"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2634,64 +2740,68 @@ module V2_money_management_payout_intent_requires_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_requires_action"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_payout_intent_requires_action"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2726,64 +2836,67 @@ module V2_money_management_payout_intent_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_intent_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_intent_posted_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_intent_posted_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_intent_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_intent_posted_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_intent_posted_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2806,15 +2919,18 @@ module V2_money_management_payout_method_created_changes = struct
   type t = { after : Jsont.json option; before : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_method_created_changes"
-      (fun after before -> { after; before })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_payout_method_created_changes"
+           (fun after before -> { after; before })
+        |> Jsont.Object.mem "after" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "before" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after ?before () = { after; before }
 end
@@ -2823,16 +2939,18 @@ module V2_money_management_payout_method_created_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_payout_method_created_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_payout_method_created_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.payout_method"; url }
@@ -2854,64 +2972,67 @@ module V2_money_management_payout_method_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_method_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_method_created_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_method_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_method_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_method_created_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_method_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -2946,64 +3067,67 @@ module V2_money_management_payout_method_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_payout_method_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes"
-         V2_money_management_payout_method_created_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_payout_method_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_payout_method_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes"
+             V2_money_management_payout_method_created_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_payout_method_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3026,16 +3150,18 @@ module V2_money_management_received_credit_failed_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_received_credit_failed_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_received_credit_failed_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.received_credit"; url }
@@ -3058,64 +3184,67 @@ module V2_money_management_received_credit_available = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_received_credit_available"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data"
-         V2_money_management_received_credit_available_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_received_credit_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_received_credit_available"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data"
+             V2_money_management_received_credit_available_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_received_credit_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3151,63 +3280,66 @@ module V2_money_management_received_credit_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_received_credit_failed"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_received_credit_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_received_credit_failed"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_received_credit_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3243,63 +3375,66 @@ module V2_money_management_received_credit_returned = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_received_credit_returned"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_received_credit_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_received_credit_returned"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_received_credit_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3335,63 +3470,66 @@ module V2_money_management_received_credit_succeeded = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_received_credit_succeeded"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_received_credit_failed_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_received_credit_succeeded"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_received_credit_failed_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3415,16 +3553,19 @@ struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_recipient_verification_created_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_money_management_recipient_verification_created_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () =
     { id; type_ = "v2.money_management.recipient_verification"; url }
@@ -3447,63 +3588,67 @@ module V2_money_management_recipient_verification_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_recipient_verification_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_recipient_verification_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_recipient_verification_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_recipient_verification_created_related_object
+             .jsont ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3539,63 +3684,67 @@ module V2_money_management_recipient_verification_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_recipient_verification_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_recipient_verification_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_recipient_verification_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data" Schemas_events_4.V1_payout_paid_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_recipient_verification_created_related_object
+             .jsont ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3618,15 +3767,17 @@ module V2_money_management_transaction_created_data = struct
   type t = { treasury_transaction : string option; v1_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_transaction_created_data"
-      (fun treasury_transaction v1_id -> { treasury_transaction; v1_id })
-    |> Jsont.Object.mem "treasury_transaction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.treasury_transaction)
-    |> Jsont.Object.mem "v1_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v1_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_transaction_created_data"
+           (fun treasury_transaction v1_id -> { treasury_transaction; v1_id })
+        |> Jsont.Object.mem "treasury_transaction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.treasury_transaction)
+        |> Jsont.Object.mem "v1_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v1_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?treasury_transaction ?v1_id () = { treasury_transaction; v1_id }
 end
@@ -3635,16 +3786,18 @@ module V2_money_management_transaction_created_related_object = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_money_management_transaction_created_related_object"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_money_management_transaction_created_related_object"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url () = { id; type_ = "v2.money_management.transaction"; url }
 end
@@ -3665,64 +3818,67 @@ module V2_money_management_transaction_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_transaction_created"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data"
-         V2_money_management_transaction_created_data.jsont ~enc:(fun (r : t) ->
-           r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_transaction_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_transaction_created"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data"
+             V2_money_management_transaction_created_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_transaction_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =
@@ -3745,12 +3901,14 @@ module V2_money_management_transaction_updated_data = struct
   type t = { treasury_transaction : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_transaction_updated_data"
-      (fun treasury_transaction -> { treasury_transaction })
-    |> Jsont.Object.mem "treasury_transaction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.treasury_transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_transaction_updated_data"
+           (fun treasury_transaction -> { treasury_transaction })
+        |> Jsont.Object.mem "treasury_transaction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.treasury_transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?treasury_transaction () = { treasury_transaction }
 end
@@ -3771,64 +3929,67 @@ module V2_money_management_transaction_updated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_money_management_transaction_updated"
-      (fun
-        changes
-        context
-        created
-        data
-        id
-        livemode
-        object_
-        reason
-        related_object
-        snapshot_event
-        type_
-      ->
-        {
-          changes;
-          context;
-          created;
-          data;
-          id;
-          livemode;
-          object_;
-          reason;
-          related_object;
-          snapshot_event;
-          type_;
-        })
-    |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "data"
-         V2_money_management_transaction_updated_data.jsont ~enc:(fun (r : t) ->
-           r.data)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "related_object"
-         V2_money_management_transaction_created_related_object.jsont
-         ~enc:(fun (r : t) -> r.related_object)
-    |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_event)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_money_management_transaction_updated"
+           (fun
+             changes
+             context
+             created
+             data
+             id
+             livemode
+             object_
+             reason
+             related_object
+             snapshot_event
+             type_
+           ->
+             {
+               changes;
+               context;
+               created;
+               data;
+               id;
+               livemode;
+               object_;
+               reason;
+               related_object;
+               snapshot_event;
+               type_;
+             })
+        |> Jsont.Object.mem "changes" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "data"
+             V2_money_management_transaction_updated_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Schemas_c6782bc6.V2_core_event_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "related_object"
+             V2_money_management_transaction_created_related_object.jsont
+             ~enc:(fun (r : t) -> r.related_object)
+        |> Jsont.Object.mem "snapshot_event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_event)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?context ?created ~data ~id ~livemode ?reason
       ~related_object ?snapshot_event () =

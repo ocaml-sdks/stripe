@@ -31,3 +31,6 @@ First release, with openapi-gen 0.1.0.
   5xx), and a timeout of 80 seconds for each attempt. File uploads and
   downloads go to `files.stripe.com`, and meter event streams to
   `meter-events.stripe.com`, as the specification says.
+- A codec is built when it is first used, so that a program in
+  JavaScript or WebAssembly links only the codecs that it uses. A
+  program with Async links openapi-async's backend, `openapi-async-curl`.

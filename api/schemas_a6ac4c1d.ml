@@ -31,8 +31,10 @@ module Tax_rate_jurisdiction_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_rate_jurisdiction_level" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_rate_jurisdiction_level" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tax_rate_tax_type = struct
@@ -130,8 +132,10 @@ module Tax_rate_tax_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_rate_tax_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_rate_tax_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tax_rate = struct
@@ -157,93 +161,99 @@ module Tax_rate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_rate"
-      (fun
-        active
-        country
-        created
-        description
-        display_name
-        effective_percentage
-        flat_amount
-        id
-        inclusive
-        jurisdiction
-        jurisdiction_level
-        livemode
-        metadata
-        object_
-        percentage
-        rate_type
-        state
-        tax_type
-      ->
-        {
-          active;
-          country;
-          created;
-          description;
-          display_name;
-          effective_percentage;
-          flat_amount;
-          id;
-          inclusive;
-          jurisdiction;
-          jurisdiction_level;
-          livemode;
-          metadata;
-          object_;
-          percentage;
-          rate_type;
-          state;
-          tax_type;
-        })
-    |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "effective_percentage" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.effective_percentage)
-    |> Jsont.Object.mem "flat_amount"
-         (Jsont.option Schemas_62558ef1.Tax_rate_flat_amount.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flat_amount)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "inclusive" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.inclusive)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "jurisdiction_level"
-         (Jsont.option Tax_rate_jurisdiction_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.jurisdiction_level)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "percentage" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.percentage)
-    |> Jsont.Object.mem "rate_type"
-         (Jsont.option Schemas_62558ef1.Tax_rate_rate_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rate_type)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "tax_type" (Jsont.option Tax_rate_tax_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_rate"
+           (fun
+             active
+             country
+             created
+             description
+             display_name
+             effective_percentage
+             flat_amount
+             id
+             inclusive
+             jurisdiction
+             jurisdiction_level
+             livemode
+             metadata
+             object_
+             percentage
+             rate_type
+             state
+             tax_type
+           ->
+             {
+               active;
+               country;
+               created;
+               description;
+               display_name;
+               effective_percentage;
+               flat_amount;
+               id;
+               inclusive;
+               jurisdiction;
+               jurisdiction_level;
+               livemode;
+               metadata;
+               object_;
+               percentage;
+               rate_type;
+               state;
+               tax_type;
+             })
+        |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "effective_percentage" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_percentage)
+        |> Jsont.Object.mem "flat_amount"
+             (Jsont.option Schemas_62558ef1.Tax_rate_flat_amount.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flat_amount)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "inclusive"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.inclusive)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "jurisdiction_level"
+             (Jsont.option Tax_rate_jurisdiction_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.jurisdiction_level)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "percentage"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.percentage)
+        |> Jsont.Object.mem "rate_type"
+             (Jsont.option Schemas_62558ef1.Tax_rate_rate_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rate_type)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "tax_type" (Jsont.option Tax_rate_tax_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~active ?country ?created ?description ~display_name
       ?effective_percentage ?flat_amount ~id ~inclusive ?jurisdiction

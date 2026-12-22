@@ -4517,12 +4517,15 @@ module Create_credit_grant_body_applicability_config_scope_prices_item = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_credit_grant_body_applicability_config_scope_prices_item"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Create_credit_grant_body_applicability_config_scope_prices_item"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -4536,20 +4539,22 @@ module Get_credit_balance_summary_filter_applicability_scope = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_credit_balance_summary_filter_applicability_scope"
-      (fun price_type prices -> { price_type; prices })
-    |> Jsont.Object.mem "price_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price_type)
-    |> Jsont.Object.mem "prices"
-         (Jsont.option
-            (Jsont.list
-               Create_credit_grant_body_applicability_config_scope_prices_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_credit_balance_summary_filter_applicability_scope"
+           (fun price_type prices -> { price_type; prices })
+        |> Jsont.Object.mem "price_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price_type)
+        |> Jsont.Object.mem "prices"
+             (Jsont.option
+                (Jsont.list
+                   Create_credit_grant_body_applicability_config_scope_prices_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?price_type ?prices () = { price_type; prices }
 end
@@ -4568,8 +4573,10 @@ module Get_credit_balance_summary_filter_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_credit_balance_summary_filter_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_credit_balance_summary_filter_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_credit_balance_summary_filter = struct
@@ -4581,20 +4588,22 @@ module Get_credit_balance_summary_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_credit_balance_summary_filter"
-      (fun applicability_scope credit_grant type_ ->
-        { applicability_scope; credit_grant; type_ })
-    |> Jsont.Object.mem "applicability_scope"
-         (Jsont.option
-            Get_credit_balance_summary_filter_applicability_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.applicability_scope)
-    |> Jsont.Object.mem "credit_grant" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credit_grant)
-    |> Jsont.Object.mem "type" Get_credit_balance_summary_filter_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_credit_balance_summary_filter"
+           (fun applicability_scope credit_grant type_ ->
+             { applicability_scope; credit_grant; type_ })
+        |> Jsont.Object.mem "applicability_scope"
+             (Jsont.option
+                Get_credit_balance_summary_filter_applicability_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.applicability_scope)
+        |> Jsont.Object.mem "credit_grant" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credit_grant)
+        |> Jsont.Object.mem "type" Get_credit_balance_summary_filter_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?applicability_scope ?credit_grant ~type_ () =
     { applicability_scope; credit_grant; type_ }
@@ -4614,8 +4623,10 @@ module List_feedback_options_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_feedback_options_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_feedback_options_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_meters_status = struct
@@ -4632,8 +4643,10 @@ module List_meters_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_meters_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_meters_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_event_summaries_value_grouping_window = struct
@@ -4643,22 +4656,26 @@ module List_event_summaries_value_grouping_window = struct
   let to_string = function Day -> "day" | Hour -> "hour" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_event_summaries_value_grouping_window" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_event_summaries_value_grouping_window"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_alert_body_usage_threshold_filters_item = struct
   type t = { customer : string option; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_alert_body_usage_threshold_filters_item"
-      (fun customer type_ -> { customer; type_ })
-    |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_alert_body_usage_threshold_filters_item"
+           (fun customer type_ -> { customer; type_ })
+        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?customer () = { customer; type_ = "customer" }
 end
@@ -4672,20 +4689,25 @@ module Create_alert_body_usage_threshold = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_alert_body_usage_threshold"
-      (fun filters gte meter recurrence -> { filters; gte; meter; recurrence })
-    |> Jsont.Object.mem "filters"
-         (Jsont.option
-            (Jsont.list Create_alert_body_usage_threshold_filters_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "gte" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "meter" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.meter)
-    |> Jsont.Object.mem "recurrence" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.recurrence)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_alert_body_usage_threshold"
+           (fun filters gte meter recurrence ->
+             { filters; gte; meter; recurrence })
+        |> Jsont.Object.mem "filters"
+             (Jsont.option
+                (Jsont.list Create_alert_body_usage_threshold_filters_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.mem "gte"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "meter" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.meter)
+        |> Jsont.Object.mem "recurrence"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.recurrence)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filters ~gte ~meter () =
     { filters; gte; meter; recurrence = "one_time" }
@@ -4731,14 +4753,16 @@ module Create_credit_grant_body_amount_monetary = struct
   type t = { currency : string; value : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_credit_grant_body_amount_monetary"
-      (fun currency value -> { currency; value })
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "value"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_credit_grant_body_amount_monetary"
+           (fun currency value -> { currency; value })
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "value"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~currency ~value () = { currency; value }
 end
@@ -4750,15 +4774,17 @@ module Create_credit_grant_body_amount = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_credit_grant_body_amount"
-      (fun monetary type_ -> { monetary; type_ })
-    |> Jsont.Object.mem "monetary"
-         (Jsont.option Create_credit_grant_body_amount_monetary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monetary)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_credit_grant_body_amount"
+           (fun monetary type_ -> { monetary; type_ })
+        |> Jsont.Object.mem "monetary"
+             (Jsont.option Create_credit_grant_body_amount_monetary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monetary)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?monetary () = { monetary; type_ = "monetary" }
 end
@@ -4772,19 +4798,22 @@ module Create_credit_grant_body_applicability_config_scope = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_credit_grant_body_applicability_config_scope"
-      (fun price_type prices -> { price_type; prices })
-    |> Jsont.Object.mem "price_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price_type)
-    |> Jsont.Object.mem "prices"
-         (Jsont.option
-            (Jsont.list
-               Create_credit_grant_body_applicability_config_scope_prices_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_credit_grant_body_applicability_config_scope"
+           (fun price_type prices -> { price_type; prices })
+        |> Jsont.Object.mem "price_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price_type)
+        |> Jsont.Object.mem "prices"
+             (Jsont.option
+                (Jsont.list
+                   Create_credit_grant_body_applicability_config_scope_prices_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?price_type ?prices () = { price_type; prices }
 end
@@ -4793,12 +4822,14 @@ module Create_credit_grant_body_applicability_config = struct
   type t = { scope : Create_credit_grant_body_applicability_config_scope.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_credit_grant_body_applicability_config"
-      (fun scope -> { scope })
-    |> Jsont.Object.mem "scope"
-         Create_credit_grant_body_applicability_config_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_credit_grant_body_applicability_config"
+           (fun scope -> { scope })
+        |> Jsont.Object.mem "scope"
+             Create_credit_grant_body_applicability_config_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~scope () = { scope }
 end
@@ -4817,8 +4848,10 @@ module Create_credit_grant_body_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_credit_grant_body_category" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_credit_grant_body_category" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_credit_grant_body = struct
@@ -4890,23 +4923,27 @@ module Update_credit_grant_body_expires_at = struct
   type t = Unix_time of Ptime.t | Empty | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.unix_time (fun x -> Unix_time x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Unix_time x ->
-          Openapi_runtime.Untagged.encode Openapi_runtime.unix_time x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_credit_grant_body_expires_at" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.unix_time (fun x -> Unix_time x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Unix_time x ->
+               Openapi_runtime.Untagged.encode Openapi_runtime.unix_time x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_credit_grant_body_expires_at" ~dec ~enc
+           Jsont.json))
 end
 
 module Update_credit_grant_body = struct
@@ -4965,12 +5002,14 @@ module Create_meter_event_adjustment_body_cancel = struct
   type t = { identifier : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_meter_event_adjustment_body_cancel"
-      (fun identifier -> { identifier })
-    |> Jsont.Object.mem "identifier" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identifier)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_meter_event_adjustment_body_cancel"
+           (fun identifier -> { identifier })
+        |> Jsont.Object.mem "identifier" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identifier)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?identifier () = { identifier }
 end
@@ -5030,14 +5069,16 @@ module Create_meter_body_customer_mapping = struct
   type t = { event_payload_key : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_meter_body_customer_mapping"
-      (fun event_payload_key type_ -> { event_payload_key; type_ })
-    |> Jsont.Object.mem "event_payload_key"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.event_payload_key)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_meter_body_customer_mapping"
+           (fun event_payload_key type_ -> { event_payload_key; type_ })
+        |> Jsont.Object.mem "event_payload_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_payload_key)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event_payload_key () = { event_payload_key; type_ = "by_id" }
 end
@@ -5058,20 +5099,24 @@ module Create_meter_body_default_aggregation_formula = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_meter_body_default_aggregation_formula"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_meter_body_default_aggregation_formula"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_meter_body_default_aggregation = struct
   type t = { formula : Create_meter_body_default_aggregation_formula.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_meter_body_default_aggregation"
-      (fun formula -> { formula })
-    |> Jsont.Object.mem "formula"
-         Create_meter_body_default_aggregation_formula.jsont
-         ~enc:(fun (r : t) -> r.formula)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_meter_body_default_aggregation"
+           (fun formula -> { formula })
+        |> Jsont.Object.mem "formula"
+             Create_meter_body_default_aggregation_formula.jsont
+             ~enc:(fun (r : t) -> r.formula)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~formula () = { formula }
 end
@@ -5083,20 +5128,24 @@ module Create_meter_body_event_time_window = struct
   let to_string = function Day -> "day" | Hour -> "hour" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_meter_body_event_time_window" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_meter_body_event_time_window" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_meter_body_value_settings = struct
   type t = { event_payload_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_meter_body_value_settings"
-      (fun event_payload_key -> { event_payload_key })
-    |> Jsont.Object.mem "event_payload_key"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.event_payload_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_meter_body_value_settings"
+           (fun event_payload_key -> { event_payload_key })
+        |> Jsont.Object.mem "event_payload_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_payload_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event_payload_key () = { event_payload_key }
 end

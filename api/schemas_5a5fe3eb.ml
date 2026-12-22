@@ -10,76 +10,80 @@ module Credit_note_customer = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "address";
-                   "balance";
-                   "business_name";
-                   "cash_balance";
-                   "created";
-                   "currency";
-                   "customer_account";
-                   "default_source";
-                   "delinquent";
-                   "description";
-                   "discount";
-                   "email";
-                   "id";
-                   "individual_name";
-                   "invoice_credit_balance";
-                   "invoice_prefix";
-                   "invoice_settings";
-                   "livemode";
-                   "metadata";
-                   "name";
-                   "next_invoice_sequence";
-                   "object";
-                   "phone";
-                   "preferred_locales";
-                   "shipping";
-                   "sources";
-                   "subscriptions";
-                   "tax";
-                   "tax_exempt";
-                   "tax_ids";
-                   "test_clock";
-                 ],
-                 [
-                   "created";
-                   "default_source";
-                   "description";
-                   "email";
-                   "id";
-                   "livemode";
-                   "object";
-                   "shipping";
-                 ] ))
-            Schemas_20d14b1e_13.Customer.jsont
-            (fun x -> Customer x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_20d14b1e_2.Deleted_customer.jsont
-            (fun x -> Deleted_customer x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Customer x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Customer.jsont x
-      | Deleted_customer x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_2.Deleted_customer.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Credit_note_customer" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "address";
+                        "balance";
+                        "business_name";
+                        "cash_balance";
+                        "created";
+                        "currency";
+                        "customer_account";
+                        "default_source";
+                        "delinquent";
+                        "description";
+                        "discount";
+                        "email";
+                        "id";
+                        "individual_name";
+                        "invoice_credit_balance";
+                        "invoice_prefix";
+                        "invoice_settings";
+                        "livemode";
+                        "metadata";
+                        "name";
+                        "next_invoice_sequence";
+                        "object";
+                        "phone";
+                        "preferred_locales";
+                        "shipping";
+                        "sources";
+                        "subscriptions";
+                        "tax";
+                        "tax_exempt";
+                        "tax_ids";
+                        "test_clock";
+                      ],
+                      [
+                        "created";
+                        "default_source";
+                        "description";
+                        "email";
+                        "id";
+                        "livemode";
+                        "object";
+                        "shipping";
+                      ] ))
+                 Schemas_20d14b1e_13.Customer.jsont
+                 (fun x -> Customer x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_20d14b1e_2.Deleted_customer.jsont
+                 (fun x -> Deleted_customer x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Customer x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Customer.jsont x
+           | Deleted_customer x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_2.Deleted_customer.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Credit_note_customer" ~dec ~enc Jsont.json))
 end
 
 module Customer_balance_transaction_checkout_session = struct
@@ -89,159 +93,161 @@ module Customer_balance_transaction_checkout_session = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "adaptive_pricing";
-                   "after_expiration";
-                   "allow_promotion_codes";
-                   "allowed_payment_method_types";
-                   "amount_subtotal";
-                   "amount_total";
-                   "automatic_tax";
-                   "billing_address_collection";
-                   "branding_settings";
-                   "cancel_url";
-                   "client_reference_id";
-                   "client_secret";
-                   "collected_information";
-                   "consent";
-                   "consent_collection";
-                   "created";
-                   "currency";
-                   "currency_conversion";
-                   "custom_fields";
-                   "custom_text";
-                   "customer";
-                   "customer_account";
-                   "customer_creation";
-                   "customer_details";
-                   "customer_email";
-                   "discounts";
-                   "excluded_payment_method_types";
-                   "expires_at";
-                   "id";
-                   "integration_identifier";
-                   "invoice";
-                   "invoice_creation";
-                   "line_items";
-                   "livemode";
-                   "locale";
-                   "managed_payments";
-                   "metadata";
-                   "mode";
-                   "name_collection";
-                   "object";
-                   "optional_items";
-                   "origin_context";
-                   "payment_intent";
-                   "payment_link";
-                   "payment_method_collection";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "payment_status";
-                   "permissions";
-                   "phone_number_collection";
-                   "presentment_details";
-                   "recovered_from";
-                   "redirect_on_completion";
-                   "return_url";
-                   "saved_payment_method_options";
-                   "setup_intent";
-                   "shipping_address_collection";
-                   "shipping_cost";
-                   "shipping_options";
-                   "status";
-                   "submit_type";
-                   "subscription";
-                   "success_url";
-                   "tax_id_collection";
-                   "total_details";
-                   "ui_mode";
-                   "url";
-                   "wallet_options";
-                 ],
-                 [
-                   "adaptive_pricing";
-                   "after_expiration";
-                   "allow_promotion_codes";
-                   "allowed_payment_method_types";
-                   "amount_subtotal";
-                   "amount_total";
-                   "automatic_tax";
-                   "billing_address_collection";
-                   "cancel_url";
-                   "client_reference_id";
-                   "client_secret";
-                   "collected_information";
-                   "consent";
-                   "consent_collection";
-                   "created";
-                   "currency";
-                   "currency_conversion";
-                   "custom_fields";
-                   "custom_text";
-                   "customer";
-                   "customer_account";
-                   "customer_creation";
-                   "customer_details";
-                   "customer_email";
-                   "discounts";
-                   "expires_at";
-                   "id";
-                   "integration_identifier";
-                   "invoice";
-                   "invoice_creation";
-                   "livemode";
-                   "locale";
-                   "managed_payments";
-                   "metadata";
-                   "mode";
-                   "object";
-                   "origin_context";
-                   "payment_intent";
-                   "payment_link";
-                   "payment_method_collection";
-                   "payment_method_configuration_details";
-                   "payment_method_options";
-                   "payment_method_types";
-                   "payment_status";
-                   "permissions";
-                   "recovered_from";
-                   "saved_payment_method_options";
-                   "setup_intent";
-                   "shipping_address_collection";
-                   "shipping_cost";
-                   "shipping_options";
-                   "status";
-                   "submit_type";
-                   "subscription";
-                   "success_url";
-                   "total_details";
-                   "ui_mode";
-                   "url";
-                   "wallet_options";
-                 ] ))
-            Schemas_85cf5f99_2.Checkout_session.jsont
-            (fun x -> Checkout_session x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Checkout_session x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_85cf5f99_2.Checkout_session.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Customer_balance_transaction_checkout_session" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "adaptive_pricing";
+                        "after_expiration";
+                        "allow_promotion_codes";
+                        "allowed_payment_method_types";
+                        "amount_subtotal";
+                        "amount_total";
+                        "automatic_tax";
+                        "billing_address_collection";
+                        "branding_settings";
+                        "cancel_url";
+                        "client_reference_id";
+                        "client_secret";
+                        "collected_information";
+                        "consent";
+                        "consent_collection";
+                        "created";
+                        "currency";
+                        "currency_conversion";
+                        "custom_fields";
+                        "custom_text";
+                        "customer";
+                        "customer_account";
+                        "customer_creation";
+                        "customer_details";
+                        "customer_email";
+                        "discounts";
+                        "excluded_payment_method_types";
+                        "expires_at";
+                        "id";
+                        "integration_identifier";
+                        "invoice";
+                        "invoice_creation";
+                        "line_items";
+                        "livemode";
+                        "locale";
+                        "managed_payments";
+                        "metadata";
+                        "mode";
+                        "name_collection";
+                        "object";
+                        "optional_items";
+                        "origin_context";
+                        "payment_intent";
+                        "payment_link";
+                        "payment_method_collection";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "payment_status";
+                        "permissions";
+                        "phone_number_collection";
+                        "presentment_details";
+                        "recovered_from";
+                        "redirect_on_completion";
+                        "return_url";
+                        "saved_payment_method_options";
+                        "setup_intent";
+                        "shipping_address_collection";
+                        "shipping_cost";
+                        "shipping_options";
+                        "status";
+                        "submit_type";
+                        "subscription";
+                        "success_url";
+                        "tax_id_collection";
+                        "total_details";
+                        "ui_mode";
+                        "url";
+                        "wallet_options";
+                      ],
+                      [
+                        "adaptive_pricing";
+                        "after_expiration";
+                        "allow_promotion_codes";
+                        "allowed_payment_method_types";
+                        "amount_subtotal";
+                        "amount_total";
+                        "automatic_tax";
+                        "billing_address_collection";
+                        "cancel_url";
+                        "client_reference_id";
+                        "client_secret";
+                        "collected_information";
+                        "consent";
+                        "consent_collection";
+                        "created";
+                        "currency";
+                        "currency_conversion";
+                        "custom_fields";
+                        "custom_text";
+                        "customer";
+                        "customer_account";
+                        "customer_creation";
+                        "customer_details";
+                        "customer_email";
+                        "discounts";
+                        "expires_at";
+                        "id";
+                        "integration_identifier";
+                        "invoice";
+                        "invoice_creation";
+                        "livemode";
+                        "locale";
+                        "managed_payments";
+                        "metadata";
+                        "mode";
+                        "object";
+                        "origin_context";
+                        "payment_intent";
+                        "payment_link";
+                        "payment_method_collection";
+                        "payment_method_configuration_details";
+                        "payment_method_options";
+                        "payment_method_types";
+                        "payment_status";
+                        "permissions";
+                        "recovered_from";
+                        "saved_payment_method_options";
+                        "setup_intent";
+                        "shipping_address_collection";
+                        "shipping_cost";
+                        "shipping_options";
+                        "status";
+                        "submit_type";
+                        "subscription";
+                        "success_url";
+                        "total_details";
+                        "ui_mode";
+                        "url";
+                        "wallet_options";
+                      ] ))
+                 Schemas_85cf5f99_2.Checkout_session.jsont
+                 (fun x -> Checkout_session x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Checkout_session x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_85cf5f99_2.Checkout_session.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Customer_balance_transaction_checkout_session" ~dec
+           ~enc Jsont.json))
 end
 
 module Customer_balance_transaction_customer = struct
@@ -251,68 +257,72 @@ module Customer_balance_transaction_customer = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "address";
-                   "balance";
-                   "business_name";
-                   "cash_balance";
-                   "created";
-                   "currency";
-                   "customer_account";
-                   "default_source";
-                   "delinquent";
-                   "description";
-                   "discount";
-                   "email";
-                   "id";
-                   "individual_name";
-                   "invoice_credit_balance";
-                   "invoice_prefix";
-                   "invoice_settings";
-                   "livemode";
-                   "metadata";
-                   "name";
-                   "next_invoice_sequence";
-                   "object";
-                   "phone";
-                   "preferred_locales";
-                   "shipping";
-                   "sources";
-                   "subscriptions";
-                   "tax";
-                   "tax_exempt";
-                   "tax_ids";
-                   "test_clock";
-                 ],
-                 [
-                   "created";
-                   "default_source";
-                   "description";
-                   "email";
-                   "id";
-                   "livemode";
-                   "object";
-                   "shipping";
-                 ] ))
-            Schemas_20d14b1e_13.Customer.jsont
-            (fun x -> Customer x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Customer x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Customer.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Customer_balance_transaction_customer" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "address";
+                        "balance";
+                        "business_name";
+                        "cash_balance";
+                        "created";
+                        "currency";
+                        "customer_account";
+                        "default_source";
+                        "delinquent";
+                        "description";
+                        "discount";
+                        "email";
+                        "id";
+                        "individual_name";
+                        "invoice_credit_balance";
+                        "invoice_prefix";
+                        "invoice_settings";
+                        "livemode";
+                        "metadata";
+                        "name";
+                        "next_invoice_sequence";
+                        "object";
+                        "phone";
+                        "preferred_locales";
+                        "shipping";
+                        "sources";
+                        "subscriptions";
+                        "tax";
+                        "tax_exempt";
+                        "tax_ids";
+                        "test_clock";
+                      ],
+                      [
+                        "created";
+                        "default_source";
+                        "description";
+                        "email";
+                        "id";
+                        "livemode";
+                        "object";
+                        "shipping";
+                      ] ))
+                 Schemas_20d14b1e_13.Customer.jsont
+                 (fun x -> Customer x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Customer x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Customer.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Customer_balance_transaction_customer" ~dec ~enc
+           Jsont.json))
 end
 
 module Customer_balance_transaction_invoice = struct
@@ -322,178 +332,182 @@ module Customer_balance_transaction_invoice = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "account_country";
-                   "account_name";
-                   "account_tax_ids";
-                   "amount_due";
-                   "amount_overpaid";
-                   "amount_paid";
-                   "amount_paid_off_stripe";
-                   "amount_remaining";
-                   "amount_shipping";
-                   "application";
-                   "attempt_count";
-                   "attempted";
-                   "auto_advance";
-                   "automatic_tax";
-                   "automatically_finalizes_at";
-                   "billing_reason";
-                   "collection_method";
-                   "confirmation_secret";
-                   "created";
-                   "currency";
-                   "custom_fields";
-                   "customer";
-                   "customer_account";
-                   "customer_address";
-                   "customer_email";
-                   "customer_name";
-                   "customer_phone";
-                   "customer_shipping";
-                   "customer_tax_exempt";
-                   "customer_tax_ids";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "due_date";
-                   "effective_at";
-                   "ending_balance";
-                   "footer";
-                   "from_invoice";
-                   "hosted_invoice_url";
-                   "id";
-                   "invoice_pdf";
-                   "issuer";
-                   "last_finalization_error";
-                   "latest_revision";
-                   "lines";
-                   "livemode";
-                   "metadata";
-                   "next_payment_attempt";
-                   "number";
-                   "object";
-                   "on_behalf_of";
-                   "parent";
-                   "payment_settings";
-                   "payments";
-                   "period_end";
-                   "period_start";
-                   "post_payment_credit_notes_amount";
-                   "pre_payment_credit_notes_amount";
-                   "receipt_number";
-                   "rendering";
-                   "shipping_cost";
-                   "shipping_details";
-                   "starting_balance";
-                   "statement_descriptor";
-                   "status";
-                   "status_details";
-                   "status_transitions";
-                   "subscription";
-                   "subtotal";
-                   "subtotal_excluding_tax";
-                   "test_clock";
-                   "threshold_reason";
-                   "total";
-                   "total_discount_amounts";
-                   "total_excluding_tax";
-                   "total_pretax_credit_amounts";
-                   "total_taxes";
-                   "webhooks_delivered_at";
-                 ],
-                 [
-                   "account_country";
-                   "account_name";
-                   "account_tax_ids";
-                   "amount_due";
-                   "amount_overpaid";
-                   "amount_paid";
-                   "amount_remaining";
-                   "amount_shipping";
-                   "application";
-                   "attempt_count";
-                   "attempted";
-                   "automatic_tax";
-                   "automatically_finalizes_at";
-                   "billing_reason";
-                   "collection_method";
-                   "created";
-                   "currency";
-                   "custom_fields";
-                   "customer";
-                   "customer_account";
-                   "customer_address";
-                   "customer_email";
-                   "customer_name";
-                   "customer_phone";
-                   "customer_shipping";
-                   "customer_tax_exempt";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "due_date";
-                   "effective_at";
-                   "ending_balance";
-                   "footer";
-                   "from_invoice";
-                   "issuer";
-                   "last_finalization_error";
-                   "latest_revision";
-                   "lines";
-                   "livemode";
-                   "metadata";
-                   "next_payment_attempt";
-                   "number";
-                   "object";
-                   "on_behalf_of";
-                   "parent";
-                   "payment_settings";
-                   "period_end";
-                   "period_start";
-                   "post_payment_credit_notes_amount";
-                   "pre_payment_credit_notes_amount";
-                   "receipt_number";
-                   "rendering";
-                   "shipping_cost";
-                   "shipping_details";
-                   "starting_balance";
-                   "statement_descriptor";
-                   "status";
-                   "status_transitions";
-                   "subtotal";
-                   "subtotal_excluding_tax";
-                   "test_clock";
-                   "total";
-                   "total_discount_amounts";
-                   "total_excluding_tax";
-                   "total_pretax_credit_amounts";
-                   "total_taxes";
-                   "webhooks_delivered_at";
-                 ] ))
-            Schemas_20d14b1e_13.Invoice.jsont
-            (fun x -> Invoice x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Invoice x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Invoice.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Customer_balance_transaction_invoice" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "account_country";
+                        "account_name";
+                        "account_tax_ids";
+                        "amount_due";
+                        "amount_overpaid";
+                        "amount_paid";
+                        "amount_paid_off_stripe";
+                        "amount_remaining";
+                        "amount_shipping";
+                        "application";
+                        "attempt_count";
+                        "attempted";
+                        "auto_advance";
+                        "automatic_tax";
+                        "automatically_finalizes_at";
+                        "billing_reason";
+                        "collection_method";
+                        "confirmation_secret";
+                        "created";
+                        "currency";
+                        "custom_fields";
+                        "customer";
+                        "customer_account";
+                        "customer_address";
+                        "customer_email";
+                        "customer_name";
+                        "customer_phone";
+                        "customer_shipping";
+                        "customer_tax_exempt";
+                        "customer_tax_ids";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "due_date";
+                        "effective_at";
+                        "ending_balance";
+                        "footer";
+                        "from_invoice";
+                        "hosted_invoice_url";
+                        "id";
+                        "invoice_pdf";
+                        "issuer";
+                        "last_finalization_error";
+                        "latest_revision";
+                        "lines";
+                        "livemode";
+                        "metadata";
+                        "next_payment_attempt";
+                        "number";
+                        "object";
+                        "on_behalf_of";
+                        "parent";
+                        "payment_settings";
+                        "payments";
+                        "period_end";
+                        "period_start";
+                        "post_payment_credit_notes_amount";
+                        "pre_payment_credit_notes_amount";
+                        "receipt_number";
+                        "rendering";
+                        "shipping_cost";
+                        "shipping_details";
+                        "starting_balance";
+                        "statement_descriptor";
+                        "status";
+                        "status_details";
+                        "status_transitions";
+                        "subscription";
+                        "subtotal";
+                        "subtotal_excluding_tax";
+                        "test_clock";
+                        "threshold_reason";
+                        "total";
+                        "total_discount_amounts";
+                        "total_excluding_tax";
+                        "total_pretax_credit_amounts";
+                        "total_taxes";
+                        "webhooks_delivered_at";
+                      ],
+                      [
+                        "account_country";
+                        "account_name";
+                        "account_tax_ids";
+                        "amount_due";
+                        "amount_overpaid";
+                        "amount_paid";
+                        "amount_remaining";
+                        "amount_shipping";
+                        "application";
+                        "attempt_count";
+                        "attempted";
+                        "automatic_tax";
+                        "automatically_finalizes_at";
+                        "billing_reason";
+                        "collection_method";
+                        "created";
+                        "currency";
+                        "custom_fields";
+                        "customer";
+                        "customer_account";
+                        "customer_address";
+                        "customer_email";
+                        "customer_name";
+                        "customer_phone";
+                        "customer_shipping";
+                        "customer_tax_exempt";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "due_date";
+                        "effective_at";
+                        "ending_balance";
+                        "footer";
+                        "from_invoice";
+                        "issuer";
+                        "last_finalization_error";
+                        "latest_revision";
+                        "lines";
+                        "livemode";
+                        "metadata";
+                        "next_payment_attempt";
+                        "number";
+                        "object";
+                        "on_behalf_of";
+                        "parent";
+                        "payment_settings";
+                        "period_end";
+                        "period_start";
+                        "post_payment_credit_notes_amount";
+                        "pre_payment_credit_notes_amount";
+                        "receipt_number";
+                        "rendering";
+                        "shipping_cost";
+                        "shipping_details";
+                        "starting_balance";
+                        "statement_descriptor";
+                        "status";
+                        "status_transitions";
+                        "subtotal";
+                        "subtotal_excluding_tax";
+                        "test_clock";
+                        "total";
+                        "total_discount_amounts";
+                        "total_excluding_tax";
+                        "total_pretax_credit_amounts";
+                        "total_taxes";
+                        "webhooks_delivered_at";
+                      ] ))
+                 Schemas_20d14b1e_13.Invoice.jsont
+                 (fun x -> Invoice x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Invoice x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Invoice.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Customer_balance_transaction_invoice" ~dec ~enc
+           Jsont.json))
 end
 
 module Customer_balance_transaction_type = struct
@@ -547,8 +561,10 @@ module Customer_balance_transaction_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Customer_balance_transaction_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Customer_balance_transaction_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Credit_note_invoice = struct
@@ -558,178 +574,181 @@ module Credit_note_invoice = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "account_country";
-                   "account_name";
-                   "account_tax_ids";
-                   "amount_due";
-                   "amount_overpaid";
-                   "amount_paid";
-                   "amount_paid_off_stripe";
-                   "amount_remaining";
-                   "amount_shipping";
-                   "application";
-                   "attempt_count";
-                   "attempted";
-                   "auto_advance";
-                   "automatic_tax";
-                   "automatically_finalizes_at";
-                   "billing_reason";
-                   "collection_method";
-                   "confirmation_secret";
-                   "created";
-                   "currency";
-                   "custom_fields";
-                   "customer";
-                   "customer_account";
-                   "customer_address";
-                   "customer_email";
-                   "customer_name";
-                   "customer_phone";
-                   "customer_shipping";
-                   "customer_tax_exempt";
-                   "customer_tax_ids";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "due_date";
-                   "effective_at";
-                   "ending_balance";
-                   "footer";
-                   "from_invoice";
-                   "hosted_invoice_url";
-                   "id";
-                   "invoice_pdf";
-                   "issuer";
-                   "last_finalization_error";
-                   "latest_revision";
-                   "lines";
-                   "livemode";
-                   "metadata";
-                   "next_payment_attempt";
-                   "number";
-                   "object";
-                   "on_behalf_of";
-                   "parent";
-                   "payment_settings";
-                   "payments";
-                   "period_end";
-                   "period_start";
-                   "post_payment_credit_notes_amount";
-                   "pre_payment_credit_notes_amount";
-                   "receipt_number";
-                   "rendering";
-                   "shipping_cost";
-                   "shipping_details";
-                   "starting_balance";
-                   "statement_descriptor";
-                   "status";
-                   "status_details";
-                   "status_transitions";
-                   "subscription";
-                   "subtotal";
-                   "subtotal_excluding_tax";
-                   "test_clock";
-                   "threshold_reason";
-                   "total";
-                   "total_discount_amounts";
-                   "total_excluding_tax";
-                   "total_pretax_credit_amounts";
-                   "total_taxes";
-                   "webhooks_delivered_at";
-                 ],
-                 [
-                   "account_country";
-                   "account_name";
-                   "account_tax_ids";
-                   "amount_due";
-                   "amount_overpaid";
-                   "amount_paid";
-                   "amount_remaining";
-                   "amount_shipping";
-                   "application";
-                   "attempt_count";
-                   "attempted";
-                   "automatic_tax";
-                   "automatically_finalizes_at";
-                   "billing_reason";
-                   "collection_method";
-                   "created";
-                   "currency";
-                   "custom_fields";
-                   "customer";
-                   "customer_account";
-                   "customer_address";
-                   "customer_email";
-                   "customer_name";
-                   "customer_phone";
-                   "customer_shipping";
-                   "customer_tax_exempt";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "due_date";
-                   "effective_at";
-                   "ending_balance";
-                   "footer";
-                   "from_invoice";
-                   "issuer";
-                   "last_finalization_error";
-                   "latest_revision";
-                   "lines";
-                   "livemode";
-                   "metadata";
-                   "next_payment_attempt";
-                   "number";
-                   "object";
-                   "on_behalf_of";
-                   "parent";
-                   "payment_settings";
-                   "period_end";
-                   "period_start";
-                   "post_payment_credit_notes_amount";
-                   "pre_payment_credit_notes_amount";
-                   "receipt_number";
-                   "rendering";
-                   "shipping_cost";
-                   "shipping_details";
-                   "starting_balance";
-                   "statement_descriptor";
-                   "status";
-                   "status_transitions";
-                   "subtotal";
-                   "subtotal_excluding_tax";
-                   "test_clock";
-                   "total";
-                   "total_discount_amounts";
-                   "total_excluding_tax";
-                   "total_pretax_credit_amounts";
-                   "total_taxes";
-                   "webhooks_delivered_at";
-                 ] ))
-            Schemas_20d14b1e_13.Invoice.jsont
-            (fun x -> Invoice x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Invoice x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Invoice.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Credit_note_invoice" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "account_country";
+                        "account_name";
+                        "account_tax_ids";
+                        "amount_due";
+                        "amount_overpaid";
+                        "amount_paid";
+                        "amount_paid_off_stripe";
+                        "amount_remaining";
+                        "amount_shipping";
+                        "application";
+                        "attempt_count";
+                        "attempted";
+                        "auto_advance";
+                        "automatic_tax";
+                        "automatically_finalizes_at";
+                        "billing_reason";
+                        "collection_method";
+                        "confirmation_secret";
+                        "created";
+                        "currency";
+                        "custom_fields";
+                        "customer";
+                        "customer_account";
+                        "customer_address";
+                        "customer_email";
+                        "customer_name";
+                        "customer_phone";
+                        "customer_shipping";
+                        "customer_tax_exempt";
+                        "customer_tax_ids";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "due_date";
+                        "effective_at";
+                        "ending_balance";
+                        "footer";
+                        "from_invoice";
+                        "hosted_invoice_url";
+                        "id";
+                        "invoice_pdf";
+                        "issuer";
+                        "last_finalization_error";
+                        "latest_revision";
+                        "lines";
+                        "livemode";
+                        "metadata";
+                        "next_payment_attempt";
+                        "number";
+                        "object";
+                        "on_behalf_of";
+                        "parent";
+                        "payment_settings";
+                        "payments";
+                        "period_end";
+                        "period_start";
+                        "post_payment_credit_notes_amount";
+                        "pre_payment_credit_notes_amount";
+                        "receipt_number";
+                        "rendering";
+                        "shipping_cost";
+                        "shipping_details";
+                        "starting_balance";
+                        "statement_descriptor";
+                        "status";
+                        "status_details";
+                        "status_transitions";
+                        "subscription";
+                        "subtotal";
+                        "subtotal_excluding_tax";
+                        "test_clock";
+                        "threshold_reason";
+                        "total";
+                        "total_discount_amounts";
+                        "total_excluding_tax";
+                        "total_pretax_credit_amounts";
+                        "total_taxes";
+                        "webhooks_delivered_at";
+                      ],
+                      [
+                        "account_country";
+                        "account_name";
+                        "account_tax_ids";
+                        "amount_due";
+                        "amount_overpaid";
+                        "amount_paid";
+                        "amount_remaining";
+                        "amount_shipping";
+                        "application";
+                        "attempt_count";
+                        "attempted";
+                        "automatic_tax";
+                        "automatically_finalizes_at";
+                        "billing_reason";
+                        "collection_method";
+                        "created";
+                        "currency";
+                        "custom_fields";
+                        "customer";
+                        "customer_account";
+                        "customer_address";
+                        "customer_email";
+                        "customer_name";
+                        "customer_phone";
+                        "customer_shipping";
+                        "customer_tax_exempt";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "due_date";
+                        "effective_at";
+                        "ending_balance";
+                        "footer";
+                        "from_invoice";
+                        "issuer";
+                        "last_finalization_error";
+                        "latest_revision";
+                        "lines";
+                        "livemode";
+                        "metadata";
+                        "next_payment_attempt";
+                        "number";
+                        "object";
+                        "on_behalf_of";
+                        "parent";
+                        "payment_settings";
+                        "period_end";
+                        "period_start";
+                        "post_payment_credit_notes_amount";
+                        "pre_payment_credit_notes_amount";
+                        "receipt_number";
+                        "rendering";
+                        "shipping_cost";
+                        "shipping_details";
+                        "starting_balance";
+                        "statement_descriptor";
+                        "status";
+                        "status_transitions";
+                        "subtotal";
+                        "subtotal_excluding_tax";
+                        "test_clock";
+                        "total";
+                        "total_discount_amounts";
+                        "total_excluding_tax";
+                        "total_pretax_credit_amounts";
+                        "total_taxes";
+                        "webhooks_delivered_at";
+                      ] ))
+                 Schemas_20d14b1e_13.Invoice.jsont
+                 (fun x -> Invoice x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Invoice x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Invoice.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Credit_note_invoice" ~dec ~enc Jsont.json))
 end
 
 module Credit_notes_pretax_credit_amount_credit_balance_transaction = struct
@@ -740,52 +759,54 @@ module Credit_notes_pretax_credit_amount_credit_balance_transaction = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "credit";
-                   "credit_grant";
-                   "debit";
-                   "effective_at";
-                   "id";
-                   "livemode";
-                   "object";
-                   "test_clock";
-                   "type";
-                 ],
-                 [
-                   "created";
-                   "credit";
-                   "credit_grant";
-                   "debit";
-                   "effective_at";
-                   "id";
-                   "livemode";
-                   "object";
-                   "test_clock";
-                   "type";
-                 ] ))
-            Schemas_20d14b1e_13.Billing_credit_balance_transaction.jsont
-            (fun x -> Billing_credit_balance_transaction x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Billing_credit_balance_transaction x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_13.Billing_credit_balance_transaction.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Credit_notes_pretax_credit_amount_credit_balance_transaction" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "credit";
+                        "credit_grant";
+                        "debit";
+                        "effective_at";
+                        "id";
+                        "livemode";
+                        "object";
+                        "test_clock";
+                        "type";
+                      ],
+                      [
+                        "created";
+                        "credit";
+                        "credit_grant";
+                        "debit";
+                        "effective_at";
+                        "id";
+                        "livemode";
+                        "object";
+                        "test_clock";
+                        "type";
+                      ] ))
+                 Schemas_20d14b1e_13.Billing_credit_balance_transaction.jsont
+                 (fun x -> Billing_credit_balance_transaction x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Billing_credit_balance_transaction x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Billing_credit_balance_transaction.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Credit_notes_pretax_credit_amount_credit_balance_transaction"
+           ~dec ~enc Jsont.json))
 end
 
 module Credit_notes_pretax_credit_amount_type = struct
@@ -802,8 +823,10 @@ module Credit_notes_pretax_credit_amount_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credit_notes_pretax_credit_amount_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credit_notes_pretax_credit_amount_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Credit_notes_pretax_credit_amount = struct
@@ -817,25 +840,29 @@ module Credit_notes_pretax_credit_amount = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credit_notes_pretax_credit_amount"
-      (fun amount credit_balance_transaction discount type_ ->
-        { amount; credit_balance_transaction; discount; type_ })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "credit_balance_transaction"
-         (Jsont.option
-            Credit_notes_pretax_credit_amount_credit_balance_transaction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credit_balance_transaction)
-    |> Jsont.Object.mem "discount"
-         (Jsont.option
-            Schemas_20d14b1e_13.Credit_notes_pretax_credit_amount_discount.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discount)
-    |> Jsont.Object.mem "type" Credit_notes_pretax_credit_amount_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credit_notes_pretax_credit_amount"
+           (fun amount credit_balance_transaction discount type_ ->
+             { amount; credit_balance_transaction; discount; type_ })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "credit_balance_transaction"
+             (Jsont.option
+                Credit_notes_pretax_credit_amount_credit_balance_transaction
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credit_balance_transaction)
+        |> Jsont.Object.mem "discount"
+             (Jsont.option
+                Schemas_20d14b1e_13.Credit_notes_pretax_credit_amount_discount
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discount)
+        |> Jsont.Object.mem "type" Credit_notes_pretax_credit_amount_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ?credit_balance_transaction ?discount ~type_ () =
     { amount; credit_balance_transaction; discount; type_ }
@@ -855,8 +882,10 @@ module Credit_note_line_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credit_note_line_item_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credit_note_line_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Credit_note_line_item = struct
@@ -883,97 +912,100 @@ module Credit_note_line_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credit_note_line_item"
-      (fun
-        amount
-        description
-        discount_amount
-        discount_amounts
-        id
-        invoice_line_item
-        livemode
-        metadata
-        object_
-        pretax_credit_amounts
-        quantity
-        tax_rates
-        taxes
-        type_
-        unit_amount
-        unit_amount_decimal
-      ->
-        {
-          amount;
-          description;
-          discount_amount;
-          discount_amounts;
-          id;
-          invoice_line_item;
-          livemode;
-          metadata;
-          object_;
-          pretax_credit_amounts;
-          quantity;
-          tax_rates;
-          taxes;
-          type_;
-          unit_amount;
-          unit_amount_decimal;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "discount_amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.discount_amount)
-    |> Jsont.Object.mem "discount_amounts"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Schemas_20d14b1e_13.Discounts_resource_discount_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.discount_amounts)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "invoice_line_item" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invoice_line_item)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "pretax_credit_amounts"
-         (Openapi_runtime.lenient []
-            (Jsont.list Credit_notes_pretax_credit_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.pretax_credit_amounts)
-    |> Jsont.Object.mem "quantity" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.mem "tax_rates"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_a6ac4c1d.Tax_rate.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tax_rates)
-    |> Jsont.Object.mem "taxes"
-         (Jsont.option
-            (Jsont.list
-               Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax
-               .jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.taxes)
-    |> Jsont.Object.mem "type" Credit_note_line_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "unit_amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_amount)
-    |> Jsont.Object.mem "unit_amount_decimal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.unit_amount_decimal)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credit_note_line_item"
+           (fun
+             amount
+             description
+             discount_amount
+             discount_amounts
+             id
+             invoice_line_item
+             livemode
+             metadata
+             object_
+             pretax_credit_amounts
+             quantity
+             tax_rates
+             taxes
+             type_
+             unit_amount
+             unit_amount_decimal
+           ->
+             {
+               amount;
+               description;
+               discount_amount;
+               discount_amounts;
+               id;
+               invoice_line_item;
+               livemode;
+               metadata;
+               object_;
+               pretax_credit_amounts;
+               quantity;
+               tax_rates;
+               taxes;
+               type_;
+               unit_amount;
+               unit_amount_decimal;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "discount_amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.discount_amount)
+        |> Jsont.Object.mem "discount_amounts"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_20d14b1e_13.Discounts_resource_discount_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.discount_amounts)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "invoice_line_item" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invoice_line_item)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "pretax_credit_amounts"
+             (Openapi_runtime.lenient []
+                (Jsont.list Credit_notes_pretax_credit_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pretax_credit_amounts)
+        |> Jsont.Object.mem "quantity" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.mem "tax_rates"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_a6ac4c1d.Tax_rate.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tax_rates)
+        |> Jsont.Object.mem "taxes"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.taxes)
+        |> Jsont.Object.mem "type" Credit_note_line_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "unit_amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_amount)
+        |> Jsont.Object.mem "unit_amount_decimal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.unit_amount_decimal)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ?description ~discount_amount ~discount_amounts ~id
       ?invoice_line_item ~livemode ?metadata ~pretax_credit_amounts ?quantity
@@ -1007,19 +1039,23 @@ module Credit_note_lines = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credit_note_lines" (fun data has_more object_ url ->
-        { data; has_more; object_; url })
-    |> Jsont.Object.mem "data"
-         (Openapi_runtime.lenient [] (Jsont.list Credit_note_line_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "has_more" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credit_note_lines"
+           (fun data has_more object_ url -> { data; has_more; object_; url })
+        |> Jsont.Object.mem "data"
+             (Openapi_runtime.lenient []
+                (Jsont.list Credit_note_line_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "has_more"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
@@ -1047,22 +1083,27 @@ module Credit_note_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credit_note_reason" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credit_note_reason" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Credit_notes_payment_record_refund = struct
   type t = { payment_record : string; refund_group : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credit_notes_payment_record_refund"
-      (fun payment_record refund_group -> { payment_record; refund_group })
-    |> Jsont.Object.mem "payment_record"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.payment_record)
-    |> Jsont.Object.mem "refund_group" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.refund_group)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credit_notes_payment_record_refund"
+           (fun payment_record refund_group -> { payment_record; refund_group })
+        |> Jsont.Object.mem "payment_record"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payment_record)
+        |> Jsont.Object.mem "refund_group"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.refund_group)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payment_record ~refund_group () = { payment_record; refund_group }
 end
@@ -1074,73 +1115,76 @@ module Credit_note_refund_refund = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "amount";
-                   "application";
-                   "balance_transaction";
-                   "charge";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "description";
-                   "destination_details";
-                   "failure_balance_transaction";
-                   "failure_reason";
-                   "id";
-                   "instructions_email";
-                   "metadata";
-                   "next_action";
-                   "object";
-                   "payment_intent";
-                   "payment_method";
-                   "pending_reason";
-                   "presentment_details";
-                   "reason";
-                   "receipt_number";
-                   "source_transfer_reversal";
-                   "status";
-                   "transfer_reversal";
-                 ],
-                 [
-                   "amount";
-                   "application";
-                   "balance_transaction";
-                   "charge";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "id";
-                   "metadata";
-                   "object";
-                   "payment_intent";
-                   "payment_method";
-                   "reason";
-                   "receipt_number";
-                   "source_transfer_reversal";
-                   "status";
-                   "transfer_reversal";
-                 ] ))
-            Schemas_20d14b1e_13.Refund.jsont
-            (fun x -> Refund x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Refund x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Refund.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Credit_note_refund_refund" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "amount";
+                        "application";
+                        "balance_transaction";
+                        "charge";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "description";
+                        "destination_details";
+                        "failure_balance_transaction";
+                        "failure_reason";
+                        "id";
+                        "instructions_email";
+                        "metadata";
+                        "next_action";
+                        "object";
+                        "payment_intent";
+                        "payment_method";
+                        "pending_reason";
+                        "presentment_details";
+                        "reason";
+                        "receipt_number";
+                        "source_transfer_reversal";
+                        "status";
+                        "transfer_reversal";
+                      ],
+                      [
+                        "amount";
+                        "application";
+                        "balance_transaction";
+                        "charge";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "id";
+                        "metadata";
+                        "object";
+                        "payment_intent";
+                        "payment_method";
+                        "reason";
+                        "receipt_number";
+                        "source_transfer_reversal";
+                        "status";
+                        "transfer_reversal";
+                      ] ))
+                 Schemas_20d14b1e_13.Refund.jsont
+                 (fun x -> Refund x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Refund x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Refund.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Credit_note_refund_refund" ~dec ~enc Jsont.json))
 end
 
 module Credit_note_refund_type = struct
@@ -1157,8 +1201,10 @@ module Credit_note_refund_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credit_note_refund_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credit_note_refund_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Credit_note_refund = struct
@@ -1170,21 +1216,23 @@ module Credit_note_refund = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credit_note_refund"
-      (fun amount_refunded payment_record_refund refund type_ ->
-        { amount_refunded; payment_record_refund; refund; type_ })
-    |> Jsont.Object.mem "amount_refunded"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_refunded)
-    |> Jsont.Object.mem "payment_record_refund"
-         (Jsont.option Credit_notes_payment_record_refund.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.payment_record_refund)
-    |> Jsont.Object.mem "refund" Credit_note_refund_refund.jsont
-         ~enc:(fun (r : t) -> r.refund)
-    |> Jsont.Object.mem "type" (Jsont.option Credit_note_refund_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credit_note_refund"
+           (fun amount_refunded payment_record_refund refund type_ ->
+             { amount_refunded; payment_record_refund; refund; type_ })
+        |> Jsont.Object.mem "amount_refunded"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_refunded)
+        |> Jsont.Object.mem "payment_record_refund"
+             (Jsont.option Credit_notes_payment_record_refund.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.payment_record_refund)
+        |> Jsont.Object.mem "refund" Credit_note_refund_refund.jsont
+             ~enc:(fun (r : t) -> r.refund)
+        |> Jsont.Object.mem "type" (Jsont.option Credit_note_refund_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_refunded ?payment_record_refund ~refund ?type_ () =
     { amount_refunded; payment_record_refund; refund; type_ }
@@ -1197,8 +1245,10 @@ module Credit_note_status = struct
   let to_string = function Issued -> "issued" | Void -> "void" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credit_note_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credit_note_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Credit_note_type = struct
@@ -1217,8 +1267,10 @@ module Credit_note_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credit_note_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credit_note_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module rec Customer_balance_transaction_credit_note_rec : sig
@@ -1799,13 +1851,13 @@ end
 module Customer_balance_transaction_credit_note = struct
   include Customer_balance_transaction_credit_note_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Customer_balance_transaction = struct
   include Customer_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?checkout_session ?created ?credit_note ~currency ~customer
       ?customer_account ?description ~ending_balance ~id ?invoice ~livemode
@@ -1832,13 +1884,13 @@ end
 module Credit_note_customer_balance_transaction = struct
   include Credit_note_customer_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Credit_note = struct
   include Credit_note_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~amount_shipping ?created ~currency ~customer
       ?customer_account ?customer_balance_transaction ~discount_amount

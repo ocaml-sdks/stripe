@@ -16,8 +16,10 @@ module Plan_billing_scheme = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Plan_billing_scheme" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Plan_billing_scheme" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Plan_product = struct
@@ -28,73 +30,76 @@ module Plan_product = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "created";
-                   "default_price";
-                   "description";
-                   "id";
-                   "images";
-                   "livemode";
-                   "marketing_features";
-                   "metadata";
-                   "name";
-                   "object";
-                   "package_dimensions";
-                   "shippable";
-                   "statement_descriptor";
-                   "tax_code";
-                   "tax_details";
-                   "type";
-                   "unit_label";
-                   "updated";
-                   "url";
-                 ],
-                 [
-                   "active";
-                   "created";
-                   "description";
-                   "id";
-                   "images";
-                   "livemode";
-                   "marketing_features";
-                   "metadata";
-                   "name";
-                   "object";
-                   "package_dimensions";
-                   "shippable";
-                   "tax_details";
-                   "type";
-                   "updated";
-                   "url";
-                 ] ))
-            Schemas_dfb9ec2a.Product.jsont
-            (fun x -> Product x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_dfb9ec2a.Deleted_product.jsont
-            (fun x -> Deleted_product x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Product x ->
-          Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Product.jsont x
-      | Deleted_product x ->
-          Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Deleted_product.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Plan_product" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "created";
+                        "default_price";
+                        "description";
+                        "id";
+                        "images";
+                        "livemode";
+                        "marketing_features";
+                        "metadata";
+                        "name";
+                        "object";
+                        "package_dimensions";
+                        "shippable";
+                        "statement_descriptor";
+                        "tax_code";
+                        "tax_details";
+                        "type";
+                        "unit_label";
+                        "updated";
+                        "url";
+                      ],
+                      [
+                        "active";
+                        "created";
+                        "description";
+                        "id";
+                        "images";
+                        "livemode";
+                        "marketing_features";
+                        "metadata";
+                        "name";
+                        "object";
+                        "package_dimensions";
+                        "shippable";
+                        "tax_details";
+                        "type";
+                        "updated";
+                        "url";
+                      ] ))
+                 Schemas_dfb9ec2a.Product.jsont
+                 (fun x -> Product x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_dfb9ec2a.Deleted_product.jsont
+                 (fun x -> Deleted_product x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Product x ->
+               Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Product.jsont x
+           | Deleted_product x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_dfb9ec2a.Deleted_product.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Plan_product" ~dec ~enc Jsont.json))
 end
 
 module Plan_tier = struct
@@ -107,29 +112,36 @@ module Plan_tier = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Plan_tier"
-      (fun
-        flat_amount flat_amount_decimal unit_amount unit_amount_decimal up_to ->
-        {
-          flat_amount;
-          flat_amount_decimal;
-          unit_amount;
-          unit_amount_decimal;
-          up_to;
-        })
-    |> Jsont.Object.mem "flat_amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flat_amount)
-    |> Jsont.Object.mem "flat_amount_decimal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.flat_amount_decimal)
-    |> Jsont.Object.mem "unit_amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_amount)
-    |> Jsont.Object.mem "unit_amount_decimal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.unit_amount_decimal)
-    |> Jsont.Object.mem "up_to" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.up_to)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Plan_tier"
+           (fun
+             flat_amount
+             flat_amount_decimal
+             unit_amount
+             unit_amount_decimal
+             up_to
+           ->
+             {
+               flat_amount;
+               flat_amount_decimal;
+               unit_amount;
+               unit_amount_decimal;
+               up_to;
+             })
+        |> Jsont.Object.mem "flat_amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flat_amount)
+        |> Jsont.Object.mem "flat_amount_decimal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.flat_amount_decimal)
+        |> Jsont.Object.mem "unit_amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_amount)
+        |> Jsont.Object.mem "unit_amount_decimal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.unit_amount_decimal)
+        |> Jsont.Object.mem "up_to" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.up_to)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?flat_amount ?flat_amount_decimal ?unit_amount ?unit_amount_decimal
       ?up_to () =
@@ -146,13 +158,15 @@ module Transform_usage = struct
   type t = { divide_by : int; round : Schemas_dfb9ec2a.Transform_usage_round.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_usage" (fun divide_by round ->
-        { divide_by; round })
-    |> Jsont.Object.mem "divide_by" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.divide_by)
-    |> Jsont.Object.mem "round" Schemas_dfb9ec2a.Transform_usage_round.jsont
-         ~enc:(fun (r : t) -> r.round)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_usage" (fun divide_by round ->
+             { divide_by; round })
+        |> Jsont.Object.mem "divide_by" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.divide_by)
+        |> Jsont.Object.mem "round" Schemas_dfb9ec2a.Transform_usage_round.jsont
+             ~enc:(fun (r : t) -> r.round)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~divide_by ~round () = { divide_by; round }
 end
@@ -182,100 +196,106 @@ module Plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Plan"
-      (fun
-        active
-        amount
-        amount_decimal
-        billing_scheme
-        created
-        currency
-        id
-        interval
-        interval_count
-        livemode
-        metadata
-        meter
-        nickname
-        object_
-        product
-        tiers
-        tiers_mode
-        transform_usage
-        trial_period_days
-        usage_type
-      ->
-        {
-          active;
-          amount;
-          amount_decimal;
-          billing_scheme;
-          created;
-          currency;
-          id;
-          interval;
-          interval_count;
-          livemode;
-          metadata;
-          meter;
-          nickname;
-          object_;
-          product;
-          tiers;
-          tiers_mode;
-          transform_usage;
-          trial_period_days;
-          usage_type;
-        })
-    |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_decimal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_decimal)
-    |> Jsont.Object.mem "billing_scheme" Plan_billing_scheme.jsont
-         ~enc:(fun (r : t) -> r.billing_scheme)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "interval" Schemas_dfb9ec2a.Plan_interval.jsont
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "meter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.meter)
-    |> Jsont.Object.mem "nickname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.nickname)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "product" (Jsont.option Plan_product.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "tiers"
-         (Jsont.option (Jsont.list Plan_tier.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tiers)
-    |> Jsont.Object.mem "tiers_mode"
-         (Jsont.option Schemas_dfb9ec2a.Plan_tiers_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tiers_mode)
-    |> Jsont.Object.mem "transform_usage" (Jsont.option Transform_usage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.transform_usage)
-    |> Jsont.Object.mem "trial_period_days" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.trial_period_days)
-    |> Jsont.Object.mem "usage_type" Schemas_dfb9ec2a.Plan_usage_type.jsont
-         ~enc:(fun (r : t) -> r.usage_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Plan"
+           (fun
+             active
+             amount
+             amount_decimal
+             billing_scheme
+             created
+             currency
+             id
+             interval
+             interval_count
+             livemode
+             metadata
+             meter
+             nickname
+             object_
+             product
+             tiers
+             tiers_mode
+             transform_usage
+             trial_period_days
+             usage_type
+           ->
+             {
+               active;
+               amount;
+               amount_decimal;
+               billing_scheme;
+               created;
+               currency;
+               id;
+               interval;
+               interval_count;
+               livemode;
+               metadata;
+               meter;
+               nickname;
+               object_;
+               product;
+               tiers;
+               tiers_mode;
+               transform_usage;
+               trial_period_days;
+               usage_type;
+             })
+        |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_decimal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.amount_decimal)
+        |> Jsont.Object.mem "billing_scheme" Plan_billing_scheme.jsont
+             ~enc:(fun (r : t) -> r.billing_scheme)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "interval" Schemas_dfb9ec2a.Plan_interval.jsont
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "meter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.meter)
+        |> Jsont.Object.mem "nickname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.nickname)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "product" (Jsont.option Plan_product.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "tiers"
+             (Jsont.option (Jsont.list Plan_tier.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tiers)
+        |> Jsont.Object.mem "tiers_mode"
+             (Jsont.option Schemas_dfb9ec2a.Plan_tiers_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tiers_mode)
+        |> Jsont.Object.mem "transform_usage"
+             (Jsont.option Transform_usage.jsont) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.transform_usage)
+        |> Jsont.Object.mem "trial_period_days" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.trial_period_days)
+        |> Jsont.Object.mem "usage_type" Schemas_dfb9ec2a.Plan_usage_type.jsont
+             ~enc:(fun (r : t) -> r.usage_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~active ?amount ?amount_decimal ~billing_scheme ?created ~currency
       ~id ~interval ~interval_count ~livemode ?metadata ?meter ?nickname
@@ -309,15 +329,17 @@ module Deleted_plan = struct
   type t = { deleted : bool; id : string; object_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_plan" (fun deleted id object_ ->
-        { deleted; id; object_ })
-    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_plan" (fun deleted id object_ ->
+             { deleted; id; object_ })
+        |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted ~id () = { deleted; id; object_ = "plan" }
 end

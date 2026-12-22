@@ -28,26 +28,30 @@ module Apps_install_channel = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Apps_install_channel" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Apps_install_channel" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_service_resource_install_content_security_policy = struct
   type t = { connect_src : string list; image_src : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"App_service_resource_install_content_security_policy"
-      (fun connect_src image_src -> { connect_src; image_src })
-    |> Jsont.Object.mem "connect_src"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.connect_src)
-    |> Jsont.Object.mem "image_src"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.image_src)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"App_service_resource_install_content_security_policy"
+           (fun connect_src image_src -> { connect_src; image_src })
+        |> Jsont.Object.mem "connect_src"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.connect_src)
+        |> Jsont.Object.mem "image_src"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.image_src)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~connect_src ~image_src () = { connect_src; image_src }
 end
@@ -78,8 +82,10 @@ module Apps_install_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Apps_install_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Apps_install_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Apps_install = struct
@@ -106,93 +112,96 @@ module Apps_install = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Apps_install"
-      (fun
-        account
-        app
-        approval_required
-        auth_code
-        channel
-        content_security_policy_granted
-        content_security_policy_pending
-        created
-        created_by
-        endpoints_granted
-        endpoints_pending
-        id
-        livemode
-        object_
-        permissions_granted
-        permissions_pending
-        status
-      ->
-        {
-          account;
-          app;
-          approval_required;
-          auth_code;
-          channel;
-          content_security_policy_granted;
-          content_security_policy_pending;
-          created;
-          created_by;
-          endpoints_granted;
-          endpoints_pending;
-          id;
-          livemode;
-          object_;
-          permissions_granted;
-          permissions_pending;
-          status;
-        })
-    |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "app" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.app)
-    |> Jsont.Object.mem "approval_required"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.approval_required)
-    |> Jsont.Object.mem "auth_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_code)
-    |> Jsont.Object.mem "channel" Apps_install_channel.jsont
-         ~enc:(fun (r : t) -> r.channel)
-    |> Jsont.Object.mem "content_security_policy_granted"
-         App_service_resource_install_content_security_policy.jsont
-         ~enc:(fun (r : t) -> r.content_security_policy_granted)
-    |> Jsont.Object.mem "content_security_policy_pending"
-         App_service_resource_install_content_security_policy.jsont
-         ~enc:(fun (r : t) -> r.content_security_policy_pending)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "endpoints_granted"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.endpoints_granted)
-    |> Jsont.Object.mem "endpoints_pending"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.endpoints_pending)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "permissions_granted"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.permissions_granted)
-    |> Jsont.Object.mem "permissions_pending"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.permissions_pending)
-    |> Jsont.Object.mem "status" Apps_install_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Apps_install"
+           (fun
+             account
+             app
+             approval_required
+             auth_code
+             channel
+             content_security_policy_granted
+             content_security_policy_pending
+             created
+             created_by
+             endpoints_granted
+             endpoints_pending
+             id
+             livemode
+             object_
+             permissions_granted
+             permissions_pending
+             status
+           ->
+             {
+               account;
+               app;
+               approval_required;
+               auth_code;
+               channel;
+               content_security_policy_granted;
+               content_security_policy_pending;
+               created;
+               created_by;
+               endpoints_granted;
+               endpoints_pending;
+               id;
+               livemode;
+               object_;
+               permissions_granted;
+               permissions_pending;
+               status;
+             })
+        |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "app" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.app)
+        |> Jsont.Object.mem "approval_required"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.approval_required)
+        |> Jsont.Object.mem "auth_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_code)
+        |> Jsont.Object.mem "channel" Apps_install_channel.jsont
+             ~enc:(fun (r : t) -> r.channel)
+        |> Jsont.Object.mem "content_security_policy_granted"
+             App_service_resource_install_content_security_policy.jsont
+             ~enc:(fun (r : t) -> r.content_security_policy_granted)
+        |> Jsont.Object.mem "content_security_policy_pending"
+             App_service_resource_install_content_security_policy.jsont
+             ~enc:(fun (r : t) -> r.content_security_policy_pending)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "endpoints_granted"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.endpoints_granted)
+        |> Jsont.Object.mem "endpoints_pending"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.endpoints_pending)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "permissions_granted"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.permissions_granted)
+        |> Jsont.Object.mem "permissions_pending"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.permissions_pending)
+        |> Jsont.Object.mem "status" Apps_install_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~app ~approval_required ?auth_code ~channel
       ~content_security_policy_granted ~content_security_policy_pending ?created

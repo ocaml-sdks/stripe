@@ -48,8 +48,10 @@ module Treasury_financial_account_active_features_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Treasury_financial_account_active_features_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Treasury_financial_account_active_features_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_balance = struct
@@ -60,25 +62,27 @@ module Treasury_financial_accounts_resource_balance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_accounts_resource_balance"
-      (fun cash inbound_pending outbound_pending ->
-        { cash; inbound_pending; outbound_pending })
-    |> Jsont.Object.mem "cash"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Openapi_runtime.int64))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.cash)
-    |> Jsont.Object.mem "inbound_pending"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Openapi_runtime.int64))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.inbound_pending)
-    |> Jsont.Object.mem "outbound_pending"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Openapi_runtime.int64))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.outbound_pending)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treasury_financial_accounts_resource_balance"
+           (fun cash inbound_pending outbound_pending ->
+             { cash; inbound_pending; outbound_pending })
+        |> Jsont.Object.mem "cash"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Openapi_runtime.int64))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.cash)
+        |> Jsont.Object.mem "inbound_pending"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Openapi_runtime.int64))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.inbound_pending)
+        |> Jsont.Object.mem "outbound_pending"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Openapi_runtime.int64))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.outbound_pending)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cash ~inbound_pending ~outbound_pending () =
     { cash; inbound_pending; outbound_pending }
@@ -100,9 +104,11 @@ module Treasury_financial_accounts_resource_toggle_settings_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Treasury_financial_accounts_resource_toggle_settings_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Treasury_financial_accounts_resource_toggle_settings_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_toggles_setting_status_details_code =
@@ -144,10 +150,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_toggles_setting_status_details_code"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_toggles_setting_status_details_code"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -172,10 +180,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_toggles_setting_status_details_resolution"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_toggles_setting_status_details_resolution"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -194,10 +204,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_toggles_setting_status_details_restriction"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_toggles_setting_status_details_restriction"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_toggles_setting_status_details =
@@ -216,25 +228,28 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Treasury_financial_accounts_resource_toggles_setting_status_details"
-      (fun code resolution restriction -> { code; resolution; restriction })
-    |> Jsont.Object.mem "code"
-         Treasury_financial_accounts_resource_toggles_setting_status_details_code
-         .jsont ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "resolution"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggles_setting_status_details_resolution
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.resolution)
-    |> Jsont.Object.mem "restriction"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggles_setting_status_details_restriction
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restriction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Treasury_financial_accounts_resource_toggles_setting_status_details"
+           (fun code resolution restriction ->
+             { code; resolution; restriction })
+        |> Jsont.Object.mem "code"
+             Treasury_financial_accounts_resource_toggles_setting_status_details_code
+             .jsont ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "resolution"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggles_setting_status_details_resolution
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.resolution)
+        |> Jsont.Object.mem "restriction"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggles_setting_status_details_restriction
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restriction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code ?resolution ?restriction () = { code; resolution; restriction }
 end
@@ -248,23 +263,26 @@ module Treasury_financial_accounts_resource_toggle_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_toggle_settings"
-      (fun requested status status_details ->
-        { requested; status; status_details })
-    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
-    |> Jsont.Object.mem "status"
-         Treasury_financial_accounts_resource_toggle_settings_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Treasury_financial_accounts_resource_toggles_setting_status_details
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_toggle_settings"
+           (fun requested status status_details ->
+             { requested; status; status_details })
+        |> Jsont.Object.mem "requested"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requested)
+        |> Jsont.Object.mem "status"
+             Treasury_financial_accounts_resource_toggle_settings_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Treasury_financial_accounts_resource_toggles_setting_status_details
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requested ~status ~status_details () =
     { requested; status; status_details }
@@ -279,23 +297,26 @@ module Treasury_financial_accounts_resource_aba_toggle_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_aba_toggle_settings"
-      (fun requested status status_details ->
-        { requested; status; status_details })
-    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
-    |> Jsont.Object.mem "status"
-         Treasury_financial_accounts_resource_toggle_settings_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Treasury_financial_accounts_resource_toggles_setting_status_details
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_aba_toggle_settings"
+           (fun requested status status_details ->
+             { requested; status; status_details })
+        |> Jsont.Object.mem "requested"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requested)
+        |> Jsont.Object.mem "status"
+             Treasury_financial_accounts_resource_toggle_settings_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Treasury_financial_accounts_resource_toggles_setting_status_details
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requested ~status ~status_details () =
     { requested; status; status_details }
@@ -308,15 +329,18 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_financial_addresses_features"
-      (fun aba -> { aba })
-    |> Jsont.Object.mem "aba"
-         (Jsont.option
-            Treasury_financial_accounts_resource_aba_toggle_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aba)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Treasury_financial_accounts_resource_financial_addresses_features"
+           (fun aba -> { aba })
+        |> Jsont.Object.mem "aba"
+             (Jsont.option
+                Treasury_financial_accounts_resource_aba_toggle_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aba)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aba () = { aba }
 end
@@ -330,23 +354,27 @@ module Treasury_financial_accounts_resource_inbound_ach_toggle_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_inbound_ach_toggle_settings"
-      (fun requested status status_details ->
-        { requested; status; status_details })
-    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
-    |> Jsont.Object.mem "status"
-         Treasury_financial_accounts_resource_toggle_settings_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Treasury_financial_accounts_resource_toggles_setting_status_details
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Treasury_financial_accounts_resource_inbound_ach_toggle_settings"
+           (fun requested status status_details ->
+             { requested; status; status_details })
+        |> Jsont.Object.mem "requested"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requested)
+        |> Jsont.Object.mem "status"
+             Treasury_financial_accounts_resource_toggle_settings_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Treasury_financial_accounts_resource_toggles_setting_status_details
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requested ~status ~status_details () =
     { requested; status; status_details }
@@ -359,16 +387,18 @@ module Treasury_financial_accounts_resource_inbound_transfers = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_inbound_transfers" (fun ach ->
-        { ach })
-    |> Jsont.Object.mem "ach"
-         (Jsont.option
-            Treasury_financial_accounts_resource_inbound_ach_toggle_settings
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ach)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_inbound_transfers"
+           (fun ach -> { ach })
+        |> Jsont.Object.mem "ach"
+             (Jsont.option
+                Treasury_financial_accounts_resource_inbound_ach_toggle_settings
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ach)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ach () = { ach }
 end
@@ -383,23 +413,27 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_outbound_ach_toggle_settings"
-      (fun requested status status_details ->
-        { requested; status; status_details })
-    |> Jsont.Object.mem "requested" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.requested)
-    |> Jsont.Object.mem "status"
-         Treasury_financial_accounts_resource_toggle_settings_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Treasury_financial_accounts_resource_toggles_setting_status_details
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Treasury_financial_accounts_resource_outbound_ach_toggle_settings"
+           (fun requested status status_details ->
+             { requested; status; status_details })
+        |> Jsont.Object.mem "requested"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requested)
+        |> Jsont.Object.mem "status"
+             Treasury_financial_accounts_resource_toggle_settings_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Treasury_financial_accounts_resource_toggles_setting_status_details
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requested ~status ~status_details () =
     { requested; status; status_details }
@@ -414,21 +448,23 @@ module Treasury_financial_accounts_resource_outbound_payments = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_outbound_payments"
-      (fun ach us_domestic_wire -> { ach; us_domestic_wire })
-    |> Jsont.Object.mem "ach"
-         (Jsont.option
-            Treasury_financial_accounts_resource_outbound_ach_toggle_settings
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ach)
-    |> Jsont.Object.mem "us_domestic_wire"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggle_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.us_domestic_wire)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_outbound_payments"
+           (fun ach us_domestic_wire -> { ach; us_domestic_wire })
+        |> Jsont.Object.mem "ach"
+             (Jsont.option
+                Treasury_financial_accounts_resource_outbound_ach_toggle_settings
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ach)
+        |> Jsont.Object.mem "us_domestic_wire"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggle_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.us_domestic_wire)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ach ?us_domestic_wire () = { ach; us_domestic_wire }
 end
@@ -442,21 +478,23 @@ module Treasury_financial_accounts_resource_outbound_transfers = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_outbound_transfers"
-      (fun ach us_domestic_wire -> { ach; us_domestic_wire })
-    |> Jsont.Object.mem "ach"
-         (Jsont.option
-            Treasury_financial_accounts_resource_outbound_ach_toggle_settings
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ach)
-    |> Jsont.Object.mem "us_domestic_wire"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggle_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.us_domestic_wire)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_outbound_transfers"
+           (fun ach us_domestic_wire -> { ach; us_domestic_wire })
+        |> Jsont.Object.mem "ach"
+             (Jsont.option
+                Treasury_financial_accounts_resource_outbound_ach_toggle_settings
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ach)
+        |> Jsont.Object.mem "us_domestic_wire"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggle_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.us_domestic_wire)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ach ?us_domestic_wire () = { ach; us_domestic_wire }
 end
@@ -481,66 +519,68 @@ module Treasury_financial_account_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_account_features"
-      (fun
-        card_issuing
-        deposit_insurance
-        financial_addresses
-        inbound_transfers
-        intra_stripe_flows
-        object_
-        outbound_payments
-        outbound_transfers
-      ->
-        {
-          card_issuing;
-          deposit_insurance;
-          financial_addresses;
-          inbound_transfers;
-          intra_stripe_flows;
-          object_;
-          outbound_payments;
-          outbound_transfers;
-        })
-    |> Jsont.Object.mem "card_issuing"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggle_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.card_issuing)
-    |> Jsont.Object.mem "deposit_insurance"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggle_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deposit_insurance)
-    |> Jsont.Object.mem "financial_addresses"
-         (Jsont.option
-            Treasury_financial_accounts_resource_financial_addresses_features
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.financial_addresses)
-    |> Jsont.Object.mem "inbound_transfers"
-         (Jsont.option
-            Treasury_financial_accounts_resource_inbound_transfers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inbound_transfers)
-    |> Jsont.Object.mem "intra_stripe_flows"
-         (Jsont.option
-            Treasury_financial_accounts_resource_toggle_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intra_stripe_flows)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "outbound_payments"
-         (Jsont.option
-            Treasury_financial_accounts_resource_outbound_payments.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outbound_payments)
-    |> Jsont.Object.mem "outbound_transfers"
-         (Jsont.option
-            Treasury_financial_accounts_resource_outbound_transfers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outbound_transfers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treasury_financial_account_features"
+           (fun
+             card_issuing
+             deposit_insurance
+             financial_addresses
+             inbound_transfers
+             intra_stripe_flows
+             object_
+             outbound_payments
+             outbound_transfers
+           ->
+             {
+               card_issuing;
+               deposit_insurance;
+               financial_addresses;
+               inbound_transfers;
+               intra_stripe_flows;
+               object_;
+               outbound_payments;
+               outbound_transfers;
+             })
+        |> Jsont.Object.mem "card_issuing"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggle_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.card_issuing)
+        |> Jsont.Object.mem "deposit_insurance"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggle_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deposit_insurance)
+        |> Jsont.Object.mem "financial_addresses"
+             (Jsont.option
+                Treasury_financial_accounts_resource_financial_addresses_features
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.financial_addresses)
+        |> Jsont.Object.mem "inbound_transfers"
+             (Jsont.option
+                Treasury_financial_accounts_resource_inbound_transfers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inbound_transfers)
+        |> Jsont.Object.mem "intra_stripe_flows"
+             (Jsont.option
+                Treasury_financial_accounts_resource_toggle_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intra_stripe_flows)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "outbound_payments"
+             (Jsont.option
+                Treasury_financial_accounts_resource_outbound_payments.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outbound_payments)
+        |> Jsont.Object.mem "outbound_transfers"
+             (Jsont.option
+                Treasury_financial_accounts_resource_outbound_transfers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outbound_transfers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?card_issuing ?deposit_insurance ?financial_addresses
       ?inbound_transfers ?intra_stripe_flows ?outbound_payments
@@ -567,36 +607,40 @@ module Treasury_financial_accounts_resource_aba_record = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_accounts_resource_aba_record"
-      (fun
-        account_holder_name
-        account_number
-        account_number_last4
-        bank_name
-        routing_number
-      ->
-        {
-          account_holder_name;
-          account_number;
-          account_number_last4;
-          bank_name;
-          routing_number;
-        })
-    |> Jsont.Object.mem "account_holder_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_holder_name)
-    |> Jsont.Object.mem "account_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_number)
-    |> Jsont.Object.mem "account_number_last4"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_number_last4)
-    |> Jsont.Object.mem "bank_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bank_name)
-    |> Jsont.Object.mem "routing_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.routing_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_aba_record"
+           (fun
+             account_holder_name
+             account_number
+             account_number_last4
+             bank_name
+             routing_number
+           ->
+             {
+               account_holder_name;
+               account_number;
+               account_number_last4;
+               bank_name;
+               routing_number;
+             })
+        |> Jsont.Object.mem "account_holder_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_holder_name)
+        |> Jsont.Object.mem "account_number" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_number)
+        |> Jsont.Object.mem "account_number_last4"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_number_last4)
+        |> Jsont.Object.mem "bank_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bank_name)
+        |> Jsont.Object.mem "routing_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.routing_number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_holder_name ?account_number ~account_number_last4 ~bank_name
       ~routing_number () =
@@ -627,10 +671,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_financial_address_supported_networks_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_financial_address_supported_networks_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_financial_address = struct
@@ -645,23 +691,26 @@ module Treasury_financial_accounts_resource_financial_address = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_financial_address"
-      (fun aba supported_networks type_ -> { aba; supported_networks; type_ })
-    |> Jsont.Object.mem "aba"
-         (Jsont.option Treasury_financial_accounts_resource_aba_record.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aba)
-    |> Jsont.Object.mem "supported_networks"
-         (Jsont.option
-            (Jsont.list
-               Treasury_financial_accounts_resource_financial_address_supported_networks_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supported_networks)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_financial_address"
+           (fun aba supported_networks type_ ->
+             { aba; supported_networks; type_ })
+        |> Jsont.Object.mem "aba"
+             (Jsont.option Treasury_financial_accounts_resource_aba_record.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aba)
+        |> Jsont.Object.mem "supported_networks"
+             (Jsont.option
+                (Jsont.list
+                   Treasury_financial_accounts_resource_financial_address_supported_networks_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supported_networks)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aba ?supported_networks () =
     { aba; supported_networks; type_ = "aba" }
@@ -682,10 +731,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_platform_restrictions_inbound_flows"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_platform_restrictions_inbound_flows"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_platform_restrictions_outbound_flows =
@@ -703,10 +754,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_platform_restrictions_outbound_flows"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_platform_restrictions_outbound_flows"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_platform_restrictions = struct
@@ -721,20 +774,23 @@ module Treasury_financial_accounts_resource_platform_restrictions = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_platform_restrictions"
-      (fun inbound_flows outbound_flows -> { inbound_flows; outbound_flows })
-    |> Jsont.Object.mem "inbound_flows"
-         (Jsont.option
-            Treasury_financial_accounts_resource_platform_restrictions_inbound_flows
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.inbound_flows)
-    |> Jsont.Object.mem "outbound_flows"
-         (Jsont.option
-            Treasury_financial_accounts_resource_platform_restrictions_outbound_flows
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.outbound_flows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_platform_restrictions"
+           (fun inbound_flows outbound_flows ->
+             { inbound_flows; outbound_flows })
+        |> Jsont.Object.mem "inbound_flows"
+             (Jsont.option
+                Treasury_financial_accounts_resource_platform_restrictions_inbound_flows
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.inbound_flows)
+        |> Jsont.Object.mem "outbound_flows"
+             (Jsont.option
+                Treasury_financial_accounts_resource_platform_restrictions_outbound_flows
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.outbound_flows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inbound_flows ?outbound_flows () = { inbound_flows; outbound_flows }
 end
@@ -746,8 +802,10 @@ module Treasury_financial_account_status = struct
   let to_string = function Closed -> "closed" | Open -> "open" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Treasury_financial_account_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Treasury_financial_account_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_closed_status_details_reasons_item =
@@ -767,10 +825,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Treasury_financial_accounts_resource_closed_status_details_reasons_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Treasury_financial_accounts_resource_closed_status_details_reasons_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Treasury_financial_accounts_resource_closed_status_details = struct
@@ -781,17 +841,19 @@ module Treasury_financial_accounts_resource_closed_status_details = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Treasury_financial_accounts_resource_closed_status_details"
-      (fun reasons -> { reasons })
-    |> Jsont.Object.mem "reasons"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Treasury_financial_accounts_resource_closed_status_details_reasons_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.reasons)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_closed_status_details"
+           (fun reasons -> { reasons })
+        |> Jsont.Object.mem "reasons"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Treasury_financial_accounts_resource_closed_status_details_reasons_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.reasons)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reasons () = { reasons }
 end
@@ -802,13 +864,16 @@ module Treasury_financial_accounts_resource_status_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_accounts_resource_status_details"
-      (fun closed -> { closed })
-    |> Jsont.Object.mem "closed"
-         (Jsont.option
-            Treasury_financial_accounts_resource_closed_status_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.closed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Treasury_financial_accounts_resource_status_details"
+           (fun closed -> { closed })
+        |> Jsont.Object.mem "closed"
+             (Jsont.option
+                Treasury_financial_accounts_resource_closed_status_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.closed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?closed () = { closed }
 end
@@ -841,112 +906,118 @@ module Treasury_financial_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treasury_financial_account"
-      (fun
-        active_features
-        balance
-        country
-        created
-        features
-        financial_addresses
-        id
-        is_default
-        livemode
-        metadata
-        nickname
-        object_
-        pending_features
-        platform_restrictions
-        restricted_features
-        status
-        status_details
-        supported_currencies
-      ->
-        {
-          active_features;
-          balance;
-          country;
-          created;
-          features;
-          financial_addresses;
-          id;
-          is_default;
-          livemode;
-          metadata;
-          nickname;
-          object_;
-          pending_features;
-          platform_restrictions;
-          restricted_features;
-          status;
-          status_details;
-          supported_currencies;
-        })
-    |> Jsont.Object.mem "active_features"
-         (Jsont.option
-            (Jsont.list Treasury_financial_account_active_features_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_features)
-    |> Jsont.Object.mem "balance"
-         Treasury_financial_accounts_resource_balance.jsont ~enc:(fun (r : t) ->
-           r.balance)
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "features"
-         (Jsont.option Treasury_financial_account_features.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.mem "financial_addresses"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Treasury_financial_accounts_resource_financial_address.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.financial_addresses)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_default)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "nickname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nickname)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "pending_features"
-         (Jsont.option
-            (Jsont.list Treasury_financial_account_active_features_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_features)
-    |> Jsont.Object.mem "platform_restrictions"
-         (Jsont.option
-            Treasury_financial_accounts_resource_platform_restrictions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.platform_restrictions)
-    |> Jsont.Object.mem "restricted_features"
-         (Jsont.option
-            (Jsont.list Treasury_financial_account_active_features_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restricted_features)
-    |> Jsont.Object.mem "status" Treasury_financial_account_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         Treasury_financial_accounts_resource_status_details.jsont
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.mem "supported_currencies"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.supported_currencies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treasury_financial_account"
+           (fun
+             active_features
+             balance
+             country
+             created
+             features
+             financial_addresses
+             id
+             is_default
+             livemode
+             metadata
+             nickname
+             object_
+             pending_features
+             platform_restrictions
+             restricted_features
+             status
+             status_details
+             supported_currencies
+           ->
+             {
+               active_features;
+               balance;
+               country;
+               created;
+               features;
+               financial_addresses;
+               id;
+               is_default;
+               livemode;
+               metadata;
+               nickname;
+               object_;
+               pending_features;
+               platform_restrictions;
+               restricted_features;
+               status;
+               status_details;
+               supported_currencies;
+             })
+        |> Jsont.Object.mem "active_features"
+             (Jsont.option
+                (Jsont.list
+                   Treasury_financial_account_active_features_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_features)
+        |> Jsont.Object.mem "balance"
+             Treasury_financial_accounts_resource_balance.jsont
+             ~enc:(fun (r : t) -> r.balance)
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "features"
+             (Jsont.option Treasury_financial_account_features.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.mem "financial_addresses"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Treasury_financial_accounts_resource_financial_address.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.financial_addresses)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_default)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "nickname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nickname)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "pending_features"
+             (Jsont.option
+                (Jsont.list
+                   Treasury_financial_account_active_features_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_features)
+        |> Jsont.Object.mem "platform_restrictions"
+             (Jsont.option
+                Treasury_financial_accounts_resource_platform_restrictions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.platform_restrictions)
+        |> Jsont.Object.mem "restricted_features"
+             (Jsont.option
+                (Jsont.list
+                   Treasury_financial_account_active_features_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restricted_features)
+        |> Jsont.Object.mem "status" Treasury_financial_account_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             Treasury_financial_accounts_resource_status_details.jsont
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.mem "supported_currencies"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.supported_currencies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_features ~balance ~country ?created ?features
       ~financial_addresses ~id ?is_default ~livemode ?metadata ?nickname

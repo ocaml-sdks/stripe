@@ -20,8 +20,10 @@ module V2_commerce_product_catalog_import_feed_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"V2_commerce_product_catalog_import_feed_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"V2_commerce_product_catalog_import_feed_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module V2_commerce_product_catalog_import_mode = struct
@@ -38,8 +40,10 @@ module V2_commerce_product_catalog_import_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"V2_commerce_product_catalog_import_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"V2_commerce_product_catalog_import_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module V2_commerce_product_catalog_import_status = struct
@@ -68,8 +72,10 @@ module V2_commerce_product_catalog_import_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"V2_commerce_product_catalog_import_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"V2_commerce_product_catalog_import_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -78,17 +84,19 @@ struct
   type t = { expires_at : Ptime.t option; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "V2_commerce_product_catalog_import_status_details_awaiting_upload_upload_url"
-      (fun expires_at url -> { expires_at; url })
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_commerce_product_catalog_import_status_details_awaiting_upload_upload_url"
+           (fun expires_at url -> { expires_at; url })
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_at ~url () = { expires_at; url }
 end
@@ -102,13 +110,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_commerce_product_catalog_import_status_details_awaiting_upload"
-      (fun upload_url -> { upload_url })
-    |> Jsont.Object.mem "upload_url"
-         V2_commerce_product_catalog_import_status_details_awaiting_upload_upload_url
-         .jsont ~enc:(fun (r : t) -> r.upload_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_commerce_product_catalog_import_status_details_awaiting_upload"
+           (fun upload_url -> { upload_url })
+        |> Jsont.Object.mem "upload_url"
+             V2_commerce_product_catalog_import_status_details_awaiting_upload_upload_url
+             .jsont ~enc:(fun (r : t) -> r.upload_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~upload_url () = { upload_url }
 end
@@ -129,9 +140,11 @@ module V2_commerce_product_catalog_import_status_details_failed_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"V2_commerce_product_catalog_import_status_details_failed_code"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"V2_commerce_product_catalog_import_status_details_failed_code"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module V2_commerce_product_catalog_import_status_details_failed_type = struct
@@ -148,9 +161,11 @@ module V2_commerce_product_catalog_import_status_details_failed_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"V2_commerce_product_catalog_import_status_details_failed_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"V2_commerce_product_catalog_import_status_details_failed_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module V2_commerce_product_catalog_import_status_details_failed = struct
@@ -161,19 +176,21 @@ module V2_commerce_product_catalog_import_status_details_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_commerce_product_catalog_import_status_details_failed"
-      (fun code failure_message type_ -> { code; failure_message; type_ })
-    |> Jsont.Object.mem "code"
-         V2_commerce_product_catalog_import_status_details_failed_code.jsont
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "failure_message"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.failure_message)
-    |> Jsont.Object.mem "type"
-         V2_commerce_product_catalog_import_status_details_failed_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_commerce_product_catalog_import_status_details_failed"
+           (fun code failure_message type_ -> { code; failure_message; type_ })
+        |> Jsont.Object.mem "code"
+             V2_commerce_product_catalog_import_status_details_failed_code.jsont
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "failure_message"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.failure_message)
+        |> Jsont.Object.mem "type"
+             V2_commerce_product_catalog_import_status_details_failed_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code ~failure_message ~type_ () = { code; failure_message; type_ }
 end
@@ -182,15 +199,18 @@ module V2_commerce_product_catalog_import_status_details_processing = struct
   type t = { error_count : string; success_count : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_commerce_product_catalog_import_status_details_processing"
-      (fun error_count success_count -> { error_count; success_count })
-    |> Jsont.Object.mem "error_count" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.error_count)
-    |> Jsont.Object.mem "success_count"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.success_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_commerce_product_catalog_import_status_details_processing"
+           (fun error_count success_count -> { error_count; success_count })
+        |> Jsont.Object.mem "error_count"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.error_count)
+        |> Jsont.Object.mem "success_count"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.success_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_count ~success_count () = { error_count; success_count }
 end
@@ -199,13 +219,15 @@ module V2_commerce_product_catalog_import_status_details_succeeded = struct
   type t = { success_count : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"V2_commerce_product_catalog_import_status_details_succeeded"
-      (fun success_count -> { success_count })
-    |> Jsont.Object.mem "success_count"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.success_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_commerce_product_catalog_import_status_details_succeeded"
+           (fun success_count -> { success_count })
+        |> Jsont.Object.mem "success_count"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.success_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~success_count () = { success_count }
 end
@@ -216,17 +238,19 @@ struct
   type t = { expires_at : Ptime.t option; url : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file_download_url"
-      (fun expires_at url -> { expires_at; url })
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file_download_url"
+           (fun expires_at url -> { expires_at; url })
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_at ~url () = { expires_at; url }
 end
@@ -243,19 +267,22 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file"
-      (fun content_type download_url size ->
-        { content_type; download_url; size })
-    |> Jsont.Object.mem "content_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "download_url"
-         V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file_download_url
-         .jsont ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file"
+           (fun content_type download_url size ->
+             { content_type; download_url; size })
+        |> Jsont.Object.mem "content_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "download_url"
+             V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file_download_url
+             .jsont ~enc:(fun (r : t) -> r.download_url)
+        |> Jsont.Object.mem "size" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_type ~download_url ~size () =
     { content_type; download_url; size }
@@ -267,20 +294,22 @@ struct
   type t = { error_message : string; field : string; id : string; row : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "V2_commerce_product_catalog_import_status_details_succeeded_with_errors_samples_item"
-      (fun error_message field id row -> { error_message; field; id; row })
-    |> Jsont.Object.mem "error_message"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "field" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "row" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.row)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_commerce_product_catalog_import_status_details_succeeded_with_errors_samples_item"
+           (fun error_message field id row -> { error_message; field; id; row })
+        |> Jsont.Object.mem "error_message"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "field" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "row" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.row)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_message ~field ~id ~row () = { error_message; field; id; row }
 end
@@ -300,27 +329,30 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "V2_commerce_product_catalog_import_status_details_succeeded_with_errors"
-      (fun error_count error_file samples success_count ->
-        { error_count; error_file; samples; success_count })
-    |> Jsont.Object.mem "error_count" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.error_count)
-    |> Jsont.Object.mem "error_file"
-         V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file
-         .jsont ~enc:(fun (r : t) -> r.error_file)
-    |> Jsont.Object.mem "samples"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               V2_commerce_product_catalog_import_status_details_succeeded_with_errors_samples_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.samples)
-    |> Jsont.Object.mem "success_count"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.success_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_commerce_product_catalog_import_status_details_succeeded_with_errors"
+           (fun error_count error_file samples success_count ->
+             { error_count; error_file; samples; success_count })
+        |> Jsont.Object.mem "error_count"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.error_count)
+        |> Jsont.Object.mem "error_file"
+             V2_commerce_product_catalog_import_status_details_succeeded_with_errors_error_file
+             .jsont ~enc:(fun (r : t) -> r.error_file)
+        |> Jsont.Object.mem "samples"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   V2_commerce_product_catalog_import_status_details_succeeded_with_errors_samples_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.samples)
+        |> Jsont.Object.mem "success_count"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.success_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_count ~error_file ~samples ~success_count () =
     { error_count; error_file; samples; success_count }
@@ -341,43 +373,54 @@ module V2_commerce_product_catalog_import_status_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_commerce_product_catalog_import_status_details"
-      (fun awaiting_upload failed processing succeeded succeeded_with_errors ->
-        {
-          awaiting_upload;
-          failed;
-          processing;
-          succeeded;
-          succeeded_with_errors;
-        })
-    |> Jsont.Object.mem "awaiting_upload"
-         (Jsont.option
-            V2_commerce_product_catalog_import_status_details_awaiting_upload
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.awaiting_upload)
-    |> Jsont.Object.mem "failed"
-         (Jsont.option
-            V2_commerce_product_catalog_import_status_details_failed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed)
-    |> Jsont.Object.mem "processing"
-         (Jsont.option
-            V2_commerce_product_catalog_import_status_details_processing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.processing)
-    |> Jsont.Object.mem "succeeded"
-         (Jsont.option
-            V2_commerce_product_catalog_import_status_details_succeeded.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.succeeded)
-    |> Jsont.Object.mem "succeeded_with_errors"
-         (Jsont.option
-            V2_commerce_product_catalog_import_status_details_succeeded_with_errors
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.succeeded_with_errors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"V2_commerce_product_catalog_import_status_details"
+           (fun
+             awaiting_upload
+             failed
+             processing
+             succeeded
+             succeeded_with_errors
+           ->
+             {
+               awaiting_upload;
+               failed;
+               processing;
+               succeeded;
+               succeeded_with_errors;
+             })
+        |> Jsont.Object.mem "awaiting_upload"
+             (Jsont.option
+                V2_commerce_product_catalog_import_status_details_awaiting_upload
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.awaiting_upload)
+        |> Jsont.Object.mem "failed"
+             (Jsont.option
+                V2_commerce_product_catalog_import_status_details_failed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed)
+        |> Jsont.Object.mem "processing"
+             (Jsont.option
+                V2_commerce_product_catalog_import_status_details_processing
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.processing)
+        |> Jsont.Object.mem "succeeded"
+             (Jsont.option
+                V2_commerce_product_catalog_import_status_details_succeeded
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.succeeded)
+        |> Jsont.Object.mem "succeeded_with_errors"
+             (Jsont.option
+                V2_commerce_product_catalog_import_status_details_succeeded_with_errors
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.succeeded_with_errors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?awaiting_upload ?failed ?processing ?succeeded
       ?succeeded_with_errors () =
@@ -398,56 +441,61 @@ module V2_commerce_product_catalog_import = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"V2_commerce_product_catalog_import"
-      (fun
-        created
-        feed_type
-        id
-        livemode
-        metadata
-        mode
-        object_
-        status
-        status_details
-      ->
-        {
-          created;
-          feed_type;
-          id;
-          livemode;
-          metadata;
-          mode;
-          object_;
-          status;
-          status_details;
-        })
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "feed_type"
-         V2_commerce_product_catalog_import_feed_type.jsont ~enc:(fun (r : t) ->
-           r.feed_type)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "mode" V2_commerce_product_catalog_import_mode.jsont
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "status" V2_commerce_product_catalog_import_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_details"
-         (Jsont.option V2_commerce_product_catalog_import_status_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"V2_commerce_product_catalog_import"
+           (fun
+             created
+             feed_type
+             id
+             livemode
+             metadata
+             mode
+             object_
+             status
+             status_details
+           ->
+             {
+               created;
+               feed_type;
+               id;
+               livemode;
+               metadata;
+               mode;
+               object_;
+               status;
+               status_details;
+             })
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "feed_type"
+             V2_commerce_product_catalog_import_feed_type.jsont
+             ~enc:(fun (r : t) -> r.feed_type)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "mode" V2_commerce_product_catalog_import_mode.jsont
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "status"
+             V2_commerce_product_catalog_import_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Jsont.option
+                V2_commerce_product_catalog_import_status_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ~feed_type ~id ~livemode ~metadata ~mode ~status
       ?status_details () =

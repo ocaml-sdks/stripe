@@ -50,10 +50,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -68,22 +70,24 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item"
-      (fun payout_method transfer_up_to_amount type_ ->
-        { payout_method; transfer_up_to_amount; type_ })
-    |> Jsont.Object.mem "payout_method"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.payout_method)
-    |> Jsont.Object.mem "transfer_up_to_amount"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transfer_up_to_amount)
-    |> Jsont.Object.mem "type"
-         Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item"
+           (fun payout_method transfer_up_to_amount type_ ->
+             { payout_method; transfer_up_to_amount; type_ })
+        |> Jsont.Object.mem "payout_method"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payout_method)
+        |> Jsont.Object.mem "transfer_up_to_amount"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transfer_up_to_amount)
+        |> Jsont.Object.mem "type"
+             Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payout_method ?transfer_up_to_amount ~type_ () =
     { payout_method; transfer_up_to_amount; type_ }
@@ -100,32 +104,35 @@ struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list
-               Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item
-               .jsont) (fun x -> List x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | List x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list
-               Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item
-               .jsont)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list
+                    Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item
+                    .jsont) (fun x -> List x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.list
+                    Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value_1_item
+                    .jsont)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value"
+           ~dec ~enc Jsont.json))
 end
 
 module Update_body_payments_payouts_automatic_transfer_rules_by_currency =
@@ -139,55 +146,63 @@ struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            (Jsont.Object.as_string_map
-               Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value
-               .jsont) (fun x -> Map x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Map x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.Object.as_string_map
-               Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value
-               .jsont)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Update_body_payments_payouts_automatic_transfer_rules_by_currency"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 (Jsont.Object.as_string_map
+                    Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value
+                    .jsont) (fun x -> Map x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Map x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.Object.as_string_map
+                    Update_body_payments_payouts_automatic_transfer_rules_by_currency_1_value
+                    .jsont)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Update_body_payments_payouts_automatic_transfer_rules_by_currency"
+           ~dec ~enc Jsont.json))
 end
 
 module Update_body_payments_payouts_minimum_balance_by_currency_1_value = struct
   type t = Int of int64 | Empty | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Update_body_payments_payouts_minimum_balance_by_currency_1_value"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Update_body_payments_payouts_minimum_balance_by_currency_1_value"
+           ~dec ~enc Jsont.json))
 end
 
 module Update_body_payments_payouts_minimum_balance_by_currency = struct
@@ -199,30 +214,34 @@ module Update_body_payments_payouts_minimum_balance_by_currency = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            (Jsont.Object.as_string_map
-               Update_body_payments_payouts_minimum_balance_by_currency_1_value
-               .jsont) (fun x -> Map x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Map x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.Object.as_string_map
-               Update_body_payments_payouts_minimum_balance_by_currency_1_value
-               .jsont)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_payments_payouts_minimum_balance_by_currency"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 (Jsont.Object.as_string_map
+                    Update_body_payments_payouts_minimum_balance_by_currency_1_value
+                    .jsont) (fun x -> Map x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Map x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.Object.as_string_map
+                    Update_body_payments_payouts_minimum_balance_by_currency_1_value
+                    .jsont)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Update_body_payments_payouts_minimum_balance_by_currency" ~dec
+           ~enc Jsont.json))
 end
 
 module Update_body_payments_payouts_schedule_interval = struct
@@ -243,8 +262,10 @@ module Update_body_payments_payouts_schedule_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_payments_payouts_schedule_interval"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_payments_payouts_schedule_interval"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_body_payments_payouts_schedule_weekly_payout_days_item = struct
@@ -267,9 +288,11 @@ module Update_body_payments_payouts_schedule_weekly_payout_days_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Update_body_payments_payouts_schedule_weekly_payout_days_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Update_body_payments_payouts_schedule_weekly_payout_days_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_body_payments_payouts_schedule = struct
@@ -282,25 +305,27 @@ module Update_body_payments_payouts_schedule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_payments_payouts_schedule"
-      (fun interval monthly_payout_days weekly_payout_days ->
-        { interval; monthly_payout_days; weekly_payout_days })
-    |> Jsont.Object.mem "interval"
-         (Jsont.option Update_body_payments_payouts_schedule_interval.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "monthly_payout_days"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monthly_payout_days)
-    |> Jsont.Object.mem "weekly_payout_days"
-         (Jsont.option
-            (Jsont.list
-               Update_body_payments_payouts_schedule_weekly_payout_days_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.weekly_payout_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_payments_payouts_schedule"
+           (fun interval monthly_payout_days weekly_payout_days ->
+             { interval; monthly_payout_days; weekly_payout_days })
+        |> Jsont.Object.mem "interval"
+             (Jsont.option Update_body_payments_payouts_schedule_interval.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "monthly_payout_days"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monthly_payout_days)
+        |> Jsont.Object.mem "weekly_payout_days"
+             (Jsont.option
+                (Jsont.list
+                   Update_body_payments_payouts_schedule_weekly_payout_days_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.weekly_payout_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interval ?monthly_payout_days ?weekly_payout_days () =
     { interval; monthly_payout_days; weekly_payout_days }
@@ -317,38 +342,40 @@ module Update_body_payments_payouts = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_payments_payouts"
-      (fun
-        automatic_transfer_rules_by_currency
-        minimum_balance_by_currency
-        schedule
-        statement_descriptor
-      ->
-        {
-          automatic_transfer_rules_by_currency;
-          minimum_balance_by_currency;
-          schedule;
-          statement_descriptor;
-        })
-    |> Jsont.Object.mem "automatic_transfer_rules_by_currency"
-         (Jsont.option
-            Update_body_payments_payouts_automatic_transfer_rules_by_currency
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_transfer_rules_by_currency)
-    |> Jsont.Object.mem "minimum_balance_by_currency"
-         (Jsont.option
-            Update_body_payments_payouts_minimum_balance_by_currency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum_balance_by_currency)
-    |> Jsont.Object.mem "schedule"
-         (Jsont.option Update_body_payments_payouts_schedule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "statement_descriptor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.statement_descriptor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_payments_payouts"
+           (fun
+             automatic_transfer_rules_by_currency
+             minimum_balance_by_currency
+             schedule
+             statement_descriptor
+           ->
+             {
+               automatic_transfer_rules_by_currency;
+               minimum_balance_by_currency;
+               schedule;
+               statement_descriptor;
+             })
+        |> Jsont.Object.mem "automatic_transfer_rules_by_currency"
+             (Jsont.option
+                Update_body_payments_payouts_automatic_transfer_rules_by_currency
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_transfer_rules_by_currency)
+        |> Jsont.Object.mem "minimum_balance_by_currency"
+             (Jsont.option
+                Update_body_payments_payouts_minimum_balance_by_currency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimum_balance_by_currency)
+        |> Jsont.Object.mem "schedule"
+             (Jsont.option Update_body_payments_payouts_schedule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "statement_descriptor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.statement_descriptor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_transfer_rules_by_currency ?minimum_balance_by_currency
       ?schedule ?statement_descriptor () =
@@ -364,42 +391,49 @@ module Update_body_payments_settlement_timing_delay_days_override = struct
   type t = Int of int64 | Empty | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_payments_settlement_timing_delay_days_override"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Update_body_payments_settlement_timing_delay_days_override"
+           ~dec ~enc Jsont.json))
 end
 
 module Update_body_payments_settlement_timing_start_of_day_start_of_day = struct
   type t = { hour : int option; minutes : int option; timezone : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_body_payments_settlement_timing_start_of_day_start_of_day"
-      (fun hour minutes timezone -> { hour; minutes; timezone })
-    |> Jsont.Object.mem "hour" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hour)
-    |> Jsont.Object.mem "minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minutes)
-    |> Jsont.Object.mem "timezone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_payments_settlement_timing_start_of_day_start_of_day"
+           (fun hour minutes timezone -> { hour; minutes; timezone })
+        |> Jsont.Object.mem "hour" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hour)
+        |> Jsont.Object.mem "minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minutes)
+        |> Jsont.Object.mem "timezone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timezone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hour ?minutes ?timezone () = { hour; minutes; timezone }
 end
@@ -412,30 +446,33 @@ module Update_body_payments_settlement_timing_start_of_day = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "hour"; "minutes"; "timezone" ], []))
-            Update_body_payments_settlement_timing_start_of_day_start_of_day
-            .jsont
-            (fun x -> Start_of_day x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Start_of_day x ->
-          Openapi_runtime.Untagged.encode
-            Update_body_payments_settlement_timing_start_of_day_start_of_day
-            .jsont x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_payments_settlement_timing_start_of_day" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "hour"; "minutes"; "timezone" ], []))
+                 Update_body_payments_settlement_timing_start_of_day_start_of_day
+                 .jsont
+                 (fun x -> Start_of_day x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Start_of_day x ->
+               Openapi_runtime.Untagged.encode
+                 Update_body_payments_settlement_timing_start_of_day_start_of_day
+                 .jsont x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_payments_settlement_timing_start_of_day"
+           ~dec ~enc Jsont.json))
 end
 
 module Update_body_payments_settlement_timing = struct
@@ -446,19 +483,22 @@ module Update_body_payments_settlement_timing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_payments_settlement_timing"
-      (fun delay_days_override start_of_day ->
-        { delay_days_override; start_of_day })
-    |> Jsont.Object.mem "delay_days_override"
-         (Jsont.option
-            Update_body_payments_settlement_timing_delay_days_override.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delay_days_override)
-    |> Jsont.Object.mem "start_of_day"
-         (Jsont.option Update_body_payments_settlement_timing_start_of_day.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_of_day)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_payments_settlement_timing"
+           (fun delay_days_override start_of_day ->
+             { delay_days_override; start_of_day })
+        |> Jsont.Object.mem "delay_days_override"
+             (Jsont.option
+                Update_body_payments_settlement_timing_delay_days_override.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delay_days_override)
+        |> Jsont.Object.mem "start_of_day"
+             (Jsont.option
+                Update_body_payments_settlement_timing_start_of_day.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_of_day)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delay_days_override ?start_of_day () =
     { delay_days_override; start_of_day }
@@ -472,21 +512,23 @@ module Update_body_payments = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_payments"
-      (fun debit_negative_balances payouts settlement_timing ->
-        { debit_negative_balances; payouts; settlement_timing })
-    |> Jsont.Object.mem "debit_negative_balances" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.debit_negative_balances)
-    |> Jsont.Object.mem "payouts"
-         (Jsont.option Update_body_payments_payouts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payouts)
-    |> Jsont.Object.mem "settlement_timing"
-         (Jsont.option Update_body_payments_settlement_timing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settlement_timing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_payments"
+           (fun debit_negative_balances payouts settlement_timing ->
+             { debit_negative_balances; payouts; settlement_timing })
+        |> Jsont.Object.mem "debit_negative_balances" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.debit_negative_balances)
+        |> Jsont.Object.mem "payouts"
+             (Jsont.option Update_body_payments_payouts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payouts)
+        |> Jsont.Object.mem "settlement_timing"
+             (Jsont.option Update_body_payments_settlement_timing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settlement_timing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?debit_negative_balances ?payouts ?settlement_timing () =
     { debit_negative_balances; payouts; settlement_timing }

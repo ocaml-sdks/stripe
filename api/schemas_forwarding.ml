@@ -28,24 +28,28 @@ module Forwarding_request_replacements_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Forwarding_request_replacements_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Forwarding_request_replacements_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Forwarded_request_context = struct
   type t = { destination_duration : int; destination_ip_address : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Forwarded_request_context"
-      (fun destination_duration destination_ip_address ->
-        { destination_duration; destination_ip_address })
-    |> Jsont.Object.mem "destination_duration"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.destination_duration)
-    |> Jsont.Object.mem "destination_ip_address"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_ip_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Forwarded_request_context"
+           (fun destination_duration destination_ip_address ->
+             { destination_duration; destination_ip_address })
+        |> Jsont.Object.mem "destination_duration"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.destination_duration)
+        |> Jsont.Object.mem "destination_ip_address"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_ip_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_duration ~destination_ip_address () =
     { destination_duration; destination_ip_address }
@@ -55,13 +59,15 @@ module Forwarded_request_header = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Forwarded_request_header" (fun name value ->
-        { name; value })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Forwarded_request_header" (fun name value ->
+             { name; value })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -74,18 +80,21 @@ module Forwarded_request_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Forwarded_request_details"
-      (fun body headers http_method -> { body; headers; http_method })
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "headers"
-         (Openapi_runtime.lenient []
-            (Jsont.list Forwarded_request_header.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "http_method" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.http_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Forwarded_request_details"
+           (fun body headers http_method -> { body; headers; http_method })
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "headers"
+             (Openapi_runtime.lenient []
+                (Jsont.list Forwarded_request_header.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "http_method"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.http_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~body ~headers () = { body; headers; http_method = "POST" }
 end
@@ -98,18 +107,20 @@ module Forwarded_response_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Forwarded_response_details"
-      (fun body headers status -> { body; headers; status })
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "headers"
-         (Openapi_runtime.lenient []
-            (Jsont.list Forwarded_request_header.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "status" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Forwarded_response_details"
+           (fun body headers status -> { body; headers; status })
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "headers"
+             (Openapi_runtime.lenient []
+                (Jsont.list Forwarded_request_header.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "status" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~body ~headers ~status () = { body; headers; status }
 end
@@ -130,67 +141,73 @@ module Forwarding_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Forwarding_request"
-      (fun
-        created
-        id
-        livemode
-        metadata
-        object_
-        payment_method
-        replacements
-        request_context
-        request_details
-        response_details
-        url
-      ->
-        {
-          created;
-          id;
-          livemode;
-          metadata;
-          object_;
-          payment_method;
-          replacements;
-          request_context;
-          request_details;
-          response_details;
-          url;
-        })
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "payment_method"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.payment_method)
-    |> Jsont.Object.mem "replacements"
-         (Openapi_runtime.lenient []
-            (Jsont.list Forwarding_request_replacements_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.replacements)
-    |> Jsont.Object.mem "request_context"
-         (Jsont.option Forwarded_request_context.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.request_context)
-    |> Jsont.Object.mem "request_details"
-         (Jsont.option Forwarded_request_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.request_details)
-    |> Jsont.Object.mem "response_details"
-         (Jsont.option Forwarded_response_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.response_details)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Forwarding_request"
+           (fun
+             created
+             id
+             livemode
+             metadata
+             object_
+             payment_method
+             replacements
+             request_context
+             request_details
+             response_details
+             url
+           ->
+             {
+               created;
+               id;
+               livemode;
+               metadata;
+               object_;
+               payment_method;
+               replacements;
+               request_context;
+               request_details;
+               response_details;
+               url;
+             })
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "payment_method"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payment_method)
+        |> Jsont.Object.mem "replacements"
+             (Openapi_runtime.lenient []
+                (Jsont.list Forwarding_request_replacements_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.replacements)
+        |> Jsont.Object.mem "request_context"
+             (Jsont.option Forwarded_request_context.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.request_context)
+        |> Jsont.Object.mem "request_details"
+             (Jsont.option Forwarded_request_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.request_details)
+        |> Jsont.Object.mem "response_details"
+             (Jsont.option Forwarded_response_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.response_details)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ~id ~livemode ?metadata ~payment_method ~replacements
       ?request_context ?request_details ?response_details ?url () =

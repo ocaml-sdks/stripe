@@ -4601,19 +4601,21 @@ module List_accounts_account_holder = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_accounts_account_holder"
-      (fun account customer customer_account ->
-        { account; customer; customer_account })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "customer_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_accounts_account_holder"
+           (fun account customer customer_account ->
+             { account; customer; customer_account })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "customer_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ?customer ?customer_account () =
     { account; customer; customer_account }
@@ -4628,21 +4630,24 @@ module List_transactions_transacted_at_range_query_specs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_transactions_transacted_at_range_query_specs"
-      (fun gt gte lt lte -> { gt; gte; lt; lte })
-    |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_transactions_transacted_at_range_query_specs"
+           (fun gt gte lt lte -> { gt; gte; lt; lte })
+        |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gt ?gte ?lt ?lte () = { gt; gte; lt; lte }
 end
@@ -4654,37 +4659,42 @@ module List_transactions_transacted_at = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "gt"; "gte"; "lt"; "lte" ], []))
-            List_transactions_transacted_at_range_query_specs.jsont
-            (fun x -> Range_query_specs x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Range_query_specs x ->
-          Openapi_runtime.Untagged.encode
-            List_transactions_transacted_at_range_query_specs.jsont x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_transactions_transacted_at" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "gt"; "gte"; "lt"; "lte" ], []))
+                 List_transactions_transacted_at_range_query_specs.jsont
+                 (fun x -> Range_query_specs x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Range_query_specs x ->
+               Openapi_runtime.Untagged.encode
+                 List_transactions_transacted_at_range_query_specs.jsont x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_transactions_transacted_at" ~dec ~enc Jsont.json))
 end
 
 module List_transactions_transaction_refresh = struct
   type t = { after : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_transactions_transaction_refresh" (fun after ->
-        { after })
-    |> Jsont.Object.mem "after" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_transactions_transaction_refresh"
+           (fun after -> { after })
+        |> Jsont.Object.mem "after" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~after () = { after }
 end
@@ -4718,8 +4728,10 @@ module Refresh_account_body_features_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Refresh_account_body_features_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Refresh_account_body_features_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Refresh_account_body = struct
@@ -4785,8 +4797,10 @@ module Create_session_body_account_holder_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_session_body_account_holder_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_session_body_account_holder_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_session_body_account_holder = struct
@@ -4798,21 +4812,23 @@ module Create_session_body_account_holder = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_session_body_account_holder"
-      (fun account customer customer_account type_ ->
-        { account; customer; customer_account; type_ })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "customer_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_account)
-    |> Jsont.Object.mem "type" Create_session_body_account_holder_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_session_body_account_holder"
+           (fun account customer customer_account type_ ->
+             { account; customer; customer_account; type_ })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "customer_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_account)
+        |> Jsont.Object.mem "type" Create_session_body_account_holder_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ?customer ?customer_account ~type_ () =
     { account; customer; customer_account; type_ }
@@ -4844,8 +4860,11 @@ module Create_session_body_filters_account_subcategories_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_session_body_filters_account_subcategories_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Create_session_body_filters_account_subcategories_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_session_body_filters_require_payment_method_support = struct
@@ -4864,8 +4883,11 @@ module Create_session_body_filters_require_payment_method_support = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_session_body_filters_require_payment_method_support"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Create_session_body_filters_require_payment_method_support"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_session_body_filters = struct
@@ -4878,24 +4900,26 @@ module Create_session_body_filters = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_session_body_filters"
-      (fun account_subcategories country require_payment_method_support ->
-        { account_subcategories; country; require_payment_method_support })
-    |> Jsont.Object.mem "account_subcategories"
-         (Jsont.option
-            (Jsont.list
-               Create_session_body_filters_account_subcategories_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_subcategories)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "require_payment_method_support"
-         (Jsont.option
-            Create_session_body_filters_require_payment_method_support.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_payment_method_support)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_session_body_filters"
+           (fun account_subcategories country require_payment_method_support ->
+             { account_subcategories; country; require_payment_method_support })
+        |> Jsont.Object.mem "account_subcategories"
+             (Jsont.option
+                (Jsont.list
+                   Create_session_body_filters_account_subcategories_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_subcategories)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "require_payment_method_support"
+             (Jsont.option
+                Create_session_body_filters_require_payment_method_support.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_payment_method_support)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_subcategories ?country ?require_payment_method_support () =
     { account_subcategories; country; require_payment_method_support }
@@ -4905,33 +4929,39 @@ module Create_session_body_limits_accounts = struct
   type t = Int of int64 | Empty | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_session_body_limits_accounts" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_session_body_limits_accounts" ~dec ~enc
+           Jsont.json))
 end
 
 module Create_session_body_limits = struct
   type t = { accounts : Create_session_body_limits_accounts.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_session_body_limits" (fun accounts ->
-        { accounts })
-    |> Jsont.Object.mem "accounts" Create_session_body_limits_accounts.jsont
-         ~enc:(fun (r : t) -> r.accounts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_session_body_limits" (fun accounts ->
+             { accounts })
+        |> Jsont.Object.mem "accounts" Create_session_body_limits_accounts.jsont
+             ~enc:(fun (r : t) -> r.accounts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accounts () = { accounts }
 end
@@ -4950,21 +4980,25 @@ module Create_session_body_manual_entry_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_session_body_manual_entry_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_session_body_manual_entry_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_session_body_manual_entry = struct
   type t = { mode : Create_session_body_manual_entry_mode.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_session_body_manual_entry" (fun mode ->
-        { mode })
-    |> Jsont.Object.mem "mode"
-         (Jsont.option Create_session_body_manual_entry_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_session_body_manual_entry" (fun mode ->
+             { mode })
+        |> Jsont.Object.mem "mode"
+             (Jsont.option Create_session_body_manual_entry_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode () = { mode }
 end
@@ -4992,8 +5026,10 @@ module Create_session_body_permissions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_session_body_permissions_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_session_body_permissions_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_session_body_prefetch_item = struct
@@ -5012,8 +5048,10 @@ module Create_session_body_prefetch_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_session_body_prefetch_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_session_body_prefetch_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_session_body = struct

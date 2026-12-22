@@ -20,8 +20,10 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Payment_pages_checkout_session_saved_payment_method_options_allow_redisplay_filters_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Payment_pages_checkout_session_saved_payment_method_options_allow_redisplay_filters_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end

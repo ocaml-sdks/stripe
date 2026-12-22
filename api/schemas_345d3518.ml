@@ -20,8 +20,10 @@ module Tax_product_resource_tax_settings_defaults_provider = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_tax_settings_defaults_provider"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_product_resource_tax_settings_defaults_provider"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_tax_settings_defaults_tax_behavior = struct
@@ -40,8 +42,11 @@ module Tax_product_resource_tax_settings_defaults_tax_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_tax_settings_defaults_tax_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Tax_product_resource_tax_settings_defaults_tax_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_tax_settings_defaults = struct
@@ -53,19 +58,21 @@ module Tax_product_resource_tax_settings_defaults = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_settings_defaults"
-      (fun provider tax_behavior tax_code ->
-        { provider; tax_behavior; tax_code })
-    |> Jsont.Object.mem "provider"
-         Tax_product_resource_tax_settings_defaults_provider.jsont
-         ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "tax_behavior"
-         (Jsont.option
-            Tax_product_resource_tax_settings_defaults_tax_behavior.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_behavior)
-    |> Jsont.Object.mem "tax_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_tax_settings_defaults"
+           (fun provider tax_behavior tax_code ->
+             { provider; tax_behavior; tax_code })
+        |> Jsont.Object.mem "provider"
+             Tax_product_resource_tax_settings_defaults_provider.jsont
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "tax_behavior"
+             (Jsont.option
+                Tax_product_resource_tax_settings_defaults_tax_behavior.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_behavior)
+        |> Jsont.Object.mem "tax_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~provider ?tax_behavior ?tax_code () =
     { provider; tax_behavior; tax_code }
@@ -75,11 +82,13 @@ module Tax_product_resource_tax_settings_head_office = struct
   type t = { address : Schemas_df129353.Address.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_settings_head_office"
-      (fun address -> { address })
-    |> Jsont.Object.mem "address" Schemas_df129353.Address.jsont
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_tax_settings_head_office"
+           (fun address -> { address })
+        |> Jsont.Object.mem "address" Schemas_df129353.Address.jsont
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address () = { address }
 end
@@ -98,8 +107,10 @@ module Tax_settings_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_settings_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_settings_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tax_product_resource_tax_settings_status_details_resource_active = struct
@@ -113,14 +124,17 @@ struct
   type t = { missing_fields : string list option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_resource_tax_settings_status_details_resource_pending"
-      (fun missing_fields -> { missing_fields })
-    |> Jsont.Object.mem "missing_fields"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.missing_fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_resource_tax_settings_status_details_resource_pending"
+           (fun missing_fields -> { missing_fields })
+        |> Jsont.Object.mem "missing_fields"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.missing_fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?missing_fields () = { missing_fields }
 end
@@ -134,21 +148,24 @@ module Tax_product_resource_tax_settings_status_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_settings_status_details"
-      (fun active pending -> { active; pending })
-    |> Jsont.Object.mem "active"
-         (Jsont.option
-            Tax_product_resource_tax_settings_status_details_resource_active
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "pending"
-         (Jsont.option
-            Tax_product_resource_tax_settings_status_details_resource_pending
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_tax_settings_status_details"
+           (fun active pending -> { active; pending })
+        |> Jsont.Object.mem "active"
+             (Jsont.option
+                Tax_product_resource_tax_settings_status_details_resource_active
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "pending"
+             (Jsont.option
+                Tax_product_resource_tax_settings_status_details_resource_pending
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active ?pending () = { active; pending }
 end
@@ -164,25 +181,35 @@ module Tax_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_settings"
-      (fun defaults head_office livemode object_ status status_details ->
-        { defaults; head_office; livemode; object_; status; status_details })
-    |> Jsont.Object.mem "defaults"
-         Tax_product_resource_tax_settings_defaults.jsont ~enc:(fun (r : t) ->
-           r.defaults)
-    |> Jsont.Object.mem "head_office"
-         (Jsont.option Tax_product_resource_tax_settings_head_office.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_office)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "status" Tax_settings_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "status_details"
-         Tax_product_resource_tax_settings_status_details.jsont
-         ~enc:(fun (r : t) -> r.status_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_settings"
+           (fun defaults head_office livemode object_ status status_details ->
+             {
+               defaults;
+               head_office;
+               livemode;
+               object_;
+               status;
+               status_details;
+             })
+        |> Jsont.Object.mem "defaults"
+             Tax_product_resource_tax_settings_defaults.jsont
+             ~enc:(fun (r : t) -> r.defaults)
+        |> Jsont.Object.mem "head_office"
+             (Jsont.option Tax_product_resource_tax_settings_head_office.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_office)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "status" Tax_settings_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             Tax_product_resource_tax_settings_status_details.jsont
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~defaults ?head_office ~livemode ~status ~status_details () =
     {

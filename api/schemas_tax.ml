@@ -8,13 +8,16 @@ struct
   type t = { transaction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_resource_tax_association_transaction_attempts_resource_committed"
-      (fun transaction -> { transaction })
-    |> Jsont.Object.mem "transaction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_resource_tax_association_transaction_attempts_resource_committed"
+           (fun transaction -> { transaction })
+        |> Jsont.Object.mem "transaction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~transaction () = { transaction }
 end
@@ -49,10 +52,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Tax_product_resource_tax_association_transaction_attempts_resource_errored_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_resource_tax_association_transaction_attempts_resource_errored_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -65,14 +70,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_resource_tax_association_transaction_attempts_resource_errored"
-      (fun reason -> { reason })
-    |> Jsont.Object.mem "reason"
-         Tax_product_resource_tax_association_transaction_attempts_resource_errored_reason
-         .jsont ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_resource_tax_association_transaction_attempts_resource_errored"
+           (fun reason -> { reason })
+        |> Jsont.Object.mem "reason"
+             Tax_product_resource_tax_association_transaction_attempts_resource_errored_reason
+             .jsont ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reason () = { reason }
 end
@@ -92,27 +99,29 @@ module Tax_product_resource_tax_association_transaction_attempts = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_resource_tax_association_transaction_attempts"
-      (fun committed errored source status ->
-        { committed; errored; source; status })
-    |> Jsont.Object.mem "committed"
-         (Jsont.option
-            Tax_product_resource_tax_association_transaction_attempts_resource_committed
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.committed)
-    |> Jsont.Object.mem "errored"
-         (Jsont.option
-            Tax_product_resource_tax_association_transaction_attempts_resource_errored
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errored)
-    |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_tax_association_transaction_attempts"
+           (fun committed errored source status ->
+             { committed; errored; source; status })
+        |> Jsont.Object.mem "committed"
+             (Jsont.option
+                Tax_product_resource_tax_association_transaction_attempts_resource_committed
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.committed)
+        |> Jsont.Object.mem "errored"
+             (Jsont.option
+                Tax_product_resource_tax_association_transaction_attempts_resource_errored
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errored)
+        |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?committed ?errored ~source ~status () =
     { committed; errored; source; status }
@@ -129,25 +138,36 @@ module Tax_association = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_association"
-      (fun calculation id object_ payment_intent tax_transaction_attempts ->
-        { calculation; id; object_; payment_intent; tax_transaction_attempts })
-    |> Jsont.Object.mem "calculation" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.calculation)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "payment_intent"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.payment_intent)
-    |> Jsont.Object.mem "tax_transaction_attempts"
-         (Jsont.option
-            (Jsont.list
-               Tax_product_resource_tax_association_transaction_attempts.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.tax_transaction_attempts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_association"
+           (fun
+             calculation id object_ payment_intent tax_transaction_attempts ->
+             {
+               calculation;
+               id;
+               object_;
+               payment_intent;
+               tax_transaction_attempts;
+             })
+        |> Jsont.Object.mem "calculation"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.calculation)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "payment_intent"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payment_intent)
+        |> Jsont.Object.mem "tax_transaction_attempts"
+             (Jsont.option
+                (Jsont.list
+                   Tax_product_resource_tax_association_transaction_attempts
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.tax_transaction_attempts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~calculation ~id ~payment_intent ?tax_transaction_attempts () =
     {
@@ -170,22 +190,24 @@ module Tax_product_resource_postal_address = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_postal_address"
-      (fun city country line1 line2 postal_code state ->
-        { city; country; line1; line2; postal_code; state })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line1)
-    |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line2)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_postal_address"
+           (fun city country line1 line2 postal_code state ->
+             { city; country; line1; line2; postal_code; state })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line1)
+        |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line2)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ~country ?line1 ?line2 ?postal_code ?state () =
     { city; country; line1; line2; postal_code; state }
@@ -205,8 +227,10 @@ module Tax_product_resource_customer_details_address_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_customer_details_address_source"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_product_resource_customer_details_address_source"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_customer_details_resource_tax_id = struct
@@ -216,15 +240,17 @@ module Tax_product_resource_customer_details_resource_tax_id = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_resource_customer_details_resource_tax_id"
-      (fun type_ value -> { type_; value })
-    |> Jsont.Object.mem "type"
-         Schemas_b702fac3.Invoices_resource_invoice_tax_id_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_customer_details_resource_tax_id"
+           (fun type_ value -> { type_; value })
+        |> Jsont.Object.mem "type"
+             Schemas_b702fac3.Invoices_resource_invoice_tax_id_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~value () = { type_; value }
 end
@@ -245,8 +271,11 @@ module Tax_product_resource_customer_details_taxability_override = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_customer_details_taxability_override"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Tax_product_resource_customer_details_taxability_override"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_customer_details = struct
@@ -261,28 +290,37 @@ module Tax_product_resource_customer_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_customer_details"
-      (fun address address_source ip_address tax_ids taxability_override ->
-        { address; address_source; ip_address; tax_ids; taxability_override })
-    |> Jsont.Object.mem "address"
-         (Jsont.option Tax_product_resource_postal_address.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "address_source"
-         (Jsont.option
-            Tax_product_resource_customer_details_address_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address_source)
-    |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "tax_ids"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Tax_product_resource_customer_details_resource_tax_id.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tax_ids)
-    |> Jsont.Object.mem "taxability_override"
-         Tax_product_resource_customer_details_taxability_override.jsont
-         ~enc:(fun (r : t) -> r.taxability_override)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_customer_details"
+           (fun address address_source ip_address tax_ids taxability_override ->
+             {
+               address;
+               address_source;
+               ip_address;
+               tax_ids;
+               taxability_override;
+             })
+        |> Jsont.Object.mem "address"
+             (Jsont.option Tax_product_resource_postal_address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "address_source"
+             (Jsont.option
+                Tax_product_resource_customer_details_address_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.address_source)
+        |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "tax_ids"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Tax_product_resource_customer_details_resource_tax_id.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tax_ids)
+        |> Jsont.Object.mem "taxability_override"
+             Tax_product_resource_customer_details_taxability_override.jsont
+             ~enc:(fun (r : t) -> r.taxability_override)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?address ?address_source ?ip_address ~tax_ids ~taxability_override ()
       =
@@ -303,8 +341,10 @@ module Tax_calculation_line_item_tax_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_calculation_line_item_tax_behavior" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_calculation_line_item_tax_behavior" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_jurisdiction_level = struct
@@ -327,8 +367,10 @@ module Tax_product_resource_jurisdiction_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_jurisdiction_level" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_product_resource_jurisdiction_level"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_jurisdiction = struct
@@ -340,18 +382,22 @@ module Tax_product_resource_jurisdiction = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_jurisdiction"
-      (fun country display_name level state ->
-        { country; display_name; level; state })
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "level" Tax_product_resource_jurisdiction_level.jsont
-         ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_jurisdiction"
+           (fun country display_name level state ->
+             { country; display_name; level; state })
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "level"
+             Tax_product_resource_jurisdiction_level.jsont ~enc:(fun (r : t) ->
+               r.level)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~country ~display_name ~level ?state () =
     { country; display_name; level; state }
@@ -373,8 +419,10 @@ module Tax_product_resource_line_item_tax_breakdown_sourcing = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_line_item_tax_breakdown_sourcing"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_product_resource_line_item_tax_breakdown_sourcing"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_line_item_tax_rate_details_tax_type = struct
@@ -475,8 +523,11 @@ module Tax_product_resource_line_item_tax_rate_details_tax_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_line_item_tax_rate_details_tax_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Tax_product_resource_line_item_tax_rate_details_tax_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_line_item_tax_rate_details = struct
@@ -487,18 +538,22 @@ module Tax_product_resource_line_item_tax_rate_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_line_item_tax_rate_details"
-      (fun display_name percentage_decimal tax_type ->
-        { display_name; percentage_decimal; tax_type })
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "percentage_decimal"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.percentage_decimal)
-    |> Jsont.Object.mem "tax_type"
-         Tax_product_resource_line_item_tax_rate_details_tax_type.jsont
-         ~enc:(fun (r : t) -> r.tax_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_line_item_tax_rate_details"
+           (fun display_name percentage_decimal tax_type ->
+             { display_name; percentage_decimal; tax_type })
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "percentage_decimal"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.percentage_decimal)
+        |> Jsont.Object.mem "tax_type"
+             Tax_product_resource_line_item_tax_rate_details_tax_type.jsont
+             ~enc:(fun (r : t) -> r.tax_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ~percentage_decimal ~tax_type () =
     { display_name; percentage_decimal; tax_type }
@@ -560,9 +615,12 @@ module Tax_product_resource_line_item_tax_breakdown_taxability_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Tax_product_resource_line_item_tax_breakdown_taxability_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_resource_line_item_tax_breakdown_taxability_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_line_item_tax_breakdown = struct
@@ -577,41 +635,45 @@ module Tax_product_resource_line_item_tax_breakdown = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_line_item_tax_breakdown"
-      (fun
-        amount
-        jurisdiction
-        sourcing
-        tax_rate_details
-        taxability_reason
-        taxable_amount
-      ->
-        {
-          amount;
-          jurisdiction;
-          sourcing;
-          tax_rate_details;
-          taxability_reason;
-          taxable_amount;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "jurisdiction" Tax_product_resource_jurisdiction.jsont
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "sourcing"
-         Tax_product_resource_line_item_tax_breakdown_sourcing.jsont
-         ~enc:(fun (r : t) -> r.sourcing)
-    |> Jsont.Object.mem "tax_rate_details"
-         (Jsont.option Tax_product_resource_line_item_tax_rate_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_rate_details)
-    |> Jsont.Object.mem "taxability_reason"
-         Tax_product_resource_line_item_tax_breakdown_taxability_reason.jsont
-         ~enc:(fun (r : t) -> r.taxability_reason)
-    |> Jsont.Object.mem "taxable_amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.taxable_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_line_item_tax_breakdown"
+           (fun
+             amount
+             jurisdiction
+             sourcing
+             tax_rate_details
+             taxability_reason
+             taxable_amount
+           ->
+             {
+               amount;
+               jurisdiction;
+               sourcing;
+               tax_rate_details;
+               taxability_reason;
+               taxable_amount;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "jurisdiction"
+             Tax_product_resource_jurisdiction.jsont ~enc:(fun (r : t) ->
+               r.jurisdiction)
+        |> Jsont.Object.mem "sourcing"
+             Tax_product_resource_line_item_tax_breakdown_sourcing.jsont
+             ~enc:(fun (r : t) -> r.sourcing)
+        |> Jsont.Object.mem "tax_rate_details"
+             (Jsont.option Tax_product_resource_line_item_tax_rate_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.tax_rate_details)
+        |> Jsont.Object.mem "taxability_reason"
+             Tax_product_resource_line_item_tax_breakdown_taxability_reason
+             .jsont ~enc:(fun (r : t) -> r.taxability_reason)
+        |> Jsont.Object.mem "taxable_amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.taxable_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~jurisdiction ~sourcing ?tax_rate_details ~taxability_reason
       ~taxable_amount () =
@@ -643,73 +705,77 @@ module Tax_calculation_line_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_calculation_line_item"
-      (fun
-        amount
-        amount_tax
-        id
-        livemode
-        metadata
-        object_
-        performance_location
-        product
-        quantity
-        reference
-        tax_behavior
-        tax_breakdown
-        tax_code
-      ->
-        {
-          amount;
-          amount_tax;
-          id;
-          livemode;
-          metadata;
-          object_;
-          performance_location;
-          product;
-          quantity;
-          reference;
-          tax_behavior;
-          tax_breakdown;
-          tax_code;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_tax"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_tax)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "performance_location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performance_location)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.mem "reference" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reference)
-    |> Jsont.Object.mem "tax_behavior"
-         Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
-           r.tax_behavior)
-    |> Jsont.Object.mem "tax_breakdown"
-         (Jsont.option
-            (Jsont.list Tax_product_resource_line_item_tax_breakdown.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_breakdown)
-    |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_calculation_line_item"
+           (fun
+             amount
+             amount_tax
+             id
+             livemode
+             metadata
+             object_
+             performance_location
+             product
+             quantity
+             reference
+             tax_behavior
+             tax_breakdown
+             tax_code
+           ->
+             {
+               amount;
+               amount_tax;
+               id;
+               livemode;
+               metadata;
+               object_;
+               performance_location;
+               product;
+               quantity;
+               reference;
+               tax_behavior;
+               tax_breakdown;
+               tax_code;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_tax"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_tax)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "performance_location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performance_location)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.mem "reference"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference)
+        |> Jsont.Object.mem "tax_behavior"
+             Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
+               r.tax_behavior)
+        |> Jsont.Object.mem "tax_breakdown"
+             (Jsont.option
+                (Jsont.list Tax_product_resource_line_item_tax_breakdown.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_breakdown)
+        |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~amount_tax ~id ~livemode ?metadata ?performance_location
       ?product ~quantity ~reference ~tax_behavior ?tax_breakdown ~tax_code () =
@@ -739,20 +805,23 @@ module Tax_calculation_line_items = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_calculation_line_items"
-      (fun data has_more object_ url -> { data; has_more; object_; url })
-    |> Jsont.Object.mem "data"
-         (Openapi_runtime.lenient []
-            (Jsont.list Tax_calculation_line_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "has_more" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_calculation_line_items"
+           (fun data has_more object_ url -> { data; has_more; object_; url })
+        |> Jsont.Object.mem "data"
+             (Openapi_runtime.lenient []
+                (Jsont.list Tax_calculation_line_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "has_more"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
@@ -761,11 +830,13 @@ module Tax_product_resource_ship_from_details = struct
   type t = { address : Tax_product_resource_postal_address.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_ship_from_details"
-      (fun address -> { address })
-    |> Jsont.Object.mem "address" Tax_product_resource_postal_address.jsont
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_ship_from_details"
+           (fun address -> { address })
+        |> Jsont.Object.mem "address" Tax_product_resource_postal_address.jsont
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address () = { address }
 end
@@ -781,37 +852,46 @@ module Tax_product_resource_tax_calculation_shipping_cost = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_calculation_shipping_cost"
-      (fun
-        amount amount_tax shipping_rate tax_behavior tax_breakdown tax_code ->
-        {
-          amount;
-          amount_tax;
-          shipping_rate;
-          tax_behavior;
-          tax_breakdown;
-          tax_code;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_tax"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_tax)
-    |> Jsont.Object.mem "shipping_rate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_rate)
-    |> Jsont.Object.mem "tax_behavior"
-         Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
-           r.tax_behavior)
-    |> Jsont.Object.mem "tax_breakdown"
-         (Jsont.option
-            (Jsont.list Tax_product_resource_line_item_tax_breakdown.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_breakdown)
-    |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_tax_calculation_shipping_cost"
+           (fun
+             amount
+             amount_tax
+             shipping_rate
+             tax_behavior
+             tax_breakdown
+             tax_code
+           ->
+             {
+               amount;
+               amount_tax;
+               shipping_rate;
+               tax_behavior;
+               tax_breakdown;
+               tax_code;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_tax"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_tax)
+        |> Jsont.Object.mem "shipping_rate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_rate)
+        |> Jsont.Object.mem "tax_behavior"
+             Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
+               r.tax_behavior)
+        |> Jsont.Object.mem "tax_breakdown"
+             (Jsont.option
+                (Jsont.list Tax_product_resource_line_item_tax_breakdown.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_breakdown)
+        |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~amount_tax ?shipping_rate ~tax_behavior ?tax_breakdown
       ~tax_code () =
@@ -916,8 +996,10 @@ module Tax_product_resource_tax_rate_details_tax_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_tax_rate_details_tax_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_product_resource_tax_rate_details_tax_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_tax_rate_details = struct
@@ -931,26 +1013,36 @@ module Tax_product_resource_tax_rate_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_rate_details"
-      (fun country flat_amount percentage_decimal rate_type state tax_type ->
-        { country; flat_amount; percentage_decimal; rate_type; state; tax_type })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "flat_amount"
-         (Jsont.option Schemas_62558ef1.Tax_rate_flat_amount.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flat_amount)
-    |> Jsont.Object.mem "percentage_decimal"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.percentage_decimal)
-    |> Jsont.Object.mem "rate_type"
-         (Jsont.option Schemas_62558ef1.Tax_rate_rate_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rate_type)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "tax_type"
-         (Jsont.option Tax_product_resource_tax_rate_details_tax_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_tax_rate_details"
+           (fun
+             country flat_amount percentage_decimal rate_type state tax_type ->
+             {
+               country;
+               flat_amount;
+               percentage_decimal;
+               rate_type;
+               state;
+               tax_type;
+             })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "flat_amount"
+             (Jsont.option Schemas_62558ef1.Tax_rate_flat_amount.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flat_amount)
+        |> Jsont.Object.mem "percentage_decimal"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.percentage_decimal)
+        |> Jsont.Object.mem "rate_type"
+             (Jsont.option Schemas_62558ef1.Tax_rate_rate_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rate_type)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "tax_type"
+             (Jsont.option Tax_product_resource_tax_rate_details_tax_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tax_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ?flat_amount ~percentage_decimal ?rate_type ?state ?tax_type
       () =
@@ -1013,8 +1105,10 @@ module Tax_product_resource_tax_breakdown_taxability_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_product_resource_tax_breakdown_taxability_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_product_resource_tax_breakdown_taxability_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_resource_tax_breakdown = struct
@@ -1027,30 +1121,39 @@ module Tax_product_resource_tax_breakdown = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_breakdown"
-      (fun amount inclusive tax_rate_details taxability_reason taxable_amount ->
-        {
-          amount;
-          inclusive;
-          tax_rate_details;
-          taxability_reason;
-          taxable_amount;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "inclusive" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.inclusive)
-    |> Jsont.Object.mem "tax_rate_details"
-         Tax_product_resource_tax_rate_details.jsont ~enc:(fun (r : t) ->
-           r.tax_rate_details)
-    |> Jsont.Object.mem "taxability_reason"
-         Tax_product_resource_tax_breakdown_taxability_reason.jsont
-         ~enc:(fun (r : t) -> r.taxability_reason)
-    |> Jsont.Object.mem "taxable_amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.taxable_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_product_resource_tax_breakdown"
+           (fun
+             amount
+             inclusive
+             tax_rate_details
+             taxability_reason
+             taxable_amount
+           ->
+             {
+               amount;
+               inclusive;
+               tax_rate_details;
+               taxability_reason;
+               taxable_amount;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "inclusive"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.inclusive)
+        |> Jsont.Object.mem "tax_rate_details"
+             Tax_product_resource_tax_rate_details.jsont ~enc:(fun (r : t) ->
+               r.tax_rate_details)
+        |> Jsont.Object.mem "taxability_reason"
+             Tax_product_resource_tax_breakdown_taxability_reason.jsont
+             ~enc:(fun (r : t) -> r.taxability_reason)
+        |> Jsont.Object.mem "taxable_amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.taxable_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~inclusive ~tax_rate_details ~taxability_reason
       ~taxable_amount () =
@@ -1077,88 +1180,93 @@ module Tax_calculation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_calculation"
-      (fun
-        amount_total
-        currency
-        customer
-        customer_details
-        expires_at
-        id
-        line_items
-        livemode
-        object_
-        ship_from_details
-        shipping_cost
-        tax_amount_exclusive
-        tax_amount_inclusive
-        tax_breakdown
-        tax_date
-      ->
-        {
-          amount_total;
-          currency;
-          customer;
-          customer_details;
-          expires_at;
-          id;
-          line_items;
-          livemode;
-          object_;
-          ship_from_details;
-          shipping_cost;
-          tax_amount_exclusive;
-          tax_amount_inclusive;
-          tax_breakdown;
-          tax_date;
-        })
-    |> Jsont.Object.mem "amount_total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_total)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "customer_details"
-         Tax_product_resource_customer_details.jsont ~enc:(fun (r : t) ->
-           r.customer_details)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "line_items"
-         (Jsont.option Tax_calculation_line_items.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line_items)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "ship_from_details"
-         (Jsont.option Tax_product_resource_ship_from_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.ship_from_details)
-    |> Jsont.Object.mem "shipping_cost"
-         (Jsont.option Tax_product_resource_tax_calculation_shipping_cost.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.shipping_cost)
-    |> Jsont.Object.mem "tax_amount_exclusive"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.tax_amount_exclusive)
-    |> Jsont.Object.mem "tax_amount_inclusive"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.tax_amount_inclusive)
-    |> Jsont.Object.mem "tax_breakdown"
-         (Openapi_runtime.lenient []
-            (Jsont.list Tax_product_resource_tax_breakdown.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tax_breakdown)
-    |> Jsont.Object.mem "tax_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_calculation"
+           (fun
+             amount_total
+             currency
+             customer
+             customer_details
+             expires_at
+             id
+             line_items
+             livemode
+             object_
+             ship_from_details
+             shipping_cost
+             tax_amount_exclusive
+             tax_amount_inclusive
+             tax_breakdown
+             tax_date
+           ->
+             {
+               amount_total;
+               currency;
+               customer;
+               customer_details;
+               expires_at;
+               id;
+               line_items;
+               livemode;
+               object_;
+               ship_from_details;
+               shipping_cost;
+               tax_amount_exclusive;
+               tax_amount_inclusive;
+               tax_breakdown;
+               tax_date;
+             })
+        |> Jsont.Object.mem "amount_total"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_total)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "customer_details"
+             Tax_product_resource_customer_details.jsont ~enc:(fun (r : t) ->
+               r.customer_details)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "line_items"
+             (Jsont.option Tax_calculation_line_items.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line_items)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "ship_from_details"
+             (Jsont.option Tax_product_resource_ship_from_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.ship_from_details)
+        |> Jsont.Object.mem "shipping_cost"
+             (Jsont.option
+                Tax_product_resource_tax_calculation_shipping_cost.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.shipping_cost)
+        |> Jsont.Object.mem "tax_amount_exclusive"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.tax_amount_exclusive)
+        |> Jsont.Object.mem "tax_amount_inclusive"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.tax_amount_inclusive)
+        |> Jsont.Object.mem "tax_breakdown"
+             (Openapi_runtime.lenient []
+                (Jsont.list Tax_product_resource_tax_breakdown.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tax_breakdown)
+        |> Jsont.Object.mem "tax_date"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_total ~currency ?customer ~customer_details ?expires_at ?id
       ?line_items ~livemode ?ship_from_details ?shipping_cost
@@ -1193,22 +1301,25 @@ module Tax_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_location"
-      (fun address description id livemode object_ type_ ->
-        { address; description; id; livemode; object_; type_ })
-    |> Jsont.Object.mem "address" Schemas_df129353.Address.jsont
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_location"
+           (fun address description id livemode object_ type_ ->
+             { address; description; id; livemode; object_; type_ })
+        |> Jsont.Object.mem "address" Schemas_df129353.Address.jsont
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address ?description ~id ~livemode () =
     {
@@ -1237,10 +1348,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_default_standard_place_of_supply_scheme"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_default_standard_place_of_supply_scheme"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_default_standard =
@@ -1252,14 +1365,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_default_standard"
-      (fun place_of_supply_scheme -> { place_of_supply_scheme })
-    |> Jsont.Object.mem "place_of_supply_scheme"
-         Tax_product_registrations_resource_country_options_default_standard_place_of_supply_scheme
-         .jsont ~enc:(fun (r : t) -> r.place_of_supply_scheme)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_default_standard"
+           (fun place_of_supply_scheme -> { place_of_supply_scheme })
+        |> Jsont.Object.mem "place_of_supply_scheme"
+             Tax_product_registrations_resource_country_options_default_standard_place_of_supply_scheme
+             .jsont ~enc:(fun (r : t) -> r.place_of_supply_scheme)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~place_of_supply_scheme () = { place_of_supply_scheme }
 end
@@ -1274,19 +1389,21 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_default_inbound_goods"
-      (fun standard type_ -> { standard; type_ })
-    |> Jsont.Object.mem "standard"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_standard
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.standard)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_default_inbound_goods"
+           (fun standard type_ -> { standard; type_ })
+        |> Jsont.Object.mem "standard"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_standard
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.standard)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?standard () = { standard; type_ = "standard" }
 end
@@ -1295,12 +1412,14 @@ module Tax_product_registrations_resource_country_options_default = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_default"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_default"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { type_ = "standard" }
 end
@@ -1309,12 +1428,14 @@ module Tax_product_registrations_resource_country_options_simplified = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_simplified"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_simplified"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { type_ = "simplified" }
 end
@@ -1337,10 +1458,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_eu_standard_place_of_supply_scheme"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_eu_standard_place_of_supply_scheme"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_eu_standard = struct
@@ -1351,13 +1474,16 @@ module Tax_product_registrations_resource_country_options_eu_standard = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_eu_standard"
-      (fun place_of_supply_scheme -> { place_of_supply_scheme })
-    |> Jsont.Object.mem "place_of_supply_scheme"
-         Tax_product_registrations_resource_country_options_eu_standard_place_of_supply_scheme
-         .jsont ~enc:(fun (r : t) -> r.place_of_supply_scheme)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_eu_standard"
+           (fun place_of_supply_scheme -> { place_of_supply_scheme })
+        |> Jsont.Object.mem "place_of_supply_scheme"
+             Tax_product_registrations_resource_country_options_eu_standard_place_of_supply_scheme
+             .jsont ~enc:(fun (r : t) -> r.place_of_supply_scheme)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~place_of_supply_scheme () = { place_of_supply_scheme }
 end
@@ -1380,9 +1506,12 @@ module Tax_product_registrations_resource_country_options_europe_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Tax_product_registrations_resource_country_options_europe_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_europe_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_europe = struct
@@ -1393,18 +1522,21 @@ module Tax_product_registrations_resource_country_options_europe = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_europe"
-      (fun standard type_ -> { standard; type_ })
-    |> Jsont.Object.mem "standard"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_eu_standard.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.standard)
-    |> Jsont.Object.mem "type"
-         Tax_product_registrations_resource_country_options_europe_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_europe"
+           (fun standard type_ -> { standard; type_ })
+        |> Jsont.Object.mem "standard"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_eu_standard
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.standard)
+        |> Jsont.Object.mem "type"
+             Tax_product_registrations_resource_country_options_europe_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?standard ~type_ () = { standard; type_ }
 end
@@ -1414,13 +1546,15 @@ struct
   type t = { province : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_ca_province_standard"
-      (fun province -> { province })
-    |> Jsont.Object.mem "province" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.province)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_ca_province_standard"
+           (fun province -> { province })
+        |> Jsont.Object.mem "province" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.province)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~province () = { province }
 end
@@ -1441,9 +1575,12 @@ module Tax_product_registrations_resource_country_options_canada_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Tax_product_registrations_resource_country_options_canada_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_canada_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_canada = struct
@@ -1455,19 +1592,21 @@ module Tax_product_registrations_resource_country_options_canada = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_canada"
-      (fun province_standard type_ -> { province_standard; type_ })
-    |> Jsont.Object.mem "province_standard"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_ca_province_standard
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.province_standard)
-    |> Jsont.Object.mem "type"
-         Tax_product_registrations_resource_country_options_canada_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_canada"
+           (fun province_standard type_ -> { province_standard; type_ })
+        |> Jsont.Object.mem "province_standard"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_ca_province_standard
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.province_standard)
+        |> Jsont.Object.mem "type"
+             Tax_product_registrations_resource_country_options_canada_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?province_standard ~type_ () = { province_standard; type_ }
 end
@@ -1488,10 +1627,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_igic_place_of_supply_scheme"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_igic_place_of_supply_scheme"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_igic = struct
@@ -1502,13 +1643,15 @@ module Tax_product_registrations_resource_country_options_igic = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_igic"
-      (fun place_of_supply_scheme -> { place_of_supply_scheme })
-    |> Jsont.Object.mem "place_of_supply_scheme"
-         Tax_product_registrations_resource_country_options_igic_place_of_supply_scheme
-         .jsont ~enc:(fun (r : t) -> r.place_of_supply_scheme)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_igic"
+           (fun place_of_supply_scheme -> { place_of_supply_scheme })
+        |> Jsont.Object.mem "place_of_supply_scheme"
+             Tax_product_registrations_resource_country_options_igic_place_of_supply_scheme
+             .jsont ~enc:(fun (r : t) -> r.place_of_supply_scheme)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~place_of_supply_scheme () = { place_of_supply_scheme }
 end
@@ -1539,9 +1682,11 @@ module Tax_product_registrations_resource_country_options_spain_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Tax_product_registrations_resource_country_options_spain_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Tax_product_registrations_resource_country_options_spain_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_spain = struct
@@ -1553,23 +1698,26 @@ module Tax_product_registrations_resource_country_options_spain = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_spain"
-      (fun igic standard type_ -> { igic; standard; type_ })
-    |> Jsont.Object.mem "igic"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_igic.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.igic)
-    |> Jsont.Object.mem "standard"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_eu_standard.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.standard)
-    |> Jsont.Object.mem "type"
-         Tax_product_registrations_resource_country_options_spain_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_spain"
+           (fun igic standard type_ -> { igic; standard; type_ })
+        |> Jsont.Object.mem "igic"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_igic.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.igic)
+        |> Jsont.Object.mem "standard"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_eu_standard
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.standard)
+        |> Jsont.Object.mem "type"
+             Tax_product_registrations_resource_country_options_spain_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?igic ?standard ~type_ () = { igic; standard; type_ }
 end
@@ -1578,12 +1726,14 @@ module Tax_product_registrations_resource_country_options_thailand = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_thailand"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options_thailand"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { type_ = "simplified" }
 end
@@ -1593,13 +1743,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_admissions_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_admissions_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1609,13 +1762,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_attendance_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_attendance_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1625,13 +1781,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_entertainment_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_entertainment_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1641,13 +1800,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_gross_receipts_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_gross_receipts_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1657,13 +1819,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_hospitality_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_hospitality_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1673,13 +1838,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_local_amusement_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_local_amusement_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1689,13 +1857,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_local_lease_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_local_lease_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1704,12 +1875,16 @@ module Tax_product_registrations_resource_country_options_us_luxury_tax = struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_us_luxury_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_luxury_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1720,13 +1895,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_mass_transit_parking_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_mass_transit_parking_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1736,12 +1914,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_us_parking_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_parking_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1750,12 +1932,16 @@ module Tax_product_registrations_resource_country_options_us_resort_tax = struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_us_resort_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_resort_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1782,10 +1968,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_state_sales_tax_election_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_state_sales_tax_election_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -1799,17 +1987,19 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_state_sales_tax_election"
-      (fun jurisdiction type_ -> { jurisdiction; type_ })
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "type"
-         Tax_product_registrations_resource_country_options_us_state_sales_tax_election_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_state_sales_tax_election"
+           (fun jurisdiction type_ -> { jurisdiction; type_ })
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "type"
+             Tax_product_registrations_resource_country_options_us_state_sales_tax_election_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?jurisdiction ~type_ () = { jurisdiction; type_ }
 end
@@ -1825,18 +2015,20 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_state_sales_tax"
-      (fun elections -> { elections })
-    |> Jsont.Object.mem "elections"
-         (Jsont.option
-            (Jsont.list
-               Tax_product_registrations_resource_country_options_us_state_sales_tax_election
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.elections)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_state_sales_tax"
+           (fun elections -> { elections })
+        |> Jsont.Object.mem "elections"
+             (Jsont.option
+                (Jsont.list
+                   Tax_product_registrations_resource_country_options_us_state_sales_tax_election
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.elections)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?elections () = { elections }
 end
@@ -1846,12 +2038,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_us_tourism_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_tourism_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1919,10 +2115,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_united_states_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_united_states_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tax_product_registrations_resource_country_options_us_utility_users_tax =
@@ -1930,13 +2128,16 @@ struct
   type t = { jurisdiction : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Tax_product_registrations_resource_country_options_us_utility_users_tax"
-      (fun jurisdiction -> { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_us_utility_users_tax"
+           (fun jurisdiction -> { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jurisdiction () = { jurisdiction }
 end
@@ -1989,134 +2190,137 @@ module Tax_product_registrations_resource_country_options_united_states = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_registrations_resource_country_options_united_states"
-      (fun
-        admissions_tax
-        attendance_tax
-        entertainment_tax
-        gross_receipts_tax
-        hospitality_tax
-        local_amusement_tax
-        local_lease_tax
-        luxury_tax
-        mass_transit_parking_tax
-        parking_tax
-        resort_tax
-        state
-        state_sales_tax
-        tourism_tax
-        type_
-        utility_users_tax
-      ->
-        {
-          admissions_tax;
-          attendance_tax;
-          entertainment_tax;
-          gross_receipts_tax;
-          hospitality_tax;
-          local_amusement_tax;
-          local_lease_tax;
-          luxury_tax;
-          mass_transit_parking_tax;
-          parking_tax;
-          resort_tax;
-          state;
-          state_sales_tax;
-          tourism_tax;
-          type_;
-          utility_users_tax;
-        })
-    |> Jsont.Object.mem "admissions_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_admissions_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.admissions_tax)
-    |> Jsont.Object.mem "attendance_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_attendance_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attendance_tax)
-    |> Jsont.Object.mem "entertainment_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_entertainment_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entertainment_tax)
-    |> Jsont.Object.mem "gross_receipts_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_gross_receipts_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gross_receipts_tax)
-    |> Jsont.Object.mem "hospitality_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_hospitality_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hospitality_tax)
-    |> Jsont.Object.mem "local_amusement_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_local_amusement_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.local_amusement_tax)
-    |> Jsont.Object.mem "local_lease_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_local_lease_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.local_lease_tax)
-    |> Jsont.Object.mem "luxury_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_luxury_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.luxury_tax)
-    |> Jsont.Object.mem "mass_transit_parking_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_mass_transit_parking_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mass_transit_parking_tax)
-    |> Jsont.Object.mem "parking_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_parking_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parking_tax)
-    |> Jsont.Object.mem "resort_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_resort_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resort_tax)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_sales_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_state_sales_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_sales_tax)
-    |> Jsont.Object.mem "tourism_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_tourism_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tourism_tax)
-    |> Jsont.Object.mem "type"
-         Tax_product_registrations_resource_country_options_united_states_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "utility_users_tax"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_us_utility_users_tax
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.utility_users_tax)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_registrations_resource_country_options_united_states"
+           (fun
+             admissions_tax
+             attendance_tax
+             entertainment_tax
+             gross_receipts_tax
+             hospitality_tax
+             local_amusement_tax
+             local_lease_tax
+             luxury_tax
+             mass_transit_parking_tax
+             parking_tax
+             resort_tax
+             state
+             state_sales_tax
+             tourism_tax
+             type_
+             utility_users_tax
+           ->
+             {
+               admissions_tax;
+               attendance_tax;
+               entertainment_tax;
+               gross_receipts_tax;
+               hospitality_tax;
+               local_amusement_tax;
+               local_lease_tax;
+               luxury_tax;
+               mass_transit_parking_tax;
+               parking_tax;
+               resort_tax;
+               state;
+               state_sales_tax;
+               tourism_tax;
+               type_;
+               utility_users_tax;
+             })
+        |> Jsont.Object.mem "admissions_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_admissions_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.admissions_tax)
+        |> Jsont.Object.mem "attendance_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_attendance_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attendance_tax)
+        |> Jsont.Object.mem "entertainment_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_entertainment_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entertainment_tax)
+        |> Jsont.Object.mem "gross_receipts_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_gross_receipts_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gross_receipts_tax)
+        |> Jsont.Object.mem "hospitality_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_hospitality_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hospitality_tax)
+        |> Jsont.Object.mem "local_amusement_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_local_amusement_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.local_amusement_tax)
+        |> Jsont.Object.mem "local_lease_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_local_lease_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.local_lease_tax)
+        |> Jsont.Object.mem "luxury_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_luxury_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.luxury_tax)
+        |> Jsont.Object.mem "mass_transit_parking_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_mass_transit_parking_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mass_transit_parking_tax)
+        |> Jsont.Object.mem "parking_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_parking_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parking_tax)
+        |> Jsont.Object.mem "resort_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_resort_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resort_tax)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_sales_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_state_sales_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_sales_tax)
+        |> Jsont.Object.mem "tourism_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_tourism_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tourism_tax)
+        |> Jsont.Object.mem "type"
+             Tax_product_registrations_resource_country_options_united_states_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "utility_users_tax"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_us_utility_users_tax
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.utility_users_tax)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?admissions_tax ?attendance_tax ?entertainment_tax
       ?gross_receipts_tax ?hospitality_tax ?local_amusement_tax ?local_lease_tax
@@ -2270,756 +2474,805 @@ module Tax_product_registrations_resource_country_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_registrations_resource_country_options"
-      (fun
-        ae
-        al
-        am
-        ao
-        at
-        au
-        aw
-        az
-        ba
-        bb
-        bd
-        be
-        bf
-        bg
-        bh
-        bj
-        bs
-        bw
-        by
-        ca
-        cd
-        ch
-        ci
-        cl
-        cm
-        co
-        cr
-        cv
-        cy
-        cz
-        de
-        dk
-        ec
-        ee
-        eg
-        es
-        et
-        fi
-        fr
-        gb
-        ge
-        gh
-        gn
-        gr
-        hr
-        hu
-        id
-        ie
-        in_
-        is
-        it
-        jp
-        ke
-        kg
-        kh
-        kr
-        kz
-        la
-        lk
-        lt
-        lu
-        lv
-        ma
-        md
-        me
-        mk
-        mr
-        mt
-        mu
-        mx
-        my
-        ng
-        nl
-        no
-        np
-        nz
-        om
-        pe
-        ph
-        pl
-        pt
-        ro
-        rs
-        ru
-        sa
-        se
-        sg
-        si
-        sk
-        sn
-        sr
-        th
-        tj
-        tr
-        tw
-        tz
-        ua
-        ug
-        us
-        uy
-        uz
-        vn
-        za
-        zm
-        zw
-      ->
-        {
-          ae;
-          al;
-          am;
-          ao;
-          at;
-          au;
-          aw;
-          az;
-          ba;
-          bb;
-          bd;
-          be;
-          bf;
-          bg;
-          bh;
-          bj;
-          bs;
-          bw;
-          by;
-          ca;
-          cd;
-          ch;
-          ci;
-          cl;
-          cm;
-          co;
-          cr;
-          cv;
-          cy;
-          cz;
-          de;
-          dk;
-          ec;
-          ee;
-          eg;
-          es;
-          et;
-          fi;
-          fr;
-          gb;
-          ge;
-          gh;
-          gn;
-          gr;
-          hr;
-          hu;
-          id;
-          ie;
-          in_;
-          is;
-          it;
-          jp;
-          ke;
-          kg;
-          kh;
-          kr;
-          kz;
-          la;
-          lk;
-          lt;
-          lu;
-          lv;
-          ma;
-          md;
-          me;
-          mk;
-          mr;
-          mt;
-          mu;
-          mx;
-          my;
-          ng;
-          nl;
-          no;
-          np;
-          nz;
-          om;
-          pe;
-          ph;
-          pl;
-          pt;
-          ro;
-          rs;
-          ru;
-          sa;
-          se;
-          sg;
-          si;
-          sk;
-          sn;
-          sr;
-          th;
-          tj;
-          tr;
-          tw;
-          tz;
-          ua;
-          ug;
-          us;
-          uy;
-          uz;
-          vn;
-          za;
-          zm;
-          zw;
-        })
-    |> Jsont.Object.mem "ae"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ae)
-    |> Jsont.Object.mem "al"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.al)
-    |> Jsont.Object.mem "am"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.am)
-    |> Jsont.Object.mem "ao"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ao)
-    |> Jsont.Object.mem "at"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.at)
-    |> Jsont.Object.mem "au"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.au)
-    |> Jsont.Object.mem "aw"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aw)
-    |> Jsont.Object.mem "az"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.az)
-    |> Jsont.Object.mem "ba"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ba)
-    |> Jsont.Object.mem "bb"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bb)
-    |> Jsont.Object.mem "bd"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bd)
-    |> Jsont.Object.mem "be"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.be)
-    |> Jsont.Object.mem "bf"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bf)
-    |> Jsont.Object.mem "bg"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bg)
-    |> Jsont.Object.mem "bh"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bh)
-    |> Jsont.Object.mem "bj"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bj)
-    |> Jsont.Object.mem "bs"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bs)
-    |> Jsont.Object.mem "bw"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bw)
-    |> Jsont.Object.mem "by"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by)
-    |> Jsont.Object.mem "ca"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_canada.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ca)
-    |> Jsont.Object.mem "cd"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cd)
-    |> Jsont.Object.mem "ch"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ch)
-    |> Jsont.Object.mem "ci"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ci)
-    |> Jsont.Object.mem "cl"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cl)
-    |> Jsont.Object.mem "cm"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cm)
-    |> Jsont.Object.mem "co"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.co)
-    |> Jsont.Object.mem "cr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cr)
-    |> Jsont.Object.mem "cv"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cv)
-    |> Jsont.Object.mem "cy"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cy)
-    |> Jsont.Object.mem "cz"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cz)
-    |> Jsont.Object.mem "de"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.de)
-    |> Jsont.Object.mem "dk"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dk)
-    |> Jsont.Object.mem "ec"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ec)
-    |> Jsont.Object.mem "ee"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ee)
-    |> Jsont.Object.mem "eg"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eg)
-    |> Jsont.Object.mem "es"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_spain.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.es)
-    |> Jsont.Object.mem "et"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.et)
-    |> Jsont.Object.mem "fi"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fi)
-    |> Jsont.Object.mem "fr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fr)
-    |> Jsont.Object.mem "gb"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gb)
-    |> Jsont.Object.mem "ge"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ge)
-    |> Jsont.Object.mem "gh"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gh)
-    |> Jsont.Object.mem "gn"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gn)
-    |> Jsont.Object.mem "gr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gr)
-    |> Jsont.Object.mem "hr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hr)
-    |> Jsont.Object.mem "hu"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hu)
-    |> Jsont.Object.mem "id"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ie"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ie)
-    |> Jsont.Object.mem "in"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.in_)
-    |> Jsont.Object.mem "is"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is)
-    |> Jsont.Object.mem "it"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.it)
-    |> Jsont.Object.mem "jp"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jp)
-    |> Jsont.Object.mem "ke"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ke)
-    |> Jsont.Object.mem "kg"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kg)
-    |> Jsont.Object.mem "kh"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kh)
-    |> Jsont.Object.mem "kr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kr)
-    |> Jsont.Object.mem "kz"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kz)
-    |> Jsont.Object.mem "la"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.la)
-    |> Jsont.Object.mem "lk"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lk)
-    |> Jsont.Object.mem "lt"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lu"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lu)
-    |> Jsont.Object.mem "lv"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lv)
-    |> Jsont.Object.mem "ma"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ma)
-    |> Jsont.Object.mem "md"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.md)
-    |> Jsont.Object.mem "me"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.me)
-    |> Jsont.Object.mem "mk"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mk)
-    |> Jsont.Object.mem "mr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mr)
-    |> Jsont.Object.mem "mt"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mt)
-    |> Jsont.Object.mem "mu"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mu)
-    |> Jsont.Object.mem "mx"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mx)
-    |> Jsont.Object.mem "my"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.my)
-    |> Jsont.Object.mem "ng"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ng)
-    |> Jsont.Object.mem "nl"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nl)
-    |> Jsont.Object.mem "no"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.no)
-    |> Jsont.Object.mem "np"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.np)
-    |> Jsont.Object.mem "nz"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nz)
-    |> Jsont.Object.mem "om"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.om)
-    |> Jsont.Object.mem "pe"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pe)
-    |> Jsont.Object.mem "ph"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ph)
-    |> Jsont.Object.mem "pl"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pl)
-    |> Jsont.Object.mem "pt"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pt)
-    |> Jsont.Object.mem "ro"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ro)
-    |> Jsont.Object.mem "rs"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rs)
-    |> Jsont.Object.mem "ru"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ru)
-    |> Jsont.Object.mem "sa"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sa)
-    |> Jsont.Object.mem "se"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.se)
-    |> Jsont.Object.mem "sg"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default_inbound_goods
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sg)
-    |> Jsont.Object.mem "si"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.si)
-    |> Jsont.Object.mem "sk"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_europe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sk)
-    |> Jsont.Object.mem "sn"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sn)
-    |> Jsont.Object.mem "sr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sr)
-    |> Jsont.Object.mem "th"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_thailand.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.th)
-    |> Jsont.Object.mem "tj"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tj)
-    |> Jsont.Object.mem "tr"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tr)
-    |> Jsont.Object.mem "tw"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tw)
-    |> Jsont.Object.mem "tz"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tz)
-    |> Jsont.Object.mem "ua"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ua)
-    |> Jsont.Object.mem "ug"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ug)
-    |> Jsont.Object.mem "us"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_united_states
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.us)
-    |> Jsont.Object.mem "uy"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uy)
-    |> Jsont.Object.mem "uz"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uz)
-    |> Jsont.Object.mem "vn"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vn)
-    |> Jsont.Object.mem "za"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.za)
-    |> Jsont.Object.mem "zm"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_simplified.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zm)
-    |> Jsont.Object.mem "zw"
-         (Jsont.option
-            Tax_product_registrations_resource_country_options_default.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zw)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_registrations_resource_country_options"
+           (fun
+             ae
+             al
+             am
+             ao
+             at
+             au
+             aw
+             az
+             ba
+             bb
+             bd
+             be
+             bf
+             bg
+             bh
+             bj
+             bs
+             bw
+             by
+             ca
+             cd
+             ch
+             ci
+             cl
+             cm
+             co
+             cr
+             cv
+             cy
+             cz
+             de
+             dk
+             ec
+             ee
+             eg
+             es
+             et
+             fi
+             fr
+             gb
+             ge
+             gh
+             gn
+             gr
+             hr
+             hu
+             id
+             ie
+             in_
+             is
+             it
+             jp
+             ke
+             kg
+             kh
+             kr
+             kz
+             la
+             lk
+             lt
+             lu
+             lv
+             ma
+             md
+             me
+             mk
+             mr
+             mt
+             mu
+             mx
+             my
+             ng
+             nl
+             no
+             np
+             nz
+             om
+             pe
+             ph
+             pl
+             pt
+             ro
+             rs
+             ru
+             sa
+             se
+             sg
+             si
+             sk
+             sn
+             sr
+             th
+             tj
+             tr
+             tw
+             tz
+             ua
+             ug
+             us
+             uy
+             uz
+             vn
+             za
+             zm
+             zw
+           ->
+             {
+               ae;
+               al;
+               am;
+               ao;
+               at;
+               au;
+               aw;
+               az;
+               ba;
+               bb;
+               bd;
+               be;
+               bf;
+               bg;
+               bh;
+               bj;
+               bs;
+               bw;
+               by;
+               ca;
+               cd;
+               ch;
+               ci;
+               cl;
+               cm;
+               co;
+               cr;
+               cv;
+               cy;
+               cz;
+               de;
+               dk;
+               ec;
+               ee;
+               eg;
+               es;
+               et;
+               fi;
+               fr;
+               gb;
+               ge;
+               gh;
+               gn;
+               gr;
+               hr;
+               hu;
+               id;
+               ie;
+               in_;
+               is;
+               it;
+               jp;
+               ke;
+               kg;
+               kh;
+               kr;
+               kz;
+               la;
+               lk;
+               lt;
+               lu;
+               lv;
+               ma;
+               md;
+               me;
+               mk;
+               mr;
+               mt;
+               mu;
+               mx;
+               my;
+               ng;
+               nl;
+               no;
+               np;
+               nz;
+               om;
+               pe;
+               ph;
+               pl;
+               pt;
+               ro;
+               rs;
+               ru;
+               sa;
+               se;
+               sg;
+               si;
+               sk;
+               sn;
+               sr;
+               th;
+               tj;
+               tr;
+               tw;
+               tz;
+               ua;
+               ug;
+               us;
+               uy;
+               uz;
+               vn;
+               za;
+               zm;
+               zw;
+             })
+        |> Jsont.Object.mem "ae"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ae)
+        |> Jsont.Object.mem "al"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.al)
+        |> Jsont.Object.mem "am"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.am)
+        |> Jsont.Object.mem "ao"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ao)
+        |> Jsont.Object.mem "at"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.at)
+        |> Jsont.Object.mem "au"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.au)
+        |> Jsont.Object.mem "aw"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aw)
+        |> Jsont.Object.mem "az"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.az)
+        |> Jsont.Object.mem "ba"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ba)
+        |> Jsont.Object.mem "bb"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bb)
+        |> Jsont.Object.mem "bd"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bd)
+        |> Jsont.Object.mem "be"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.be)
+        |> Jsont.Object.mem "bf"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bf)
+        |> Jsont.Object.mem "bg"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bg)
+        |> Jsont.Object.mem "bh"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bh)
+        |> Jsont.Object.mem "bj"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bj)
+        |> Jsont.Object.mem "bs"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bs)
+        |> Jsont.Object.mem "bw"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bw)
+        |> Jsont.Object.mem "by"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by)
+        |> Jsont.Object.mem "ca"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_canada.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ca)
+        |> Jsont.Object.mem "cd"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cd)
+        |> Jsont.Object.mem "ch"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ch)
+        |> Jsont.Object.mem "ci"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ci)
+        |> Jsont.Object.mem "cl"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cl)
+        |> Jsont.Object.mem "cm"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cm)
+        |> Jsont.Object.mem "co"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.co)
+        |> Jsont.Object.mem "cr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cr)
+        |> Jsont.Object.mem "cv"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cv)
+        |> Jsont.Object.mem "cy"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cy)
+        |> Jsont.Object.mem "cz"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cz)
+        |> Jsont.Object.mem "de"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.de)
+        |> Jsont.Object.mem "dk"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dk)
+        |> Jsont.Object.mem "ec"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ec)
+        |> Jsont.Object.mem "ee"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ee)
+        |> Jsont.Object.mem "eg"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eg)
+        |> Jsont.Object.mem "es"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_spain.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.es)
+        |> Jsont.Object.mem "et"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.et)
+        |> Jsont.Object.mem "fi"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fi)
+        |> Jsont.Object.mem "fr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fr)
+        |> Jsont.Object.mem "gb"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gb)
+        |> Jsont.Object.mem "ge"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ge)
+        |> Jsont.Object.mem "gh"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gh)
+        |> Jsont.Object.mem "gn"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gn)
+        |> Jsont.Object.mem "gr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gr)
+        |> Jsont.Object.mem "hr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hr)
+        |> Jsont.Object.mem "hu"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hu)
+        |> Jsont.Object.mem "id"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ie"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ie)
+        |> Jsont.Object.mem "in"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.in_)
+        |> Jsont.Object.mem "is"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is)
+        |> Jsont.Object.mem "it"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.it)
+        |> Jsont.Object.mem "jp"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jp)
+        |> Jsont.Object.mem "ke"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ke)
+        |> Jsont.Object.mem "kg"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kg)
+        |> Jsont.Object.mem "kh"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kh)
+        |> Jsont.Object.mem "kr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kr)
+        |> Jsont.Object.mem "kz"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kz)
+        |> Jsont.Object.mem "la"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.la)
+        |> Jsont.Object.mem "lk"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lk)
+        |> Jsont.Object.mem "lt"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lu"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lu)
+        |> Jsont.Object.mem "lv"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lv)
+        |> Jsont.Object.mem "ma"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ma)
+        |> Jsont.Object.mem "md"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.md)
+        |> Jsont.Object.mem "me"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.me)
+        |> Jsont.Object.mem "mk"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mk)
+        |> Jsont.Object.mem "mr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mr)
+        |> Jsont.Object.mem "mt"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mt)
+        |> Jsont.Object.mem "mu"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mu)
+        |> Jsont.Object.mem "mx"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mx)
+        |> Jsont.Object.mem "my"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.my)
+        |> Jsont.Object.mem "ng"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ng)
+        |> Jsont.Object.mem "nl"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nl)
+        |> Jsont.Object.mem "no"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.no)
+        |> Jsont.Object.mem "np"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.np)
+        |> Jsont.Object.mem "nz"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nz)
+        |> Jsont.Object.mem "om"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.om)
+        |> Jsont.Object.mem "pe"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pe)
+        |> Jsont.Object.mem "ph"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ph)
+        |> Jsont.Object.mem "pl"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pl)
+        |> Jsont.Object.mem "pt"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pt)
+        |> Jsont.Object.mem "ro"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ro)
+        |> Jsont.Object.mem "rs"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rs)
+        |> Jsont.Object.mem "ru"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ru)
+        |> Jsont.Object.mem "sa"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sa)
+        |> Jsont.Object.mem "se"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.se)
+        |> Jsont.Object.mem "sg"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default_inbound_goods
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sg)
+        |> Jsont.Object.mem "si"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.si)
+        |> Jsont.Object.mem "sk"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_europe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sk)
+        |> Jsont.Object.mem "sn"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sn)
+        |> Jsont.Object.mem "sr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sr)
+        |> Jsont.Object.mem "th"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_thailand
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.th)
+        |> Jsont.Object.mem "tj"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tj)
+        |> Jsont.Object.mem "tr"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tr)
+        |> Jsont.Object.mem "tw"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tw)
+        |> Jsont.Object.mem "tz"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tz)
+        |> Jsont.Object.mem "ua"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ua)
+        |> Jsont.Object.mem "ug"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ug)
+        |> Jsont.Object.mem "us"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_united_states
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.us)
+        |> Jsont.Object.mem "uy"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uy)
+        |> Jsont.Object.mem "uz"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uz)
+        |> Jsont.Object.mem "vn"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vn)
+        |> Jsont.Object.mem "za"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.za)
+        |> Jsont.Object.mem "zm"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_simplified
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zm)
+        |> Jsont.Object.mem "zw"
+             (Jsont.option
+                Tax_product_registrations_resource_country_options_default.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zw)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ae ?al ?am ?ao ?at ?au ?aw ?az ?ba ?bb ?bd ?be ?bf ?bg ?bh ?bj ?bs
       ?bw ?by ?ca ?cd ?ch ?ci ?cl ?cm ?co ?cr ?cv ?cy ?cz ?de ?dk ?ec ?ee ?eg
@@ -3152,8 +3405,10 @@ module Tax_registration_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_registration_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_registration_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tax_registration = struct
@@ -3170,55 +3425,58 @@ module Tax_registration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_registration"
-      (fun
-        active_from
-        country
-        country_options
-        created
-        expires_at
-        id
-        livemode
-        object_
-        status
-      ->
-        {
-          active_from;
-          country;
-          country_options;
-          created;
-          expires_at;
-          id;
-          livemode;
-          object_;
-          status;
-        })
-    |> Jsont.Object.mem "active_from"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_from)
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "country_options"
-         Tax_product_registrations_resource_country_options.jsont
-         ~enc:(fun (r : t) -> r.country_options)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "status" Tax_registration_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_registration"
+           (fun
+             active_from
+             country
+             country_options
+             created
+             expires_at
+             id
+             livemode
+             object_
+             status
+           ->
+             {
+               active_from;
+               country;
+               country_options;
+               created;
+               expires_at;
+               id;
+               livemode;
+               object_;
+               status;
+             })
+        |> Jsont.Object.mem "active_from"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_from)
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "country_options"
+             Tax_product_registrations_resource_country_options.jsont
+             ~enc:(fun (r : t) -> r.country_options)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "status" Tax_registration_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_from ~country ~country_options ?created ?expires_at ~id
       ~livemode ~status () =
@@ -3239,13 +3497,16 @@ module Tax_product_resource_tax_transaction_line_item_resource_reversal = struct
   type t = { original_line_item : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_resource_tax_transaction_line_item_resource_reversal"
-      (fun original_line_item -> { original_line_item })
-    |> Jsont.Object.mem "original_line_item"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.original_line_item)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Tax_product_resource_tax_transaction_line_item_resource_reversal"
+           (fun original_line_item -> { original_line_item })
+        |> Jsont.Object.mem "original_line_item"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.original_line_item)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~original_line_item () = { original_line_item }
 end
@@ -3264,8 +3525,10 @@ module Tax_transaction_line_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_transaction_line_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_transaction_line_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tax_transaction_line_item = struct
@@ -3287,72 +3550,76 @@ module Tax_transaction_line_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_transaction_line_item"
-      (fun
-        amount
-        amount_tax
-        id
-        livemode
-        metadata
-        object_
-        product
-        quantity
-        reference
-        reversal
-        tax_behavior
-        tax_code
-        type_
-      ->
-        {
-          amount;
-          amount_tax;
-          id;
-          livemode;
-          metadata;
-          object_;
-          product;
-          quantity;
-          reference;
-          reversal;
-          tax_behavior;
-          tax_code;
-          type_;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_tax"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_tax)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.mem "reference" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reference)
-    |> Jsont.Object.mem "reversal"
-         (Jsont.option
-            Tax_product_resource_tax_transaction_line_item_resource_reversal
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.reversal)
-    |> Jsont.Object.mem "tax_behavior"
-         Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
-           r.tax_behavior)
-    |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
-    |> Jsont.Object.mem "type" Tax_transaction_line_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_transaction_line_item"
+           (fun
+             amount
+             amount_tax
+             id
+             livemode
+             metadata
+             object_
+             product
+             quantity
+             reference
+             reversal
+             tax_behavior
+             tax_code
+             type_
+           ->
+             {
+               amount;
+               amount_tax;
+               id;
+               livemode;
+               metadata;
+               object_;
+               product;
+               quantity;
+               reference;
+               reversal;
+               tax_behavior;
+               tax_code;
+               type_;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_tax"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_tax)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.mem "reference"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference)
+        |> Jsont.Object.mem "reversal"
+             (Jsont.option
+                Tax_product_resource_tax_transaction_line_item_resource_reversal
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.reversal)
+        |> Jsont.Object.mem "tax_behavior"
+             Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
+               r.tax_behavior)
+        |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
+        |> Jsont.Object.mem "type" Tax_transaction_line_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~amount_tax ~id ~livemode ?metadata ?product ~quantity
       ~reference ?reversal ~tax_behavior ~tax_code ~type_ () =
@@ -3382,20 +3649,23 @@ module Tax_transaction_line_items = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_transaction_line_items"
-      (fun data has_more object_ url -> { data; has_more; object_; url })
-    |> Jsont.Object.mem "data"
-         (Openapi_runtime.lenient []
-            (Jsont.list Tax_transaction_line_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "has_more" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_transaction_line_items"
+           (fun data has_more object_ url -> { data; has_more; object_; url })
+        |> Jsont.Object.mem "data"
+             (Openapi_runtime.lenient []
+                (Jsont.list Tax_transaction_line_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "has_more"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
@@ -3404,13 +3674,15 @@ module Tax_product_resource_tax_transaction_resource_reversal = struct
   type t = { original_transaction : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Tax_product_resource_tax_transaction_resource_reversal"
-      (fun original_transaction -> { original_transaction })
-    |> Jsont.Object.mem "original_transaction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.original_transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_tax_transaction_resource_reversal"
+           (fun original_transaction -> { original_transaction })
+        |> Jsont.Object.mem "original_transaction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.original_transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?original_transaction () = { original_transaction }
 end
@@ -3426,37 +3698,46 @@ module Tax_product_resource_tax_transaction_shipping_cost = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_product_resource_tax_transaction_shipping_cost"
-      (fun
-        amount amount_tax shipping_rate tax_behavior tax_breakdown tax_code ->
-        {
-          amount;
-          amount_tax;
-          shipping_rate;
-          tax_behavior;
-          tax_breakdown;
-          tax_code;
-        })
-    |> Jsont.Object.mem "amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_tax"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_tax)
-    |> Jsont.Object.mem "shipping_rate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_rate)
-    |> Jsont.Object.mem "tax_behavior"
-         Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
-           r.tax_behavior)
-    |> Jsont.Object.mem "tax_breakdown"
-         (Jsont.option
-            (Jsont.list Tax_product_resource_line_item_tax_breakdown.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_breakdown)
-    |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tax_product_resource_tax_transaction_shipping_cost"
+           (fun
+             amount
+             amount_tax
+             shipping_rate
+             tax_behavior
+             tax_breakdown
+             tax_code
+           ->
+             {
+               amount;
+               amount_tax;
+               shipping_rate;
+               tax_behavior;
+               tax_breakdown;
+               tax_code;
+             })
+        |> Jsont.Object.mem "amount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_tax"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_tax)
+        |> Jsont.Object.mem "shipping_rate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_rate)
+        |> Jsont.Object.mem "tax_behavior"
+             Tax_calculation_line_item_tax_behavior.jsont ~enc:(fun (r : t) ->
+               r.tax_behavior)
+        |> Jsont.Object.mem "tax_breakdown"
+             (Jsont.option
+                (Jsont.list Tax_product_resource_line_item_tax_breakdown.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_breakdown)
+        |> Jsont.Object.mem "tax_code" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tax_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~amount_tax ?shipping_rate ~tax_behavior ?tax_breakdown
       ~tax_code () =
@@ -3477,8 +3758,10 @@ module Tax_transaction_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tax_transaction_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tax_transaction_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tax_transaction = struct
@@ -3502,92 +3785,98 @@ module Tax_transaction = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tax_transaction"
-      (fun
-        created
-        currency
-        customer
-        customer_details
-        id
-        line_items
-        livemode
-        metadata
-        object_
-        posted_at
-        reference
-        reversal
-        ship_from_details
-        shipping_cost
-        tax_date
-        type_
-      ->
-        {
-          created;
-          currency;
-          customer;
-          customer_details;
-          id;
-          line_items;
-          livemode;
-          metadata;
-          object_;
-          posted_at;
-          reference;
-          reversal;
-          ship_from_details;
-          shipping_cost;
-          tax_date;
-          type_;
-        })
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "customer_details"
-         Tax_product_resource_customer_details.jsont ~enc:(fun (r : t) ->
-           r.customer_details)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "line_items"
-         (Jsont.option Tax_transaction_line_items.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line_items)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "posted_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.posted_at)
-    |> Jsont.Object.mem "reference" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reference)
-    |> Jsont.Object.mem "reversal"
-         (Jsont.option
-            Tax_product_resource_tax_transaction_resource_reversal.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reversal)
-    |> Jsont.Object.mem "ship_from_details"
-         (Jsont.option Tax_product_resource_ship_from_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.ship_from_details)
-    |> Jsont.Object.mem "shipping_cost"
-         (Jsont.option Tax_product_resource_tax_transaction_shipping_cost.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.shipping_cost)
-    |> Jsont.Object.mem "tax_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tax_date)
-    |> Jsont.Object.mem "type" Tax_transaction_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tax_transaction"
+           (fun
+             created
+             currency
+             customer
+             customer_details
+             id
+             line_items
+             livemode
+             metadata
+             object_
+             posted_at
+             reference
+             reversal
+             ship_from_details
+             shipping_cost
+             tax_date
+             type_
+           ->
+             {
+               created;
+               currency;
+               customer;
+               customer_details;
+               id;
+               line_items;
+               livemode;
+               metadata;
+               object_;
+               posted_at;
+               reference;
+               reversal;
+               ship_from_details;
+               shipping_cost;
+               tax_date;
+               type_;
+             })
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "customer_details"
+             Tax_product_resource_customer_details.jsont ~enc:(fun (r : t) ->
+               r.customer_details)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "line_items"
+             (Jsont.option Tax_transaction_line_items.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line_items)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "posted_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.posted_at)
+        |> Jsont.Object.mem "reference"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference)
+        |> Jsont.Object.mem "reversal"
+             (Jsont.option
+                Tax_product_resource_tax_transaction_resource_reversal.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reversal)
+        |> Jsont.Object.mem "ship_from_details"
+             (Jsont.option Tax_product_resource_ship_from_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.ship_from_details)
+        |> Jsont.Object.mem "shipping_cost"
+             (Jsont.option
+                Tax_product_resource_tax_transaction_shipping_cost.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.shipping_cost)
+        |> Jsont.Object.mem "tax_date"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tax_date)
+        |> Jsont.Object.mem "type" Tax_transaction_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ~currency ?customer ~customer_details ~id ?line_items
       ~livemode ?metadata ?posted_at ~reference ?reversal ?ship_from_details

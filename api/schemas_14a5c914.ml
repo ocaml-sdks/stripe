@@ -9,45 +9,47 @@ module Entitlements_active_entitlement_feature = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "id";
-                   "livemode";
-                   "lookup_key";
-                   "metadata";
-                   "name";
-                   "object";
-                 ],
-                 [
-                   "active";
-                   "id";
-                   "livemode";
-                   "lookup_key";
-                   "metadata";
-                   "name";
-                   "object";
-                 ] ))
-            Schemas_36c67934.Entitlements_feature.jsont
-            (fun x -> Entitlements_feature x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Entitlements_feature x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_36c67934.Entitlements_feature.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Entitlements_active_entitlement_feature" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "id";
+                        "livemode";
+                        "lookup_key";
+                        "metadata";
+                        "name";
+                        "object";
+                      ],
+                      [
+                        "active";
+                        "id";
+                        "livemode";
+                        "lookup_key";
+                        "metadata";
+                        "name";
+                        "object";
+                      ] ))
+                 Schemas_36c67934.Entitlements_feature.jsont
+                 (fun x -> Entitlements_feature x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Entitlements_feature x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_36c67934.Entitlements_feature.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Entitlements_active_entitlement_feature" ~dec ~enc
+           Jsont.json))
 end
 
 module Entitlements_active_entitlement = struct
@@ -60,20 +62,25 @@ module Entitlements_active_entitlement = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entitlements_active_entitlement"
-      (fun feature id livemode lookup_key object_ ->
-        { feature; id; livemode; lookup_key; object_ })
-    |> Jsont.Object.mem "feature" Entitlements_active_entitlement_feature.jsont
-         ~enc:(fun (r : t) -> r.feature)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "lookup_key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.lookup_key)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entitlements_active_entitlement"
+           (fun feature id livemode lookup_key object_ ->
+             { feature; id; livemode; lookup_key; object_ })
+        |> Jsont.Object.mem "feature"
+             Entitlements_active_entitlement_feature.jsont ~enc:(fun (r : t) ->
+               r.feature)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "lookup_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.lookup_key)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~feature ~id ~livemode ~lookup_key () =
     {

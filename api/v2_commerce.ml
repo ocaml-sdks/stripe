@@ -82,8 +82,10 @@ module List_product_catalog_imports_feed_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_product_catalog_imports_feed_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_product_catalog_imports_feed_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_product_catalog_imports_status = struct
@@ -112,8 +114,10 @@ module List_product_catalog_imports_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_product_catalog_imports_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_product_catalog_imports_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_product_catalog_import_body_feed_type = struct
@@ -134,8 +138,10 @@ module Create_product_catalog_import_body_feed_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_product_catalog_import_body_feed_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_product_catalog_import_body_feed_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_product_catalog_import_body_mode = struct
@@ -152,8 +158,10 @@ module Create_product_catalog_import_body_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_product_catalog_import_body_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_product_catalog_import_body_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_product_catalog_import_body = struct
@@ -164,19 +172,21 @@ module Create_product_catalog_import_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_product_catalog_import_body"
-      (fun feed_type metadata mode -> { feed_type; metadata; mode })
-    |> Jsont.Object.mem "feed_type"
-         Create_product_catalog_import_body_feed_type.jsont ~enc:(fun (r : t) ->
-           r.feed_type)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "mode" Create_product_catalog_import_body_mode.jsont
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_product_catalog_import_body"
+           (fun feed_type metadata mode -> { feed_type; metadata; mode })
+        |> Jsont.Object.mem "feed_type"
+             Create_product_catalog_import_body_feed_type.jsont
+             ~enc:(fun (r : t) -> r.feed_type)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "mode" Create_product_catalog_import_body_mode.jsont
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~feed_type ~metadata ~mode () = { feed_type; metadata; mode }
 end

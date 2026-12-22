@@ -78,7 +78,10 @@ module File_purpose = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"File_purpose" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"File_purpose" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module rec File_link_file_rec : sig
@@ -337,13 +340,13 @@ end
 module File_link_file = struct
   include File_link_file_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module File_link = struct
   include File_link_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?created ~expired ?expires_at ~file ~id ~livemode ~metadata ?url () =
     {
@@ -362,14 +365,14 @@ end
 module File_links = struct
   include File_links_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module File = struct
   include File_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?created ?expires_at ?filename ~id ?links ~purpose ~size ?title
       ?type_ ?url () =

@@ -421,6 +421,8 @@ module Invoices_resource_invoice_tax_id_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Invoices_resource_invoice_tax_id_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Invoices_resource_invoice_tax_id_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

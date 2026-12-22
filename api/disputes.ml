@@ -4467,21 +4467,23 @@ module List_created_range_query_specs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_created_range_query_specs"
-      (fun gt gte lt lte -> { gt; gte; lt; lte })
-    |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_created_range_query_specs"
+           (fun gt gte lt lte -> { gt; gte; lt; lte })
+        |> Jsont.Object.mem "gt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gt ?gte ?lt ?lte () = { gt; gte; lt; lte }
 end
@@ -4493,25 +4495,29 @@ module List_created = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "gt"; "gte"; "lt"; "lte" ], []))
-            List_created_range_query_specs.jsont
-            (fun x -> Range_query_specs x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Range_query_specs x ->
-          Openapi_runtime.Untagged.encode List_created_range_query_specs.jsont x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_created" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "gt"; "gte"; "lt"; "lte" ], []))
+                 List_created_range_query_specs.jsont
+                 (fun x -> Range_query_specs x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Range_query_specs x ->
+               Openapi_runtime.Untagged.encode
+                 List_created_range_query_specs.jsont x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_created" ~dec ~enc Jsont.json))
 end
 
 module
@@ -4520,25 +4526,29 @@ struct
   type t = List of string list | Empty | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params_supporting_files"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params_supporting_files"
+           ~dec ~enc Jsont.json))
 end
 
 module
@@ -4553,21 +4563,23 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params"
-      (fun reason_for_filing supporting_files ->
-        { reason_for_filing; supporting_files })
-    |> Jsont.Object.mem "reason_for_filing" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason_for_filing)
-    |> Jsont.Object.mem "supporting_files"
-         (Jsont.option
-            Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params_supporting_files
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supporting_files)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params"
+           (fun reason_for_filing supporting_files ->
+             { reason_for_filing; supporting_files })
+        |> Jsont.Object.mem "reason_for_filing" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason_for_filing)
+        |> Jsont.Object.mem "supporting_files"
+             (Jsont.option
+                Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params_supporting_files
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supporting_files)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reason_for_filing ?supporting_files () =
     { reason_for_filing; supporting_files }
@@ -4582,30 +4594,34 @@ module Update_body_evidence_appeal_appeal_evidence_params_card = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "reason_for_filing"; "supporting_files" ], []))
-            Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params
-            .jsont
-            (fun x -> Appeal_evidence_card_params x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Appeal_evidence_card_params x ->
-          Openapi_runtime.Untagged.encode
-            Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params
-            .jsont x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_evidence_appeal_appeal_evidence_params_card"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "reason_for_filing"; "supporting_files" ], []))
+                 Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params
+                 .jsont
+                 (fun x -> Appeal_evidence_card_params x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Appeal_evidence_card_params x ->
+               Openapi_runtime.Untagged.encode
+                 Update_body_evidence_appeal_appeal_evidence_params_card_appeal_evidence_card_params
+                 .jsont x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Update_body_evidence_appeal_appeal_evidence_params_card" ~dec
+           ~enc Jsont.json))
 end
 
 module Update_body_evidence_appeal_appeal_evidence_params = struct
@@ -4614,14 +4630,17 @@ module Update_body_evidence_appeal_appeal_evidence_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_evidence_appeal_appeal_evidence_params"
-      (fun card -> { card })
-    |> Jsont.Object.mem "card"
-         (Jsont.option
-            Update_body_evidence_appeal_appeal_evidence_params_card.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.card)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_body_evidence_appeal_appeal_evidence_params"
+           (fun card -> { card })
+        |> Jsont.Object.mem "card"
+             (Jsont.option
+                Update_body_evidence_appeal_appeal_evidence_params_card.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.card)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?card () = { card }
 end
@@ -4634,26 +4653,29 @@ module Update_body_evidence_appeal = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "card" ], []))
-            Update_body_evidence_appeal_appeal_evidence_params.jsont
-            (fun x -> Appeal_evidence_params x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Appeal_evidence_params x ->
-          Openapi_runtime.Untagged.encode
-            Update_body_evidence_appeal_appeal_evidence_params.jsont x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_evidence_appeal" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "card" ], []))
+                 Update_body_evidence_appeal_appeal_evidence_params.jsont
+                 (fun x -> Appeal_evidence_params x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Appeal_evidence_params x ->
+               Openapi_runtime.Untagged.encode
+                 Update_body_evidence_appeal_appeal_evidence_params.jsont x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_evidence_appeal" ~dec ~enc Jsont.json))
 end
 
 module
@@ -4662,14 +4684,16 @@ struct
   type t = { fee_acknowledged : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_mastercard_compliance"
-      (fun fee_acknowledged -> { fee_acknowledged })
-    |> Jsont.Object.mem "fee_acknowledged" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fee_acknowledged)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_mastercard_compliance"
+           (fun fee_acknowledged -> { fee_acknowledged })
+        |> Jsont.Object.mem "fee_acknowledged" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fee_acknowledged)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fee_acknowledged () = { fee_acknowledged }
 end
@@ -4690,10 +4714,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_merchandise_or_services"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_merchandise_or_services"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -4709,30 +4735,32 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_shipping_address"
-      (fun city country line1 line2 postal_code state ->
-        { city; country; line1; line2; postal_code; state })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line1)
-    |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line2)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_shipping_address"
+           (fun city country line1 line2 postal_code state ->
+             { city; country; line1; line2; postal_code; state })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "line1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line1)
+        |> Jsont.Object.mem "line2" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line2)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country ?line1 ?line2 ?postal_code ?state () =
     { city; country; line1; line2; postal_code; state }
@@ -4759,61 +4787,63 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction"
-      (fun
-        customer_account_id
-        customer_device_fingerprint
-        customer_device_id
-        customer_email_address
-        customer_purchase_ip
-        merchandise_or_services
-        product_description
-        shipping_address
-      ->
-        {
-          customer_account_id;
-          customer_device_fingerprint;
-          customer_device_id;
-          customer_email_address;
-          customer_purchase_ip;
-          merchandise_or_services;
-          product_description;
-          shipping_address;
-        })
-    |> Jsont.Object.mem "customer_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_account_id)
-    |> Jsont.Object.mem "customer_device_fingerprint"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_device_fingerprint)
-    |> Jsont.Object.mem "customer_device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_device_id)
-    |> Jsont.Object.mem "customer_email_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_email_address)
-    |> Jsont.Object.mem "customer_purchase_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_purchase_ip)
-    |> Jsont.Object.mem "merchandise_or_services"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_merchandise_or_services
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.merchandise_or_services)
-    |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product_description)
-    |> Jsont.Object.mem "shipping_address"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_shipping_address
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction"
+           (fun
+             customer_account_id
+             customer_device_fingerprint
+             customer_device_id
+             customer_email_address
+             customer_purchase_ip
+             merchandise_or_services
+             product_description
+             shipping_address
+           ->
+             {
+               customer_account_id;
+               customer_device_fingerprint;
+               customer_device_id;
+               customer_email_address;
+               customer_purchase_ip;
+               merchandise_or_services;
+               product_description;
+               shipping_address;
+             })
+        |> Jsont.Object.mem "customer_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_account_id)
+        |> Jsont.Object.mem "customer_device_fingerprint"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_device_fingerprint)
+        |> Jsont.Object.mem "customer_device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_device_id)
+        |> Jsont.Object.mem "customer_email_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_email_address)
+        |> Jsont.Object.mem "customer_purchase_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_purchase_ip)
+        |> Jsont.Object.mem "merchandise_or_services"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_merchandise_or_services
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.merchandise_or_services)
+        |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product_description)
+        |> Jsont.Object.mem "shipping_address"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_shipping_address
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?customer_account_id ?customer_device_fingerprint ?customer_device_id
       ?customer_email_address ?customer_purchase_ip ?merchandise_or_services
@@ -4848,57 +4878,59 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_prior_undisputed_transactions_item"
-      (fun
-        charge
-        customer_account_id
-        customer_device_fingerprint
-        customer_device_id
-        customer_email_address
-        customer_purchase_ip
-        product_description
-        shipping_address
-      ->
-        {
-          charge;
-          customer_account_id;
-          customer_device_fingerprint;
-          customer_device_id;
-          customer_email_address;
-          customer_purchase_ip;
-          product_description;
-          shipping_address;
-        })
-    |> Jsont.Object.mem "charge" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.charge)
-    |> Jsont.Object.mem "customer_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_account_id)
-    |> Jsont.Object.mem "customer_device_fingerprint"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_device_fingerprint)
-    |> Jsont.Object.mem "customer_device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_device_id)
-    |> Jsont.Object.mem "customer_email_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_email_address)
-    |> Jsont.Object.mem "customer_purchase_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_purchase_ip)
-    |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product_description)
-    |> Jsont.Object.mem "shipping_address"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_shipping_address
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_prior_undisputed_transactions_item"
+           (fun
+             charge
+             customer_account_id
+             customer_device_fingerprint
+             customer_device_id
+             customer_email_address
+             customer_purchase_ip
+             product_description
+             shipping_address
+           ->
+             {
+               charge;
+               customer_account_id;
+               customer_device_fingerprint;
+               customer_device_id;
+               customer_email_address;
+               customer_purchase_ip;
+               product_description;
+               shipping_address;
+             })
+        |> Jsont.Object.mem "charge" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.charge)
+        |> Jsont.Object.mem "customer_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_account_id)
+        |> Jsont.Object.mem "customer_device_fingerprint"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_device_fingerprint)
+        |> Jsont.Object.mem "customer_device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_device_id)
+        |> Jsont.Object.mem "customer_email_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_email_address)
+        |> Jsont.Object.mem "customer_purchase_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_purchase_ip)
+        |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product_description)
+        |> Jsont.Object.mem "shipping_address"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction_shipping_address
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~charge ?customer_account_id ?customer_device_fingerprint
       ?customer_device_id ?customer_email_address ?customer_purchase_ip
@@ -4931,25 +4963,27 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3"
-      (fun disputed_transaction prior_undisputed_transactions ->
-        { disputed_transaction; prior_undisputed_transactions })
-    |> Jsont.Object.mem "disputed_transaction"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disputed_transaction)
-    |> Jsont.Object.mem "prior_undisputed_transactions"
-         (Jsont.option
-            (Jsont.list
-               Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_prior_undisputed_transactions_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prior_undisputed_transactions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3"
+           (fun disputed_transaction prior_undisputed_transactions ->
+             { disputed_transaction; prior_undisputed_transactions })
+        |> Jsont.Object.mem "disputed_transaction"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_disputed_transaction
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disputed_transaction)
+        |> Jsont.Object.mem "prior_undisputed_transactions"
+             (Jsont.option
+                (Jsont.list
+                   Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3_prior_undisputed_transactions_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prior_undisputed_transactions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disputed_transaction ?prior_undisputed_transactions () =
     { disputed_transaction; prior_undisputed_transactions }
@@ -4960,14 +4994,16 @@ struct
   type t = { fee_acknowledged : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compliance"
-      (fun fee_acknowledged -> { fee_acknowledged })
-    |> Jsont.Object.mem "fee_acknowledged" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fee_acknowledged)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compliance"
+           (fun fee_acknowledged -> { fee_acknowledged })
+        |> Jsont.Object.mem "fee_acknowledged" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fee_acknowledged)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fee_acknowledged () = { fee_acknowledged }
 end
@@ -4988,29 +5024,36 @@ module Update_body_evidence_enhanced_evidence_enhanced_evidence = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_body_evidence_enhanced_evidence_enhanced_evidence"
-      (fun mastercard_compliance visa_compelling_evidence_3 visa_compliance ->
-        { mastercard_compliance; visa_compelling_evidence_3; visa_compliance })
-    |> Jsont.Object.mem "mastercard_compliance"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_mastercard_compliance
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mastercard_compliance)
-    |> Jsont.Object.mem "visa_compelling_evidence_3"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visa_compelling_evidence_3)
-    |> Jsont.Object.mem "visa_compliance"
-         (Jsont.option
-            Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compliance
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visa_compliance)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_body_evidence_enhanced_evidence_enhanced_evidence"
+           (fun
+             mastercard_compliance visa_compelling_evidence_3 visa_compliance ->
+             {
+               mastercard_compliance;
+               visa_compelling_evidence_3;
+               visa_compliance;
+             })
+        |> Jsont.Object.mem "mastercard_compliance"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_mastercard_compliance
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mastercard_compliance)
+        |> Jsont.Object.mem "visa_compelling_evidence_3"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compelling_evidence_3
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visa_compelling_evidence_3)
+        |> Jsont.Object.mem "visa_compliance"
+             (Jsont.option
+                Update_body_evidence_enhanced_evidence_enhanced_evidence_visa_compliance
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visa_compliance)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mastercard_compliance ?visa_compelling_evidence_3 ?visa_compliance
       () =
@@ -5025,33 +5068,37 @@ module Update_body_evidence_enhanced_evidence = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "mastercard_compliance";
-                   "visa_compelling_evidence_3";
-                   "visa_compliance";
-                 ],
-                 [] ))
-            Update_body_evidence_enhanced_evidence_enhanced_evidence.jsont
-            (fun x -> Enhanced_evidence x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Enhanced_evidence x ->
-          Openapi_runtime.Untagged.encode
-            Update_body_evidence_enhanced_evidence_enhanced_evidence.jsont x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_evidence_enhanced_evidence" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "mastercard_compliance";
+                        "visa_compelling_evidence_3";
+                        "visa_compliance";
+                      ],
+                      [] ))
+                 Update_body_evidence_enhanced_evidence_enhanced_evidence.jsont
+                 (fun x -> Enhanced_evidence x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Enhanced_evidence x ->
+               Openapi_runtime.Untagged.encode
+                 Update_body_evidence_enhanced_evidence_enhanced_evidence.jsont
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_evidence_enhanced_evidence" ~dec ~enc
+           Jsont.json))
 end
 
 module Update_body_evidence = struct
@@ -5088,162 +5135,167 @@ module Update_body_evidence = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_evidence"
-      (fun
-        access_activity_log
-        appeal
-        billing_address
-        cancellation_policy
-        cancellation_policy_disclosure
-        cancellation_rebuttal
-        customer_communication
-        customer_email_address
-        customer_name
-        customer_purchase_ip
-        customer_signature
-        duplicate_charge_documentation
-        duplicate_charge_explanation
-        duplicate_charge_id
-        enhanced_evidence
-        product_description
-        receipt
-        refund_policy
-        refund_policy_disclosure
-        refund_refusal_explanation
-        service_date
-        service_documentation
-        shipping_address
-        shipping_carrier
-        shipping_date
-        shipping_documentation
-        shipping_tracking_number
-        uncategorized_file
-        uncategorized_text
-      ->
-        {
-          access_activity_log;
-          appeal;
-          billing_address;
-          cancellation_policy;
-          cancellation_policy_disclosure;
-          cancellation_rebuttal;
-          customer_communication;
-          customer_email_address;
-          customer_name;
-          customer_purchase_ip;
-          customer_signature;
-          duplicate_charge_documentation;
-          duplicate_charge_explanation;
-          duplicate_charge_id;
-          enhanced_evidence;
-          product_description;
-          receipt;
-          refund_policy;
-          refund_policy_disclosure;
-          refund_refusal_explanation;
-          service_date;
-          service_documentation;
-          shipping_address;
-          shipping_carrier;
-          shipping_date;
-          shipping_documentation;
-          shipping_tracking_number;
-          uncategorized_file;
-          uncategorized_text;
-        })
-    |> Jsont.Object.mem "access_activity_log" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_activity_log)
-    |> Jsont.Object.mem "appeal"
-         (Jsont.option Update_body_evidence_appeal.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.appeal)
-    |> Jsont.Object.mem "billing_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_address)
-    |> Jsont.Object.mem "cancellation_policy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cancellation_policy)
-    |> Jsont.Object.mem "cancellation_policy_disclosure"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cancellation_policy_disclosure)
-    |> Jsont.Object.mem "cancellation_rebuttal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cancellation_rebuttal)
-    |> Jsont.Object.mem "customer_communication" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_communication)
-    |> Jsont.Object.mem "customer_email_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_email_address)
-    |> Jsont.Object.mem "customer_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_name)
-    |> Jsont.Object.mem "customer_purchase_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_purchase_ip)
-    |> Jsont.Object.mem "customer_signature" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_signature)
-    |> Jsont.Object.mem "duplicate_charge_documentation"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duplicate_charge_documentation)
-    |> Jsont.Object.mem "duplicate_charge_explanation"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duplicate_charge_explanation)
-    |> Jsont.Object.mem "duplicate_charge_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duplicate_charge_id)
-    |> Jsont.Object.mem "enhanced_evidence"
-         (Jsont.option Update_body_evidence_enhanced_evidence.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enhanced_evidence)
-    |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product_description)
-    |> Jsont.Object.mem "receipt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.receipt)
-    |> Jsont.Object.mem "refund_policy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_policy)
-    |> Jsont.Object.mem "refund_policy_disclosure" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_policy_disclosure)
-    |> Jsont.Object.mem "refund_refusal_explanation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refund_refusal_explanation)
-    |> Jsont.Object.mem "service_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_date)
-    |> Jsont.Object.mem "service_documentation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_documentation)
-    |> Jsont.Object.mem "shipping_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_address)
-    |> Jsont.Object.mem "shipping_carrier" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_carrier)
-    |> Jsont.Object.mem "shipping_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_date)
-    |> Jsont.Object.mem "shipping_documentation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_documentation)
-    |> Jsont.Object.mem "shipping_tracking_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shipping_tracking_number)
-    |> Jsont.Object.mem "uncategorized_file" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uncategorized_file)
-    |> Jsont.Object.mem "uncategorized_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uncategorized_text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_evidence"
+           (fun
+             access_activity_log
+             appeal
+             billing_address
+             cancellation_policy
+             cancellation_policy_disclosure
+             cancellation_rebuttal
+             customer_communication
+             customer_email_address
+             customer_name
+             customer_purchase_ip
+             customer_signature
+             duplicate_charge_documentation
+             duplicate_charge_explanation
+             duplicate_charge_id
+             enhanced_evidence
+             product_description
+             receipt
+             refund_policy
+             refund_policy_disclosure
+             refund_refusal_explanation
+             service_date
+             service_documentation
+             shipping_address
+             shipping_carrier
+             shipping_date
+             shipping_documentation
+             shipping_tracking_number
+             uncategorized_file
+             uncategorized_text
+           ->
+             {
+               access_activity_log;
+               appeal;
+               billing_address;
+               cancellation_policy;
+               cancellation_policy_disclosure;
+               cancellation_rebuttal;
+               customer_communication;
+               customer_email_address;
+               customer_name;
+               customer_purchase_ip;
+               customer_signature;
+               duplicate_charge_documentation;
+               duplicate_charge_explanation;
+               duplicate_charge_id;
+               enhanced_evidence;
+               product_description;
+               receipt;
+               refund_policy;
+               refund_policy_disclosure;
+               refund_refusal_explanation;
+               service_date;
+               service_documentation;
+               shipping_address;
+               shipping_carrier;
+               shipping_date;
+               shipping_documentation;
+               shipping_tracking_number;
+               uncategorized_file;
+               uncategorized_text;
+             })
+        |> Jsont.Object.mem "access_activity_log" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_activity_log)
+        |> Jsont.Object.mem "appeal"
+             (Jsont.option Update_body_evidence_appeal.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.appeal)
+        |> Jsont.Object.mem "billing_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_address)
+        |> Jsont.Object.mem "cancellation_policy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cancellation_policy)
+        |> Jsont.Object.mem "cancellation_policy_disclosure"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cancellation_policy_disclosure)
+        |> Jsont.Object.mem "cancellation_rebuttal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cancellation_rebuttal)
+        |> Jsont.Object.mem "customer_communication" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_communication)
+        |> Jsont.Object.mem "customer_email_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_email_address)
+        |> Jsont.Object.mem "customer_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_name)
+        |> Jsont.Object.mem "customer_purchase_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_purchase_ip)
+        |> Jsont.Object.mem "customer_signature" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_signature)
+        |> Jsont.Object.mem "duplicate_charge_documentation"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duplicate_charge_documentation)
+        |> Jsont.Object.mem "duplicate_charge_explanation"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duplicate_charge_explanation)
+        |> Jsont.Object.mem "duplicate_charge_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duplicate_charge_id)
+        |> Jsont.Object.mem "enhanced_evidence"
+             (Jsont.option Update_body_evidence_enhanced_evidence.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enhanced_evidence)
+        |> Jsont.Object.mem "product_description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product_description)
+        |> Jsont.Object.mem "receipt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.receipt)
+        |> Jsont.Object.mem "refund_policy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_policy)
+        |> Jsont.Object.mem "refund_policy_disclosure"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_policy_disclosure)
+        |> Jsont.Object.mem "refund_refusal_explanation"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refund_refusal_explanation)
+        |> Jsont.Object.mem "service_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_date)
+        |> Jsont.Object.mem "service_documentation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_documentation)
+        |> Jsont.Object.mem "shipping_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_address)
+        |> Jsont.Object.mem "shipping_carrier" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_carrier)
+        |> Jsont.Object.mem "shipping_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_date)
+        |> Jsont.Object.mem "shipping_documentation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_documentation)
+        |> Jsont.Object.mem "shipping_tracking_number"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shipping_tracking_number)
+        |> Jsont.Object.mem "uncategorized_file" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uncategorized_file)
+        |> Jsont.Object.mem "uncategorized_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uncategorized_text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_activity_log ?appeal ?billing_address ?cancellation_policy
       ?cancellation_policy_disclosure ?cancellation_rebuttal
@@ -5310,8 +5362,10 @@ module Update_body_intended_submission_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_intended_submission_method" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_intended_submission_method" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_body_metadata = struct
@@ -5321,25 +5375,28 @@ module Update_body_metadata = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
-          Openapi_runtime.Untagged.case (Openapi_runtime.Untagged.Enum [ "" ])
-            Jsont.string (fun _ -> Empty);
-        ]
-    in
-    let enc = function
-      | Map x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.Object.as_string_map Jsont.string)
-            x
-      | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_metadata" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "" ]) Jsont.string (fun _ ->
+                   Empty);
+             ]
+         in
+         let enc = function
+           | Map x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.Object.as_string_map Jsont.string)
+                 x
+           | Empty -> Openapi_runtime.Untagged.encode Jsont.string ""
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_metadata" ~dec ~enc Jsont.json))
 end
 
 module Update_body = struct

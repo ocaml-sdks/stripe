@@ -9,16 +9,19 @@ module Connect_embedded_account_features_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_account_features_claim"
-      (fun disable_stripe_user_authentication external_account_collection ->
-        { disable_stripe_user_authentication; external_account_collection })
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.mem "external_account_collection"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.external_account_collection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_account_features_claim"
+           (fun
+             disable_stripe_user_authentication external_account_collection ->
+             { disable_stripe_user_authentication; external_account_collection })
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.mem "external_account_collection"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.external_account_collection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disable_stripe_user_authentication ~external_account_collection () =
     { disable_stripe_user_authentication; external_account_collection }
@@ -31,13 +34,16 @@ module Connect_embedded_account_config_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_account_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_account_features_claim.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_account_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_account_features_claim.jsont ~enc:(fun (r : t) ->
+               r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -52,13 +58,15 @@ module Connect_embedded_base_config_claim = struct
   type t = { enabled : bool; features : Connect_embedded_base_features.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_base_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_base_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_base_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features" Connect_embedded_base_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -73,37 +81,39 @@ module Connect_embedded_payouts_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payouts_features"
-      (fun
-        disable_stripe_user_authentication
-        edit_payout_schedule
-        external_account_collection
-        instant_payouts
-        standard_payouts
-      ->
-        {
-          disable_stripe_user_authentication;
-          edit_payout_schedule;
-          external_account_collection;
-          instant_payouts;
-          standard_payouts;
-        })
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.mem "edit_payout_schedule"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.edit_payout_schedule)
-    |> Jsont.Object.mem "external_account_collection"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.external_account_collection)
-    |> Jsont.Object.mem "instant_payouts"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.instant_payouts)
-    |> Jsont.Object.mem "standard_payouts"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.standard_payouts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_payouts_features"
+           (fun
+             disable_stripe_user_authentication
+             edit_payout_schedule
+             external_account_collection
+             instant_payouts
+             standard_payouts
+           ->
+             {
+               disable_stripe_user_authentication;
+               edit_payout_schedule;
+               external_account_collection;
+               instant_payouts;
+               standard_payouts;
+             })
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.mem "edit_payout_schedule"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.edit_payout_schedule)
+        |> Jsont.Object.mem "external_account_collection"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.external_account_collection)
+        |> Jsont.Object.mem "instant_payouts"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.instant_payouts)
+        |> Jsont.Object.mem "standard_payouts"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.standard_payouts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disable_stripe_user_authentication ~edit_payout_schedule
       ~external_account_collection ~instant_payouts ~standard_payouts () =
@@ -120,13 +130,15 @@ module Connect_embedded_payouts_config = struct
   type t = { enabled : bool; features : Connect_embedded_payouts_features.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payouts_config"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_payouts_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_payouts_config"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features" Connect_embedded_payouts_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -141,37 +153,39 @@ module Connect_embedded_disputes_list_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_disputes_list_features"
-      (fun
-        capture_payments
-        destination_on_behalf_of_charge_management
-        dispute_management
-        refund_management
-        smart_disputes_management
-      ->
-        {
-          capture_payments;
-          destination_on_behalf_of_charge_management;
-          dispute_management;
-          refund_management;
-          smart_disputes_management;
-        })
-    |> Jsont.Object.mem "capture_payments"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.capture_payments)
-    |> Jsont.Object.mem "destination_on_behalf_of_charge_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.destination_on_behalf_of_charge_management)
-    |> Jsont.Object.mem "dispute_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dispute_management)
-    |> Jsont.Object.mem "refund_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.refund_management)
-    |> Jsont.Object.mem "smart_disputes_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.smart_disputes_management)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_disputes_list_features"
+           (fun
+             capture_payments
+             destination_on_behalf_of_charge_management
+             dispute_management
+             refund_management
+             smart_disputes_management
+           ->
+             {
+               capture_payments;
+               destination_on_behalf_of_charge_management;
+               dispute_management;
+               refund_management;
+               smart_disputes_management;
+             })
+        |> Jsont.Object.mem "capture_payments"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.capture_payments)
+        |> Jsont.Object.mem "destination_on_behalf_of_charge_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.destination_on_behalf_of_charge_management)
+        |> Jsont.Object.mem "dispute_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dispute_management)
+        |> Jsont.Object.mem "refund_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.refund_management)
+        |> Jsont.Object.mem "smart_disputes_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.smart_disputes_management)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~capture_payments ~destination_on_behalf_of_charge_management
       ~dispute_management ~refund_management ~smart_disputes_management () =
@@ -191,13 +205,16 @@ module Connect_embedded_disputes_list_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_disputes_list_config"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_disputes_list_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_disputes_list_config"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_disputes_list_features.jsont ~enc:(fun (r : t) ->
+               r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -211,31 +228,34 @@ module Connect_embedded_financial_account_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_financial_account_features"
-      (fun
-        disable_stripe_user_authentication
-        external_account_collection
-        send_money
-        transfer_balance
-      ->
-        {
-          disable_stripe_user_authentication;
-          external_account_collection;
-          send_money;
-          transfer_balance;
-        })
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.mem "external_account_collection"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.external_account_collection)
-    |> Jsont.Object.mem "send_money" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.send_money)
-    |> Jsont.Object.mem "transfer_balance"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.transfer_balance)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_financial_account_features"
+           (fun
+             disable_stripe_user_authentication
+             external_account_collection
+             send_money
+             transfer_balance
+           ->
+             {
+               disable_stripe_user_authentication;
+               external_account_collection;
+               send_money;
+               transfer_balance;
+             })
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.mem "external_account_collection"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.external_account_collection)
+        |> Jsont.Object.mem "send_money"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.send_money)
+        |> Jsont.Object.mem "transfer_balance"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.transfer_balance)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disable_stripe_user_authentication ~external_account_collection
       ~send_money ~transfer_balance () =
@@ -254,14 +274,17 @@ module Connect_embedded_financial_account_config_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_financial_account_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_financial_account_features.jsont ~enc:(fun (r : t) ->
-           r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_financial_account_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_financial_account_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -270,13 +293,16 @@ module Connect_embedded_financial_account_transactions_features = struct
   type t = { card_spend_dispute_management : bool }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Connect_embedded_financial_account_transactions_features"
-      (fun card_spend_dispute_management -> { card_spend_dispute_management })
-    |> Jsont.Object.mem "card_spend_dispute_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.card_spend_dispute_management)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_financial_account_transactions_features"
+           (fun card_spend_dispute_management ->
+             { card_spend_dispute_management })
+        |> Jsont.Object.mem "card_spend_dispute_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.card_spend_dispute_management)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~card_spend_dispute_management () = { card_spend_dispute_management }
 end
@@ -288,15 +314,17 @@ module Connect_embedded_financial_account_transactions_config_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Connect_embedded_financial_account_transactions_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_financial_account_transactions_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_financial_account_transactions_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_financial_account_transactions_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -309,27 +337,30 @@ module Connect_embedded_instant_payouts_promotion_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_instant_payouts_promotion_features"
-      (fun
-        disable_stripe_user_authentication
-        external_account_collection
-        instant_payouts
-      ->
-        {
-          disable_stripe_user_authentication;
-          external_account_collection;
-          instant_payouts;
-        })
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.mem "external_account_collection"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.external_account_collection)
-    |> Jsont.Object.mem "instant_payouts"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.instant_payouts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_instant_payouts_promotion_features"
+           (fun
+             disable_stripe_user_authentication
+             external_account_collection
+             instant_payouts
+           ->
+             {
+               disable_stripe_user_authentication;
+               external_account_collection;
+               instant_payouts;
+             })
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.mem "external_account_collection"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.external_account_collection)
+        |> Jsont.Object.mem "instant_payouts"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.instant_payouts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disable_stripe_user_authentication ~external_account_collection
       ~instant_payouts () =
@@ -347,14 +378,17 @@ module Connect_embedded_instant_payouts_promotion_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_instant_payouts_promotion_config"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_instant_payouts_promotion_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_instant_payouts_promotion_config"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_instant_payouts_promotion_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -368,32 +402,34 @@ module Connect_embedded_issuing_card_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_issuing_card_features"
-      (fun
-        card_management
-        card_spend_dispute_management
-        cardholder_management
-        spend_control_management
-      ->
-        {
-          card_management;
-          card_spend_dispute_management;
-          cardholder_management;
-          spend_control_management;
-        })
-    |> Jsont.Object.mem "card_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.card_management)
-    |> Jsont.Object.mem "card_spend_dispute_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.card_spend_dispute_management)
-    |> Jsont.Object.mem "cardholder_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.cardholder_management)
-    |> Jsont.Object.mem "spend_control_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.spend_control_management)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_issuing_card_features"
+           (fun
+             card_management
+             card_spend_dispute_management
+             cardholder_management
+             spend_control_management
+           ->
+             {
+               card_management;
+               card_spend_dispute_management;
+               cardholder_management;
+               spend_control_management;
+             })
+        |> Jsont.Object.mem "card_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.card_management)
+        |> Jsont.Object.mem "card_spend_dispute_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.card_spend_dispute_management)
+        |> Jsont.Object.mem "cardholder_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.cardholder_management)
+        |> Jsont.Object.mem "spend_control_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.spend_control_management)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~card_management ~card_spend_dispute_management
       ~cardholder_management ~spend_control_management () =
@@ -412,13 +448,16 @@ module Connect_embedded_issuing_card_config_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_issuing_card_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_issuing_card_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_issuing_card_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_issuing_card_features.jsont ~enc:(fun (r : t) ->
+               r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -433,37 +472,39 @@ module Connect_embedded_issuing_cards_list_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_issuing_cards_list_features"
-      (fun
-        card_management
-        card_spend_dispute_management
-        cardholder_management
-        disable_stripe_user_authentication
-        spend_control_management
-      ->
-        {
-          card_management;
-          card_spend_dispute_management;
-          cardholder_management;
-          disable_stripe_user_authentication;
-          spend_control_management;
-        })
-    |> Jsont.Object.mem "card_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.card_management)
-    |> Jsont.Object.mem "card_spend_dispute_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.card_spend_dispute_management)
-    |> Jsont.Object.mem "cardholder_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.cardholder_management)
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.mem "spend_control_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.spend_control_management)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_issuing_cards_list_features"
+           (fun
+             card_management
+             card_spend_dispute_management
+             cardholder_management
+             disable_stripe_user_authentication
+             spend_control_management
+           ->
+             {
+               card_management;
+               card_spend_dispute_management;
+               cardholder_management;
+               disable_stripe_user_authentication;
+               spend_control_management;
+             })
+        |> Jsont.Object.mem "card_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.card_management)
+        |> Jsont.Object.mem "card_spend_dispute_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.card_spend_dispute_management)
+        |> Jsont.Object.mem "cardholder_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.cardholder_management)
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.mem "spend_control_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.spend_control_management)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~card_management ~card_spend_dispute_management
       ~cardholder_management ~disable_stripe_user_authentication
@@ -484,14 +525,17 @@ module Connect_embedded_issuing_cards_list_config_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_issuing_cards_list_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_issuing_cards_list_features.jsont ~enc:(fun (r : t) ->
-           r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_issuing_cards_list_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_issuing_cards_list_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -503,16 +547,19 @@ module Connect_embedded_notification_banner_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_notification_banner_features"
-      (fun disable_stripe_user_authentication external_account_collection ->
-        { disable_stripe_user_authentication; external_account_collection })
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.mem "external_account_collection"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.external_account_collection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_notification_banner_features"
+           (fun
+             disable_stripe_user_authentication external_account_collection ->
+             { disable_stripe_user_authentication; external_account_collection })
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.mem "external_account_collection"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.external_account_collection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disable_stripe_user_authentication ~external_account_collection () =
     { disable_stripe_user_authentication; external_account_collection }
@@ -525,14 +572,16 @@ module Connect_embedded_notification_banner_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_notification_banner_config"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_notification_banner_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_notification_banner_config"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_notification_banner_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -547,37 +596,39 @@ module Connect_embedded_payments_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payments_features"
-      (fun
-        capture_payments
-        destination_on_behalf_of_charge_management
-        dispute_management
-        refund_management
-        smart_disputes_management
-      ->
-        {
-          capture_payments;
-          destination_on_behalf_of_charge_management;
-          dispute_management;
-          refund_management;
-          smart_disputes_management;
-        })
-    |> Jsont.Object.mem "capture_payments"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.capture_payments)
-    |> Jsont.Object.mem "destination_on_behalf_of_charge_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.destination_on_behalf_of_charge_management)
-    |> Jsont.Object.mem "dispute_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dispute_management)
-    |> Jsont.Object.mem "refund_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.refund_management)
-    |> Jsont.Object.mem "smart_disputes_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.smart_disputes_management)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_payments_features"
+           (fun
+             capture_payments
+             destination_on_behalf_of_charge_management
+             dispute_management
+             refund_management
+             smart_disputes_management
+           ->
+             {
+               capture_payments;
+               destination_on_behalf_of_charge_management;
+               dispute_management;
+               refund_management;
+               smart_disputes_management;
+             })
+        |> Jsont.Object.mem "capture_payments"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.capture_payments)
+        |> Jsont.Object.mem "destination_on_behalf_of_charge_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.destination_on_behalf_of_charge_management)
+        |> Jsont.Object.mem "dispute_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dispute_management)
+        |> Jsont.Object.mem "refund_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.refund_management)
+        |> Jsont.Object.mem "smart_disputes_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.smart_disputes_management)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~capture_payments ~destination_on_behalf_of_charge_management
       ~dispute_management ~refund_management ~smart_disputes_management () =
@@ -594,13 +645,15 @@ module Connect_embedded_payments_config_claim = struct
   type t = { enabled : bool; features : Connect_embedded_payments_features.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payments_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_payments_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_payments_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features" Connect_embedded_payments_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -614,32 +667,34 @@ module Connect_embedded_payment_disputes_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payment_disputes_features"
-      (fun
-        destination_on_behalf_of_charge_management
-        dispute_management
-        refund_management
-        smart_disputes_management
-      ->
-        {
-          destination_on_behalf_of_charge_management;
-          dispute_management;
-          refund_management;
-          smart_disputes_management;
-        })
-    |> Jsont.Object.mem "destination_on_behalf_of_charge_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.destination_on_behalf_of_charge_management)
-    |> Jsont.Object.mem "dispute_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dispute_management)
-    |> Jsont.Object.mem "refund_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.refund_management)
-    |> Jsont.Object.mem "smart_disputes_management"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.smart_disputes_management)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_payment_disputes_features"
+           (fun
+             destination_on_behalf_of_charge_management
+             dispute_management
+             refund_management
+             smart_disputes_management
+           ->
+             {
+               destination_on_behalf_of_charge_management;
+               dispute_management;
+               refund_management;
+               smart_disputes_management;
+             })
+        |> Jsont.Object.mem "destination_on_behalf_of_charge_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.destination_on_behalf_of_charge_management)
+        |> Jsont.Object.mem "dispute_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dispute_management)
+        |> Jsont.Object.mem "refund_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.refund_management)
+        |> Jsont.Object.mem "smart_disputes_management"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.smart_disputes_management)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_on_behalf_of_charge_management ~dispute_management
       ~refund_management ~smart_disputes_management () =
@@ -658,14 +713,16 @@ module Connect_embedded_payment_disputes_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payment_disputes_config"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_payment_disputes_features.jsont ~enc:(fun (r : t) ->
-           r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_payment_disputes_config"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_payment_disputes_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -674,13 +731,16 @@ module Connect_embedded_payment_method_settings_features = struct
   type t = { disable_stripe_user_authentication : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_payment_method_settings_features"
-      (fun disable_stripe_user_authentication ->
-        { disable_stripe_user_authentication })
-    |> Jsont.Object.mem "disable_stripe_user_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_payment_method_settings_features"
+           (fun disable_stripe_user_authentication ->
+             { disable_stripe_user_authentication })
+        |> Jsont.Object.mem "disable_stripe_user_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_stripe_user_authentication)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disable_stripe_user_authentication () =
     { disable_stripe_user_authentication }
@@ -693,15 +753,17 @@ module Connect_embedded_payment_method_settings_config_claim = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Connect_embedded_payment_method_settings_config_claim"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features"
-         Connect_embedded_payment_method_settings_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_payment_method_settings_config_claim"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features"
+             Connect_embedded_payment_method_settings_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -710,13 +772,15 @@ module Connect_embedded_base_config = struct
   type t = { enabled : bool; features : Connect_embedded_base_features.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_base_config"
-      (fun enabled features -> { enabled; features })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "features" Connect_embedded_base_features.jsont
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connect_embedded_base_config"
+           (fun enabled features -> { enabled; features })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "features" Connect_embedded_base_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~features () = { enabled; features }
 end
@@ -754,130 +818,136 @@ module Connect_embedded_account_session_create_components = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connect_embedded_account_session_create_components"
-      (fun
-        account_management
-        account_onboarding
-        balance_report
-        balances
-        disputes_list
-        documents
-        financial_account
-        financial_account_transactions
-        instant_payouts_promotion
-        issuing_card
-        issuing_cards_list
-        notification_banner
-        payment_details
-        payment_disputes
-        payment_method_settings
-        payments
-        payout_details
-        payout_reconciliation_report
-        payouts
-        payouts_list
-        reporting_chart
-        tax_registrations
-        tax_settings
-        terminal_hardware_orders
-        terminal_hardware_shop
-      ->
-        {
-          account_management;
-          account_onboarding;
-          balance_report;
-          balances;
-          disputes_list;
-          documents;
-          financial_account;
-          financial_account_transactions;
-          instant_payouts_promotion;
-          issuing_card;
-          issuing_cards_list;
-          notification_banner;
-          payment_details;
-          payment_disputes;
-          payment_method_settings;
-          payments;
-          payout_details;
-          payout_reconciliation_report;
-          payouts;
-          payouts_list;
-          reporting_chart;
-          tax_registrations;
-          tax_settings;
-          terminal_hardware_orders;
-          terminal_hardware_shop;
-        })
-    |> Jsont.Object.mem "account_management"
-         Connect_embedded_account_config_claim.jsont ~enc:(fun (r : t) ->
-           r.account_management)
-    |> Jsont.Object.mem "account_onboarding"
-         Connect_embedded_account_config_claim.jsont ~enc:(fun (r : t) ->
-           r.account_onboarding)
-    |> Jsont.Object.mem "balance_report"
-         Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
-           r.balance_report)
-    |> Jsont.Object.mem "balances" Connect_embedded_payouts_config.jsont
-         ~enc:(fun (r : t) -> r.balances)
-    |> Jsont.Object.mem "disputes_list"
-         Connect_embedded_disputes_list_config.jsont ~enc:(fun (r : t) ->
-           r.disputes_list)
-    |> Jsont.Object.mem "documents" Connect_embedded_base_config_claim.jsont
-         ~enc:(fun (r : t) -> r.documents)
-    |> Jsont.Object.mem "financial_account"
-         Connect_embedded_financial_account_config_claim.jsont
-         ~enc:(fun (r : t) -> r.financial_account)
-    |> Jsont.Object.mem "financial_account_transactions"
-         Connect_embedded_financial_account_transactions_config_claim.jsont
-         ~enc:(fun (r : t) -> r.financial_account_transactions)
-    |> Jsont.Object.mem "instant_payouts_promotion"
-         Connect_embedded_instant_payouts_promotion_config.jsont
-         ~enc:(fun (r : t) -> r.instant_payouts_promotion)
-    |> Jsont.Object.mem "issuing_card"
-         Connect_embedded_issuing_card_config_claim.jsont ~enc:(fun (r : t) ->
-           r.issuing_card)
-    |> Jsont.Object.mem "issuing_cards_list"
-         Connect_embedded_issuing_cards_list_config_claim.jsont
-         ~enc:(fun (r : t) -> r.issuing_cards_list)
-    |> Jsont.Object.mem "notification_banner"
-         Connect_embedded_notification_banner_config.jsont ~enc:(fun (r : t) ->
-           r.notification_banner)
-    |> Jsont.Object.mem "payment_details"
-         Connect_embedded_payments_config_claim.jsont ~enc:(fun (r : t) ->
-           r.payment_details)
-    |> Jsont.Object.mem "payment_disputes"
-         Connect_embedded_payment_disputes_config.jsont ~enc:(fun (r : t) ->
-           r.payment_disputes)
-    |> Jsont.Object.mem "payment_method_settings"
-         Connect_embedded_payment_method_settings_config_claim.jsont
-         ~enc:(fun (r : t) -> r.payment_method_settings)
-    |> Jsont.Object.mem "payments" Connect_embedded_payments_config_claim.jsont
-         ~enc:(fun (r : t) -> r.payments)
-    |> Jsont.Object.mem "payout_details"
-         Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
-           r.payout_details)
-    |> Jsont.Object.mem "payout_reconciliation_report"
-         Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
-           r.payout_reconciliation_report)
-    |> Jsont.Object.mem "payouts" Connect_embedded_payouts_config.jsont
-         ~enc:(fun (r : t) -> r.payouts)
-    |> Jsont.Object.mem "payouts_list" Connect_embedded_base_config_claim.jsont
-         ~enc:(fun (r : t) -> r.payouts_list)
-    |> Jsont.Object.mem "reporting_chart" Connect_embedded_base_config.jsont
-         ~enc:(fun (r : t) -> r.reporting_chart)
-    |> Jsont.Object.mem "tax_registrations"
-         Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
-           r.tax_registrations)
-    |> Jsont.Object.mem "tax_settings" Connect_embedded_base_config_claim.jsont
-         ~enc:(fun (r : t) -> r.tax_settings)
-    |> Jsont.Object.mem "terminal_hardware_orders"
-         Connect_embedded_base_config.jsont ~enc:(fun (r : t) ->
-           r.terminal_hardware_orders)
-    |> Jsont.Object.mem "terminal_hardware_shop"
-         Connect_embedded_base_config.jsont ~enc:(fun (r : t) ->
-           r.terminal_hardware_shop)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Connect_embedded_account_session_create_components"
+           (fun
+             account_management
+             account_onboarding
+             balance_report
+             balances
+             disputes_list
+             documents
+             financial_account
+             financial_account_transactions
+             instant_payouts_promotion
+             issuing_card
+             issuing_cards_list
+             notification_banner
+             payment_details
+             payment_disputes
+             payment_method_settings
+             payments
+             payout_details
+             payout_reconciliation_report
+             payouts
+             payouts_list
+             reporting_chart
+             tax_registrations
+             tax_settings
+             terminal_hardware_orders
+             terminal_hardware_shop
+           ->
+             {
+               account_management;
+               account_onboarding;
+               balance_report;
+               balances;
+               disputes_list;
+               documents;
+               financial_account;
+               financial_account_transactions;
+               instant_payouts_promotion;
+               issuing_card;
+               issuing_cards_list;
+               notification_banner;
+               payment_details;
+               payment_disputes;
+               payment_method_settings;
+               payments;
+               payout_details;
+               payout_reconciliation_report;
+               payouts;
+               payouts_list;
+               reporting_chart;
+               tax_registrations;
+               tax_settings;
+               terminal_hardware_orders;
+               terminal_hardware_shop;
+             })
+        |> Jsont.Object.mem "account_management"
+             Connect_embedded_account_config_claim.jsont ~enc:(fun (r : t) ->
+               r.account_management)
+        |> Jsont.Object.mem "account_onboarding"
+             Connect_embedded_account_config_claim.jsont ~enc:(fun (r : t) ->
+               r.account_onboarding)
+        |> Jsont.Object.mem "balance_report"
+             Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
+               r.balance_report)
+        |> Jsont.Object.mem "balances" Connect_embedded_payouts_config.jsont
+             ~enc:(fun (r : t) -> r.balances)
+        |> Jsont.Object.mem "disputes_list"
+             Connect_embedded_disputes_list_config.jsont ~enc:(fun (r : t) ->
+               r.disputes_list)
+        |> Jsont.Object.mem "documents" Connect_embedded_base_config_claim.jsont
+             ~enc:(fun (r : t) -> r.documents)
+        |> Jsont.Object.mem "financial_account"
+             Connect_embedded_financial_account_config_claim.jsont
+             ~enc:(fun (r : t) -> r.financial_account)
+        |> Jsont.Object.mem "financial_account_transactions"
+             Connect_embedded_financial_account_transactions_config_claim.jsont
+             ~enc:(fun (r : t) -> r.financial_account_transactions)
+        |> Jsont.Object.mem "instant_payouts_promotion"
+             Connect_embedded_instant_payouts_promotion_config.jsont
+             ~enc:(fun (r : t) -> r.instant_payouts_promotion)
+        |> Jsont.Object.mem "issuing_card"
+             Connect_embedded_issuing_card_config_claim.jsont
+             ~enc:(fun (r : t) -> r.issuing_card)
+        |> Jsont.Object.mem "issuing_cards_list"
+             Connect_embedded_issuing_cards_list_config_claim.jsont
+             ~enc:(fun (r : t) -> r.issuing_cards_list)
+        |> Jsont.Object.mem "notification_banner"
+             Connect_embedded_notification_banner_config.jsont
+             ~enc:(fun (r : t) -> r.notification_banner)
+        |> Jsont.Object.mem "payment_details"
+             Connect_embedded_payments_config_claim.jsont ~enc:(fun (r : t) ->
+               r.payment_details)
+        |> Jsont.Object.mem "payment_disputes"
+             Connect_embedded_payment_disputes_config.jsont ~enc:(fun (r : t) ->
+               r.payment_disputes)
+        |> Jsont.Object.mem "payment_method_settings"
+             Connect_embedded_payment_method_settings_config_claim.jsont
+             ~enc:(fun (r : t) -> r.payment_method_settings)
+        |> Jsont.Object.mem "payments"
+             Connect_embedded_payments_config_claim.jsont ~enc:(fun (r : t) ->
+               r.payments)
+        |> Jsont.Object.mem "payout_details"
+             Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
+               r.payout_details)
+        |> Jsont.Object.mem "payout_reconciliation_report"
+             Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
+               r.payout_reconciliation_report)
+        |> Jsont.Object.mem "payouts" Connect_embedded_payouts_config.jsont
+             ~enc:(fun (r : t) -> r.payouts)
+        |> Jsont.Object.mem "payouts_list"
+             Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
+               r.payouts_list)
+        |> Jsont.Object.mem "reporting_chart" Connect_embedded_base_config.jsont
+             ~enc:(fun (r : t) -> r.reporting_chart)
+        |> Jsont.Object.mem "tax_registrations"
+             Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
+               r.tax_registrations)
+        |> Jsont.Object.mem "tax_settings"
+             Connect_embedded_base_config_claim.jsont ~enc:(fun (r : t) ->
+               r.tax_settings)
+        |> Jsont.Object.mem "terminal_hardware_orders"
+             Connect_embedded_base_config.jsont ~enc:(fun (r : t) ->
+               r.terminal_hardware_orders)
+        |> Jsont.Object.mem "terminal_hardware_shop"
+             Connect_embedded_base_config.jsont ~enc:(fun (r : t) ->
+               r.terminal_hardware_shop)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_management ~account_onboarding ~balance_report ~balances
       ~disputes_list ~documents ~financial_account
@@ -927,26 +997,36 @@ module Account_session = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_session"
-      (fun account client_secret components expires_at livemode object_ ->
-        { account; client_secret; components; expires_at; livemode; object_ })
-    |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "client_secret"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "components"
-         Connect_embedded_account_session_create_components.jsont
-         ~enc:(fun (r : t) -> r.components)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_session"
+           (fun account client_secret components expires_at livemode object_ ->
+             {
+               account;
+               client_secret;
+               components;
+               expires_at;
+               livemode;
+               object_;
+             })
+        |> Jsont.Object.mem "account" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "client_secret"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "components"
+             Connect_embedded_account_session_create_components.jsont
+             ~enc:(fun (r : t) -> r.components)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~client_secret ~components ?expires_at ~livemode () =
     {

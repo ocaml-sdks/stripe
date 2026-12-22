@@ -10,35 +10,38 @@ module Quote_application = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "id"; "name"; "object" ], [ "id"; "name"; "object" ]))
-            Schemas_d504134a.Application.jsont
-            (fun x -> Application x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "deleted"; "id"; "name"; "object" ],
-                 [ "deleted"; "id"; "name"; "object" ] ))
-            Schemas_d504134a.Deleted_application.jsont
-            (fun x -> Deleted_application x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Application x ->
-          Openapi_runtime.Untagged.encode Schemas_d504134a.Application.jsont x
-      | Deleted_application x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_d504134a.Deleted_application.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_application" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "id"; "name"; "object" ], [ "id"; "name"; "object" ]))
+                 Schemas_d504134a.Application.jsont
+                 (fun x -> Application x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "name"; "object" ],
+                      [ "deleted"; "id"; "name"; "object" ] ))
+                 Schemas_d504134a.Deleted_application.jsont
+                 (fun x -> Deleted_application x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Application x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_d504134a.Application.jsont x
+           | Deleted_application x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_d504134a.Deleted_application.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_application" ~dec ~enc Jsont.json))
 end
 
 module Quotes_resource_automatic_tax_status = struct
@@ -57,8 +60,10 @@ module Quotes_resource_automatic_tax_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Quotes_resource_automatic_tax_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Quotes_resource_automatic_tax_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Quotes_resource_automatic_tax = struct
@@ -70,20 +75,22 @@ module Quotes_resource_automatic_tax = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_automatic_tax"
-      (fun enabled liability provider status ->
-        { enabled; liability; provider; status })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "liability"
-         (Jsont.option Schemas_20d14b1e_13.Connect_account_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.liability)
-    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Quotes_resource_automatic_tax_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_automatic_tax"
+           (fun enabled liability provider status ->
+             { enabled; liability; provider; status })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "liability"
+             (Jsont.option Schemas_20d14b1e_13.Connect_account_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.liability)
+        |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Quotes_resource_automatic_tax_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?liability ?provider ?status () =
     { enabled; liability; provider; status }
@@ -103,8 +110,10 @@ module Quote_collection_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Quote_collection_method" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Quote_collection_method" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Quotes_resource_total_details_resource_breakdown = struct
@@ -114,19 +123,22 @@ module Quotes_resource_total_details_resource_breakdown = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_total_details_resource_breakdown"
-      (fun discounts taxes -> { discounts; taxes })
-    |> Jsont.Object.mem "discounts"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_4bd51a26.Line_items_discount_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.discounts)
-    |> Jsont.Object.mem "taxes"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_20d14b1e_12.Line_items_tax_amount.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.taxes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Quotes_resource_total_details_resource_breakdown"
+           (fun discounts taxes -> { discounts; taxes })
+        |> Jsont.Object.mem "discounts"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_4bd51a26.Line_items_discount_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.discounts)
+        |> Jsont.Object.mem "taxes"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_20d14b1e_12.Line_items_tax_amount.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.taxes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~discounts ~taxes () = { discounts; taxes }
 end
@@ -140,22 +152,26 @@ module Quotes_resource_total_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_total_details"
-      (fun amount_discount amount_shipping amount_tax breakdown ->
-        { amount_discount; amount_shipping; amount_tax; breakdown })
-    |> Jsont.Object.mem "amount_discount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_discount)
-    |> Jsont.Object.mem "amount_shipping" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_shipping)
-    |> Jsont.Object.mem "amount_tax"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_tax)
-    |> Jsont.Object.mem "breakdown"
-         (Jsont.option Quotes_resource_total_details_resource_breakdown.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.breakdown)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_total_details"
+           (fun amount_discount amount_shipping amount_tax breakdown ->
+             { amount_discount; amount_shipping; amount_tax; breakdown })
+        |> Jsont.Object.mem "amount_discount"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_discount)
+        |> Jsont.Object.mem "amount_shipping"
+             (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.amount_shipping)
+        |> Jsont.Object.mem "amount_tax"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_tax)
+        |> Jsont.Object.mem "breakdown"
+             (Jsont.option
+                Quotes_resource_total_details_resource_breakdown.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.breakdown)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_discount ?amount_shipping ~amount_tax ?breakdown () =
     { amount_discount; amount_shipping; amount_tax; breakdown }
@@ -171,28 +187,37 @@ module Quotes_resource_recurring = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_recurring"
-      (fun amount_subtotal amount_total interval interval_count total_details ->
-        {
-          amount_subtotal;
-          amount_total;
-          interval;
-          interval_count;
-          total_details;
-        })
-    |> Jsont.Object.mem "amount_subtotal"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_subtotal)
-    |> Jsont.Object.mem "amount_total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_total)
-    |> Jsont.Object.mem "interval" Schemas_dfb9ec2a.Plan_interval.jsont
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.mem "total_details" Quotes_resource_total_details.jsont
-         ~enc:(fun (r : t) -> r.total_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_recurring"
+           (fun
+             amount_subtotal
+             amount_total
+             interval
+             interval_count
+             total_details
+           ->
+             {
+               amount_subtotal;
+               amount_total;
+               interval;
+               interval_count;
+               total_details;
+             })
+        |> Jsont.Object.mem "amount_subtotal"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_subtotal)
+        |> Jsont.Object.mem "amount_total"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_total)
+        |> Jsont.Object.mem "interval" Schemas_dfb9ec2a.Plan_interval.jsont
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.mem "total_details" Quotes_resource_total_details.jsont
+             ~enc:(fun (r : t) -> r.total_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_subtotal ~amount_total ~interval ~interval_count
       ~total_details () =
@@ -208,19 +233,23 @@ module Quotes_resource_upfront_line_items = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_upfront_line_items"
-      (fun data has_more object_ url -> { data; has_more; object_; url })
-    |> Jsont.Object.mem "data"
-         (Openapi_runtime.lenient [] (Jsont.list Schemas_4bd51a26.Item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "has_more" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_upfront_line_items"
+           (fun data has_more object_ url -> { data; has_more; object_; url })
+        |> Jsont.Object.mem "data"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_4bd51a26.Item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "has_more"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
@@ -234,22 +263,24 @@ module Quotes_resource_upfront = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_upfront"
-      (fun amount_subtotal amount_total line_items total_details ->
-        { amount_subtotal; amount_total; line_items; total_details })
-    |> Jsont.Object.mem "amount_subtotal"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_subtotal)
-    |> Jsont.Object.mem "amount_total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_total)
-    |> Jsont.Object.mem "line_items"
-         (Jsont.option Quotes_resource_upfront_line_items.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line_items)
-    |> Jsont.Object.mem "total_details" Quotes_resource_total_details.jsont
-         ~enc:(fun (r : t) -> r.total_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_upfront"
+           (fun amount_subtotal amount_total line_items total_details ->
+             { amount_subtotal; amount_total; line_items; total_details })
+        |> Jsont.Object.mem "amount_subtotal"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_subtotal)
+        |> Jsont.Object.mem "amount_total"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.amount_total)
+        |> Jsont.Object.mem "line_items"
+             (Jsont.option Quotes_resource_upfront_line_items.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line_items)
+        |> Jsont.Object.mem "total_details" Quotes_resource_total_details.jsont
+             ~enc:(fun (r : t) -> r.total_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_subtotal ~amount_total ?line_items ~total_details () =
     { amount_subtotal; amount_total; line_items; total_details }
@@ -262,14 +293,16 @@ module Quotes_resource_computed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_computed" (fun recurring upfront ->
-        { recurring; upfront })
-    |> Jsont.Object.mem "recurring"
-         (Jsont.option Quotes_resource_recurring.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.recurring)
-    |> Jsont.Object.mem "upfront" Quotes_resource_upfront.jsont
-         ~enc:(fun (r : t) -> r.upfront)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_computed"
+           (fun recurring upfront -> { recurring; upfront })
+        |> Jsont.Object.mem "recurring"
+             (Jsont.option Quotes_resource_recurring.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.recurring)
+        |> Jsont.Object.mem "upfront" Quotes_resource_upfront.jsont
+             ~enc:(fun (r : t) -> r.upfront)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?recurring ~upfront () = { recurring; upfront }
 end
@@ -282,76 +315,80 @@ module Quote_customer = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "address";
-                   "balance";
-                   "business_name";
-                   "cash_balance";
-                   "created";
-                   "currency";
-                   "customer_account";
-                   "default_source";
-                   "delinquent";
-                   "description";
-                   "discount";
-                   "email";
-                   "id";
-                   "individual_name";
-                   "invoice_credit_balance";
-                   "invoice_prefix";
-                   "invoice_settings";
-                   "livemode";
-                   "metadata";
-                   "name";
-                   "next_invoice_sequence";
-                   "object";
-                   "phone";
-                   "preferred_locales";
-                   "shipping";
-                   "sources";
-                   "subscriptions";
-                   "tax";
-                   "tax_exempt";
-                   "tax_ids";
-                   "test_clock";
-                 ],
-                 [
-                   "created";
-                   "default_source";
-                   "description";
-                   "email";
-                   "id";
-                   "livemode";
-                   "object";
-                   "shipping";
-                 ] ))
-            Schemas_20d14b1e_13.Customer.jsont
-            (fun x -> Customer x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_20d14b1e_2.Deleted_customer.jsont
-            (fun x -> Deleted_customer x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Customer x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Customer.jsont x
-      | Deleted_customer x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_2.Deleted_customer.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_customer" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "address";
+                        "balance";
+                        "business_name";
+                        "cash_balance";
+                        "created";
+                        "currency";
+                        "customer_account";
+                        "default_source";
+                        "delinquent";
+                        "description";
+                        "discount";
+                        "email";
+                        "id";
+                        "individual_name";
+                        "invoice_credit_balance";
+                        "invoice_prefix";
+                        "invoice_settings";
+                        "livemode";
+                        "metadata";
+                        "name";
+                        "next_invoice_sequence";
+                        "object";
+                        "phone";
+                        "preferred_locales";
+                        "shipping";
+                        "sources";
+                        "subscriptions";
+                        "tax";
+                        "tax_exempt";
+                        "tax_ids";
+                        "test_clock";
+                      ],
+                      [
+                        "created";
+                        "default_source";
+                        "description";
+                        "email";
+                        "id";
+                        "livemode";
+                        "object";
+                        "shipping";
+                      ] ))
+                 Schemas_20d14b1e_13.Customer.jsont
+                 (fun x -> Customer x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_20d14b1e_2.Deleted_customer.jsont
+                 (fun x -> Deleted_customer x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Customer x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Customer.jsont x
+           | Deleted_customer x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_2.Deleted_customer.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_customer" ~dec ~enc Jsont.json))
 end
 
 module Quote_default_tax_rates_item = struct
@@ -361,65 +398,67 @@ module Quote_default_tax_rates_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "country";
-                   "created";
-                   "description";
-                   "display_name";
-                   "effective_percentage";
-                   "flat_amount";
-                   "id";
-                   "inclusive";
-                   "jurisdiction";
-                   "jurisdiction_level";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "percentage";
-                   "rate_type";
-                   "state";
-                   "tax_type";
-                 ],
-                 [
-                   "active";
-                   "country";
-                   "created";
-                   "description";
-                   "display_name";
-                   "effective_percentage";
-                   "flat_amount";
-                   "id";
-                   "inclusive";
-                   "jurisdiction";
-                   "jurisdiction_level";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "percentage";
-                   "rate_type";
-                   "state";
-                   "tax_type";
-                 ] ))
-            Schemas_a6ac4c1d.Tax_rate.jsont
-            (fun x -> Tax_rate x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Tax_rate x ->
-          Openapi_runtime.Untagged.encode Schemas_a6ac4c1d.Tax_rate.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_default_tax_rates_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "country";
+                        "created";
+                        "description";
+                        "display_name";
+                        "effective_percentage";
+                        "flat_amount";
+                        "id";
+                        "inclusive";
+                        "jurisdiction";
+                        "jurisdiction_level";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "percentage";
+                        "rate_type";
+                        "state";
+                        "tax_type";
+                      ],
+                      [
+                        "active";
+                        "country";
+                        "created";
+                        "description";
+                        "display_name";
+                        "effective_percentage";
+                        "flat_amount";
+                        "id";
+                        "inclusive";
+                        "jurisdiction";
+                        "jurisdiction_level";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "percentage";
+                        "rate_type";
+                        "state";
+                        "tax_type";
+                      ] ))
+                 Schemas_a6ac4c1d.Tax_rate.jsont
+                 (fun x -> Tax_rate x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Tax_rate x ->
+               Openapi_runtime.Untagged.encode Schemas_a6ac4c1d.Tax_rate.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_default_tax_rates_item" ~dec ~enc Jsont.json))
 end
 
 module Quote_invoice = struct
@@ -430,186 +469,190 @@ module Quote_invoice = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "account_country";
-                   "account_name";
-                   "account_tax_ids";
-                   "amount_due";
-                   "amount_overpaid";
-                   "amount_paid";
-                   "amount_paid_off_stripe";
-                   "amount_remaining";
-                   "amount_shipping";
-                   "application";
-                   "attempt_count";
-                   "attempted";
-                   "auto_advance";
-                   "automatic_tax";
-                   "automatically_finalizes_at";
-                   "billing_reason";
-                   "collection_method";
-                   "confirmation_secret";
-                   "created";
-                   "currency";
-                   "custom_fields";
-                   "customer";
-                   "customer_account";
-                   "customer_address";
-                   "customer_email";
-                   "customer_name";
-                   "customer_phone";
-                   "customer_shipping";
-                   "customer_tax_exempt";
-                   "customer_tax_ids";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "due_date";
-                   "effective_at";
-                   "ending_balance";
-                   "footer";
-                   "from_invoice";
-                   "hosted_invoice_url";
-                   "id";
-                   "invoice_pdf";
-                   "issuer";
-                   "last_finalization_error";
-                   "latest_revision";
-                   "lines";
-                   "livemode";
-                   "metadata";
-                   "next_payment_attempt";
-                   "number";
-                   "object";
-                   "on_behalf_of";
-                   "parent";
-                   "payment_settings";
-                   "payments";
-                   "period_end";
-                   "period_start";
-                   "post_payment_credit_notes_amount";
-                   "pre_payment_credit_notes_amount";
-                   "receipt_number";
-                   "rendering";
-                   "shipping_cost";
-                   "shipping_details";
-                   "starting_balance";
-                   "statement_descriptor";
-                   "status";
-                   "status_details";
-                   "status_transitions";
-                   "subscription";
-                   "subtotal";
-                   "subtotal_excluding_tax";
-                   "test_clock";
-                   "threshold_reason";
-                   "total";
-                   "total_discount_amounts";
-                   "total_excluding_tax";
-                   "total_pretax_credit_amounts";
-                   "total_taxes";
-                   "webhooks_delivered_at";
-                 ],
-                 [
-                   "account_country";
-                   "account_name";
-                   "account_tax_ids";
-                   "amount_due";
-                   "amount_overpaid";
-                   "amount_paid";
-                   "amount_remaining";
-                   "amount_shipping";
-                   "application";
-                   "attempt_count";
-                   "attempted";
-                   "automatic_tax";
-                   "automatically_finalizes_at";
-                   "billing_reason";
-                   "collection_method";
-                   "created";
-                   "currency";
-                   "custom_fields";
-                   "customer";
-                   "customer_account";
-                   "customer_address";
-                   "customer_email";
-                   "customer_name";
-                   "customer_phone";
-                   "customer_shipping";
-                   "customer_tax_exempt";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "due_date";
-                   "effective_at";
-                   "ending_balance";
-                   "footer";
-                   "from_invoice";
-                   "issuer";
-                   "last_finalization_error";
-                   "latest_revision";
-                   "lines";
-                   "livemode";
-                   "metadata";
-                   "next_payment_attempt";
-                   "number";
-                   "object";
-                   "on_behalf_of";
-                   "parent";
-                   "payment_settings";
-                   "period_end";
-                   "period_start";
-                   "post_payment_credit_notes_amount";
-                   "pre_payment_credit_notes_amount";
-                   "receipt_number";
-                   "rendering";
-                   "shipping_cost";
-                   "shipping_details";
-                   "starting_balance";
-                   "statement_descriptor";
-                   "status";
-                   "status_transitions";
-                   "subtotal";
-                   "subtotal_excluding_tax";
-                   "test_clock";
-                   "total";
-                   "total_discount_amounts";
-                   "total_excluding_tax";
-                   "total_pretax_credit_amounts";
-                   "total_taxes";
-                   "webhooks_delivered_at";
-                 ] ))
-            Schemas_20d14b1e_13.Invoice.jsont
-            (fun x -> Invoice x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_20d14b1e_12.Deleted_invoice.jsont
-            (fun x -> Deleted_invoice x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Invoice x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Invoice.jsont x
-      | Deleted_invoice x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_12.Deleted_invoice.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_invoice" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "account_country";
+                        "account_name";
+                        "account_tax_ids";
+                        "amount_due";
+                        "amount_overpaid";
+                        "amount_paid";
+                        "amount_paid_off_stripe";
+                        "amount_remaining";
+                        "amount_shipping";
+                        "application";
+                        "attempt_count";
+                        "attempted";
+                        "auto_advance";
+                        "automatic_tax";
+                        "automatically_finalizes_at";
+                        "billing_reason";
+                        "collection_method";
+                        "confirmation_secret";
+                        "created";
+                        "currency";
+                        "custom_fields";
+                        "customer";
+                        "customer_account";
+                        "customer_address";
+                        "customer_email";
+                        "customer_name";
+                        "customer_phone";
+                        "customer_shipping";
+                        "customer_tax_exempt";
+                        "customer_tax_ids";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "due_date";
+                        "effective_at";
+                        "ending_balance";
+                        "footer";
+                        "from_invoice";
+                        "hosted_invoice_url";
+                        "id";
+                        "invoice_pdf";
+                        "issuer";
+                        "last_finalization_error";
+                        "latest_revision";
+                        "lines";
+                        "livemode";
+                        "metadata";
+                        "next_payment_attempt";
+                        "number";
+                        "object";
+                        "on_behalf_of";
+                        "parent";
+                        "payment_settings";
+                        "payments";
+                        "period_end";
+                        "period_start";
+                        "post_payment_credit_notes_amount";
+                        "pre_payment_credit_notes_amount";
+                        "receipt_number";
+                        "rendering";
+                        "shipping_cost";
+                        "shipping_details";
+                        "starting_balance";
+                        "statement_descriptor";
+                        "status";
+                        "status_details";
+                        "status_transitions";
+                        "subscription";
+                        "subtotal";
+                        "subtotal_excluding_tax";
+                        "test_clock";
+                        "threshold_reason";
+                        "total";
+                        "total_discount_amounts";
+                        "total_excluding_tax";
+                        "total_pretax_credit_amounts";
+                        "total_taxes";
+                        "webhooks_delivered_at";
+                      ],
+                      [
+                        "account_country";
+                        "account_name";
+                        "account_tax_ids";
+                        "amount_due";
+                        "amount_overpaid";
+                        "amount_paid";
+                        "amount_remaining";
+                        "amount_shipping";
+                        "application";
+                        "attempt_count";
+                        "attempted";
+                        "automatic_tax";
+                        "automatically_finalizes_at";
+                        "billing_reason";
+                        "collection_method";
+                        "created";
+                        "currency";
+                        "custom_fields";
+                        "customer";
+                        "customer_account";
+                        "customer_address";
+                        "customer_email";
+                        "customer_name";
+                        "customer_phone";
+                        "customer_shipping";
+                        "customer_tax_exempt";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "due_date";
+                        "effective_at";
+                        "ending_balance";
+                        "footer";
+                        "from_invoice";
+                        "issuer";
+                        "last_finalization_error";
+                        "latest_revision";
+                        "lines";
+                        "livemode";
+                        "metadata";
+                        "next_payment_attempt";
+                        "number";
+                        "object";
+                        "on_behalf_of";
+                        "parent";
+                        "payment_settings";
+                        "period_end";
+                        "period_start";
+                        "post_payment_credit_notes_amount";
+                        "pre_payment_credit_notes_amount";
+                        "receipt_number";
+                        "rendering";
+                        "shipping_cost";
+                        "shipping_details";
+                        "starting_balance";
+                        "statement_descriptor";
+                        "status";
+                        "status_transitions";
+                        "subtotal";
+                        "subtotal_excluding_tax";
+                        "test_clock";
+                        "total";
+                        "total_discount_amounts";
+                        "total_excluding_tax";
+                        "total_pretax_credit_amounts";
+                        "total_taxes";
+                        "webhooks_delivered_at";
+                      ] ))
+                 Schemas_20d14b1e_13.Invoice.jsont
+                 (fun x -> Invoice x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_20d14b1e_12.Deleted_invoice.jsont
+                 (fun x -> Deleted_invoice x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Invoice x ->
+               Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Invoice.jsont
+                 x
+           | Deleted_invoice x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_12.Deleted_invoice.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_invoice" ~dec ~enc Jsont.json))
 end
 
 module Invoice_setting_quote_setting = struct
@@ -623,24 +666,28 @@ module Invoice_setting_quote_setting = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Invoice_setting_quote_setting"
-      (fun custom_fields days_until_due description footer issuer ->
-        { custom_fields; days_until_due; description; footer; issuer })
-    |> Jsont.Object.mem "custom_fields"
-         (Jsont.option
-            (Jsont.list Schemas_20d14b1e_2.Invoice_setting_custom_field.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.custom_fields)
-    |> Jsont.Object.mem "days_until_due" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.days_until_due)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "footer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.footer)
-    |> Jsont.Object.mem "issuer"
-         Schemas_20d14b1e_13.Connect_account_reference.jsont
-         ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Invoice_setting_quote_setting"
+           (fun custom_fields days_until_due description footer issuer ->
+             { custom_fields; days_until_due; description; footer; issuer })
+        |> Jsont.Object.mem "custom_fields"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_20d14b1e_2.Invoice_setting_custom_field.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.custom_fields)
+        |> Jsont.Object.mem "days_until_due" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.days_until_due)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "footer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.footer)
+        |> Jsont.Object.mem "issuer"
+             Schemas_20d14b1e_13.Connect_account_reference.jsont
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_fields ?days_until_due ?description ?footer ~issuer () =
     { custom_fields; days_until_due; description; footer; issuer }
@@ -655,19 +702,23 @@ module Quote_line_items = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quote_line_items" (fun data has_more object_ url ->
-        { data; has_more; object_; url })
-    |> Jsont.Object.mem "data"
-         (Openapi_runtime.lenient [] (Jsont.list Schemas_4bd51a26.Item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "has_more" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quote_line_items"
+           (fun data has_more object_ url -> { data; has_more; object_; url })
+        |> Jsont.Object.mem "data"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_4bd51a26.Item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "has_more"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
@@ -690,7 +741,10 @@ module Quote_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Quote_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Quote_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Quotes_resource_status_transitions = struct
@@ -701,22 +755,24 @@ module Quotes_resource_status_transitions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_status_transitions"
-      (fun accepted_at canceled_at finalized_at ->
-        { accepted_at; canceled_at; finalized_at })
-    |> Jsont.Object.mem "accepted_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accepted_at)
-    |> Jsont.Object.mem "canceled_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.canceled_at)
-    |> Jsont.Object.mem "finalized_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.finalized_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_status_transitions"
+           (fun accepted_at canceled_at finalized_at ->
+             { accepted_at; canceled_at; finalized_at })
+        |> Jsont.Object.mem "accepted_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accepted_at)
+        |> Jsont.Object.mem "canceled_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.canceled_at)
+        |> Jsont.Object.mem "finalized_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.finalized_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accepted_at ?canceled_at ?finalized_at () =
     { accepted_at; canceled_at; finalized_at }
@@ -729,125 +785,127 @@ module Quote_subscription = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "application";
-                   "application_fee_percent";
-                   "automatic_tax";
-                   "billing_cycle_anchor";
-                   "billing_cycle_anchor_config";
-                   "billing_mode";
-                   "billing_schedules";
-                   "billing_thresholds";
-                   "cancel_at";
-                   "cancel_at_period_end";
-                   "canceled_at";
-                   "cancellation_details";
-                   "collection_method";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "days_until_due";
-                   "default_payment_method";
-                   "default_source";
-                   "default_tax_rates";
-                   "description";
-                   "discounts";
-                   "ended_at";
-                   "id";
-                   "invoice_settings";
-                   "items";
-                   "latest_invoice";
-                   "livemode";
-                   "managed_payments";
-                   "metadata";
-                   "next_pending_invoice_item_invoice";
-                   "object";
-                   "on_behalf_of";
-                   "pause_collection";
-                   "payment_settings";
-                   "pending_invoice_item_interval";
-                   "pending_setup_intent";
-                   "pending_update";
-                   "presentment_details";
-                   "schedule";
-                   "start_date";
-                   "status";
-                   "status_details";
-                   "test_clock";
-                   "transfer_data";
-                   "trial_end";
-                   "trial_settings";
-                   "trial_start";
-                 ],
-                 [
-                   "application";
-                   "application_fee_percent";
-                   "automatic_tax";
-                   "billing_cycle_anchor";
-                   "billing_cycle_anchor_config";
-                   "billing_mode";
-                   "billing_schedules";
-                   "billing_thresholds";
-                   "cancel_at";
-                   "cancel_at_period_end";
-                   "canceled_at";
-                   "cancellation_details";
-                   "collection_method";
-                   "created";
-                   "currency";
-                   "customer";
-                   "customer_account";
-                   "days_until_due";
-                   "default_payment_method";
-                   "default_source";
-                   "description";
-                   "discounts";
-                   "ended_at";
-                   "id";
-                   "invoice_settings";
-                   "items";
-                   "latest_invoice";
-                   "livemode";
-                   "managed_payments";
-                   "metadata";
-                   "next_pending_invoice_item_invoice";
-                   "object";
-                   "on_behalf_of";
-                   "pause_collection";
-                   "payment_settings";
-                   "pending_invoice_item_interval";
-                   "pending_setup_intent";
-                   "pending_update";
-                   "schedule";
-                   "start_date";
-                   "status";
-                   "test_clock";
-                   "transfer_data";
-                   "trial_end";
-                   "trial_settings";
-                   "trial_start";
-                 ] ))
-            Schemas_20d14b1e_13.Subscription.jsont
-            (fun x -> Subscription x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Subscription x ->
-          Openapi_runtime.Untagged.encode Schemas_20d14b1e_13.Subscription.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_subscription" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "application";
+                        "application_fee_percent";
+                        "automatic_tax";
+                        "billing_cycle_anchor";
+                        "billing_cycle_anchor_config";
+                        "billing_mode";
+                        "billing_schedules";
+                        "billing_thresholds";
+                        "cancel_at";
+                        "cancel_at_period_end";
+                        "canceled_at";
+                        "cancellation_details";
+                        "collection_method";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "days_until_due";
+                        "default_payment_method";
+                        "default_source";
+                        "default_tax_rates";
+                        "description";
+                        "discounts";
+                        "ended_at";
+                        "id";
+                        "invoice_settings";
+                        "items";
+                        "latest_invoice";
+                        "livemode";
+                        "managed_payments";
+                        "metadata";
+                        "next_pending_invoice_item_invoice";
+                        "object";
+                        "on_behalf_of";
+                        "pause_collection";
+                        "payment_settings";
+                        "pending_invoice_item_interval";
+                        "pending_setup_intent";
+                        "pending_update";
+                        "presentment_details";
+                        "schedule";
+                        "start_date";
+                        "status";
+                        "status_details";
+                        "test_clock";
+                        "transfer_data";
+                        "trial_end";
+                        "trial_settings";
+                        "trial_start";
+                      ],
+                      [
+                        "application";
+                        "application_fee_percent";
+                        "automatic_tax";
+                        "billing_cycle_anchor";
+                        "billing_cycle_anchor_config";
+                        "billing_mode";
+                        "billing_schedules";
+                        "billing_thresholds";
+                        "cancel_at";
+                        "cancel_at_period_end";
+                        "canceled_at";
+                        "cancellation_details";
+                        "collection_method";
+                        "created";
+                        "currency";
+                        "customer";
+                        "customer_account";
+                        "days_until_due";
+                        "default_payment_method";
+                        "default_source";
+                        "description";
+                        "discounts";
+                        "ended_at";
+                        "id";
+                        "invoice_settings";
+                        "items";
+                        "latest_invoice";
+                        "livemode";
+                        "managed_payments";
+                        "metadata";
+                        "next_pending_invoice_item_invoice";
+                        "object";
+                        "on_behalf_of";
+                        "pause_collection";
+                        "payment_settings";
+                        "pending_invoice_item_interval";
+                        "pending_setup_intent";
+                        "pending_update";
+                        "schedule";
+                        "start_date";
+                        "status";
+                        "test_clock";
+                        "transfer_data";
+                        "trial_end";
+                        "trial_settings";
+                        "trial_start";
+                      ] ))
+                 Schemas_20d14b1e_13.Subscription.jsont
+                 (fun x -> Subscription x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Subscription x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Subscription.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_subscription" ~dec ~enc Jsont.json))
 end
 
 module Quotes_resource_subscription_data_billing_mode = struct
@@ -858,18 +916,20 @@ module Quotes_resource_subscription_data_billing_mode = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_subscription_data_billing_mode"
-      (fun flexible type_ -> { flexible; type_ })
-    |> Jsont.Object.mem "flexible"
-         (Jsont.option
-            Schemas_20d14b1e_11.Subscriptions_resource_billing_mode_flexible
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flexible)
-    |> Jsont.Object.mem "type"
-         Schemas_20d14b1e_11.Subscriptions_resource_billing_mode_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_subscription_data_billing_mode"
+           (fun flexible type_ -> { flexible; type_ })
+        |> Jsont.Object.mem "flexible"
+             (Jsont.option
+                Schemas_20d14b1e_11.Subscriptions_resource_billing_mode_flexible
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flexible)
+        |> Jsont.Object.mem "type"
+             Schemas_20d14b1e_11.Subscriptions_resource_billing_mode_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?flexible ~type_ () = { flexible; type_ }
 end
@@ -884,32 +944,41 @@ module Quotes_resource_subscription_data_subscription_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_subscription_data_subscription_data"
-      (fun billing_mode description effective_date metadata trial_period_days ->
-        {
-          billing_mode;
-          description;
-          effective_date;
-          metadata;
-          trial_period_days;
-        })
-    |> Jsont.Object.mem "billing_mode"
-         Quotes_resource_subscription_data_billing_mode.jsont
-         ~enc:(fun (r : t) -> r.billing_mode)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "effective_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "trial_period_days" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.trial_period_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Quotes_resource_subscription_data_subscription_data"
+           (fun
+             billing_mode
+             description
+             effective_date
+             metadata
+             trial_period_days
+           ->
+             {
+               billing_mode;
+               description;
+               effective_date;
+               metadata;
+               trial_period_days;
+             })
+        |> Jsont.Object.mem "billing_mode"
+             Quotes_resource_subscription_data_billing_mode.jsont
+             ~enc:(fun (r : t) -> r.billing_mode)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "effective_date"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "trial_period_days" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.trial_period_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~billing_mode ?description ?effective_date ?metadata
       ?trial_period_days () =
@@ -923,72 +992,74 @@ module Quote_subscription_schedule = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "application";
-                   "billing_mode";
-                   "canceled_at";
-                   "completed_at";
-                   "created";
-                   "current_phase";
-                   "customer";
-                   "customer_account";
-                   "default_settings";
-                   "end_behavior";
-                   "id";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "pause_schedules";
-                   "phases";
-                   "released_at";
-                   "released_subscription";
-                   "status";
-                   "subscription";
-                   "test_clock";
-                 ],
-                 [
-                   "application";
-                   "billing_mode";
-                   "canceled_at";
-                   "completed_at";
-                   "created";
-                   "current_phase";
-                   "customer";
-                   "customer_account";
-                   "default_settings";
-                   "end_behavior";
-                   "id";
-                   "livemode";
-                   "metadata";
-                   "object";
-                   "pause_schedules";
-                   "phases";
-                   "released_at";
-                   "released_subscription";
-                   "status";
-                   "subscription";
-                   "test_clock";
-                 ] ))
-            Schemas_20d14b1e_13.Subscription_schedule_2.jsont
-            (fun x -> Subscription_schedule_2 x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Subscription_schedule_2 x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_13.Subscription_schedule_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_subscription_schedule" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "application";
+                        "billing_mode";
+                        "canceled_at";
+                        "completed_at";
+                        "created";
+                        "current_phase";
+                        "customer";
+                        "customer_account";
+                        "default_settings";
+                        "end_behavior";
+                        "id";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "pause_schedules";
+                        "phases";
+                        "released_at";
+                        "released_subscription";
+                        "status";
+                        "subscription";
+                        "test_clock";
+                      ],
+                      [
+                        "application";
+                        "billing_mode";
+                        "canceled_at";
+                        "completed_at";
+                        "created";
+                        "current_phase";
+                        "customer";
+                        "customer_account";
+                        "default_settings";
+                        "end_behavior";
+                        "id";
+                        "livemode";
+                        "metadata";
+                        "object";
+                        "pause_schedules";
+                        "phases";
+                        "released_at";
+                        "released_subscription";
+                        "status";
+                        "subscription";
+                        "test_clock";
+                      ] ))
+                 Schemas_20d14b1e_13.Subscription_schedule_2.jsont
+                 (fun x -> Subscription_schedule_2 x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Subscription_schedule_2 x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_13.Subscription_schedule_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_subscription_schedule" ~dec ~enc Jsont.json))
 end
 
 module Quote_test_clock = struct
@@ -998,48 +1069,50 @@ module Quote_test_clock = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ],
-                 [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ] ))
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
-            (fun x -> Test_helpers_test_clock x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Test_helpers_test_clock x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Quote_test_clock" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ],
+                      [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ] ))
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+                 (fun x -> Test_helpers_test_clock x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Test_helpers_test_clock x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Quote_test_clock" ~dec ~enc Jsont.json))
 end
 
 module Quotes_resource_transfer_data = struct
@@ -1050,17 +1123,20 @@ module Quotes_resource_transfer_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quotes_resource_transfer_data"
-      (fun amount amount_percent destination ->
-        { amount; amount_percent; destination })
-    |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_percent" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_percent)
-    |> Jsont.Object.mem "destination"
-         Schemas_20d14b1e_13.Subscription_transfer_data_destination.jsont
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quotes_resource_transfer_data"
+           (fun amount amount_percent destination ->
+             { amount; amount_percent; destination })
+        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_percent" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.amount_percent)
+        |> Jsont.Object.mem "destination"
+             Schemas_20d14b1e_13.Subscription_transfer_data_destination.jsont
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount ?amount_percent ~destination () =
     { amount; amount_percent; destination }
@@ -1460,20 +1536,20 @@ end
 module Quotes_resource_from_quote_quote = struct
   include Quotes_resource_from_quote_quote_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Quotes_resource_from_quote = struct
   include Quotes_resource_from_quote_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~is_revision ~quote () = { is_revision; quote }
 end
 
 module Quote = struct
   include Quote_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount_subtotal ~amount_total ?application ?application_fee_amount
       ?application_fee_percent ~automatic_tax ~collection_method ~computed

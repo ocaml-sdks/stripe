@@ -6,17 +6,19 @@ module Subscription_schedule_current_phase = struct
   type t = { end_date : Ptime.t option; start_date : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription_schedule_current_phase"
-      (fun end_date start_date -> { end_date; start_date })
-    |> Jsont.Object.mem "end_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_date)
-    |> Jsont.Object.mem "start_date"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscription_schedule_current_phase"
+           (fun end_date start_date -> { end_date; start_date })
+        |> Jsont.Object.mem "end_date"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_date)
+        |> Jsont.Object.mem "start_date"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_date ?start_date () = { end_date; start_date }
 end
@@ -36,10 +38,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_default_settings_billing_cycle_anchor"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_default_settings_billing_cycle_anchor"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedule_phase_configuration_collection_method = struct
@@ -56,9 +60,11 @@ module Subscription_schedule_phase_configuration_collection_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscription_schedule_phase_configuration_collection_method"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Subscription_schedule_phase_configuration_collection_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedule_2_end_behavior = struct
@@ -79,8 +85,10 @@ module Subscription_schedule_2_end_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Subscription_schedule_2_end_behavior" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Subscription_schedule_2_end_behavior" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module
@@ -99,10 +107,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_pause_schedule_outstanding_usage_through =
@@ -114,14 +124,16 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_outstanding_usage_through"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_outstanding_usage_through"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -143,10 +155,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_unused_time_from_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_unused_time_from_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_pause_schedule_unused_time_from = struct
@@ -156,13 +170,16 @@ module Subscription_schedules_resource_pause_schedule_unused_time_from = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_unused_time_from"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Subscription_schedules_resource_pause_schedule_unused_time_from_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_unused_time_from"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Subscription_schedules_resource_pause_schedule_unused_time_from_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -176,17 +193,19 @@ module Subscription_schedules_resource_pause_schedule_bill_for = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_bill_for"
-      (fun outstanding_usage_through unused_time_from ->
-        { outstanding_usage_through; unused_time_from })
-    |> Jsont.Object.mem "outstanding_usage_through"
-         Subscription_schedules_resource_pause_schedule_outstanding_usage_through
-         .jsont ~enc:(fun (r : t) -> r.outstanding_usage_through)
-    |> Jsont.Object.mem "unused_time_from"
-         Subscription_schedules_resource_pause_schedule_unused_time_from.jsont
-         ~enc:(fun (r : t) -> r.unused_time_from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_bill_for"
+           (fun outstanding_usage_through unused_time_from ->
+             { outstanding_usage_through; unused_time_from })
+        |> Jsont.Object.mem "outstanding_usage_through"
+             Subscription_schedules_resource_pause_schedule_outstanding_usage_through
+             .jsont ~enc:(fun (r : t) -> r.outstanding_usage_through)
+        |> Jsont.Object.mem "unused_time_from"
+             Subscription_schedules_resource_pause_schedule_unused_time_from
+             .jsont ~enc:(fun (r : t) -> r.unused_time_from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~outstanding_usage_through ~unused_time_from () =
     { outstanding_usage_through; unused_time_from }
@@ -208,10 +227,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_pause_schedule_pause_settings = struct
@@ -224,19 +245,21 @@ module Subscription_schedules_resource_pause_schedule_pause_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_pause_settings"
-      (fun bill_for invoicing_behavior type_ ->
-        { bill_for; invoicing_behavior; type_ })
-    |> Jsont.Object.mem "bill_for"
-         Subscription_schedules_resource_pause_schedule_bill_for.jsont
-         ~enc:(fun (r : t) -> r.bill_for)
-    |> Jsont.Object.mem "invoicing_behavior"
-         Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior
-         .jsont ~enc:(fun (r : t) -> r.invoicing_behavior)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_pause_settings"
+           (fun bill_for invoicing_behavior type_ ->
+             { bill_for; invoicing_behavior; type_ })
+        |> Jsont.Object.mem "bill_for"
+             Subscription_schedules_resource_pause_schedule_bill_for.jsont
+             ~enc:(fun (r : t) -> r.bill_for)
+        |> Jsont.Object.mem "invoicing_behavior"
+             Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior
+             .jsont ~enc:(fun (r : t) -> r.invoicing_behavior)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bill_for ~invoicing_behavior () =
     { bill_for; invoicing_behavior; type_ = "subscription" }
@@ -246,15 +269,17 @@ module Subscription_schedules_resource_pause_schedule_status_error = struct
   type t = { code : string option; message : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_status_error"
-      (fun code message -> { code; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_status_error"
+           (fun code message -> { code; message })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ~message () = { code; message }
 end
@@ -275,9 +300,12 @@ module Subscription_schedules_resource_pause_schedule_pause_status_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_pause_status_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_pause_status_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_pause_schedule_pause_status = struct
@@ -288,18 +316,21 @@ module Subscription_schedules_resource_pause_schedule_pause_status = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_pause_status"
-      (fun error type_ -> { error; type_ })
-    |> Jsont.Object.mem "error"
-         (Jsont.option
-            Subscription_schedules_resource_pause_schedule_status_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "type"
-         Subscription_schedules_resource_pause_schedule_pause_status_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_pause_status"
+           (fun error type_ -> { error; type_ })
+        |> Jsont.Object.mem "error"
+             (Jsont.option
+                Subscription_schedules_resource_pause_schedule_status_error
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "type"
+             Subscription_schedules_resource_pause_schedule_pause_status_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ~type_ () = { error; type_ }
 end
@@ -313,21 +344,24 @@ module Subscription_schedules_resource_pause_schedule_pause = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_pause"
-      (fun pause_at settings status -> { pause_at; settings; status })
-    |> Jsont.Object.mem "pause_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pause_at)
-    |> Jsont.Object.mem "settings"
-         (Jsont.option
-            Subscription_schedules_resource_pause_schedule_pause_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "status"
-         Subscription_schedules_resource_pause_schedule_pause_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_pause"
+           (fun pause_at settings status -> { pause_at; settings; status })
+        |> Jsont.Object.mem "pause_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pause_at)
+        |> Jsont.Object.mem "settings"
+             (Jsont.option
+                Subscription_schedules_resource_pause_schedule_pause_settings
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.settings)
+        |> Jsont.Object.mem "status"
+             Subscription_schedules_resource_pause_schedule_pause_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?pause_at ?settings ~status () = { pause_at; settings; status }
 end
@@ -348,10 +382,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -373,10 +409,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -397,10 +435,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_pause_schedule_resume_settings = struct
@@ -417,20 +457,23 @@ module Subscription_schedules_resource_pause_schedule_resume_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_resume_settings"
-      (fun billing_cycle_anchor payment_behavior proration_behavior ->
-        { billing_cycle_anchor; payment_behavior; proration_behavior })
-    |> Jsont.Object.mem "billing_cycle_anchor"
-         Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor
-         .jsont ~enc:(fun (r : t) -> r.billing_cycle_anchor)
-    |> Jsont.Object.mem "payment_behavior"
-         Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior
-         .jsont ~enc:(fun (r : t) -> r.payment_behavior)
-    |> Jsont.Object.mem "proration_behavior"
-         Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior
-         .jsont ~enc:(fun (r : t) -> r.proration_behavior)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_resume_settings"
+           (fun billing_cycle_anchor payment_behavior proration_behavior ->
+             { billing_cycle_anchor; payment_behavior; proration_behavior })
+        |> Jsont.Object.mem "billing_cycle_anchor"
+             Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor
+             .jsont ~enc:(fun (r : t) -> r.billing_cycle_anchor)
+        |> Jsont.Object.mem "payment_behavior"
+             Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior
+             .jsont ~enc:(fun (r : t) -> r.payment_behavior)
+        |> Jsont.Object.mem "proration_behavior"
+             Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior
+             .jsont ~enc:(fun (r : t) -> r.proration_behavior)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~billing_cycle_anchor ~payment_behavior ~proration_behavior () =
     { billing_cycle_anchor; payment_behavior; proration_behavior }
@@ -463,9 +506,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_resume_status_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_pause_schedule_resume_status_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_pause_schedule_resume_status = struct
@@ -476,18 +522,21 @@ module Subscription_schedules_resource_pause_schedule_resume_status = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_resume_status"
-      (fun error type_ -> { error; type_ })
-    |> Jsont.Object.mem "error"
-         (Jsont.option
-            Subscription_schedules_resource_pause_schedule_status_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "type"
-         Subscription_schedules_resource_pause_schedule_resume_status_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_resume_status"
+           (fun error type_ -> { error; type_ })
+        |> Jsont.Object.mem "error"
+             (Jsont.option
+                Subscription_schedules_resource_pause_schedule_status_error
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "type"
+             Subscription_schedules_resource_pause_schedule_resume_status_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ~type_ () = { error; type_ }
 end
@@ -500,20 +549,22 @@ module Subscription_schedules_resource_pause_schedule_resume = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscription_schedules_resource_pause_schedule_resume"
-      (fun resume_at settings status -> { resume_at; settings; status })
-    |> Jsont.Object.mem "resume_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resume_at)
-    |> Jsont.Object.mem "settings"
-         Subscription_schedules_resource_pause_schedule_resume_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "status"
-         Subscription_schedules_resource_pause_schedule_resume_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscription_schedules_resource_pause_schedule_resume"
+           (fun resume_at settings status -> { resume_at; settings; status })
+        |> Jsont.Object.mem "resume_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resume_at)
+        |> Jsont.Object.mem "settings"
+             Subscription_schedules_resource_pause_schedule_resume_settings
+             .jsont ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "status"
+             Subscription_schedules_resource_pause_schedule_resume_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?resume_at ~settings ~status () = { resume_at; settings; status }
 end
@@ -526,18 +577,20 @@ module Subscription_schedules_resource_pause_schedule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription_schedules_resource_pause_schedule"
-      (fun key pause resume -> { key; pause; resume })
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "pause"
-         Subscription_schedules_resource_pause_schedule_pause.jsont
-         ~enc:(fun (r : t) -> r.pause)
-    |> Jsont.Object.mem "resume"
-         (Jsont.option
-            Subscription_schedules_resource_pause_schedule_resume.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resume)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscription_schedules_resource_pause_schedule"
+           (fun key pause resume -> { key; pause; resume })
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "pause"
+             Subscription_schedules_resource_pause_schedule_pause.jsont
+             ~enc:(fun (r : t) -> r.pause)
+        |> Jsont.Object.mem "resume"
+             (Jsont.option
+                Subscription_schedules_resource_pause_schedule_resume.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resume)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~pause ?resume () = { key; pause; resume }
 end
@@ -549,62 +602,64 @@ module Stackable_discount_with_discount_settings_coupon = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "amount_off";
-                   "applies_to";
-                   "created";
-                   "currency";
-                   "currency_options";
-                   "duration";
-                   "duration_in_months";
-                   "id";
-                   "livemode";
-                   "max_redemptions";
-                   "metadata";
-                   "name";
-                   "object";
-                   "percent_off";
-                   "redeem_by";
-                   "times_redeemed";
-                   "valid";
-                 ],
-                 [
-                   "amount_off";
-                   "created";
-                   "currency";
-                   "duration";
-                   "duration_in_months";
-                   "id";
-                   "livemode";
-                   "max_redemptions";
-                   "metadata";
-                   "name";
-                   "object";
-                   "percent_off";
-                   "redeem_by";
-                   "times_redeemed";
-                   "valid";
-                 ] ))
-            Schemas_382a3a94.Coupon.jsont
-            (fun x -> Coupon x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Coupon x ->
-          Openapi_runtime.Untagged.encode Schemas_382a3a94.Coupon.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Stackable_discount_with_discount_settings_coupon" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "amount_off";
+                        "applies_to";
+                        "created";
+                        "currency";
+                        "currency_options";
+                        "duration";
+                        "duration_in_months";
+                        "id";
+                        "livemode";
+                        "max_redemptions";
+                        "metadata";
+                        "name";
+                        "object";
+                        "percent_off";
+                        "redeem_by";
+                        "times_redeemed";
+                        "valid";
+                      ],
+                      [
+                        "amount_off";
+                        "created";
+                        "currency";
+                        "duration";
+                        "duration_in_months";
+                        "id";
+                        "livemode";
+                        "max_redemptions";
+                        "metadata";
+                        "name";
+                        "object";
+                        "percent_off";
+                        "redeem_by";
+                        "times_redeemed";
+                        "valid";
+                      ] ))
+                 Schemas_382a3a94.Coupon.jsont
+                 (fun x -> Coupon x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Coupon x ->
+               Openapi_runtime.Untagged.encode Schemas_382a3a94.Coupon.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Stackable_discount_with_discount_settings_coupon" ~dec
+           ~enc Jsont.json))
 end
 
 module
@@ -625,10 +680,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_invoice_item_period_resource_period_end_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_invoice_item_period_resource_period_end_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_invoice_item_period_resource_period_end =
@@ -641,18 +698,20 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Subscription_schedules_resource_invoice_item_period_resource_period_end"
-      (fun timestamp type_ -> { timestamp; type_ })
-    |> Jsont.Object.mem "timestamp"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "type"
-         Subscription_schedules_resource_invoice_item_period_resource_period_end_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Subscription_schedules_resource_invoice_item_period_resource_period_end"
+           (fun timestamp type_ -> { timestamp; type_ })
+        |> Jsont.Object.mem "timestamp"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "type"
+             Subscription_schedules_resource_invoice_item_period_resource_period_end_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?timestamp ~type_ () = { timestamp; type_ }
 end
@@ -675,10 +734,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscription_schedules_resource_invoice_item_period_resource_period_start_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedules_resource_invoice_item_period_resource_period_start_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedules_resource_invoice_item_period_resource_period_start =
@@ -691,18 +752,20 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Subscription_schedules_resource_invoice_item_period_resource_period_start"
-      (fun timestamp type_ -> { timestamp; type_ })
-    |> Jsont.Object.mem "timestamp"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "type"
-         Subscription_schedules_resource_invoice_item_period_resource_period_start_type
-         .jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Subscription_schedules_resource_invoice_item_period_resource_period_start"
+           (fun timestamp type_ -> { timestamp; type_ })
+        |> Jsont.Object.mem "timestamp"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "type"
+             Subscription_schedules_resource_invoice_item_period_resource_period_start_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?timestamp ~type_ () = { timestamp; type_ }
 end
@@ -717,15 +780,17 @@ module Subscription_schedule_add_invoice_item_period = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription_schedule_add_invoice_item_period"
-      (fun end_ start -> { end_; start })
-    |> Jsont.Object.mem "end"
-         Subscription_schedules_resource_invoice_item_period_resource_period_end
-         .jsont ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start"
-         Subscription_schedules_resource_invoice_item_period_resource_period_start
-         .jsont ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscription_schedule_add_invoice_item_period"
+           (fun end_ start -> { end_; start })
+        |> Jsont.Object.mem "end"
+             Subscription_schedules_resource_invoice_item_period_resource_period_end
+             .jsont ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "start"
+             Subscription_schedules_resource_invoice_item_period_resource_period_start
+             .jsont ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~end_ ~start () = { end_; start }
 end
@@ -738,77 +803,81 @@ module Subscription_schedule_add_invoice_item_price = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "billing_scheme";
-                   "created";
-                   "currency";
-                   "currency_options";
-                   "custom_unit_amount";
-                   "id";
-                   "livemode";
-                   "lookup_key";
-                   "metadata";
-                   "nickname";
-                   "object";
-                   "product";
-                   "recurring";
-                   "tax_behavior";
-                   "tiers";
-                   "tiers_mode";
-                   "transform_quantity";
-                   "type";
-                   "unit_amount";
-                   "unit_amount_decimal";
-                 ],
-                 [
-                   "active";
-                   "billing_scheme";
-                   "created";
-                   "currency";
-                   "custom_unit_amount";
-                   "id";
-                   "livemode";
-                   "lookup_key";
-                   "metadata";
-                   "nickname";
-                   "object";
-                   "product";
-                   "recurring";
-                   "tax_behavior";
-                   "tiers_mode";
-                   "transform_quantity";
-                   "type";
-                   "unit_amount";
-                   "unit_amount_decimal";
-                 ] ))
-            Schemas_dfb9ec2a.Price.jsont
-            (fun x -> Price x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_71357c3a.Deleted_price.jsont
-            (fun x -> Deleted_price x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Price x ->
-          Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Price.jsont x
-      | Deleted_price x ->
-          Openapi_runtime.Untagged.encode Schemas_71357c3a.Deleted_price.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Subscription_schedule_add_invoice_item_price" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "billing_scheme";
+                        "created";
+                        "currency";
+                        "currency_options";
+                        "custom_unit_amount";
+                        "id";
+                        "livemode";
+                        "lookup_key";
+                        "metadata";
+                        "nickname";
+                        "object";
+                        "product";
+                        "recurring";
+                        "tax_behavior";
+                        "tiers";
+                        "tiers_mode";
+                        "transform_quantity";
+                        "type";
+                        "unit_amount";
+                        "unit_amount_decimal";
+                      ],
+                      [
+                        "active";
+                        "billing_scheme";
+                        "created";
+                        "currency";
+                        "custom_unit_amount";
+                        "id";
+                        "livemode";
+                        "lookup_key";
+                        "metadata";
+                        "nickname";
+                        "object";
+                        "product";
+                        "recurring";
+                        "tax_behavior";
+                        "tiers_mode";
+                        "transform_quantity";
+                        "type";
+                        "unit_amount";
+                        "unit_amount_decimal";
+                      ] ))
+                 Schemas_dfb9ec2a.Price.jsont
+                 (fun x -> Price x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_71357c3a.Deleted_price.jsont
+                 (fun x -> Deleted_price x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Price x ->
+               Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Price.jsont x
+           | Deleted_price x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_71357c3a.Deleted_price.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Subscription_schedule_add_invoice_item_price" ~dec
+           ~enc Jsont.json))
 end
 
 module Subscription_schedule_phase_configuration_billing_cycle_anchor = struct
@@ -825,9 +894,12 @@ module Subscription_schedule_phase_configuration_billing_cycle_anchor = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscription_schedule_phase_configuration_billing_cycle_anchor"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscription_schedule_phase_configuration_billing_cycle_anchor"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedule_configuration_item_plan = struct
@@ -838,75 +910,80 @@ module Subscription_schedule_configuration_item_plan = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "amount";
-                   "amount_decimal";
-                   "billing_scheme";
-                   "created";
-                   "currency";
-                   "id";
-                   "interval";
-                   "interval_count";
-                   "livemode";
-                   "metadata";
-                   "meter";
-                   "nickname";
-                   "object";
-                   "product";
-                   "tiers";
-                   "tiers_mode";
-                   "transform_usage";
-                   "trial_period_days";
-                   "usage_type";
-                 ],
-                 [
-                   "active";
-                   "amount";
-                   "amount_decimal";
-                   "billing_scheme";
-                   "created";
-                   "currency";
-                   "id";
-                   "interval";
-                   "interval_count";
-                   "livemode";
-                   "metadata";
-                   "meter";
-                   "nickname";
-                   "object";
-                   "product";
-                   "tiers_mode";
-                   "transform_usage";
-                   "trial_period_days";
-                   "usage_type";
-                 ] ))
-            Schemas_8f7af3f3.Plan.jsont
-            (fun x -> Plan x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_8f7af3f3.Deleted_plan.jsont
-            (fun x -> Deleted_plan x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Plan x -> Openapi_runtime.Untagged.encode Schemas_8f7af3f3.Plan.jsont x
-      | Deleted_plan x ->
-          Openapi_runtime.Untagged.encode Schemas_8f7af3f3.Deleted_plan.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Subscription_schedule_configuration_item_plan" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "amount";
+                        "amount_decimal";
+                        "billing_scheme";
+                        "created";
+                        "currency";
+                        "id";
+                        "interval";
+                        "interval_count";
+                        "livemode";
+                        "metadata";
+                        "meter";
+                        "nickname";
+                        "object";
+                        "product";
+                        "tiers";
+                        "tiers_mode";
+                        "transform_usage";
+                        "trial_period_days";
+                        "usage_type";
+                      ],
+                      [
+                        "active";
+                        "amount";
+                        "amount_decimal";
+                        "billing_scheme";
+                        "created";
+                        "currency";
+                        "id";
+                        "interval";
+                        "interval_count";
+                        "livemode";
+                        "metadata";
+                        "meter";
+                        "nickname";
+                        "object";
+                        "product";
+                        "tiers_mode";
+                        "transform_usage";
+                        "trial_period_days";
+                        "usage_type";
+                      ] ))
+                 Schemas_8f7af3f3.Plan.jsont
+                 (fun x -> Plan x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_8f7af3f3.Deleted_plan.jsont
+                 (fun x -> Deleted_plan x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Plan x ->
+               Openapi_runtime.Untagged.encode Schemas_8f7af3f3.Plan.jsont x
+           | Deleted_plan x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_8f7af3f3.Deleted_plan.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Subscription_schedule_configuration_item_plan" ~dec
+           ~enc Jsont.json))
 end
 
 module Subscription_schedule_configuration_item_price = struct
@@ -917,77 +994,81 @@ module Subscription_schedule_configuration_item_price = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "billing_scheme";
-                   "created";
-                   "currency";
-                   "currency_options";
-                   "custom_unit_amount";
-                   "id";
-                   "livemode";
-                   "lookup_key";
-                   "metadata";
-                   "nickname";
-                   "object";
-                   "product";
-                   "recurring";
-                   "tax_behavior";
-                   "tiers";
-                   "tiers_mode";
-                   "transform_quantity";
-                   "type";
-                   "unit_amount";
-                   "unit_amount_decimal";
-                 ],
-                 [
-                   "active";
-                   "billing_scheme";
-                   "created";
-                   "currency";
-                   "custom_unit_amount";
-                   "id";
-                   "livemode";
-                   "lookup_key";
-                   "metadata";
-                   "nickname";
-                   "object";
-                   "product";
-                   "recurring";
-                   "tax_behavior";
-                   "tiers_mode";
-                   "transform_quantity";
-                   "type";
-                   "unit_amount";
-                   "unit_amount_decimal";
-                 ] ))
-            Schemas_dfb9ec2a.Price.jsont
-            (fun x -> Price x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "deleted"; "id"; "object" ], [ "deleted"; "id"; "object" ]))
-            Schemas_71357c3a.Deleted_price.jsont
-            (fun x -> Deleted_price x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Price x ->
-          Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Price.jsont x
-      | Deleted_price x ->
-          Openapi_runtime.Untagged.encode Schemas_71357c3a.Deleted_price.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Subscription_schedule_configuration_item_price" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "billing_scheme";
+                        "created";
+                        "currency";
+                        "currency_options";
+                        "custom_unit_amount";
+                        "id";
+                        "livemode";
+                        "lookup_key";
+                        "metadata";
+                        "nickname";
+                        "object";
+                        "product";
+                        "recurring";
+                        "tax_behavior";
+                        "tiers";
+                        "tiers_mode";
+                        "transform_quantity";
+                        "type";
+                        "unit_amount";
+                        "unit_amount_decimal";
+                      ],
+                      [
+                        "active";
+                        "billing_scheme";
+                        "created";
+                        "currency";
+                        "custom_unit_amount";
+                        "id";
+                        "livemode";
+                        "lookup_key";
+                        "metadata";
+                        "nickname";
+                        "object";
+                        "product";
+                        "recurring";
+                        "tax_behavior";
+                        "tiers_mode";
+                        "transform_quantity";
+                        "type";
+                        "unit_amount";
+                        "unit_amount_decimal";
+                      ] ))
+                 Schemas_dfb9ec2a.Price.jsont
+                 (fun x -> Price x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "object" ],
+                      [ "deleted"; "id"; "object" ] ))
+                 Schemas_71357c3a.Deleted_price.jsont
+                 (fun x -> Deleted_price x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Price x ->
+               Openapi_runtime.Untagged.encode Schemas_dfb9ec2a.Price.jsont x
+           | Deleted_price x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_71357c3a.Deleted_price.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Subscription_schedule_configuration_item_price" ~dec
+           ~enc Jsont.json))
 end
 
 module Subscription_schedule_phase_configuration_proration_behavior = struct
@@ -1006,9 +1087,11 @@ module Subscription_schedule_phase_configuration_proration_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscription_schedule_phase_configuration_proration_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Subscription_schedule_phase_configuration_proration_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedule_2_status = struct
@@ -1037,8 +1120,10 @@ module Subscription_schedule_2_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Subscription_schedule_2_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Subscription_schedule_2_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Subscription_schedule_2_test_clock = struct
@@ -1048,48 +1133,51 @@ module Subscription_schedule_2_test_clock = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ],
-                 [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ] ))
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
-            (fun x -> Test_helpers_test_clock x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Test_helpers_test_clock x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Subscription_schedule_2_test_clock" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ],
+                      [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ] ))
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+                 (fun x -> Test_helpers_test_clock x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Test_helpers_test_clock x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Subscription_schedule_2_test_clock" ~dec ~enc
+           Jsont.json))
 end
 
 module Subscription_status = struct
@@ -1127,8 +1215,10 @@ module Subscription_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Subscription_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Subscription_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Subscriptions_resource_paused_status_details_subscription_type = struct
@@ -1157,9 +1247,12 @@ module Subscriptions_resource_paused_status_details_subscription_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscriptions_resource_paused_status_details_subscription_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscriptions_resource_paused_status_details_subscription_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscriptions_resource_paused_status_details_subscription = struct
@@ -1168,13 +1261,15 @@ module Subscriptions_resource_paused_status_details_subscription = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscriptions_resource_paused_status_details_subscription"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Subscriptions_resource_paused_status_details_subscription_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscriptions_resource_paused_status_details_subscription"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Subscriptions_resource_paused_status_details_subscription_type
+             .jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1187,19 +1282,22 @@ module Subscriptions_resource_paused_status_details_public = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscriptions_resource_paused_status_details_public"
-      (fun subscription transitioned_at type_ ->
-        { subscription; transitioned_at; type_ })
-    |> Jsont.Object.mem "subscription"
-         Subscriptions_resource_paused_status_details_subscription.jsont
-         ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.mem "transitioned_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transitioned_at)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscriptions_resource_paused_status_details_public"
+           (fun subscription transitioned_at type_ ->
+             { subscription; transitioned_at; type_ })
+        |> Jsont.Object.mem "subscription"
+             Subscriptions_resource_paused_status_details_subscription.jsont
+             ~enc:(fun (r : t) -> r.subscription)
+        |> Jsont.Object.mem "transitioned_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transitioned_at)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subscription ?transitioned_at () =
     { subscription; transitioned_at; type_ = "subscription" }
@@ -1209,12 +1307,14 @@ module Subscriptions_resource_status_details_public = struct
   type t = { paused : Subscriptions_resource_paused_status_details_public.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscriptions_resource_status_details_public"
-      (fun paused -> { paused })
-    |> Jsont.Object.mem "paused"
-         Subscriptions_resource_paused_status_details_public.jsont
-         ~enc:(fun (r : t) -> r.paused)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscriptions_resource_status_details_public"
+           (fun paused -> { paused })
+        |> Jsont.Object.mem "paused"
+             Subscriptions_resource_paused_status_details_public.jsont
+             ~enc:(fun (r : t) -> r.paused)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~paused () = { paused }
 end
@@ -1226,48 +1326,50 @@ module Subscription_test_clock = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ],
-                 [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ] ))
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
-            (fun x -> Test_helpers_test_clock x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Test_helpers_test_clock x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Subscription_test_clock" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ],
+                      [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ] ))
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+                 (fun x -> Test_helpers_test_clock x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Test_helpers_test_clock x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Subscription_test_clock" ~dec ~enc Jsont.json))
 end
 
 module Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor =
@@ -1285,10 +1387,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
@@ -1308,9 +1412,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Subscriptions_trials_resource_end_behavior_missing_payment_method"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Subscriptions_trials_resource_end_behavior_missing_payment_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Subscriptions_resource_trial_settings_end_behavior = struct
@@ -1323,18 +1430,21 @@ module Subscriptions_resource_trial_settings_end_behavior = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscriptions_resource_trial_settings_end_behavior"
-      (fun billing_cycle_anchor missing_payment_method ->
-        { billing_cycle_anchor; missing_payment_method })
-    |> Jsont.Object.mem "billing_cycle_anchor"
-         (Jsont.option
-            Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.billing_cycle_anchor)
-    |> Jsont.Object.mem "missing_payment_method"
-         Subscriptions_trials_resource_end_behavior_missing_payment_method.jsont
-         ~enc:(fun (r : t) -> r.missing_payment_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscriptions_resource_trial_settings_end_behavior"
+           (fun billing_cycle_anchor missing_payment_method ->
+             { billing_cycle_anchor; missing_payment_method })
+        |> Jsont.Object.mem "billing_cycle_anchor"
+             (Jsont.option
+                Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.billing_cycle_anchor)
+        |> Jsont.Object.mem "missing_payment_method"
+             Subscriptions_trials_resource_end_behavior_missing_payment_method
+             .jsont ~enc:(fun (r : t) -> r.missing_payment_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billing_cycle_anchor ~missing_payment_method () =
     { billing_cycle_anchor; missing_payment_method }
@@ -1346,13 +1456,15 @@ module Subscriptions_resource_trial_settings_trial_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Subscriptions_resource_trial_settings_trial_settings"
-      (fun end_behavior -> { end_behavior })
-    |> Jsont.Object.mem "end_behavior"
-         Subscriptions_resource_trial_settings_end_behavior.jsont
-         ~enc:(fun (r : t) -> r.end_behavior)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Subscriptions_resource_trial_settings_trial_settings"
+           (fun end_behavior -> { end_behavior })
+        |> Jsont.Object.mem "end_behavior"
+             Subscriptions_resource_trial_settings_end_behavior.jsont
+             ~enc:(fun (r : t) -> r.end_behavior)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~end_behavior () = { end_behavior }
 end
@@ -1380,8 +1492,10 @@ module Customer_tax_automatic_tax = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Customer_tax_automatic_tax" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Customer_tax_automatic_tax" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Customer_tax_location_source = struct
@@ -1407,8 +1521,10 @@ module Customer_tax_location_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Customer_tax_location_source" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Customer_tax_location_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Customer_tax_location = struct
@@ -1419,15 +1535,17 @@ module Customer_tax_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_tax_location" (fun country source state ->
-        { country; source; state })
-    |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "source" Customer_tax_location_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_tax_location"
+           (fun country source state -> { country; source; state })
+        |> Jsont.Object.mem "country" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "source" Customer_tax_location_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~country ~source ?state () = { country; source; state }
 end
@@ -1450,8 +1568,10 @@ module Customer_tax_provider = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Customer_tax_provider" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Customer_tax_provider" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Customer_tax = struct
@@ -1463,18 +1583,21 @@ module Customer_tax = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_tax"
-      (fun automatic_tax ip_address location provider ->
-        { automatic_tax; ip_address; location; provider })
-    |> Jsont.Object.mem "automatic_tax" Customer_tax_automatic_tax.jsont
-         ~enc:(fun (r : t) -> r.automatic_tax)
-    |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "location" (Jsont.option Customer_tax_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "provider" Customer_tax_provider.jsont
-         ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_tax"
+           (fun automatic_tax ip_address location provider ->
+             { automatic_tax; ip_address; location; provider })
+        |> Jsont.Object.mem "automatic_tax" Customer_tax_automatic_tax.jsont
+             ~enc:(fun (r : t) -> r.automatic_tax)
+        |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "location"
+             (Jsont.option Customer_tax_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "provider" Customer_tax_provider.jsont
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~automatic_tax ?ip_address ?location ~provider () =
     { automatic_tax; ip_address; location; provider }
@@ -1496,8 +1619,10 @@ module Customer_tax_exempt = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Customer_tax_exempt" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Customer_tax_exempt" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Customer_test_clock = struct
@@ -1507,48 +1632,50 @@ module Customer_test_clock = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ],
-                 [
-                   "created";
-                   "deletes_after";
-                   "frozen_time";
-                   "id";
-                   "livemode";
-                   "name";
-                   "object";
-                   "status";
-                   "status_details";
-                 ] ))
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
-            (fun x -> Test_helpers_test_clock x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Test_helpers_test_clock x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Customer_test_clock" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ],
+                      [
+                        "created";
+                        "deletes_after";
+                        "frozen_time";
+                        "id";
+                        "livemode";
+                        "name";
+                        "object";
+                        "status";
+                        "status_details";
+                      ] ))
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+                 (fun x -> Test_helpers_test_clock x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Test_helpers_test_clock x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Customer_test_clock" ~dec ~enc Jsont.json))
 end
 
 module rec Bank_account_account_rec : sig
@@ -14965,6 +15092,13 @@ end = struct
       (let tagged = Openapi_runtime.Tagged.create ~name:"object" in
        let known = [ "account"; "bank_account"; "card"; "source" ] in
        let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+       let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+        fun t ->
+         match Jsont.Repr.of_t t with
+         | Jsont.Repr.Rec l ->
+             object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+         | _ -> t
+       in
        let case_Account =
          Jsont.Object.Case.map (Stdlib.Option.Some "account")
            (Stdlib.Lazy.force Account_2_rec.self) ~dec:(fun x -> Account x)
@@ -14980,7 +15114,8 @@ end = struct
        in
        let case_Source =
          Jsont.Object.Case.map (Stdlib.Option.Some "source")
-           Schemas_20d14b1e_7.Source_2.jsont ~dec:(fun x -> Source x)
+           (object_codec Schemas_20d14b1e_7.Source_2.jsont) ~dec:(fun x ->
+             Source x)
        in
        let case_other =
          Jsont.Object.Case.map Stdlib.Option.None
@@ -29784,13 +29919,13 @@ end
 module Bank_account_account = struct
   include Bank_account_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Bank_account_2 = struct
   include Bank_account_2_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?account_holder_name ?account_holder_type ?account_type
       ?available_payout_methods ?bank_name ~country ~currency ?customer
@@ -29822,19 +29957,19 @@ end
 module Card_account = struct
   include Card_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Card_customer = struct
   include Card_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Card = struct
   include Card_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?address_city ?address_country ?address_line1
       ?address_line1_check ?address_line2 ?address_state ?address_zip
@@ -29884,25 +30019,25 @@ end
 module Customer_default_source = struct
   include Customer_default_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Discount_customer = struct
   include Discount_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Promotion_code_customer = struct
   include Promotion_code_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Promotion_code = struct
   include Promotion_code_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~active ~code ?created ?customer ?customer_account ?expires_at ~id
       ~livemode ?max_redemptions ?metadata ~promotion ~restrictions
@@ -29928,13 +30063,13 @@ end
 module Discount_promotion_code = struct
   include Discount_promotion_code_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Discount = struct
   include Discount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?checkout_session ?customer ?customer_account ?end_ ~id ?invoice
       ?invoice_item ?promotion_code ~source ?start ?subscription
@@ -29959,37 +30094,37 @@ end
 module Setup_attempt_customer = struct
   include Setup_attempt_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_attempt_on_behalf_of = struct
   include Setup_attempt_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_attempt_payment_method = struct
   include Setup_attempt_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_attempt_payment_method_details_ideal_generated_sepa_debit = struct
   include Setup_attempt_payment_method_details_ideal_generated_sepa_debit_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Mandate_payment_method = struct
   include Mandate_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Mandate = struct
   include Mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~customer_acceptance ~id ~livemode ?multi_use ?on_behalf_of
       ~payment_method ~payment_method_details ?single_use ~status ~type_ () =
@@ -30013,13 +30148,13 @@ struct
   include
     Setup_attempt_payment_method_details_ideal_generated_sepa_debit_mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_attempt_payment_method_details_bancontact = struct
   include Setup_attempt_payment_method_details_bancontact_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?bank_name ?bic ?generated_sepa_debit
       ?generated_sepa_debit_mandate ?iban_last4 ?preferred_language
@@ -30039,20 +30174,20 @@ end
 module Setup_attempt_payment_method_details_card_present_generated_card = struct
   include Setup_attempt_payment_method_details_card_present_generated_card_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_attempt_payment_method_details_card_present = struct
   include Setup_attempt_payment_method_details_card_present_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?generated_card ?offline () = { generated_card; offline }
 end
 
 module Setup_attempt_payment_method_details_ideal = struct
   include Setup_attempt_payment_method_details_ideal_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank ?bic ?generated_sepa_debit ?generated_sepa_debit_mandate
       ?iban_last4 ?verified_name () =
@@ -30069,7 +30204,7 @@ end
 module Setup_attempt_payment_method_details_sofort = struct
   include Setup_attempt_payment_method_details_sofort_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?bank_name ?bic ?generated_sepa_debit
       ?generated_sepa_debit_mandate ?iban_last4 ?preferred_language
@@ -30089,7 +30224,7 @@ end
 module Setup_attempt_payment_method_details = struct
   include Setup_attempt_payment_method_details_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?acss_debit ?amazon_pay ?au_becs_debit ?bacs_debit ?bancontact ?blik
       ?boleto ?card ?card_present ?cashapp ?ideal ?kakao_pay ?klarna ?kr_card
@@ -30130,25 +30265,25 @@ end
 module Payment_intent_customer = struct
   include Payment_intent_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Application_fee_account = struct
   include Application_fee_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Connect_collection_transfer_destination = struct
   include Connect_collection_transfer_destination_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Connect_collection_transfer = struct
   include Connect_collection_transfer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~currency ~destination ~id ~livemode () =
     {
@@ -30167,7 +30302,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_adjusted_for_overdraft_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -30176,7 +30311,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_adjusted_for_overdraft_linked_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -30185,7 +30320,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_adjusted_for_overdraft_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~balance_transaction ~linked_transaction () =
     { balance_transaction; linked_transaction }
@@ -30197,7 +30332,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_applied_to_payment_transaction_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -30206,99 +30341,99 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_applied_to_payment_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~payment_intent () = { payment_intent }
 end
 
 module Customer_cash_balance_transaction_customer = struct
   include Customer_cash_balance_transaction_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_balance_transaction = struct
   include Refund_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_charge = struct
   include Refund_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_customer = struct
   include Refund_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_failure_balance_transaction = struct
   include Refund_failure_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_payment_intent = struct
   include Refund_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_payment_method = struct
   include Refund_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_reversal_destination_payment_refund = struct
   include Transfer_reversal_destination_payment_refund_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_reversal_source_refund = struct
   include Transfer_reversal_source_refund_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_balance_transaction = struct
   include Transfer_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_destination = struct
   include Transfer_destination_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_destination_payment = struct
   include Transfer_destination_payment_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_reversals = struct
   include Transfer_reversals_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Transfer_source_transaction = struct
   include Transfer_source_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer = struct
   include Transfer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~amount_reversed ?balance_transaction ?created ~currency
       ?description ?destination ?destination_payment ~id ~livemode ~metadata
@@ -30327,13 +30462,13 @@ end
 module Transfer_reversal_transfer = struct
   include Transfer_reversal_transfer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_reversal = struct
   include Transfer_reversal_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?balance_transaction ?created ~currency
       ?destination_payment_refund ~id ?metadata ?source_refund ~transfer () =
@@ -30354,19 +30489,19 @@ end
 module Refund_source_transfer_reversal = struct
   include Refund_source_transfer_reversal_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund_transfer_reversal = struct
   include Refund_transfer_reversal_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Refund = struct
   include Refund_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?application ?balance_transaction ?charge ?created ~currency
       ?customer ?customer_account ?description ?destination_details
@@ -30410,7 +30545,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_refunded_from_payment_transaction_refund_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -30419,7 +30554,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_refunded_from_payment_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~refund () = { refund }
 end
 
@@ -30429,7 +30564,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_transferred_to_balance_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -30438,7 +30573,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_transferred_to_balance_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~balance_transaction () = { balance_transaction }
 end
 
@@ -30448,7 +30583,7 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_unapplied_from_payment_transaction_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -30457,14 +30592,14 @@ struct
   include
     Customer_balance_resource_cash_balance_transaction_resource_unapplied_from_payment_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~payment_intent () = { payment_intent }
 end
 
 module Customer_cash_balance_transaction = struct
   include Customer_cash_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?adjusted_for_overdraft ?applied_to_payment ?created ~currency
       ~customer ?customer_account ~ending_balance ?funded ~id ~livemode
@@ -30493,19 +30628,19 @@ end
 module Dispute_charge = struct
   include Dispute_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Dispute_payment_intent = struct
   include Dispute_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Dispute = struct
   include Dispute_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~balance_transactions ~charge ?created ~currency
       ~enhanced_eligibility_types ~evidence ~evidence_details ~id
@@ -30538,13 +30673,13 @@ end
 module Fee_refund_fee = struct
   include Fee_refund_fee_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Fee_refund = struct
   include Fee_refund_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?balance_transaction ?created ~currency ~fee ~id ?metadata ()
       =
@@ -30563,25 +30698,25 @@ end
 module Issuing_transaction_authorization = struct
   include Issuing_transaction_authorization_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Issuing_transaction_balance_transaction = struct
   include Issuing_transaction_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Issuing_dispute_transaction = struct
   include Issuing_dispute_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Issuing_dispute = struct
   include Issuing_dispute_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?balance_transactions ?created ~currency ~evidence ~id
       ~livemode ?loss_reason ~metadata ~status ~transaction ?treasury () =
@@ -30605,13 +30740,13 @@ end
 module Issuing_transaction_dispute = struct
   include Issuing_transaction_dispute_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Issuing_transaction = struct
   include Issuing_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?amount_details ?authorization ?balance_transaction ~card
       ?cardholder ?created ~currency ?dispute ~id ~livemode ~merchant_amount
@@ -30646,7 +30781,7 @@ end
 module Issuing_authorization = struct
   include Issuing_authorization_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?amount_details ~approved ~authorization_method
       ~balance_transactions ~card ?card_presence ?cardholder ?created ~currency
@@ -30691,43 +30826,43 @@ end
 module Payout_application_fee = struct
   include Payout_application_fee_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payout_balance_transaction = struct
   include Payout_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payout_destination = struct
   include Payout_destination_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payout_failure_balance_transaction = struct
   include Payout_failure_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payout_original_payout = struct
   include Payout_original_payout_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payout_reversed_by = struct
   include Payout_reversed_by_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payout = struct
   include Payout_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?application_fee ?application_fee_amount ?arrival_date
       ~automatic ?balance_transaction ?created ~currency ?description
@@ -30769,19 +30904,19 @@ end
 module Topup_balance_transaction = struct
   include Topup_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Topup_payment_method = struct
   include Topup_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Topup = struct
   include Topup_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?balance_transaction ?created ~currency ?description
       ?expected_availability_date ?failure_code ?failure_message ~id
@@ -30813,13 +30948,13 @@ end
 module Balance_transaction_source = struct
   include Balance_transaction_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Balance_transaction = struct
   include Balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?available_on ~balance_type ?created ~currency ?description
       ?exchange_rate ~fee ~fee_details ~id ~net ~reporting_category ?source
@@ -30847,32 +30982,32 @@ end
 module Application_fee_balance_transaction = struct
   include Application_fee_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Application_fee_charge = struct
   include Application_fee_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Application_fee_originating_transaction = struct
   include Application_fee_originating_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Application_fee_refunds = struct
   include Application_fee_refunds_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Application_fee = struct
   include Application_fee_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~account ~amount ~amount_refunded ~application ?balance_transaction
       ~charge ?created ~currency ?fee_source ~id ~livemode
@@ -30899,55 +31034,55 @@ end
 module Charge_application_fee = struct
   include Charge_application_fee_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_balance_transaction = struct
   include Charge_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_customer = struct
   include Charge_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_failure_balance_transaction = struct
   include Charge_failure_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_on_behalf_of = struct
   include Charge_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_payment_intent = struct
   include Charge_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_details_ideal_generated_sepa_debit = struct
   include Payment_method_details_ideal_generated_sepa_debit_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_details_ideal_generated_sepa_debit_mandate = struct
   include Payment_method_details_ideal_generated_sepa_debit_mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_details_bancontact = struct
   include Payment_method_details_bancontact_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?bank_name ?bic ?generated_sepa_debit
       ?generated_sepa_debit_mandate ?iban_last4 ?preferred_language
@@ -30967,13 +31102,13 @@ end
 module Payment_method_details_card_mandate = struct
   include Payment_method_details_card_mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_details_card = struct
   include Payment_method_details_card_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?amount_authorized ?authorization_code ?brand ?capture_before ?checks
       ?country ?description ?electronic_commerce_indicator ~exp_month ~exp_year
@@ -31020,7 +31155,7 @@ end
 module Payment_method_details_ideal = struct
   include Payment_method_details_ideal_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank ?bic ?generated_sepa_debit ?generated_sepa_debit_mandate
       ?iban_last4 ?transaction_id ?verified_name () =
@@ -31038,7 +31173,7 @@ end
 module Payment_method_details_sofort = struct
   include Payment_method_details_sofort_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?bank_name ?bic ?country ?generated_sepa_debit
       ?generated_sepa_debit_mandate ?iban_last4 ?preferred_language
@@ -31059,13 +31194,13 @@ end
 module Payment_method_details_us_bank_account_mandate = struct
   include Payment_method_details_us_bank_account_mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_details_us_bank_account = struct
   include Payment_method_details_us_bank_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account_holder_type ?account_type ?bank_name ?expected_debit_date
       ?fingerprint ?last4 ?mandate ?payment_reference ?routing_number () =
@@ -31085,7 +31220,7 @@ end
 module Payment_method_details = struct
   include Payment_method_details_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?ach_credit_transfer ?ach_debit ?acss_debit ?affirm
       ?afterpay_clearpay ?alipay ?alma ?amazon_pay ?au_becs_debit ?bacs_debit
@@ -31168,26 +31303,26 @@ end
 module Charge_refunds = struct
   include Charge_refunds_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Review_charge = struct
   include Review_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Review_payment_intent = struct
   include Review_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Review = struct
   include Review_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?billing_zip ?charge ?closed_reason ?created ~id ?ip_address
       ?ip_address_location ~livemode ~open_ ~opened_reason ?payment_intent
@@ -31213,31 +31348,31 @@ end
 module Charge_review = struct
   include Charge_review_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Tax_id_customer = struct
   include Tax_id_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Tax_i_ds_owner_account = struct
   include Tax_i_ds_owner_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Tax_i_ds_owner_customer = struct
   include Tax_i_ds_owner_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Tax_i_ds_owner = struct
   include Tax_i_ds_owner_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?application ?customer ?customer_account ~type_ () =
     { account; application; customer; customer_account; type_ }
@@ -31246,7 +31381,7 @@ end
 module Tax_id = struct
   include Tax_id_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?country ?created ?customer ?customer_account ~id ~livemode ?owner
       ~type_ ~value ?verification () =
@@ -31268,13 +31403,13 @@ end
 module Account_invoices_settings_default_account_tax_ids_item = struct
   include Account_invoices_settings_default_account_tax_ids_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Account_invoices_settings = struct
   include Account_invoices_settings_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?default_account_tax_ids ?hosted_payment_method_save () =
     { default_account_tax_ids; hosted_payment_method_save }
@@ -31283,7 +31418,7 @@ end
 module Account_settings = struct
   include Account_settings_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bacs_debit_payments ~branding ?card_issuing ~card_payments
       ~dashboard ?invoices ~payments ?payouts ?paypay_payments
@@ -31306,7 +31441,7 @@ end
 module Account_2 = struct
   include Account_2_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?business_profile ?business_type ?capabilities ?charges_enabled
       ?company ?controller ?country ?created ?default_currency
@@ -31341,7 +31476,7 @@ end
 module Bank_account_3 = struct
   include Bank_account_3_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?account_holder_name ?account_holder_type ?account_type
       ?available_payout_methods ?bank_name ~country ~currency ?customer
@@ -31371,7 +31506,7 @@ end
 module Card_2 = struct
   include Card_2_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?address_city ?address_country ?address_line1
       ?address_line1_check ?address_line2 ?address_state ?address_zip
@@ -31419,39 +31554,39 @@ end
 module Payment_source = struct
   include Payment_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~id ~object_ () = { id; object_ }
 end
 
 module Charge_source_transfer = struct
   include Charge_source_transfer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_transfer = struct
   include Charge_transfer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_transfer_data_destination = struct
   include Charge_transfer_data_destination_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Charge_transfer_data = struct
   include Charge_transfer_data_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?amount ~destination () = { amount; destination }
 end
 
 module Charge = struct
   include Charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~amount_captured ~amount_refunded ?application
       ?application_fee ?application_fee_amount ?authorization_code
@@ -31519,25 +31654,25 @@ end
 module Payment_intent_latest_charge = struct
   include Payment_intent_latest_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_intent_on_behalf_of = struct
   include Payment_intent_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_intent_payment_method = struct
   include Payment_intent_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_details_payment_record_bancontact = struct
   include Payment_method_details_payment_record_bancontact_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?bank_name ?bic ?generated_sepa_debit
       ?generated_sepa_debit_mandate ?iban_last4 ?preferred_language
@@ -31557,7 +31692,7 @@ end
 module Payment_method_details_payment_record_ideal = struct
   include Payment_method_details_payment_record_ideal_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank ?bic ?generated_sepa_debit ?generated_sepa_debit_mandate
       ?iban_last4 ?transaction_id ?verified_name () =
@@ -31575,7 +31710,7 @@ end
 module Payment_method_details_payment_record_sofort = struct
   include Payment_method_details_payment_record_sofort_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?bank_name ?bic ?country ?generated_sepa_debit
       ?generated_sepa_debit_mandate ?iban_last4 ?preferred_language
@@ -31596,7 +31731,7 @@ end
 module Payment_method_details_payment_record_us_bank_account = struct
   include Payment_method_details_payment_record_us_bank_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account_holder_type ?account_type ?bank_name ?expected_debit_date
       ?fingerprint ?last4 ?mandate ?payment_reference ?routing_number () =
@@ -31618,7 +31753,7 @@ struct
   include
     Payments_primitives_payment_records_resource_payment_method_details_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?ach_credit_transfer ?ach_debit ?acss_debit ?affirm
       ?afterpay_clearpay ?alipay ?alma ?amazon_pay ?au_becs_debit ?bacs_debit
@@ -31706,7 +31841,7 @@ end
 module Payment_record = struct
   include Payment_record_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~amount_authorized ~amount_canceled ~amount_failed
       ~amount_guaranteed ~amount_refunded ~amount_requested ?application
@@ -31741,31 +31876,31 @@ end
 module Payment_intent_payment_record = struct
   include Payment_intent_payment_record_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_intent_review = struct
   include Payment_intent_review_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_intent_source = struct
   include Payment_intent_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_data_destination = struct
   include Transfer_data_destination_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Transfer_data = struct
   include Transfer_data_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?amount ?description ~destination ?metadata ?payment_data () =
     { amount; description; destination; metadata; payment_data }
@@ -31774,7 +31909,7 @@ end
 module Payment_intent = struct
   include Payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?allowed_payment_method_types ~amount ~amount_capturable
       ?amount_details ~amount_received ?application ?application_fee_amount
@@ -31842,43 +31977,43 @@ end
 module Setup_intent_customer = struct
   include Setup_intent_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_intent_latest_attempt = struct
   include Setup_intent_latest_attempt_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_intent_mandate = struct
   include Setup_intent_mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_intent_on_behalf_of = struct
   include Setup_intent_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_intent_payment_method = struct
   include Setup_intent_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_intent_single_use_mandate = struct
   include Setup_intent_single_use_mandate_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_intent = struct
   include Setup_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?allowed_payment_method_types ?application ?attach_to_self
       ?automatic_payment_methods ?cancellation_reason ?client_secret ?created
@@ -31924,7 +32059,7 @@ end
 module Api_errors = struct
   include Api_errors_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?advice_code ?charge ?code ?decline_code ?doc_url ?message
       ?network_advice_code ?network_decline_code ?param ?payment_intent
@@ -31953,13 +32088,13 @@ end
 module Setup_attempt_setup_intent = struct
   include Setup_attempt_setup_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Setup_attempt = struct
   include Setup_attempt_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?application ?attach_to_self ?created ?customer ?customer_account
       ?flow_directions ~id ~livemode ?on_behalf_of ~payment_method
@@ -31987,13 +32122,13 @@ end
 module Sepa_debit_generated_from_setup_attempt = struct
   include Sepa_debit_generated_from_setup_attempt_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Payment_method_card_generated_card = struct
   include Payment_method_card_generated_card_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?charge ?payment_method_details ?setup_attempt () =
     { charge; payment_method_details; setup_attempt }
@@ -32002,7 +32137,7 @@ end
 module Payment_method_card = struct
   include Payment_method_card_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~brand ?checks ?country ?description ?display_brand ~exp_month
       ~exp_year ?fingerprint ~funding ?generated_from ?iin ?issuer ~last4
@@ -32031,26 +32166,26 @@ end
 module Payment_method_customer = struct
   include Payment_method_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Sepa_debit_generated_from_charge = struct
   include Sepa_debit_generated_from_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Sepa_debit_generated_from = struct
   include Sepa_debit_generated_from_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?charge ?setup_attempt () = { charge; setup_attempt }
 end
 
 module Payment_method_sepa_debit = struct
   include Payment_method_sepa_debit_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?bank_code ?branch_code ?country ?fingerprint ?generated_from ?last4
       () =
@@ -32060,7 +32195,7 @@ end
 module Payment_method = struct
   include Payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?acss_debit ?affirm ?afterpay_clearpay ?alipay ?allow_redisplay ?alma
       ?amazon_pay ?au_becs_debit ?bacs_debit ?bancontact ?billie
@@ -32149,13 +32284,13 @@ end
 module Invoice_setting_customer_setting_default_payment_method = struct
   include Invoice_setting_customer_setting_default_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoice_setting_customer_setting = struct
   include Invoice_setting_customer_setting_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?custom_fields ?default_payment_method ?footer ?rendering_options ()
       =
@@ -32165,27 +32300,27 @@ end
 module Customer_sources = struct
   include Customer_sources_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Connect_account_reference_account = struct
   include Connect_account_reference_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Connect_account_reference = struct
   include Connect_account_reference_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?account ~type_ () = { account; type_ }
 end
 
 module Subscription_automatic_tax = struct
   include Subscription_automatic_tax_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?disabled_reason ~enabled ?liability () =
     { disabled_reason; enabled; liability }
@@ -32194,37 +32329,37 @@ end
 module Subscription_customer = struct
   include Subscription_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_default_payment_method = struct
   include Subscription_default_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_default_source = struct
   include Subscription_default_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Quote_discounts_item = struct
   include Quote_discounts_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoice_account_tax_ids_item = struct
   include Invoice_account_tax_ids_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscriptions_resource_subscription_invoice_settings = struct
   include Subscriptions_resource_subscription_invoice_settings_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account_tax_ids ?custom_fields ?description ?footer ~issuer () =
     { account_tax_ids; custom_fields; description; footer; issuer }
@@ -32233,7 +32368,7 @@ end
 module Subscription_item = struct
   include Subscription_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?billed_until ?billing_thresholds ~created ?current_period_end
       ?current_period_start ?current_trial ~discounts ~id ~metadata ~plan ~price
@@ -32260,14 +32395,14 @@ end
 module Subscription_items = struct
   include Subscription_items_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Automatic_tax = struct
   include Automatic_tax_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?disabled_reason ~enabled ?liability ?provider ?status () =
     { disabled_reason; enabled; liability; provider; status }
@@ -32276,25 +32411,25 @@ end
 module Invoice_customer = struct
   include Invoice_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoice_default_payment_method = struct
   include Invoice_default_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoice_default_source = struct
   include Invoice_default_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Deleted_discount = struct
   include Deleted_discount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?checkout_session ?customer ?customer_account ~deleted ~id ?invoice
       ?invoice_item ?promotion_code ~source ?start ?subscription
@@ -32319,38 +32454,38 @@ end
 module Invoice_discounts_item = struct
   include Invoice_discounts_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_resource_from_invoice_invoice = struct
   include Invoices_resource_from_invoice_invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_resource_from_invoice = struct
   include Invoices_resource_from_invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~action ~invoice () = { action; invoice }
 end
 
 module Invoice_latest_revision = struct
   include Invoice_latest_revision_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Discounts_resource_discount_amount_discount = struct
   include Discounts_resource_discount_amount_discount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Discounts_resource_discount_amount = struct
   include Discounts_resource_discount_amount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~amount ~discount () = { amount; discount }
 end
 
@@ -32360,7 +32495,7 @@ struct
   include
     Billing_credit_grants_resource_balance_credits_application_invoice_voided_invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Billing_credit_grants_resource_balance_credits_application_invoice_voided =
@@ -32368,14 +32503,14 @@ struct
   include
     Billing_credit_grants_resource_balance_credits_application_invoice_voided_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~invoice ~invoice_line_item () = { invoice; invoice_line_item }
 end
 
 module Billing_credit_grants_resource_balance_credit = struct
   include Billing_credit_grants_resource_balance_credit_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?credits_application_invoice_voided ~type_ () =
     { amount; credits_application_invoice_voided; type_ }
@@ -32384,13 +32519,13 @@ end
 module Billing_credit_grant_customer = struct
   include Billing_credit_grant_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Billing_credit_grant = struct
   include Billing_credit_grant_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~applicability_config ~category ?created ~customer
       ?customer_account ?effective_at ?expires_at ~id ~livemode ~metadata ?name
@@ -32419,26 +32554,26 @@ end
 module Billing_credit_balance_transaction_credit_grant = struct
   include Billing_credit_balance_transaction_credit_grant_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Billing_credit_grants_resource_balance_credits_applied_invoice = struct
   include Billing_credit_grants_resource_balance_credits_applied_invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Billing_credit_grants_resource_balance_credits_applied = struct
   include Billing_credit_grants_resource_balance_credits_applied_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~invoice ~invoice_line_item () = { invoice; invoice_line_item }
 end
 
 module Billing_credit_grants_resource_balance_debit = struct
   include Billing_credit_grants_resource_balance_debit_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?credits_applied ~type_ () =
     { amount; credits_applied; type_ }
@@ -32447,7 +32582,7 @@ end
 module Billing_credit_balance_transaction = struct
   include Billing_credit_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?created ?credit ~credit_grant ?debit ?effective_at ~id ~livemode
       ?test_clock ?type_ () =
@@ -32469,19 +32604,19 @@ module Invoices_resource_pretax_credit_amount_credit_balance_transaction =
 struct
   include Invoices_resource_pretax_credit_amount_credit_balance_transaction_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Credit_notes_pretax_credit_amount_discount = struct
   include Credit_notes_pretax_credit_amount_discount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_resource_pretax_credit_amount = struct
   include Invoices_resource_pretax_credit_amount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ?credit_balance_transaction ?discount ~type_ () =
     { amount; credit_balance_transaction; discount; type_ }
@@ -32490,13 +32625,13 @@ end
 module Invoice_subscription = struct
   include Invoice_subscription_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Line_item = struct
   include Line_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~amount ~currency ?description ?discount_amounts ~discountable
       ~discounts ~id ?invoice ~livemode ~metadata ?parent ~period
@@ -32529,14 +32664,14 @@ end
 module Invoice_lines = struct
   include Invoice_lines_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Invoice_on_behalf_of = struct
   include Invoice_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module
@@ -32545,7 +32680,7 @@ struct
   include
     Billing_bill_resource_invoicing_parents_invoice_subscription_parent_subscription_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Billing_bill_resource_invoicing_parents_invoice_subscription_parent =
@@ -32553,7 +32688,7 @@ struct
   include
     Billing_bill_resource_invoicing_parents_invoice_subscription_parent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?metadata ~subscription ?subscription_proration_date () =
     { metadata; subscription; subscription_proration_date }
@@ -32562,7 +32697,7 @@ end
 module Billing_bill_resource_invoicing_parents_invoice_parent = struct
   include Billing_bill_resource_invoicing_parents_invoice_parent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?quote_details ?subscription_details ~type_ () =
     { quote_details; subscription_details; type_ }
@@ -32571,13 +32706,13 @@ end
 module Invoice_payment_invoice = struct
   include Invoice_payment_invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_payments_invoice_payment_associated_payment_charge = struct
   include Invoices_payments_invoice_payment_associated_payment_charge_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_payments_invoice_payment_associated_payment_payment_intent =
@@ -32585,7 +32720,7 @@ struct
   include
     Invoices_payments_invoice_payment_associated_payment_payment_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_payments_invoice_payment_associated_payment_payment_record =
@@ -32593,13 +32728,13 @@ struct
   include
     Invoices_payments_invoice_payment_associated_payment_payment_record_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoices_payments_invoice_payment_associated_payment = struct
   include Invoices_payments_invoice_payment_associated_payment_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?charge ?payment_intent ?payment_record ~type_ () =
     { charge; payment_intent; payment_record; type_ }
@@ -32608,7 +32743,7 @@ end
 module Invoice_payment = struct
   include Invoice_payment_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?amount_paid ~amount_requested ?created ~currency ~id ~invoice
       ~is_default ~livemode ~payment ~status ~status_transitions () =
@@ -32631,14 +32766,14 @@ end
 module Invoice_payments = struct
   include Invoice_payments_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Invoice = struct
   include Invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account_country ?account_name ?account_tax_ids ~amount_due
       ~amount_overpaid ~amount_paid ?amount_paid_off_stripe ~amount_remaining
@@ -32747,25 +32882,25 @@ end
 module Subscription_latest_invoice = struct
   include Subscription_latest_invoice_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_on_behalf_of = struct
   include Subscription_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_pending_setup_intent = struct
   include Subscription_pending_setup_intent_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscriptions_resource_pending_update = struct
   include Subscriptions_resource_pending_update_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?billing_cycle_anchor ?cancel_at_period_end ?discount ?discounts
       ?expires_at ?metadata ?subscription_items ?trial_end ?trial_from_plan () =
@@ -32785,13 +32920,13 @@ end
 module Subscription_schedule_2_customer = struct
   include Subscription_schedule_2_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_schedules_resource_default_settings_automatic_tax = struct
   include Subscription_schedules_resource_default_settings_automatic_tax_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?disabled_reason ~enabled ?liability () =
     { disabled_reason; enabled; liability }
@@ -32802,13 +32937,13 @@ struct
   include
     Subscription_schedules_resource_default_settings_default_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Invoice_setting_subscription_schedule_setting = struct
   include Invoice_setting_subscription_schedule_setting_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account_tax_ids ?custom_fields ?days_until_due ?description ?footer
       ~issuer () =
@@ -32825,26 +32960,26 @@ end
 module Subscription_schedule_phase_configuration_on_behalf_of = struct
   include Subscription_schedule_phase_configuration_on_behalf_of_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_transfer_data_destination = struct
   include Subscription_transfer_data_destination_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_transfer_data = struct
   include Subscription_transfer_data_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?amount_percent ~destination () = { amount_percent; destination }
 end
 
 module Subscription_schedules_resource_default_settings = struct
   include Subscription_schedules_resource_default_settings_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?application_fee_percent ?automatic_tax ~billing_cycle_anchor
       ?billing_thresholds ?collection_method ?default_payment_method
@@ -32866,19 +33001,19 @@ end
 module Stackable_discount_with_discount_settings_discount = struct
   include Stackable_discount_with_discount_settings_discount_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Stackable_discount_with_discount_settings_promotion_code = struct
   include Stackable_discount_with_discount_settings_promotion_code_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Discounts_resource_stackable_discount_with_discount_end = struct
   include Discounts_resource_stackable_discount_with_discount_end_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?coupon ?discount ?promotion_code () =
     { coupon; discount; promotion_code }
@@ -32887,7 +33022,7 @@ end
 module Subscription_schedule_add_invoice_item = struct
   include Subscription_schedule_add_invoice_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?discountable ~discounts ?metadata ~period ~price ?quantity
       ?tax_rates () =
@@ -32897,7 +33032,7 @@ end
 module Schedules_phase_automatic_tax = struct
   include Schedules_phase_automatic_tax_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?disabled_reason ~enabled ?liability () =
     { disabled_reason; enabled; liability }
@@ -32906,13 +33041,13 @@ end
 module Subscription_schedule_phase_configuration_default_payment_method = struct
   include Subscription_schedule_phase_configuration_default_payment_method_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Stackable_discount_with_discount_settings_and_discount_end = struct
   include Stackable_discount_with_discount_settings_and_discount_end_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?coupon ?discount ?promotion_code () =
     { coupon; discount; promotion_code }
@@ -32921,7 +33056,7 @@ end
 module Invoice_setting_subscription_schedule_phase_setting = struct
   include Invoice_setting_subscription_schedule_phase_setting_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account_tax_ids ?custom_fields ?days_until_due ?description ?footer
       ?issuer () =
@@ -32938,7 +33073,7 @@ end
 module Stackable_discount_with_discount_settings = struct
   include Stackable_discount_with_discount_settings_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?coupon ?discount ?promotion_code () =
     { coupon; discount; promotion_code }
@@ -32947,7 +33082,7 @@ end
 module Subscription_schedule_configuration_item = struct
   include Subscription_schedule_configuration_item_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?billing_thresholds ~discounts ?metadata ~plan ~price ?quantity
       ?tax_rates () =
@@ -32965,7 +33100,7 @@ end
 module Subscription_schedule_phase_configuration = struct
   include Subscription_schedule_phase_configuration_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~add_invoice_items ?application_fee_percent ?automatic_tax
       ?billing_cycle_anchor ?billing_thresholds ?collection_method ~currency
@@ -33000,13 +33135,13 @@ end
 module Subscription_schedule_2_subscription = struct
   include Subscription_schedule_2_subscription_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription_schedule_2 = struct
   include Subscription_schedule_2_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?application ~billing_mode ?canceled_at ?completed_at ?created
       ?current_phase ~customer ?customer_account ~default_settings ~end_behavior
@@ -33040,13 +33175,13 @@ end
 module Subscription_schedule = struct
   include Subscription_schedule_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Subscription = struct
   include Subscription_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?application ?application_fee_percent ~automatic_tax
       ?billing_cycle_anchor ?billing_cycle_anchor_config ~billing_mode
@@ -33116,21 +33251,21 @@ end
 module Customer_subscriptions = struct
   include Customer_subscriptions_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Customer_tax_ids = struct
   include Customer_tax_ids_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Customer = struct
   include Customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?address ?balance ?business_name ?cash_balance ?created ?currency
       ?customer_account ?default_source ?delinquent ?description ?discount
@@ -33176,13 +33311,13 @@ end
 module Bank_account_customer = struct
   include Bank_account_customer_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 end
 
 module Bank_account = struct
   include Bank_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?account_holder_name ?account_holder_type ?account_type
       ?available_payout_methods ?bank_name ~country ~currency ?customer
@@ -33211,7 +33346,7 @@ end
 module Card_3 = struct
   include Card_3_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?account ?address_city ?address_country ?address_line1
       ?address_line1_check ?address_line2 ?address_state ?address_zip
@@ -33257,21 +33392,21 @@ end
 module External_account = struct
   include External_account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~id ?metadata ~object_ () = { id; metadata; object_ }
 end
 
 module Account_external_accounts = struct
   include Account_external_accounts_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~data ~has_more ~url () = { data; has_more; object_ = "list"; url }
 end
 
 module Account = struct
   include Account_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?business_profile ?business_type ?capabilities ?charges_enabled
       ?company ?controller ?country ?created ?default_currency

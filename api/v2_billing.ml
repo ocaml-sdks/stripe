@@ -20,11 +20,14 @@ module Create_meter_event_adjustment_body_cancel = struct
   type t = { identifier : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_meter_event_adjustment_body_cancel"
-      (fun identifier -> { identifier })
-    |> Jsont.Object.mem "identifier" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.identifier)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_meter_event_adjustment_body_cancel"
+           (fun identifier -> { identifier })
+        |> Jsont.Object.mem "identifier"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.identifier)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~identifier () = { identifier }
 end
@@ -37,15 +40,19 @@ module Create_meter_event_adjustment_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_meter_event_adjustment_body"
-      (fun cancel event_name type_ -> { cancel; event_name; type_ })
-    |> Jsont.Object.mem "cancel" Create_meter_event_adjustment_body_cancel.jsont
-         ~enc:(fun (r : t) -> r.cancel)
-    |> Jsont.Object.mem "event_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event_name)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_meter_event_adjustment_body"
+           (fun cancel event_name type_ -> { cancel; event_name; type_ })
+        |> Jsont.Object.mem "cancel"
+             Create_meter_event_adjustment_body_cancel.jsont
+             ~enc:(fun (r : t) -> r.cancel)
+        |> Jsont.Object.mem "event_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_name)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cancel ~event_name () = { cancel; event_name; type_ = "cancel" }
 end
@@ -59,24 +66,27 @@ module Create_stream_body_events_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_stream_body_events_item"
-      (fun event_name identifier payload timestamp ->
-        { event_name; identifier; payload; timestamp })
-    |> Jsont.Object.mem "event_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event_name)
-    |> Jsont.Object.mem "identifier" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identifier)
-    |> Jsont.Object.mem "payload"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.mem "timestamp"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_stream_body_events_item"
+           (fun event_name identifier payload timestamp ->
+             { event_name; identifier; payload; timestamp })
+        |> Jsont.Object.mem "event_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_name)
+        |> Jsont.Object.mem "identifier" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identifier)
+        |> Jsont.Object.mem "payload"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.mem "timestamp"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event_name ?identifier ~payload ?timestamp () =
     { event_name; identifier; payload; timestamp }
@@ -86,13 +96,15 @@ module Create_stream_body = struct
   type t = { events : Create_stream_body_events_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_stream_body" (fun events -> { events })
-    |> Jsont.Object.mem "events"
-         (Openapi_runtime.lenient []
-            (Jsont.list Create_stream_body_events_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_stream_body" (fun events -> { events })
+        |> Jsont.Object.mem "events"
+             (Openapi_runtime.lenient []
+                (Jsont.list Create_stream_body_events_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~events () = { events }
 end

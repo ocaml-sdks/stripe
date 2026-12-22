@@ -6,17 +6,19 @@ module Country_spec_verification_field_details = struct
   type t = { additional : string list; minimum : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Country_spec_verification_field_details"
-      (fun additional minimum -> { additional; minimum })
-    |> Jsont.Object.mem "additional"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.additional)
-    |> Jsont.Object.mem "minimum"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.minimum)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Country_spec_verification_field_details"
+           (fun additional minimum -> { additional; minimum })
+        |> Jsont.Object.mem "additional"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.additional)
+        |> Jsont.Object.mem "minimum"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.minimum)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~additional ~minimum () = { additional; minimum }
 end
@@ -28,14 +30,17 @@ module Country_spec_verification_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Country_spec_verification_fields"
-      (fun company individual -> { company; individual })
-    |> Jsont.Object.mem "company" Country_spec_verification_field_details.jsont
-         ~enc:(fun (r : t) -> r.company)
-    |> Jsont.Object.mem "individual"
-         Country_spec_verification_field_details.jsont ~enc:(fun (r : t) ->
-           r.individual)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Country_spec_verification_fields"
+           (fun company individual -> { company; individual })
+        |> Jsont.Object.mem "company"
+             Country_spec_verification_field_details.jsont ~enc:(fun (r : t) ->
+               r.company)
+        |> Jsont.Object.mem "individual"
+             Country_spec_verification_field_details.jsont ~enc:(fun (r : t) ->
+               r.individual)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~company ~individual () = { company; individual }
 end
@@ -54,55 +59,57 @@ module Country_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Country_spec"
-      (fun
-        default_currency
-        id
-        object_
-        supported_bank_account_currencies
-        supported_payment_currencies
-        supported_payment_methods
-        supported_transfer_countries
-        verification_fields
-      ->
-        {
-          default_currency;
-          id;
-          object_;
-          supported_bank_account_currencies;
-          supported_payment_currencies;
-          supported_payment_methods;
-          supported_transfer_countries;
-          verification_fields;
-        })
-    |> Jsont.Object.mem "default_currency"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_currency)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "supported_bank_account_currencies"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.supported_bank_account_currencies)
-    |> Jsont.Object.mem "supported_payment_currencies"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.supported_payment_currencies)
-    |> Jsont.Object.mem "supported_payment_methods"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.supported_payment_methods)
-    |> Jsont.Object.mem "supported_transfer_countries"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.supported_transfer_countries)
-    |> Jsont.Object.mem "verification_fields"
-         Country_spec_verification_fields.jsont ~enc:(fun (r : t) ->
-           r.verification_fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Country_spec"
+           (fun
+             default_currency
+             id
+             object_
+             supported_bank_account_currencies
+             supported_payment_currencies
+             supported_payment_methods
+             supported_transfer_countries
+             verification_fields
+           ->
+             {
+               default_currency;
+               id;
+               object_;
+               supported_bank_account_currencies;
+               supported_payment_currencies;
+               supported_payment_methods;
+               supported_transfer_countries;
+               verification_fields;
+             })
+        |> Jsont.Object.mem "default_currency"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_currency)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "supported_bank_account_currencies"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.supported_bank_account_currencies)
+        |> Jsont.Object.mem "supported_payment_currencies"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.supported_payment_currencies)
+        |> Jsont.Object.mem "supported_payment_methods"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.supported_payment_methods)
+        |> Jsont.Object.mem "supported_transfer_countries"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.supported_transfer_countries)
+        |> Jsont.Object.mem "verification_fields"
+             Country_spec_verification_fields.jsont ~enc:(fun (r : t) ->
+               r.verification_fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_currency ~id ~supported_bank_account_currencies
       ~supported_payment_currencies ~supported_payment_methods

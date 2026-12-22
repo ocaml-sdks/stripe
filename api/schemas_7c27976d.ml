@@ -16,8 +16,11 @@ module Balance_settings_resource_automatic_transfer_rule_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Balance_settings_resource_automatic_transfer_rule_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Balance_settings_resource_automatic_transfer_rule_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Balance_settings_resource_automatic_transfer_rule = struct
@@ -28,19 +31,22 @@ module Balance_settings_resource_automatic_transfer_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings_resource_automatic_transfer_rule"
-      (fun payout_method transfer_up_to_amount type_ ->
-        { payout_method; transfer_up_to_amount; type_ })
-    |> Jsont.Object.mem "payout_method"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.payout_method)
-    |> Jsont.Object.mem "transfer_up_to_amount"
-         (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.transfer_up_to_amount)
-    |> Jsont.Object.mem "type"
-         Balance_settings_resource_automatic_transfer_rule_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Balance_settings_resource_automatic_transfer_rule"
+           (fun payout_method transfer_up_to_amount type_ ->
+             { payout_method; transfer_up_to_amount; type_ })
+        |> Jsont.Object.mem "payout_method"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payout_method)
+        |> Jsont.Object.mem "transfer_up_to_amount"
+             (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.transfer_up_to_amount)
+        |> Jsont.Object.mem "type"
+             Balance_settings_resource_automatic_transfer_rule_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payout_method ?transfer_up_to_amount ~type_ () =
     { payout_method; transfer_up_to_amount; type_ }
@@ -64,8 +70,10 @@ module Balance_settings_resource_payout_schedule_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Balance_settings_resource_payout_schedule_interval"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Balance_settings_resource_payout_schedule_interval"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Balance_settings_resource_payout_schedule = struct
@@ -77,23 +85,27 @@ module Balance_settings_resource_payout_schedule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings_resource_payout_schedule"
-      (fun interval monthly_payout_days weekly_payout_days ->
-        { interval; monthly_payout_days; weekly_payout_days })
-    |> Jsont.Object.mem "interval"
-         (Jsont.option Balance_settings_resource_payout_schedule_interval.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "monthly_payout_days"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monthly_payout_days)
-    |> Jsont.Object.mem "weekly_payout_days"
-         (Jsont.option
-            (Jsont.list
-               Schemas_a991d41b.Transfer_schedule_weekly_payout_days_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.weekly_payout_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_settings_resource_payout_schedule"
+           (fun interval monthly_payout_days weekly_payout_days ->
+             { interval; monthly_payout_days; weekly_payout_days })
+        |> Jsont.Object.mem "interval"
+             (Jsont.option
+                Balance_settings_resource_payout_schedule_interval.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "monthly_payout_days"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monthly_payout_days)
+        |> Jsont.Object.mem "weekly_payout_days"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_a991d41b.Transfer_schedule_weekly_payout_days_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.weekly_payout_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interval ?monthly_payout_days ?weekly_payout_days () =
     { interval; monthly_payout_days; weekly_payout_days }
@@ -113,8 +125,10 @@ module Balance_settings_resource_payouts_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Balance_settings_resource_payouts_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Balance_settings_resource_payouts_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Balance_settings_resource_payouts = struct
@@ -130,41 +144,44 @@ module Balance_settings_resource_payouts = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings_resource_payouts"
-      (fun
-        automatic_transfer_rules_by_currency
-        minimum_balance_by_currency
-        schedule
-        statement_descriptor
-        status
-      ->
-        {
-          automatic_transfer_rules_by_currency;
-          minimum_balance_by_currency;
-          schedule;
-          statement_descriptor;
-          status;
-        })
-    |> Jsont.Object.mem "automatic_transfer_rules_by_currency"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               (Jsont.list
-                  Balance_settings_resource_automatic_transfer_rule.jsont)))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.automatic_transfer_rules_by_currency)
-    |> Jsont.Object.mem "minimum_balance_by_currency"
-         (Jsont.option (Jsont.Object.as_string_map Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.minimum_balance_by_currency)
-    |> Jsont.Object.mem "schedule"
-         (Jsont.option Balance_settings_resource_payout_schedule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "statement_descriptor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.statement_descriptor)
-    |> Jsont.Object.mem "status" Balance_settings_resource_payouts_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_settings_resource_payouts"
+           (fun
+             automatic_transfer_rules_by_currency
+             minimum_balance_by_currency
+             schedule
+             statement_descriptor
+             status
+           ->
+             {
+               automatic_transfer_rules_by_currency;
+               minimum_balance_by_currency;
+               schedule;
+               statement_descriptor;
+               status;
+             })
+        |> Jsont.Object.mem "automatic_transfer_rules_by_currency"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   (Jsont.list
+                      Balance_settings_resource_automatic_transfer_rule.jsont)))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.automatic_transfer_rules_by_currency)
+        |> Jsont.Object.mem "minimum_balance_by_currency"
+             (Jsont.option (Jsont.Object.as_string_map Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.minimum_balance_by_currency)
+        |> Jsont.Object.mem "schedule"
+             (Jsont.option Balance_settings_resource_payout_schedule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "statement_descriptor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.statement_descriptor)
+        |> Jsont.Object.mem "status"
+             Balance_settings_resource_payouts_status.jsont ~enc:(fun (r : t) ->
+               r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_transfer_rules_by_currency ?minimum_balance_by_currency
       ?schedule ?statement_descriptor ~status () =
@@ -181,15 +198,17 @@ module Balance_settings_resource_start_of_day = struct
   type t = { hour : int; minutes : int; timezone : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings_resource_start_of_day"
-      (fun hour minutes timezone -> { hour; minutes; timezone })
-    |> Jsont.Object.mem "hour" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.hour)
-    |> Jsont.Object.mem "minutes" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.minutes)
-    |> Jsont.Object.mem "timezone" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_settings_resource_start_of_day"
+           (fun hour minutes timezone -> { hour; minutes; timezone })
+        |> Jsont.Object.mem "hour" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.hour)
+        |> Jsont.Object.mem "minutes" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.minutes)
+        |> Jsont.Object.mem "timezone" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.timezone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hour ~minutes ~timezone () = { hour; minutes; timezone }
 end
@@ -202,18 +221,20 @@ module Balance_settings_resource_settlement_timing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings_resource_settlement_timing"
-      (fun delay_days delay_days_override start_of_day ->
-        { delay_days; delay_days_override; start_of_day })
-    |> Jsont.Object.mem "delay_days" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.delay_days)
-    |> Jsont.Object.mem "delay_days_override" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delay_days_override)
-    |> Jsont.Object.mem "start_of_day"
-         (Jsont.option Balance_settings_resource_start_of_day.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_of_day)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_settings_resource_settlement_timing"
+           (fun delay_days delay_days_override start_of_day ->
+             { delay_days; delay_days_override; start_of_day })
+        |> Jsont.Object.mem "delay_days" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.delay_days)
+        |> Jsont.Object.mem "delay_days_override" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delay_days_override)
+        |> Jsont.Object.mem "start_of_day"
+             (Jsont.option Balance_settings_resource_start_of_day.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_of_day)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~delay_days ?delay_days_override ?start_of_day () =
     { delay_days; delay_days_override; start_of_day }
@@ -227,19 +248,21 @@ module Balance_settings_resource_payments = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings_resource_payments"
-      (fun debit_negative_balances payouts settlement_timing ->
-        { debit_negative_balances; payouts; settlement_timing })
-    |> Jsont.Object.mem "debit_negative_balances" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.debit_negative_balances)
-    |> Jsont.Object.mem "payouts"
-         (Jsont.option Balance_settings_resource_payouts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payouts)
-    |> Jsont.Object.mem "settlement_timing"
-         Balance_settings_resource_settlement_timing.jsont ~enc:(fun (r : t) ->
-           r.settlement_timing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_settings_resource_payments"
+           (fun debit_negative_balances payouts settlement_timing ->
+             { debit_negative_balances; payouts; settlement_timing })
+        |> Jsont.Object.mem "debit_negative_balances" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.debit_negative_balances)
+        |> Jsont.Object.mem "payouts"
+             (Jsont.option Balance_settings_resource_payouts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payouts)
+        |> Jsont.Object.mem "settlement_timing"
+             Balance_settings_resource_settlement_timing.jsont
+             ~enc:(fun (r : t) -> r.settlement_timing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?debit_negative_balances ?payouts ~settlement_timing () =
     { debit_negative_balances; payouts; settlement_timing }
@@ -249,13 +272,15 @@ module Balance_settings = struct
   type t = { object_ : string; payments : Balance_settings_resource_payments.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Balance_settings" (fun object_ payments ->
-        { object_; payments })
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "payments" Balance_settings_resource_payments.jsont
-         ~enc:(fun (r : t) -> r.payments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Balance_settings" (fun object_ payments ->
+             { object_; payments })
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "payments" Balance_settings_resource_payments.jsont
+             ~enc:(fun (r : t) -> r.payments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payments () = { object_ = "balance_settings"; payments }
 end

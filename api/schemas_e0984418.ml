@@ -10,36 +10,39 @@ module Billing_portal_configuration_application = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "id"; "name"; "object" ], [ "id"; "name"; "object" ]))
-            Schemas_d504134a.Application.jsont
-            (fun x -> Application x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "deleted"; "id"; "name"; "object" ],
-                 [ "deleted"; "id"; "name"; "object" ] ))
-            Schemas_d504134a.Deleted_application.jsont
-            (fun x -> Deleted_application x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Application x ->
-          Openapi_runtime.Untagged.encode Schemas_d504134a.Application.jsont x
-      | Deleted_application x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_d504134a.Deleted_application.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Billing_portal_configuration_application" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "id"; "name"; "object" ], [ "id"; "name"; "object" ]))
+                 Schemas_d504134a.Application.jsont
+                 (fun x -> Application x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "deleted"; "id"; "name"; "object" ],
+                      [ "deleted"; "id"; "name"; "object" ] ))
+                 Schemas_d504134a.Deleted_application.jsont
+                 (fun x -> Deleted_application x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Application x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_d504134a.Application.jsont x
+           | Deleted_application x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_d504134a.Deleted_application.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Billing_portal_configuration_application" ~dec ~enc
+           Jsont.json))
 end
 
 module Portal_business_profile = struct
@@ -50,18 +53,20 @@ module Portal_business_profile = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_business_profile"
-      (fun headline privacy_policy_url terms_of_service_url ->
-        { headline; privacy_policy_url; terms_of_service_url })
-    |> Jsont.Object.mem "headline" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.headline)
-    |> Jsont.Object.mem "privacy_policy_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.privacy_policy_url)
-    |> Jsont.Object.mem "terms_of_service_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.terms_of_service_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_business_profile"
+           (fun headline privacy_policy_url terms_of_service_url ->
+             { headline; privacy_policy_url; terms_of_service_url })
+        |> Jsont.Object.mem "headline" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.headline)
+        |> Jsont.Object.mem "privacy_policy_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.privacy_policy_url)
+        |> Jsont.Object.mem "terms_of_service_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.terms_of_service_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?headline ?privacy_policy_url ?terms_of_service_url () =
     { headline; privacy_policy_url; terms_of_service_url }
@@ -96,8 +101,10 @@ module Portal_customer_update_allowed_updates_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_customer_update_allowed_updates_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_customer_update_allowed_updates_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_customer_update = struct
@@ -107,16 +114,18 @@ module Portal_customer_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_customer_update"
-      (fun allowed_updates enabled -> { allowed_updates; enabled })
-    |> Jsont.Object.mem "allowed_updates"
-         (Openapi_runtime.lenient []
-            (Jsont.list Portal_customer_update_allowed_updates_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_updates)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_customer_update"
+           (fun allowed_updates enabled -> { allowed_updates; enabled })
+        |> Jsont.Object.mem "allowed_updates"
+             (Openapi_runtime.lenient []
+                (Jsont.list Portal_customer_update_allowed_updates_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_updates)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_updates ~enabled () = { allowed_updates; enabled }
 end
@@ -125,10 +134,13 @@ module Portal_invoice_list = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_invoice_list" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_invoice_list" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -137,15 +149,17 @@ module Portal_payment_method_update = struct
   type t = { enabled : bool; payment_method_configuration : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_payment_method_update"
-      (fun enabled payment_method_configuration ->
-        { enabled; payment_method_configuration })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "payment_method_configuration"
-         (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.payment_method_configuration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_payment_method_update"
+           (fun enabled payment_method_configuration ->
+             { enabled; payment_method_configuration })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "payment_method_configuration"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.payment_method_configuration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?payment_method_configuration () =
     { enabled; payment_method_configuration }
@@ -158,44 +172,46 @@ module Portal_subscription_cancellation_reason_feedback_options_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "description";
-                   "id";
-                   "livemode";
-                   "object";
-                   "status";
-                   "status_transitions";
-                 ],
-                 [
-                   "description";
-                   "id";
-                   "livemode";
-                   "object";
-                   "status";
-                   "status_transitions";
-                 ] ))
-            Schemas_d504134a.Billing_feedback_option.jsont
-            (fun x -> Billing_feedback_option x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Billing_feedback_option x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_d504134a.Billing_feedback_option.jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Portal_subscription_cancellation_reason_feedback_options_item" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "description";
+                        "id";
+                        "livemode";
+                        "object";
+                        "status";
+                        "status_transitions";
+                      ],
+                      [
+                        "description";
+                        "id";
+                        "livemode";
+                        "object";
+                        "status";
+                        "status_transitions";
+                      ] ))
+                 Schemas_d504134a.Billing_feedback_option.jsont
+                 (fun x -> Billing_feedback_option x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Billing_feedback_option x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_d504134a.Billing_feedback_option.jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Portal_subscription_cancellation_reason_feedback_options_item"
+           ~dec ~enc Jsont.json))
 end
 
 module Portal_subscription_cancellation_reason_options_item = struct
@@ -233,8 +249,10 @@ module Portal_subscription_cancellation_reason_options_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_cancellation_reason_options_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_cancellation_reason_options_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_cancellation_reason = struct
@@ -247,25 +265,27 @@ module Portal_subscription_cancellation_reason = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_cancellation_reason"
-      (fun enabled feedback_options options ->
-        { enabled; feedback_options; options })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "feedback_options"
-         (Jsont.option
-            (Jsont.list
-               Portal_subscription_cancellation_reason_feedback_options_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.feedback_options)
-    |> Jsont.Object.mem "options"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Portal_subscription_cancellation_reason_options_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_cancellation_reason"
+           (fun enabled feedback_options options ->
+             { enabled; feedback_options; options })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "feedback_options"
+             (Jsont.option
+                (Jsont.list
+                   Portal_subscription_cancellation_reason_feedback_options_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.feedback_options)
+        |> Jsont.Object.mem "options"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Portal_subscription_cancellation_reason_options_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?feedback_options ~options () =
     { enabled; feedback_options; options }
@@ -285,8 +305,10 @@ module Portal_subscription_cancel_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_cancel_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_cancel_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_cancel_proration_behavior = struct
@@ -305,8 +327,10 @@ module Portal_subscription_cancel_proration_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_cancel_proration_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_cancel_proration_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_cancel = struct
@@ -318,20 +342,22 @@ module Portal_subscription_cancel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_cancel"
-      (fun cancellation_reason enabled mode proration_behavior ->
-        { cancellation_reason; enabled; mode; proration_behavior })
-    |> Jsont.Object.mem "cancellation_reason"
-         Portal_subscription_cancellation_reason.jsont ~enc:(fun (r : t) ->
-           r.cancellation_reason)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "mode" Portal_subscription_cancel_mode.jsont
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "proration_behavior"
-         Portal_subscription_cancel_proration_behavior.jsont
-         ~enc:(fun (r : t) -> r.proration_behavior)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_cancel"
+           (fun cancellation_reason enabled mode proration_behavior ->
+             { cancellation_reason; enabled; mode; proration_behavior })
+        |> Jsont.Object.mem "cancellation_reason"
+             Portal_subscription_cancellation_reason.jsont ~enc:(fun (r : t) ->
+               r.cancellation_reason)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "mode" Portal_subscription_cancel_mode.jsont
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "proration_behavior"
+             Portal_subscription_cancel_proration_behavior.jsont
+             ~enc:(fun (r : t) -> r.proration_behavior)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cancellation_reason ~enabled ~mode ~proration_behavior () =
     { cancellation_reason; enabled; mode; proration_behavior }
@@ -355,8 +381,10 @@ module Portal_subscription_pause_interval_option_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_pause_interval_option_interval"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_pause_interval_option_interval"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_pause_interval_option = struct
@@ -366,14 +394,17 @@ module Portal_subscription_pause_interval_option = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_pause_interval_option"
-      (fun interval interval_count -> { interval; interval_count })
-    |> Jsont.Object.mem "interval"
-         Portal_subscription_pause_interval_option_interval.jsont
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "interval_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.interval_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_pause_interval_option"
+           (fun interval interval_count -> { interval; interval_count })
+        |> Jsont.Object.mem "interval"
+             Portal_subscription_pause_interval_option_interval.jsont
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "interval_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.interval_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~interval ~interval_count () = { interval; interval_count }
 end
@@ -392,8 +423,10 @@ module Portal_subscription_pause_duration_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_pause_duration_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_pause_duration_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_pause_duration = struct
@@ -403,16 +436,18 @@ module Portal_subscription_pause_duration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_pause_duration"
-      (fun interval_options type_ -> { interval_options; type_ })
-    |> Jsont.Object.mem "interval_options"
-         (Openapi_runtime.lenient []
-            (Jsont.list Portal_subscription_pause_interval_option.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.interval_options)
-    |> Jsont.Object.mem "type" Portal_subscription_pause_duration_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_pause_duration"
+           (fun interval_options type_ -> { interval_options; type_ })
+        |> Jsont.Object.mem "interval_options"
+             (Openapi_runtime.lenient []
+                (Jsont.list Portal_subscription_pause_interval_option.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.interval_options)
+        |> Jsont.Object.mem "type" Portal_subscription_pause_duration_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~interval_options ~type_ () = { interval_options; type_ }
 end
@@ -421,13 +456,15 @@ module Portal_subscription_pause = struct
   type t = { duration : Portal_subscription_pause_duration.t; enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_pause" (fun duration enabled ->
-        { duration; enabled })
-    |> Jsont.Object.mem "duration" Portal_subscription_pause_duration.jsont
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_pause"
+           (fun duration enabled -> { duration; enabled })
+        |> Jsont.Object.mem "duration" Portal_subscription_pause_duration.jsont
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~duration ~enabled () = { duration; enabled }
 end
@@ -446,8 +483,10 @@ module Portal_subscription_update_billing_cycle_anchor = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_update_billing_cycle_anchor"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_update_billing_cycle_anchor"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_update_default_allowed_updates_item = struct
@@ -466,25 +505,30 @@ module Portal_subscription_update_default_allowed_updates_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_update_default_allowed_updates_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Portal_subscription_update_default_allowed_updates_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_update_product_adjustable_quantity = struct
   type t = { enabled : bool; maximum : int64 option; minimum : int64 }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Portal_subscription_update_product_adjustable_quantity"
-      (fun enabled maximum minimum -> { enabled; maximum; minimum })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "maximum" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.maximum)
-    |> Jsont.Object.mem "minimum"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.minimum)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Portal_subscription_update_product_adjustable_quantity"
+           (fun enabled maximum minimum -> { enabled; maximum; minimum })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "maximum" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.maximum)
+        |> Jsont.Object.mem "minimum"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.minimum)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?maximum ~minimum () = { enabled; maximum; minimum }
 end
@@ -498,19 +542,21 @@ module Portal_subscription_update_product = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_update_product"
-      (fun adjustable_quantity prices product ->
-        { adjustable_quantity; prices; product })
-    |> Jsont.Object.mem "adjustable_quantity"
-         Portal_subscription_update_product_adjustable_quantity.jsont
-         ~enc:(fun (r : t) -> r.adjustable_quantity)
-    |> Jsont.Object.mem "prices"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prices)
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_update_product"
+           (fun adjustable_quantity prices product ->
+             { adjustable_quantity; prices; product })
+        |> Jsont.Object.mem "adjustable_quantity"
+             Portal_subscription_update_product_adjustable_quantity.jsont
+             ~enc:(fun (r : t) -> r.adjustable_quantity)
+        |> Jsont.Object.mem "prices"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prices)
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~adjustable_quantity ~prices ~product () =
     { adjustable_quantity; prices; product }
@@ -532,8 +578,10 @@ module Portal_subscription_update_proration_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_update_proration_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_update_proration_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_resource_schedule_update_at_period_end_condition_type = struct
@@ -550,9 +598,11 @@ module Portal_resource_schedule_update_at_period_end_condition_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Portal_resource_schedule_update_at_period_end_condition_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Portal_resource_schedule_update_at_period_end_condition_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_resource_schedule_update_at_period_end_condition = struct
@@ -561,13 +611,15 @@ module Portal_resource_schedule_update_at_period_end_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Portal_resource_schedule_update_at_period_end_condition"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Portal_resource_schedule_update_at_period_end_condition_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Portal_resource_schedule_update_at_period_end_condition"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Portal_resource_schedule_update_at_period_end_condition_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -578,15 +630,17 @@ module Portal_resource_schedule_update_at_period_end = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_resource_schedule_update_at_period_end"
-      (fun conditions -> { conditions })
-    |> Jsont.Object.mem "conditions"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Portal_resource_schedule_update_at_period_end_condition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_resource_schedule_update_at_period_end"
+           (fun conditions -> { conditions })
+        |> Jsont.Object.mem "conditions"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Portal_resource_schedule_update_at_period_end_condition.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~conditions () = { conditions }
 end
@@ -605,8 +659,10 @@ module Portal_subscription_update_trial_update_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_subscription_update_trial_update_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_subscription_update_trial_update_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_subscription_update = struct
@@ -623,51 +679,54 @@ module Portal_subscription_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_subscription_update"
-      (fun
-        billing_cycle_anchor
-        default_allowed_updates
-        enabled
-        products
-        proration_behavior
-        schedule_at_period_end
-        trial_update_behavior
-      ->
-        {
-          billing_cycle_anchor;
-          default_allowed_updates;
-          enabled;
-          products;
-          proration_behavior;
-          schedule_at_period_end;
-          trial_update_behavior;
-        })
-    |> Jsont.Object.mem "billing_cycle_anchor"
-         (Jsont.option Portal_subscription_update_billing_cycle_anchor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.billing_cycle_anchor)
-    |> Jsont.Object.mem "default_allowed_updates"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Portal_subscription_update_default_allowed_updates_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.default_allowed_updates)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "products"
-         (Jsont.option (Jsont.list Portal_subscription_update_product.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.products)
-    |> Jsont.Object.mem "proration_behavior"
-         Portal_subscription_update_proration_behavior.jsont
-         ~enc:(fun (r : t) -> r.proration_behavior)
-    |> Jsont.Object.mem "schedule_at_period_end"
-         Portal_resource_schedule_update_at_period_end.jsont
-         ~enc:(fun (r : t) -> r.schedule_at_period_end)
-    |> Jsont.Object.mem "trial_update_behavior"
-         Portal_subscription_update_trial_update_behavior.jsont
-         ~enc:(fun (r : t) -> r.trial_update_behavior)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_subscription_update"
+           (fun
+             billing_cycle_anchor
+             default_allowed_updates
+             enabled
+             products
+             proration_behavior
+             schedule_at_period_end
+             trial_update_behavior
+           ->
+             {
+               billing_cycle_anchor;
+               default_allowed_updates;
+               enabled;
+               products;
+               proration_behavior;
+               schedule_at_period_end;
+               trial_update_behavior;
+             })
+        |> Jsont.Object.mem "billing_cycle_anchor"
+             (Jsont.option Portal_subscription_update_billing_cycle_anchor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.billing_cycle_anchor)
+        |> Jsont.Object.mem "default_allowed_updates"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Portal_subscription_update_default_allowed_updates_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.default_allowed_updates)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "products"
+             (Jsont.option
+                (Jsont.list Portal_subscription_update_product.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.products)
+        |> Jsont.Object.mem "proration_behavior"
+             Portal_subscription_update_proration_behavior.jsont
+             ~enc:(fun (r : t) -> r.proration_behavior)
+        |> Jsont.Object.mem "schedule_at_period_end"
+             Portal_resource_schedule_update_at_period_end.jsont
+             ~enc:(fun (r : t) -> r.schedule_at_period_end)
+        |> Jsont.Object.mem "trial_update_behavior"
+             Portal_subscription_update_trial_update_behavior.jsont
+             ~enc:(fun (r : t) -> r.trial_update_behavior)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billing_cycle_anchor ~default_allowed_updates ~enabled ?products
       ~proration_behavior ~schedule_at_period_end ~trial_update_behavior () =
@@ -693,37 +752,41 @@ module Portal_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_features"
-      (fun
-        customer_update
-        invoice_history
-        payment_method_update
-        subscription_cancel
-        subscription_pause
-        subscription_update
-      ->
-        {
-          customer_update;
-          invoice_history;
-          payment_method_update;
-          subscription_cancel;
-          subscription_pause;
-          subscription_update;
-        })
-    |> Jsont.Object.mem "customer_update" Portal_customer_update.jsont
-         ~enc:(fun (r : t) -> r.customer_update)
-    |> Jsont.Object.mem "invoice_history" Portal_invoice_list.jsont
-         ~enc:(fun (r : t) -> r.invoice_history)
-    |> Jsont.Object.mem "payment_method_update"
-         Portal_payment_method_update.jsont ~enc:(fun (r : t) ->
-           r.payment_method_update)
-    |> Jsont.Object.mem "subscription_cancel" Portal_subscription_cancel.jsont
-         ~enc:(fun (r : t) -> r.subscription_cancel)
-    |> Jsont.Object.mem "subscription_pause" Portal_subscription_pause.jsont
-         ~enc:(fun (r : t) -> r.subscription_pause)
-    |> Jsont.Object.mem "subscription_update" Portal_subscription_update.jsont
-         ~enc:(fun (r : t) -> r.subscription_update)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_features"
+           (fun
+             customer_update
+             invoice_history
+             payment_method_update
+             subscription_cancel
+             subscription_pause
+             subscription_update
+           ->
+             {
+               customer_update;
+               invoice_history;
+               payment_method_update;
+               subscription_cancel;
+               subscription_pause;
+               subscription_update;
+             })
+        |> Jsont.Object.mem "customer_update" Portal_customer_update.jsont
+             ~enc:(fun (r : t) -> r.customer_update)
+        |> Jsont.Object.mem "invoice_history" Portal_invoice_list.jsont
+             ~enc:(fun (r : t) -> r.invoice_history)
+        |> Jsont.Object.mem "payment_method_update"
+             Portal_payment_method_update.jsont ~enc:(fun (r : t) ->
+               r.payment_method_update)
+        |> Jsont.Object.mem "subscription_cancel"
+             Portal_subscription_cancel.jsont ~enc:(fun (r : t) ->
+               r.subscription_cancel)
+        |> Jsont.Object.mem "subscription_pause" Portal_subscription_pause.jsont
+             ~enc:(fun (r : t) -> r.subscription_pause)
+        |> Jsont.Object.mem "subscription_update"
+             Portal_subscription_update.jsont ~enc:(fun (r : t) ->
+               r.subscription_update)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~customer_update ~invoice_history ~payment_method_update
       ~subscription_cancel ~subscription_pause ~subscription_update () =
@@ -741,13 +804,15 @@ module Portal_login_page = struct
   type t = { enabled : bool; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_login_page" (fun enabled url ->
-        { enabled; url })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_login_page" (fun enabled url ->
+             { enabled; url })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?url () = { enabled; url }
 end
@@ -771,76 +836,80 @@ module Billing_portal_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_portal_configuration"
-      (fun
-        active
-        application
-        business_profile
-        created
-        default_return_url
-        features
-        id
-        is_default
-        livemode
-        login_page
-        metadata
-        name
-        object_
-        updated
-      ->
-        {
-          active;
-          application;
-          business_profile;
-          created;
-          default_return_url;
-          features;
-          id;
-          is_default;
-          livemode;
-          login_page;
-          metadata;
-          name;
-          object_;
-          updated;
-        })
-    |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "application"
-         (Jsont.option Billing_portal_configuration_application.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "business_profile" Portal_business_profile.jsont
-         ~enc:(fun (r : t) -> r.business_profile)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "default_return_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.default_return_url)
-    |> Jsont.Object.mem "features" Portal_features.jsont ~enc:(fun (r : t) ->
-        r.features)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.is_default)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "login_page" Portal_login_page.jsont
-         ~enc:(fun (r : t) -> r.login_page)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "updated"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_portal_configuration"
+           (fun
+             active
+             application
+             business_profile
+             created
+             default_return_url
+             features
+             id
+             is_default
+             livemode
+             login_page
+             metadata
+             name
+             object_
+             updated
+           ->
+             {
+               active;
+               application;
+               business_profile;
+               created;
+               default_return_url;
+               features;
+               id;
+               is_default;
+               livemode;
+               login_page;
+               metadata;
+               name;
+               object_;
+               updated;
+             })
+        |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "application"
+             (Jsont.option Billing_portal_configuration_application.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "business_profile" Portal_business_profile.jsont
+             ~enc:(fun (r : t) -> r.business_profile)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "default_return_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.default_return_url)
+        |> Jsont.Object.mem "features" Portal_features.jsont
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_default"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_default)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "login_page" Portal_login_page.jsont
+             ~enc:(fun (r : t) -> r.login_page)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "updated"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~active ?application ~business_profile ?created ?default_return_url
       ~features ~id ~is_default ~livemode ~login_page ?metadata ?name ?updated
@@ -867,13 +936,15 @@ module Portal_after_expiration_customer_login = struct
   type t = { expires_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_after_expiration_customer_login"
-      (fun expires_at -> { expires_at })
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_after_expiration_customer_login"
+           (fun expires_at -> { expires_at })
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_at () = { expires_at }
 end
@@ -885,14 +956,17 @@ module Portal_after_expiration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_after_expiration"
-      (fun customer_login type_ -> { customer_login; type_ })
-    |> Jsont.Object.mem "customer_login"
-         (Jsont.option Portal_after_expiration_customer_login.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_login)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_after_expiration"
+           (fun customer_login type_ -> { customer_login; type_ })
+        |> Jsont.Object.mem "customer_login"
+             (Jsont.option Portal_after_expiration_customer_login.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.customer_login)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?customer_login () = { customer_login; type_ = "customer_login" }
 end
@@ -904,68 +978,76 @@ module Billing_portal_session_configuration = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "active";
-                   "application";
-                   "business_profile";
-                   "created";
-                   "default_return_url";
-                   "features";
-                   "id";
-                   "is_default";
-                   "livemode";
-                   "login_page";
-                   "metadata";
-                   "name";
-                   "object";
-                   "updated";
-                 ],
-                 [
-                   "active";
-                   "application";
-                   "business_profile";
-                   "created";
-                   "default_return_url";
-                   "features";
-                   "id";
-                   "is_default";
-                   "livemode";
-                   "login_page";
-                   "metadata";
-                   "name";
-                   "object";
-                   "updated";
-                 ] ))
-            Billing_portal_configuration.jsont
-            (fun x -> Billing_portal_configuration x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Billing_portal_configuration x ->
-          Openapi_runtime.Untagged.encode Billing_portal_configuration.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Billing_portal_session_configuration" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "active";
+                        "application";
+                        "business_profile";
+                        "created";
+                        "default_return_url";
+                        "features";
+                        "id";
+                        "is_default";
+                        "livemode";
+                        "login_page";
+                        "metadata";
+                        "name";
+                        "object";
+                        "updated";
+                      ],
+                      [
+                        "active";
+                        "application";
+                        "business_profile";
+                        "created";
+                        "default_return_url";
+                        "features";
+                        "id";
+                        "is_default";
+                        "livemode";
+                        "login_page";
+                        "metadata";
+                        "name";
+                        "object";
+                        "updated";
+                      ] ))
+                 Billing_portal_configuration.jsont
+                 (fun x -> Billing_portal_configuration x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Billing_portal_configuration x ->
+               Openapi_runtime.Untagged.encode
+                 Billing_portal_configuration.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Billing_portal_session_configuration" ~dec ~enc
+           Jsont.json))
 end
 
 module Portal_flows_after_completion_hosted_confirmation = struct
   type t = { custom_message : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_after_completion_hosted_confirmation"
-      (fun custom_message -> { custom_message })
-    |> Jsont.Object.mem "custom_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.custom_message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Portal_flows_after_completion_hosted_confirmation"
+           (fun custom_message -> { custom_message })
+        |> Jsont.Object.mem "custom_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.custom_message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_message () = { custom_message }
 end
@@ -974,11 +1056,14 @@ module Portal_flows_after_completion_redirect = struct
   type t = { return_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_after_completion_redirect"
-      (fun return_url -> { return_url })
-    |> Jsont.Object.mem "return_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.return_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_after_completion_redirect"
+           (fun return_url -> { return_url })
+        |> Jsont.Object.mem "return_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.return_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~return_url () = { return_url }
 end
@@ -999,8 +1084,10 @@ module Portal_flows_flow_after_completion_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_flows_flow_after_completion_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_flows_flow_after_completion_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Portal_flows_flow_after_completion = struct
@@ -1012,19 +1099,22 @@ module Portal_flows_flow_after_completion = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_flow_after_completion"
-      (fun hosted_confirmation redirect type_ ->
-        { hosted_confirmation; redirect; type_ })
-    |> Jsont.Object.mem "hosted_confirmation"
-         (Jsont.option Portal_flows_after_completion_hosted_confirmation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.hosted_confirmation)
-    |> Jsont.Object.mem "redirect"
-         (Jsont.option Portal_flows_after_completion_redirect.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redirect)
-    |> Jsont.Object.mem "type" Portal_flows_flow_after_completion_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_flow_after_completion"
+           (fun hosted_confirmation redirect type_ ->
+             { hosted_confirmation; redirect; type_ })
+        |> Jsont.Object.mem "hosted_confirmation"
+             (Jsont.option
+                Portal_flows_after_completion_hosted_confirmation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.hosted_confirmation)
+        |> Jsont.Object.mem "redirect"
+             (Jsont.option Portal_flows_after_completion_redirect.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redirect)
+        |> Jsont.Object.mem "type" Portal_flows_flow_after_completion_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hosted_confirmation ?redirect ~type_ () =
     { hosted_confirmation; redirect; type_ }
@@ -1040,11 +1130,13 @@ module Portal_flows_coupon_offer = struct
   type t = { coupon : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_coupon_offer" (fun coupon ->
-        { coupon })
-    |> Jsont.Object.mem "coupon" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.coupon)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_coupon_offer" (fun coupon ->
+             { coupon })
+        |> Jsont.Object.mem "coupon" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.coupon)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~coupon () = { coupon }
 end
@@ -1053,14 +1145,16 @@ module Portal_flows_retention = struct
   type t = { coupon_offer : Portal_flows_coupon_offer.t option; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_retention" (fun coupon_offer type_ ->
-        { coupon_offer; type_ })
-    |> Jsont.Object.mem "coupon_offer"
-         (Jsont.option Portal_flows_coupon_offer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.coupon_offer)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_retention"
+           (fun coupon_offer type_ -> { coupon_offer; type_ })
+        |> Jsont.Object.mem "coupon_offer"
+             (Jsont.option Portal_flows_coupon_offer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.coupon_offer)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?coupon_offer () = { coupon_offer; type_ = "coupon_offer" }
 end
@@ -1072,13 +1166,17 @@ module Portal_flows_flow_subscription_cancel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_flow_subscription_cancel"
-      (fun retention subscription -> { retention; subscription })
-    |> Jsont.Object.mem "retention" (Jsont.option Portal_flows_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.retention)
-    |> Jsont.Object.mem "subscription" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_flow_subscription_cancel"
+           (fun retention subscription -> { retention; subscription })
+        |> Jsont.Object.mem "retention"
+             (Jsont.option Portal_flows_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.retention)
+        |> Jsont.Object.mem "subscription"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?retention ~subscription () = { retention; subscription }
 end
@@ -1087,11 +1185,14 @@ module Portal_flows_flow_subscription_pause = struct
   type t = { subscription : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_flow_subscription_pause"
-      (fun subscription -> { subscription })
-    |> Jsont.Object.mem "subscription" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_flow_subscription_pause"
+           (fun subscription -> { subscription })
+        |> Jsont.Object.mem "subscription"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subscription () = { subscription }
 end
@@ -1100,11 +1201,14 @@ module Portal_flows_flow_subscription_update = struct
   type t = { subscription : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_flow_subscription_update"
-      (fun subscription -> { subscription })
-    |> Jsont.Object.mem "subscription" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_flow_subscription_update"
+           (fun subscription -> { subscription })
+        |> Jsont.Object.mem "subscription"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subscription () = { subscription }
 end
@@ -1113,13 +1217,17 @@ module Portal_flows_subscription_update_confirm_discount = struct
   type t = { coupon : string option; promotion_code : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_subscription_update_confirm_discount"
-      (fun coupon promotion_code -> { coupon; promotion_code })
-    |> Jsont.Object.mem "coupon" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.coupon)
-    |> Jsont.Object.mem "promotion_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.promotion_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Portal_flows_subscription_update_confirm_discount"
+           (fun coupon promotion_code -> { coupon; promotion_code })
+        |> Jsont.Object.mem "coupon" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.coupon)
+        |> Jsont.Object.mem "promotion_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.promotion_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?coupon ?promotion_code () = { coupon; promotion_code }
 end
@@ -1128,16 +1236,18 @@ module Portal_flows_subscription_update_confirm_item = struct
   type t = { id : string option; price : string option; quantity : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_subscription_update_confirm_item"
-      (fun id price quantity -> { id; price; quantity })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "price" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.price)
-    |> Jsont.Object.mem "quantity" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_subscription_update_confirm_item"
+           (fun id price quantity -> { id; price; quantity })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "price" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.price)
+        |> Jsont.Object.mem "quantity" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?price ?quantity () = { id; price; quantity }
 end
@@ -1150,21 +1260,26 @@ module Portal_flows_flow_subscription_update_confirm = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_flow_subscription_update_confirm"
-      (fun discounts items subscription -> { discounts; items; subscription })
-    |> Jsont.Object.mem "discounts"
-         (Jsont.option
-            (Jsont.list Portal_flows_subscription_update_confirm_discount.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.discounts)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient []
-            (Jsont.list Portal_flows_subscription_update_confirm_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "subscription" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_flow_subscription_update_confirm"
+           (fun discounts items subscription ->
+             { discounts; items; subscription })
+        |> Jsont.Object.mem "discounts"
+             (Jsont.option
+                (Jsont.list
+                   Portal_flows_subscription_update_confirm_discount.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.discounts)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Portal_flows_subscription_update_confirm_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "subscription"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?discounts ~items ~subscription () =
     { discounts; items; subscription }
@@ -1199,8 +1314,10 @@ module Portal_flows_flow_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Portal_flows_flow_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Portal_flows_flow_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Portal_flows_flow = struct
@@ -1216,50 +1333,53 @@ module Portal_flows_flow = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Portal_flows_flow"
-      (fun
-        after_completion
-        customer_update
-        subscription_cancel
-        subscription_pause
-        subscription_update
-        subscription_update_confirm
-        type_
-      ->
-        {
-          after_completion;
-          customer_update;
-          subscription_cancel;
-          subscription_pause;
-          subscription_update;
-          subscription_update_confirm;
-          type_;
-        })
-    |> Jsont.Object.mem "after_completion"
-         Portal_flows_flow_after_completion.jsont ~enc:(fun (r : t) ->
-           r.after_completion)
-    |> Jsont.Object.mem "customer_update"
-         (Jsont.option Portal_flows_flow_customer_update.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_update)
-    |> Jsont.Object.mem "subscription_cancel"
-         (Jsont.option Portal_flows_flow_subscription_cancel.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.subscription_cancel)
-    |> Jsont.Object.mem "subscription_pause"
-         (Jsont.option Portal_flows_flow_subscription_pause.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.subscription_pause)
-    |> Jsont.Object.mem "subscription_update"
-         (Jsont.option Portal_flows_flow_subscription_update.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.subscription_update)
-    |> Jsont.Object.mem "subscription_update_confirm"
-         (Jsont.option Portal_flows_flow_subscription_update_confirm.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.subscription_update_confirm)
-    |> Jsont.Object.mem "type" Portal_flows_flow_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Portal_flows_flow"
+           (fun
+             after_completion
+             customer_update
+             subscription_cancel
+             subscription_pause
+             subscription_update
+             subscription_update_confirm
+             type_
+           ->
+             {
+               after_completion;
+               customer_update;
+               subscription_cancel;
+               subscription_pause;
+               subscription_update;
+               subscription_update_confirm;
+               type_;
+             })
+        |> Jsont.Object.mem "after_completion"
+             Portal_flows_flow_after_completion.jsont ~enc:(fun (r : t) ->
+               r.after_completion)
+        |> Jsont.Object.mem "customer_update"
+             (Jsont.option Portal_flows_flow_customer_update.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.customer_update)
+        |> Jsont.Object.mem "subscription_cancel"
+             (Jsont.option Portal_flows_flow_subscription_cancel.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.subscription_cancel)
+        |> Jsont.Object.mem "subscription_pause"
+             (Jsont.option Portal_flows_flow_subscription_pause.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.subscription_pause)
+        |> Jsont.Object.mem "subscription_update"
+             (Jsont.option Portal_flows_flow_subscription_update.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.subscription_update)
+        |> Jsont.Object.mem "subscription_update_confirm"
+             (Jsont.option Portal_flows_flow_subscription_update_confirm.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.subscription_update_confirm)
+        |> Jsont.Object.mem "type" Portal_flows_flow_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~after_completion ?customer_update ?subscription_cancel
       ?subscription_pause ?subscription_update ?subscription_update_confirm
@@ -1427,8 +1547,10 @@ module Billing_portal_session_locale = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Billing_portal_session_locale" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Billing_portal_session_locale" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Billing_portal_session = struct
@@ -1449,70 +1571,74 @@ module Billing_portal_session = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_portal_session"
-      (fun
-        after_expiration
-        configuration
-        created
-        customer
-        customer_account
-        flow
-        id
-        livemode
-        locale
-        object_
-        on_behalf_of
-        return_url
-        url
-      ->
-        {
-          after_expiration;
-          configuration;
-          created;
-          customer;
-          customer_account;
-          flow;
-          id;
-          livemode;
-          locale;
-          object_;
-          on_behalf_of;
-          return_url;
-          url;
-        })
-    |> Jsont.Object.mem "after_expiration"
-         (Jsont.option Portal_after_expiration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after_expiration)
-    |> Jsont.Object.mem "configuration"
-         Billing_portal_session_configuration.jsont ~enc:(fun (r : t) ->
-           r.configuration)
-    |> Jsont.Object.mem "created"
-         (Openapi_runtime.optional Openapi_runtime.unix_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "customer" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.customer)
-    |> Jsont.Object.mem "customer_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_account)
-    |> Jsont.Object.mem "flow" (Jsont.option Portal_flows_flow.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flow)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "livemode" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.livemode)
-    |> Jsont.Object.mem "locale"
-         (Jsont.option Billing_portal_session_locale.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.locale)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "on_behalf_of" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.on_behalf_of)
-    |> Jsont.Object.mem "return_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.return_url)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_portal_session"
+           (fun
+             after_expiration
+             configuration
+             created
+             customer
+             customer_account
+             flow
+             id
+             livemode
+             locale
+             object_
+             on_behalf_of
+             return_url
+             url
+           ->
+             {
+               after_expiration;
+               configuration;
+               created;
+               customer;
+               customer_account;
+               flow;
+               id;
+               livemode;
+               locale;
+               object_;
+               on_behalf_of;
+               return_url;
+               url;
+             })
+        |> Jsont.Object.mem "after_expiration"
+             (Jsont.option Portal_after_expiration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after_expiration)
+        |> Jsont.Object.mem "configuration"
+             Billing_portal_session_configuration.jsont ~enc:(fun (r : t) ->
+               r.configuration)
+        |> Jsont.Object.mem "created"
+             (Openapi_runtime.optional Openapi_runtime.unix_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "customer" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.customer)
+        |> Jsont.Object.mem "customer_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.customer_account)
+        |> Jsont.Object.mem "flow" (Jsont.option Portal_flows_flow.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.flow)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "livemode"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.livemode)
+        |> Jsont.Object.mem "locale"
+             (Jsont.option Billing_portal_session_locale.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.locale)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "on_behalf_of" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.on_behalf_of)
+        |> Jsont.Object.mem "return_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.return_url)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after_expiration ~configuration ?created ~customer ?customer_account
       ?flow ~id ~livemode ?locale ?on_behalf_of ?return_url ~url () =
