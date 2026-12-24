@@ -25,7 +25,7 @@
 (package
  (name stripe-api-lwt)
  (synopsis "Run the operations of Stripe's API with Lwt, natively and in JavaScript")
- (description "openapi-lwt with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. openapi-lwt is a dune virtual library: link one of openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
+ (description "openapi-lwt with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. Natively, openapi-lwt sends the requests with httpc; a program compiled with js_of_ocaml or wasm_of_ocaml links openapi-lwt-js.")
  (tags (stripe lwt))
  (depends (ocaml (>= 4.14)) dune (stripe-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-lwt (>= 0.1.0)) (lwt (>= 5.7.0))))
 
@@ -39,6 +39,6 @@
 (package
  (name stripe-api-async)
  (synopsis "Run the operations of Stripe's API with Async")
- (description "openapi-async with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
+ (description "openapi-async with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. openapi-async sends the requests with httpc.")
  (tags (stripe async))
  (depends (ocaml (>= 5.1)) dune (stripe-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0)) (async_kernel (>= v0.16))))

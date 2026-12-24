@@ -11,4 +11,4 @@
  (modules readme)
  (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (libraries stripe_api stripe_lwt stripe_eio stripe_webhooks openapi-runtime openapi-runtime.runner openapi-lwt
-  openapi-lwt-curl openapi-eio lwt lwt.unix eio eio_main unix))
+  openapi-eio lwt lwt.unix eio eio.core eio_main unix))

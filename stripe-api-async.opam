@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run the operations of Stripe's API with Async"
 description:
-  "openapi-async with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. A program links openapi-async's backend too: openapi-async-curl, with libcurl."
+  "openapi-async with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout. openapi-async sends the requests with httpc."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"

@@ -10,6 +10,7 @@
     URL in [STRIPE_BASE_URL], and [STRIPE_LOG=debug] logs every request on
     stderr.
 
-    [openapi-async] uses libcurl. *)
+    [openapi-async] sends the requests with httpc, unless the program
+    links [openapi-async-curl], for libcurl. *)
 
 include Openapi_async.S

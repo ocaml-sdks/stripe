@@ -2,5 +2,5 @@
 ; hand (README.md, "The checks"). read_check changes nothing.
 (executable
  (name read_check)
- (libraries stripe_api stripe_lwt stripe_webhooks jsont jsont.bytesrw openapi-lwt-curl openapi-runtime
+ (libraries stripe_api stripe_lwt stripe_webhooks jsont jsont.bytesrw openapi-runtime
   openapi-runtime.runner lwt lwt.unix))
