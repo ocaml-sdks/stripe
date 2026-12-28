@@ -2,153 +2,6 @@
 
 [@@@warning "-30"]
 
-module Issuing_authorization_card_presence = struct
-  type t = Not_present | Present | Other of string
-
-  let of_string = function
-    | "not_present" -> Not_present
-    | "present" -> Present
-    | s -> Other s
-
-  let to_string = function
-    | Not_present -> "not_present"
-    | Present -> "present"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Issuing_authorization_card_presence" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Issuing_authorization_cardholder = struct
-  type t =
-    | String of string
-    | Issuing_cardholder of Schemas_20d14b1e_4.Issuing_cardholder.t
-    | Other of Jsont.json
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (let dec =
-           Openapi_runtime.Untagged.decode
-             ~other:(fun j -> Other j)
-             [
-               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-                 Jsont.string (fun x -> String x);
-               Openapi_runtime.Untagged.case
-                 (Openapi_runtime.Untagged.Object
-                    ( [
-                        "billing";
-                        "company";
-                        "created";
-                        "email";
-                        "id";
-                        "individual";
-                        "livemode";
-                        "metadata";
-                        "name";
-                        "object";
-                        "phone_number";
-                        "preferred_locales";
-                        "requirements";
-                        "spending_controls";
-                        "status";
-                        "type";
-                      ],
-                      [
-                        "billing";
-                        "company";
-                        "created";
-                        "email";
-                        "id";
-                        "individual";
-                        "livemode";
-                        "metadata";
-                        "name";
-                        "object";
-                        "phone_number";
-                        "preferred_locales";
-                        "requirements";
-                        "spending_controls";
-                        "status";
-                        "type";
-                      ] ))
-                 Schemas_20d14b1e_4.Issuing_cardholder.jsont
-                 (fun x -> Issuing_cardholder x);
-             ]
-         in
-         let enc = function
-           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-           | Issuing_cardholder x ->
-               Openapi_runtime.Untagged.encode
-                 Schemas_20d14b1e_4.Issuing_cardholder.jsont x
-           | Other j -> j
-         in
-         Jsont.map ~kind:"Issuing_authorization_cardholder" ~dec ~enc Jsont.json))
-end
-
-module Issuing_authorization_fleet_cardholder_prompt_data = struct
-  type t = {
-    alphanumeric_id : string option;
-    driver_id : string option;
-    odometer : int option;
-    unspecified_id : string option;
-    user_id : string option;
-    vehicle_number : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Issuing_authorization_fleet_cardholder_prompt_data"
-           (fun
-             alphanumeric_id
-             driver_id
-             odometer
-             unspecified_id
-             user_id
-             vehicle_number
-           ->
-             {
-               alphanumeric_id;
-               driver_id;
-               odometer;
-               unspecified_id;
-               user_id;
-               vehicle_number;
-             })
-        |> Jsont.Object.mem "alphanumeric_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.alphanumeric_id)
-        |> Jsont.Object.mem "driver_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.driver_id)
-        |> Jsont.Object.mem "odometer" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.odometer)
-        |> Jsont.Object.mem "unspecified_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.unspecified_id)
-        |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_id)
-        |> Jsont.Object.mem "vehicle_number" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.vehicle_number)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?alphanumeric_id ?driver_id ?odometer ?unspecified_id ?user_id
-      ?vehicle_number () =
-    {
-      alphanumeric_id;
-      driver_id;
-      odometer;
-      unspecified_id;
-      user_id;
-      vehicle_number;
-    }
-end
-
 module Issuing_authorization_fleet_data_purchase_type = struct
   type t =
     | Fuel_and_non_fuel_purchase
@@ -287,7 +140,8 @@ end
 module Issuing_authorization_fleet_data = struct
   type t = {
     cardholder_prompt_data :
-      Issuing_authorization_fleet_cardholder_prompt_data.t option;
+      Schemas_20d14b1e_4.Issuing_authorization_fleet_cardholder_prompt_data.t
+      option;
     purchase_type : Issuing_authorization_fleet_data_purchase_type.t option;
     reported_breakdown :
       Issuing_authorization_fleet_reported_breakdown.t option;
@@ -312,8 +166,9 @@ module Issuing_authorization_fleet_data = struct
              })
         |> Jsont.Object.mem "cardholder_prompt_data"
              (Jsont.option
-                Issuing_authorization_fleet_cardholder_prompt_data.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+                Schemas_20d14b1e_4
+                .Issuing_authorization_fleet_cardholder_prompt_data
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.cardholder_prompt_data)
         |> Jsont.Object.mem "purchase_type"
              (Jsont.option Issuing_authorization_fleet_data_purchase_type.jsont)
@@ -4044,4 +3899,226 @@ module Topup_status = struct
       (lazy
         (Jsont.map ~kind:"Topup_status" ~dec:of_string ~enc:to_string
            Jsont.string))
+end
+
+module Balance_transaction_type = struct
+  type t =
+    | Adjustment
+    | Advance
+    | Advance_funding
+    | Anticipation_repayment
+    | Application_fee
+    | Application_fee_refund
+    | Charge
+    | Climate_order_purchase
+    | Climate_order_refund
+    | Connect_collection_transfer
+    | Contribution
+    | Fee_credit_funding
+    | Inbound_transfer
+    | Inbound_transfer_reversal
+    | Issuing_authorization_hold
+    | Issuing_authorization_release
+    | Issuing_dispute
+    | Issuing_dispute_provisional_credit
+    | Issuing_dispute_provisional_credit_reversal
+    | Issuing_transaction
+    | Obligation_outbound
+    | Obligation_reversal_inbound
+    | Payment
+    | Payment_failure_refund
+    | Payment_network_reserve_hold
+    | Payment_network_reserve_release
+    | Payment_refund
+    | Payment_reversal
+    | Payment_unreconciled
+    | Payout
+    | Payout_cancel
+    | Payout_failure
+    | Payout_minimum_balance_hold
+    | Payout_minimum_balance_release
+    | Refund
+    | Refund_failure
+    | Reserve_hold
+    | Reserve_release
+    | Reserve_transaction
+    | Reserved_funds
+    | Stripe_balance_payment_debit
+    | Stripe_balance_payment_debit_reversal
+    | Stripe_fee
+    | Stripe_fx_fee
+    | Tax_fee
+    | Tax_fund
+    | Topup
+    | Topup_reversal
+    | Transfer
+    | Transfer_cancel
+    | Transfer_failure
+    | Transfer_refund
+    | Other of string
+
+  let of_string = function
+    | "adjustment" -> Adjustment
+    | "advance" -> Advance
+    | "advance_funding" -> Advance_funding
+    | "anticipation_repayment" -> Anticipation_repayment
+    | "application_fee" -> Application_fee
+    | "application_fee_refund" -> Application_fee_refund
+    | "charge" -> Charge
+    | "climate_order_purchase" -> Climate_order_purchase
+    | "climate_order_refund" -> Climate_order_refund
+    | "connect_collection_transfer" -> Connect_collection_transfer
+    | "contribution" -> Contribution
+    | "fee_credit_funding" -> Fee_credit_funding
+    | "inbound_transfer" -> Inbound_transfer
+    | "inbound_transfer_reversal" -> Inbound_transfer_reversal
+    | "issuing_authorization_hold" -> Issuing_authorization_hold
+    | "issuing_authorization_release" -> Issuing_authorization_release
+    | "issuing_dispute" -> Issuing_dispute
+    | "issuing_dispute_provisional_credit" -> Issuing_dispute_provisional_credit
+    | "issuing_dispute_provisional_credit_reversal" ->
+        Issuing_dispute_provisional_credit_reversal
+    | "issuing_transaction" -> Issuing_transaction
+    | "obligation_outbound" -> Obligation_outbound
+    | "obligation_reversal_inbound" -> Obligation_reversal_inbound
+    | "payment" -> Payment
+    | "payment_failure_refund" -> Payment_failure_refund
+    | "payment_network_reserve_hold" -> Payment_network_reserve_hold
+    | "payment_network_reserve_release" -> Payment_network_reserve_release
+    | "payment_refund" -> Payment_refund
+    | "payment_reversal" -> Payment_reversal
+    | "payment_unreconciled" -> Payment_unreconciled
+    | "payout" -> Payout
+    | "payout_cancel" -> Payout_cancel
+    | "payout_failure" -> Payout_failure
+    | "payout_minimum_balance_hold" -> Payout_minimum_balance_hold
+    | "payout_minimum_balance_release" -> Payout_minimum_balance_release
+    | "refund" -> Refund
+    | "refund_failure" -> Refund_failure
+    | "reserve_hold" -> Reserve_hold
+    | "reserve_release" -> Reserve_release
+    | "reserve_transaction" -> Reserve_transaction
+    | "reserved_funds" -> Reserved_funds
+    | "stripe_balance_payment_debit" -> Stripe_balance_payment_debit
+    | "stripe_balance_payment_debit_reversal" ->
+        Stripe_balance_payment_debit_reversal
+    | "stripe_fee" -> Stripe_fee
+    | "stripe_fx_fee" -> Stripe_fx_fee
+    | "tax_fee" -> Tax_fee
+    | "tax_fund" -> Tax_fund
+    | "topup" -> Topup
+    | "topup_reversal" -> Topup_reversal
+    | "transfer" -> Transfer
+    | "transfer_cancel" -> Transfer_cancel
+    | "transfer_failure" -> Transfer_failure
+    | "transfer_refund" -> Transfer_refund
+    | s -> Other s
+
+  let to_string = function
+    | Adjustment -> "adjustment"
+    | Advance -> "advance"
+    | Advance_funding -> "advance_funding"
+    | Anticipation_repayment -> "anticipation_repayment"
+    | Application_fee -> "application_fee"
+    | Application_fee_refund -> "application_fee_refund"
+    | Charge -> "charge"
+    | Climate_order_purchase -> "climate_order_purchase"
+    | Climate_order_refund -> "climate_order_refund"
+    | Connect_collection_transfer -> "connect_collection_transfer"
+    | Contribution -> "contribution"
+    | Fee_credit_funding -> "fee_credit_funding"
+    | Inbound_transfer -> "inbound_transfer"
+    | Inbound_transfer_reversal -> "inbound_transfer_reversal"
+    | Issuing_authorization_hold -> "issuing_authorization_hold"
+    | Issuing_authorization_release -> "issuing_authorization_release"
+    | Issuing_dispute -> "issuing_dispute"
+    | Issuing_dispute_provisional_credit -> "issuing_dispute_provisional_credit"
+    | Issuing_dispute_provisional_credit_reversal ->
+        "issuing_dispute_provisional_credit_reversal"
+    | Issuing_transaction -> "issuing_transaction"
+    | Obligation_outbound -> "obligation_outbound"
+    | Obligation_reversal_inbound -> "obligation_reversal_inbound"
+    | Payment -> "payment"
+    | Payment_failure_refund -> "payment_failure_refund"
+    | Payment_network_reserve_hold -> "payment_network_reserve_hold"
+    | Payment_network_reserve_release -> "payment_network_reserve_release"
+    | Payment_refund -> "payment_refund"
+    | Payment_reversal -> "payment_reversal"
+    | Payment_unreconciled -> "payment_unreconciled"
+    | Payout -> "payout"
+    | Payout_cancel -> "payout_cancel"
+    | Payout_failure -> "payout_failure"
+    | Payout_minimum_balance_hold -> "payout_minimum_balance_hold"
+    | Payout_minimum_balance_release -> "payout_minimum_balance_release"
+    | Refund -> "refund"
+    | Refund_failure -> "refund_failure"
+    | Reserve_hold -> "reserve_hold"
+    | Reserve_release -> "reserve_release"
+    | Reserve_transaction -> "reserve_transaction"
+    | Reserved_funds -> "reserved_funds"
+    | Stripe_balance_payment_debit -> "stripe_balance_payment_debit"
+    | Stripe_balance_payment_debit_reversal ->
+        "stripe_balance_payment_debit_reversal"
+    | Stripe_fee -> "stripe_fee"
+    | Stripe_fx_fee -> "stripe_fx_fee"
+    | Tax_fee -> "tax_fee"
+    | Tax_fund -> "tax_fund"
+    | Topup -> "topup"
+    | Topup_reversal -> "topup_reversal"
+    | Transfer -> "transfer"
+    | Transfer_cancel -> "transfer_cancel"
+    | Transfer_failure -> "transfer_failure"
+    | Transfer_refund -> "transfer_refund"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Balance_transaction_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Platform_earning_fee_source_type = struct
+  type t = Charge | Payout | Other of string
+
+  let of_string = function
+    | "charge" -> Charge
+    | "payout" -> Payout
+    | s -> Other s
+
+  let to_string = function
+    | Charge -> "charge"
+    | Payout -> "payout"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Platform_earning_fee_source_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Platform_earning_fee_source = struct
+  type t = {
+    charge : string option;
+    payout : string option;
+    type_ : Platform_earning_fee_source_type.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Platform_earning_fee_source"
+           (fun charge payout type_ -> { charge; payout; type_ })
+        |> Jsont.Object.mem "charge" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.charge)
+        |> Jsont.Object.mem "payout" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payout)
+        |> Jsont.Object.mem "type" Platform_earning_fee_source_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?charge ?payout ~type_ () = { charge; payout; type_ }
 end

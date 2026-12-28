@@ -2,1724 +2,6 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Type of the [seicomart] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini_seicomart *)
-module Payment_intent_next_action_konbini_seicomart : sig
-  type t = {
-    confirmation_number : string option;  (** The confirmation number. *)
-    payment_code : string;  (** The payment code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [stores] member of {!Stripe_api.Payment_intent_next_action_konbini.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini_stores *)
-module Payment_intent_next_action_konbini_stores : sig
-  type t = {
-    familymart :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart.t option;
-        (** FamilyMart instruction details. *)
-    lawson :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson.t option;
-        (** Lawson instruction details. *)
-    ministop :
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop.t option;
-        (** Ministop instruction details. *)
-    seicomart : Payment_intent_next_action_konbini_seicomart.t option;
-        (** Seicomart instruction details. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?familymart:
-      Schemas_20d14b1e_7.Payment_intent_next_action_konbini_familymart.t ->
-    ?lawson:Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson.t ->
-    ?ministop:Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop.t ->
-    ?seicomart:Payment_intent_next_action_konbini_seicomart.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [konbini_display_details] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_konbini *)
-module Payment_intent_next_action_konbini : sig
-  type t = {
-    expires_at : Ptime.t option;
-        (** The timestamp at which the pending Konbini payment expires. *)
-    hosted_voucher_url : string option;
-        (** The URL for the Konbini payment instructions page, which allows customers to view and print a Konbini voucher. *)
-    stores : Payment_intent_next_action_konbini_stores.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?expires_at:Ptime.t ->
-    ?hosted_voucher_url:string ->
-    stores:Payment_intent_next_action_konbini_stores.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [multibanco_display_details] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_display_multibanco_details *)
-module Payment_intent_next_action_display_multibanco_details : sig
-  type t = {
-    entity : string option;
-        (** Entity number associated with this Multibanco payment. *)
-    expires_at : Ptime.t option;
-        (** The timestamp at which the Multibanco voucher expires. *)
-    hosted_voucher_url : string option;
-        (** The URL for the hosted Multibanco voucher page, which allows customers to view a Multibanco voucher. *)
-    reference : string option;
-        (** Reference number associated with this Multibanco payment. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?entity:string ->
-    ?expires_at:Ptime.t ->
-    ?hosted_voucher_url:string ->
-    ?reference:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [oxxo_display_details] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_display_oxxo_details *)
-module Payment_intent_next_action_display_oxxo_details : sig
-  type t = {
-    expires_after : Ptime.t option;
-        (** The timestamp after which the OXXO voucher expires. *)
-    hosted_voucher_url : string option;
-        (** The URL for the hosted OXXO voucher page, which allows customers to view and print an OXXO voucher. *)
-    number : string option;  (** OXXO reference number. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?expires_after:Ptime.t ->
-    ?hosted_voucher_url:string ->
-    ?number:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [paynow_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_paynow_display_qr_code *)
-module Payment_intent_next_action_paynow_display_qr_code : sig
-  type t = {
-    data : string;
-        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
-    hosted_instructions_url : string option;
-        (** The URL to the hosted PayNow instructions page, which allows customers to view the PayNow QR code. *)
-    image_url_png : string;
-        (** The image_url_png string used to render QR code *)
-    image_url_svg : string;
-        (** The image_url_svg string used to render QR code *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    data:string ->
-    ?hosted_instructions_url:string ->
-    image_url_png:string ->
-    image_url_svg:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [pix_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_pix_display_qr_code *)
-module Payment_intent_next_action_pix_display_qr_code : sig
-  type t = {
-    data : string option;
-        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
-    expires_at : int64 option;
-        (** The date (unix timestamp) when the PIX expires. *)
-    hosted_instructions_url : string option;
-        (** The URL to the hosted pix instructions page, which allows customers to view the pix QR code. *)
-    image_url_png : string option;
-        (** The image_url_png string used to render png QR code *)
-    image_url_svg : string option;
-        (** The image_url_svg string used to render svg QR code *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?data:string ->
-    ?expires_at:int64 ->
-    ?hosted_instructions_url:string ->
-    ?image_url_png:string ->
-    ?image_url_svg:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [promptpay_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_promptpay_display_qr_code *)
-module Payment_intent_next_action_promptpay_display_qr_code : sig
-  type t = {
-    data : string;
-        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
-    hosted_instructions_url : string;
-        (** The URL to the hosted PromptPay instructions page, which allows customers to view the PromptPay QR code. *)
-    image_url_png : string;
-        (** The PNG path used to render the QR code, can be used as the source in an HTML img tag *)
-    image_url_svg : string;
-        (** The SVG path used to render the QR code, can be used as the source in an HTML img tag *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    data:string ->
-    hosted_instructions_url:string ->
-    image_url_png:string ->
-    image_url_svg:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [redirect_to_url] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_redirect_to_url *)
-module Payment_intent_next_action_redirect_to_url : sig
-  type t = {
-    return_url : string option;
-        (** If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion. *)
-    url : string option;
-        (** The URL you must redirect your customer to in order to authenticate the payment. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?return_url:string -> ?url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [qr_code] member of {!Stripe_api.Payment_intent_next_action_swish_handle_redirect_or_display_qr_code.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_swish_qr_code *)
-module Payment_intent_next_action_swish_qr_code : sig
-  type t = {
-    data : string;
-        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
-    expires_at : Ptime.t option;
-        (** The timestamp at which the QR code expires. *)
-    image_url_png : string;
-        (** The image_url_png string used to render QR code *)
-    image_url_svg : string;
-        (** The image_url_svg string used to render QR code *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    data:string ->
-    ?expires_at:Ptime.t ->
-    image_url_png:string ->
-    image_url_svg:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [swish_handle_redirect_or_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_swish_handle_redirect_or_display_qr_code *)
-module Payment_intent_next_action_swish_handle_redirect_or_display_qr_code : sig
-  type t = {
-    hosted_instructions_url : string;
-        (** The URL to the hosted Swish instructions page, which allows customers to view the QR code. *)
-    mobile_auth_url : string;
-        (** The url for mobile redirect based auth (for internal use only and not typically available in standard API requests). *)
-    qr_code : Payment_intent_next_action_swish_qr_code.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    hosted_instructions_url:string ->
-    mobile_auth_url:string ->
-    qr_code:Payment_intent_next_action_swish_qr_code.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [qr_code] member of {!Stripe_api.Payment_intent_next_action_upi_handle_redirect_or_display_qr_code.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_upiqr_code *)
-module Payment_intent_next_action_upiqr_code : sig
-  type t = {
-    expires_at : Ptime.t option;
-        (** The date (unix timestamp) when the QR code expires. *)
-    image_url_png : string;
-        (** The image_url_png string used to render QR code *)
-    image_url_svg : string;
-        (** The image_url_svg string used to render QR code *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?expires_at:Ptime.t ->
-    image_url_png:string ->
-    image_url_svg:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [upi_handle_redirect_or_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_upi_handle_redirect_or_display_qr_code *)
-module Payment_intent_next_action_upi_handle_redirect_or_display_qr_code : sig
-  type t = {
-    hosted_instructions_url : string;
-        (** The URL to the hosted UPI instructions page, which allows customers to view the QR code. *)
-    qr_code : Payment_intent_next_action_upiqr_code.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    hosted_instructions_url:string ->
-    qr_code:Payment_intent_next_action_upiqr_code.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The type of the microdeposit sent to the customer. Used to distinguish between different verification methods.
-
-@canonical Stripe_api.Setup_intent_next_action_verify_with_microdeposits_microdeposit_type *)
-module Setup_intent_next_action_verify_with_microdeposits_microdeposit_type : sig
-  type t =
-    | Amounts
-    | Descriptor_code
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [verify_with_microdeposits] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_verify_with_microdeposits *)
-module Payment_intent_next_action_verify_with_microdeposits : sig
-  type t = {
-    arrival_date : Ptime.t option;
-        (** The timestamp when the microdeposits are expected to land. Null for instant microdeposits. *)
-    hosted_verification_url : string;
-        (** The URL for the hosted verification page, which allows customers to verify their bank account. *)
-    microdeposit_type :
-      Setup_intent_next_action_verify_with_microdeposits_microdeposit_type.t
-      option;
-        (** The type of the microdeposit sent to the customer. Used to distinguish between different verification methods. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?arrival_date:Ptime.t ->
-    hosted_verification_url:string ->
-    ?microdeposit_type:
-      Setup_intent_next_action_verify_with_microdeposits_microdeposit_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [wechat_pay_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_wechat_pay_display_qr_code *)
-module Payment_intent_next_action_wechat_pay_display_qr_code : sig
-  type t = {
-    data : string;  (** The data being used to generate QR code *)
-    hosted_instructions_url : string;
-        (** The URL to the hosted WeChat Pay instructions page, which allows customers to view the WeChat Pay QR code. *)
-    image_data_url : string;
-        (** The base64 image data for a pre-generated QR code *)
-    image_url_png : string;
-        (** The image_url_png string used to render QR code *)
-    image_url_svg : string;
-        (** The image_url_svg string used to render QR code *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    data:string ->
-    hosted_instructions_url:string ->
-    image_data_url:string ->
-    image_url_png:string ->
-    image_url_svg:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [wechat_pay_redirect_to_android_app] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_wechat_pay_redirect_to_android_app *)
-module Payment_intent_next_action_wechat_pay_redirect_to_android_app : sig
-  type t = {
-    app_id : string;
-        (** app_id is the APP ID registered on WeChat open platform *)
-    nonce_str : string;  (** nonce_str is a random string *)
-    package : string;  (** package is static value *)
-    partner_id : string;  (** an unique merchant ID assigned by WeChat Pay *)
-    prepay_id : string;  (** an unique trading ID assigned by WeChat Pay *)
-    sign : string;  (** A signature *)
-    timestamp : string;  (** Specifies the current time in epoch format *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    app_id:string ->
-    nonce_str:string ->
-    package:string ->
-    partner_id:string ->
-    prepay_id:string ->
-    sign:string ->
-    timestamp:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [wechat_pay_redirect_to_ios_app] member of {!Stripe_api.Payment_intent_next_action.t}.
-
-@canonical Stripe_api.Payment_intent_next_action_wechat_pay_redirect_to_ios_app *)
-module Payment_intent_next_action_wechat_pay_redirect_to_ios_app : sig
-  type t = {
-    native_url : string;
-        (** An universal link that redirect to WeChat Pay app *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : native_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [next_action] member of {!Stripe_api.Payment_intent.t}.
-
-@canonical Stripe_api.Payment_intent_next_action *)
-module Payment_intent_next_action : sig
-  type t = {
-    alipay_handle_redirect :
-      Schemas_20d14b1e_7.Payment_intent_next_action_alipay_handle_redirect.t
-      option;
-    blik_authorize :
-      Schemas_20d14b1e_7.Payment_intent_next_action_blik_authorize.t option;
-    boleto_display_details :
-      Schemas_20d14b1e_7.Payment_intent_next_action_boleto.t option;
-    card_await_notification :
-      Schemas_20d14b1e_7.Payment_intent_next_action_card_await_notification.t
-      option;
-    cashapp_handle_redirect_or_display_qr_code :
-      Schemas_20d14b1e_7
-      .Payment_intent_next_action_cashapp_handle_redirect_or_display_qr_code
-      .t
-      option;
-    display_bank_transfer_instructions :
-      Schemas_20d14b1e_7
-      .Payment_intent_next_action_display_bank_transfer_instructions
-      .t
-      option;
-    klarna_display_qr_code :
-      Schemas_20d14b1e_7.Payment_intent_next_action_klarna_display_qr_code.t
-      option;
-    konbini_display_details : Payment_intent_next_action_konbini.t option;
-    multibanco_display_details :
-      Payment_intent_next_action_display_multibanco_details.t option;
-    oxxo_display_details :
-      Payment_intent_next_action_display_oxxo_details.t option;
-    paynow_display_qr_code :
-      Payment_intent_next_action_paynow_display_qr_code.t option;
-    pix_display_qr_code :
-      Payment_intent_next_action_pix_display_qr_code.t option;
-    promptpay_display_qr_code :
-      Payment_intent_next_action_promptpay_display_qr_code.t option;
-    redirect_to_url : Payment_intent_next_action_redirect_to_url.t option;
-    swish_handle_redirect_or_display_qr_code :
-      Payment_intent_next_action_swish_handle_redirect_or_display_qr_code.t
-      option;
-    type_ : string;
-        (** Type of the next action to perform. Refer to the other child attributes under [next_action] for available values. Examples include: [redirect_to_url], [use_stripe_sdk], [alipay_handle_redirect], [oxxo_display_details], or [verify_with_microdeposits]. *)
-    upi_handle_redirect_or_display_qr_code :
-      Payment_intent_next_action_upi_handle_redirect_or_display_qr_code.t option;
-    use_stripe_sdk : Jsont.json option;
-        (** When confirming a PaymentIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js. *)
-    verify_with_microdeposits :
-      Payment_intent_next_action_verify_with_microdeposits.t option;
-    wechat_pay_display_qr_code :
-      Payment_intent_next_action_wechat_pay_display_qr_code.t option;
-    wechat_pay_redirect_to_android_app :
-      Payment_intent_next_action_wechat_pay_redirect_to_android_app.t option;
-    wechat_pay_redirect_to_ios_app :
-      Payment_intent_next_action_wechat_pay_redirect_to_ios_app.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?alipay_handle_redirect:
-      Schemas_20d14b1e_7.Payment_intent_next_action_alipay_handle_redirect.t ->
-    ?blik_authorize:
-      Schemas_20d14b1e_7.Payment_intent_next_action_blik_authorize.t ->
-    ?boleto_display_details:
-      Schemas_20d14b1e_7.Payment_intent_next_action_boleto.t ->
-    ?card_await_notification:
-      Schemas_20d14b1e_7.Payment_intent_next_action_card_await_notification.t ->
-    ?cashapp_handle_redirect_or_display_qr_code:
-      Schemas_20d14b1e_7
-      .Payment_intent_next_action_cashapp_handle_redirect_or_display_qr_code
-      .t ->
-    ?display_bank_transfer_instructions:
-      Schemas_20d14b1e_7
-      .Payment_intent_next_action_display_bank_transfer_instructions
-      .t ->
-    ?klarna_display_qr_code:
-      Schemas_20d14b1e_7.Payment_intent_next_action_klarna_display_qr_code.t ->
-    ?konbini_display_details:Payment_intent_next_action_konbini.t ->
-    ?multibanco_display_details:
-      Payment_intent_next_action_display_multibanco_details.t ->
-    ?oxxo_display_details:Payment_intent_next_action_display_oxxo_details.t ->
-    ?paynow_display_qr_code:Payment_intent_next_action_paynow_display_qr_code.t ->
-    ?pix_display_qr_code:Payment_intent_next_action_pix_display_qr_code.t ->
-    ?promptpay_display_qr_code:
-      Payment_intent_next_action_promptpay_display_qr_code.t ->
-    ?redirect_to_url:Payment_intent_next_action_redirect_to_url.t ->
-    ?swish_handle_redirect_or_display_qr_code:
-      Payment_intent_next_action_swish_handle_redirect_or_display_qr_code.t ->
-    type_:string ->
-    ?upi_handle_redirect_or_display_qr_code:
-      Payment_intent_next_action_upi_handle_redirect_or_display_qr_code.t ->
-    ?use_stripe_sdk:Jsont.json ->
-    ?verify_with_microdeposits:
-      Payment_intent_next_action_verify_with_microdeposits.t ->
-    ?wechat_pay_display_qr_code:
-      Payment_intent_next_action_wechat_pay_display_qr_code.t ->
-    ?wechat_pay_redirect_to_android_app:
-      Payment_intent_next_action_wechat_pay_redirect_to_android_app.t ->
-    ?wechat_pay_redirect_to_ios_app:
-      Payment_intent_next_action_wechat_pay_redirect_to_ios_app.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [affiliate] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate : sig
-  type t = {
-    code : string option;  (** Affiliate code. *)
-    name : string option;  (** Affiliate name. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?code:string -> ?name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Unit for the distance.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit : sig
-  type t =
-    | Kilometers
-    | Miles
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [distance] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance : sig
-  type t = {
-    amount : int64 option;  (** Distance amount. *)
-    unit :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit
-      .t
-      option;
-        (** Unit for the distance. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?unit:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [date_of_birth] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth : sig
-  type t = {
-    day : int option;  (** Day of birth. *)
-    month : int option;  (** Month of birth. *)
-    year : int option;  (** Year of birth. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?day:int -> ?month:int -> ?year:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [drivers] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver : sig
-  type t = {
-    date_of_birth :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth
-      .t
-      option;
-    driver_identification_number : string option;
-        (** Driver's identification number. *)
-    driver_tax_number : string option;  (** Driver's tax number. *)
-    name : string option;  (** Full name of the driver. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?date_of_birth:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth
-      .t ->
-    ?driver_identification_number:string ->
-    ?driver_tax_number:string ->
-    ?name:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [drop_off] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location : sig
-  type t = {
-    address : Schemas_df129353.Address.t option;
-    location_name : string option;  (** Name of the location. *)
-    time : Ptime.t option;  (** Time associated with the location. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?address:Schemas_df129353.Address.t ->
-    ?location_name:string ->
-    ?time:Ptime.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of insurance.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type : sig
-  type t =
-    | Liability_supplement
-    | Loss_damage_waiver
-    | Other_2
-    | Partial_damage_waiver
-    | Personal_accident
-    | Personal_effects
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [insurances] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance : sig
-  type t = {
-    amount : int64 option;  (** Amount of the insurance. *)
-    currency : string option;  (** Currency for the insurance price. *)
-    insurance_company_name : string option;
-        (** Name of the insurance company. *)
-    insurance_type :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type
-      .t
-      option;
-        (** Type of insurance. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?currency:string ->
-    ?insurance_company_name:string ->
-    ?insurance_type:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [discounts] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts : sig
-  type t = {
-    corporate_client_code : string option;
-        (** Corporate client discount code. *)
-    coupon : string option;  (** Coupon code applied. *)
-    maximum_free_miles_or_kilometers : int option;
-        (** Maximum free miles or kilometers included. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?corporate_client_code:string ->
-    ?coupon:string ->
-    ?maximum_free_miles_or_kilometers:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of extra charge.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type : sig
-  type t =
-    | Extra_mileage
-    | Gas
-    | Gps
-    | Late_charge
-    | One_way_drop_off
-    | Other_2
-    | Parking
-    | Phone
-    | Regular_mileage
-    | Towing
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [extra_charges] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge : sig
-  type t = {
-    amount : int64 option;  (** Amount of the extra charge. *)
-    type_ :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type
-      .t
-      option;
-        (** Type of extra charge. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?type_:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Unit for the rate.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit : sig
-  type t =
-    | Kilometers
-    | Miles
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [tax_items] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item : sig
-  type t = {
-    amount : int64 option;  (** Tax amount. *)
-    rate : int option;  (** Tax rate. *)
-    type_ : string option;  (** Type of tax. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?amount:int64 -> ?rate:int -> ?type_:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tax] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax : sig
-  type t = {
-    tax_exempt_indicator : bool option;
-        (** Indicates whether the rental is tax-exempt. *)
-    tax_items :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item
-      .t
-      list
-      option;
-        (** Tax details. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?tax_exempt_indicator:bool ->
-    ?tax_items:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item
-      .t
-      list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [total] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total : sig
-  type t = {
-    amount : int64 option;  (** Total amount. *)
-    currency : string option;  (** Currency for the total amount. *)
-    discounts :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts
-      .t
-      option;
-    extra_charges :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge
-      .t
-      list
-      option;
-        (** Additional charges for the rental. *)
-    rate_per_unit : int option;  (** Rate per unit. *)
-    rate_unit :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit
-      .t
-      option;
-        (** Unit for the rate. *)
-    tax :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax
-      .t
-      option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?currency:string ->
-    ?discounts:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts
-      .t ->
-    ?extra_charges:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge
-      .t
-      list ->
-    ?rate_per_unit:int ->
-    ?rate_unit:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit
-      .t ->
-    ?tax:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the vehicle.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type : sig
-  type t =
-    | Cargo_van
-    | Compact
-    | Economy
-    | Exotic
-    | Exotic_suv
-    | Fifteen_passenger_van
-    | Four_wheel_drive
-    | Full_size
-    | Intermediate
-    | Large_suv
-    | Large_truck
-    | Luxury
-    | Medium_suv
-    | Midsize
-    | Mini
-    | Minivan
-    | Miscellaneous
-    | Moped
-    | Moving_van
-    | Premium
-    | Regular
-    | Small_medium_truck
-    | Small_suv
-    | Special
-    | Standard
-    | Stretch
-    | Subcompact
-    | Taxi
-    | Twelve_foot_truck
-    | Twelve_passenger_van
-    | Twenty_foot_truck
-    | Twenty_four_foot_truck
-    | Twenty_six_foot_truck
-    | Unique
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Class of the vehicle.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class : sig
-  type t =
-    | Business
-    | Economy
-    | First_class
-    | Premium_economy
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [vehicle] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle *)
-module
-  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle : sig
-  type t = {
-    make : string option;  (** Make of the vehicle. *)
-    model : string option;  (** Model of the vehicle. *)
-    odometer : int option;  (** Odometer reading. *)
-    type_ :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type
-      .t
-      option;
-        (** Type of the vehicle. *)
-    vehicle_class :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class
-      .t
-      option;
-        (** Class of the vehicle. *)
-    vehicle_identification_number : string option;
-        (** Vehicle identification number. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?make:string ->
-    ?model:string ->
-    ?odometer:int ->
-    ?type_:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type
-      .t ->
-    ?vehicle_class:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class
-      .t ->
-    ?vehicle_identification_number:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [car_rental_data] member of {!Stripe_api.Payment_flows_payment_details.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental *)
-module Payment_flows_industry_metadata_car_rental_data_resource_car_rental : sig
-  type t = {
-    affiliate :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate
-      .t
-      option;
-    booking_number : string option;
-        (** The booking number associated with the car rental. *)
-    carrier_name : string option;  (** The name of the car rental company. *)
-    customer_service_phone_number : string option;
-        (** The customer service phone number of the car rental company. *)
-    days_rented : int option;  (** Number of days the car is being rented. *)
-    distance :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance
-      .t
-      option;
-    drivers :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver
-      .t
-      list
-      option;
-        (** The details of the drivers associated with the rental. *)
-    drop_off :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
-      .t
-      option;
-    insurances :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance
-      .t
-      list
-      option;
-        (** Insurance details for the car rental. *)
-    no_show_indicator : bool option;
-        (** Indicates if the customer did not keep nor cancel their booking. *)
-    pickup :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
-      .t
-      option;
-    renter_name : string option;  (** Name of the person renting the vehicle. *)
-    total :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total
-      .t
-      option;
-    vehicle :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle
-      .t
-      option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?affiliate:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate
-      .t ->
-    ?booking_number:string ->
-    ?carrier_name:string ->
-    ?customer_service_phone_number:string ->
-    ?days_rented:int ->
-    ?distance:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance
-      .t ->
-    ?drivers:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver
-      .t
-      list ->
-    ?drop_off:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
-      .t ->
-    ?insurances:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance
-      .t
-      list ->
-    ?no_show_indicator:bool ->
-    ?pickup:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
-      .t ->
-    ?renter_name:string ->
-    ?total:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total
-      .t ->
-    ?vehicle:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of accommodation.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type : sig
-  type t =
-    | Apartment
-    | Cabana
-    | House
-    | Penthouse
-    | Room
-    | Standard
-    | Suite
-    | Villa
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [accommodation] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation : sig
-  type t = {
-    accommodation_type :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type
-      .t
-      option;
-        (** Type of accommodation. *)
-    bed_type : string option;  (** Bed type. *)
-    daily_rate_amount : int64 option;  (** Daily accommodation rate in cents. *)
-    nights : int option;  (** Number of nights. *)
-    number_of_rooms : int option;
-        (** Number of rooms, cabanas, apartments, and so on. *)
-    rate_type : string option;  (** Rate type. *)
-    smoking_indicator : bool option;  (** Whether smoking is allowed. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?accommodation_type:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type
-      .t ->
-    ?bed_type:string ->
-    ?daily_rate_amount:int64 ->
-    ?nights:int ->
-    ?number_of_rooms:int ->
-    ?rate_type:string ->
-    ?smoking_indicator:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [affiliate] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate : sig
-  type t = {
-    code : string option;  (** Affiliate partner code. *)
-    name : string option;  (** Affiliate partner name. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?code:string -> ?name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [guests] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest : sig
-  type t = { name : string option  (** Guest's full name. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of host.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type : sig
-  type t =
-    | Hostel
-    | Hotel
-    | Owner
-    | Rental_agency
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [host] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host : sig
-  type t = {
-    address : Schemas_df129353.Address.t option;
-    country_of_domicile : string option;  (** Host's country of domicile. *)
-    host_reference : string option;  (** Reference number for the host. *)
-    host_type :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type
-      .t
-      option;
-        (** Type of host. *)
-    name : string option;  (** Name of the lodging property or host. *)
-    number_of_reservations : int option;
-        (** Total number of reservations for the host. *)
-    property_phone_number : string option;  (** Property phone number. *)
-    registered_at : Ptime.t option;  (** Host's registration date. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?address:Schemas_df129353.Address.t ->
-    ?country_of_domicile:string ->
-    ?host_reference:string ->
-    ?host_type:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type
-      .t ->
-    ?name:string ->
-    ?number_of_reservations:int ->
-    ?property_phone_number:string ->
-    ?registered_at:Ptime.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of insurance coverage.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type : sig
-  type t =
-    | Bankruptcy
-    | Cancelation
-    | Emergency
-    | Medical
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [insurances] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance : sig
-  type t = {
-    amount : int64 option;  (** Price of the insurance coverage in cents. *)
-    currency : string option;  (** Currency of the insurance amount. *)
-    insurance_company_name : string option;
-        (** Name of the insurance company. *)
-    insurance_type :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type
-      .t
-      option;
-        (** Type of insurance coverage. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?currency:string ->
-    ?insurance_company_name:string ->
-    ?insurance_type:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [discounts] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount : sig
-  type t = {
-    corporate_client_code : string option;
-        (** Corporate client discount code. *)
-    coupon : string option;  (** Coupon code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?corporate_client_code:string -> ?coupon:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of extra charge.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type : sig
-  type t =
-    | Gift_shop
-    | Laundry
-    | Mini_bar
-    | Other_2
-    | Phone
-    | Restaurant
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [extra_charges] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge : sig
-  type t = {
-    amount : int64 option;  (** Amount of the extra charge in cents. *)
-    type_ :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type
-      .t
-      option;
-        (** Type of extra charge. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?type_:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tax_items] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item : sig
-  type t = {
-    amount : int64 option;  (** Tax amount in cents. *)
-    rate : int option;  (** Tax rate. *)
-    type_ : string option;  (** Type of tax applied. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?amount:int64 -> ?rate:int -> ?type_:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tax] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax : sig
-  type t = {
-    tax_exempt_indicator : bool option;
-        (** Indicates whether the transaction is tax exempt. *)
-    tax_items :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item
-      .t
-      list
-      option;
-        (** Tax details. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?tax_exempt_indicator:bool ->
-    ?tax_items:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item
-      .t
-      list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [total] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total *)
-module
-  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total : sig
-  type t = {
-    amount : int64 option;
-        (** Total price of the lodging reservation in cents. *)
-    cash_advances : int64 option;  (** Cash advances in cents. *)
-    currency : string option;  (** Currency of the total amount. *)
-    discounts :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount
-      .t
-      option;
-    extra_charges :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge
-      .t
-      list
-      option;
-        (** Additional charges for the lodging. *)
-    prepaid_amount : int64 option;  (** Prepaid amount in cents. *)
-    tax :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax
-      .t
-      option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:int64 ->
-    ?cash_advances:int64 ->
-    ?currency:string ->
-    ?discounts:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount
-      .t ->
-    ?extra_charges:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge
-      .t
-      list ->
-    ?prepaid_amount:int64 ->
-    ?tax:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [lodging_data] member of {!Stripe_api.Payment_flows_payment_details.t}.
-
-@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging *)
-module Payment_flows_industry_metadata_lodging_data_resource_lodging : sig
-  type t = {
-    accommodation :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation
-      .t
-      option;
-    affiliate :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate
-      .t
-      option;
-    booking_number : string option;
-        (** Booking confirmation number for the lodging. *)
-    checkin_at : Ptime.t option;  (** Check-in date. *)
-    checkout_at : Ptime.t option;  (** Check-out date. *)
-    customer_service_phone_number : string option;
-        (** Customer service phone number for the lodging company. *)
-    fire_safety_act_compliance_indicator : bool option;
-        (** Whether the lodging is compliant with any hotel fire safety regulations. *)
-    guests :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest
-      .t
-      list
-      option;
-        (** List of guests for the lodging. *)
-    host :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host
-      .t
-      option;
-    insurances :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance
-      .t
-      list
-      option;
-        (** List of insurances for the lodging. *)
-    no_show_indicator : bool option;  (** Whether the renter is a no-show. *)
-    renter_id_number : string option;  (** Renter ID number for the lodging. *)
-    renter_name : string option;  (** Renter name for the lodging. *)
-    total :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total
-      .t
-      option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?accommodation:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation
-      .t ->
-    ?affiliate:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate
-      .t ->
-    ?booking_number:string ->
-    ?checkin_at:Ptime.t ->
-    ?checkout_at:Ptime.t ->
-    ?customer_service_phone_number:string ->
-    ?fire_safety_act_compliance_indicator:bool ->
-    ?guests:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest
-      .t
-      list ->
-    ?host:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host
-      .t ->
-    ?insurances:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance
-      .t
-      list ->
-    ?no_show_indicator:bool ->
-    ?renter_id_number:string ->
-    ?renter_name:string ->
-    ?total:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [payment_details] member of {!Stripe_api.Payment_intent.t}.
-
-@canonical Stripe_api.Payment_flows_payment_details *)
-module Payment_flows_payment_details : sig
-  type t = {
-    car_rental_data :
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t list
-      option;
-    customer_reference : string option;
-        (** A unique value to identify the customer. This field is available only for card payments.
-
-This field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. *)
-    lodging_data :
-      Payment_flows_industry_metadata_lodging_data_resource_lodging.t list
-      option;
-    order_reference : string option;
-        (** A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
-
-For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?car_rental_data:
-      Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t list ->
-    ?customer_reference:string ->
-    ?lodging_data:
-      Payment_flows_industry_metadata_lodging_data_resource_lodging.t list ->
-    ?order_reference:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [payment_method_configuration_details] member of {!Stripe_api.Payment_intent.t}.
-
-@canonical Stripe_api.Payment_method_config_biz_payment_method_configuration_details *)
-module Payment_method_config_biz_payment_method_configuration_details : sig
-  type t = {
-    id : string;  (** ID of the payment method configuration used. *)
-    parent : string option;
-        (** ID of the parent payment method configuration used. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> ?parent:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Payment schedule for the mandate.
-
-@canonical Stripe_api.Checkout_acss_debit_mandate_options_payment_schedule *)
-module Checkout_acss_debit_mandate_options_payment_schedule : sig
-  type t =
-    | Combined
-    | Interval
-    | Sporadic
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Transaction type of the mandate.
-
-@canonical Stripe_api.Invoice_payment_method_options_acss_debit_mandate_options_transaction_type *)
-module
-  Invoice_payment_method_options_acss_debit_mandate_options_transaction_type : sig
-  type t =
-    | Business
-    | Personal
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [mandate_options] member of {!Stripe_api.Payment_intent_payment_method_options_acss_debit.t}.
 
 @canonical Stripe_api.Payment_intent_payment_method_options_mandate_options_acss_debit *)
@@ -1729,10 +11,12 @@ module Payment_intent_payment_method_options_mandate_options_acss_debit : sig
     interval_description : string option;
         (** Description of the interval. Only required if the 'payment_schedule' parameter is 'interval' or 'combined'. *)
     payment_schedule :
-      Checkout_acss_debit_mandate_options_payment_schedule.t option;
+      Schemas_20d14b1e_7.Checkout_acss_debit_mandate_options_payment_schedule.t
+      option;
         (** Payment schedule for the mandate. *)
     transaction_type :
-      Invoice_payment_method_options_acss_debit_mandate_options_transaction_type
+      Schemas_20d14b1e_7
+      .Invoice_payment_method_options_acss_debit_mandate_options_transaction_type
       .t
       option;
         (** Transaction type of the mandate. *)
@@ -1744,9 +28,11 @@ module Payment_intent_payment_method_options_mandate_options_acss_debit : sig
   val make :
     ?custom_mandate_url:string ->
     ?interval_description:string ->
-    ?payment_schedule:Checkout_acss_debit_mandate_options_payment_schedule.t ->
+    ?payment_schedule:
+      Schemas_20d14b1e_7.Checkout_acss_debit_mandate_options_payment_schedule.t ->
     ?transaction_type:
-      Invoice_payment_method_options_acss_debit_mandate_options_transaction_type
+      Schemas_20d14b1e_7
+      .Invoice_payment_method_options_acss_debit_mandate_options_transaction_type
       .t ->
     unit ->
     t
@@ -2872,5 +1158,1427 @@ When processing card payments, Stripe uses [setup_future_usage] to help you comp
   (** JSON codec. *)
 
   val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The desired country code of the bank account information. Permitted values include: [DE], [FR], [IE], or [NL].
+
+@canonical Stripe_api.Payment_method_options_customer_balance_eu_bank_account_country *)
+module Payment_method_options_customer_balance_eu_bank_account_country : sig
+  type t =
+    | BE
+    | DE
+    | ES
+    | FR
+    | IE
+    | NL
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [eu_bank_transfer] member of {!Stripe_api.Payment_method_options_customer_balance_bank_transfer.t}.
+
+@canonical Stripe_api.Payment_method_options_customer_balance_eu_bank_account *)
+module Payment_method_options_customer_balance_eu_bank_account : sig
+  type t = {
+    country : Payment_method_options_customer_balance_eu_bank_account_country.t;
+        (** The desired country code of the bank account information. Permitted values include: [DE], [FR], [IE], or [NL]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    country:Payment_method_options_customer_balance_eu_bank_account_country.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [requested_address_types] member of {!Stripe_api.Payment_method_options_customer_balance_bank_transfer.t}.
+
+@canonical Stripe_api.Payment_method_options_customer_balance_bank_transfer_requested_address_types_item *)
+module
+  Payment_method_options_customer_balance_bank_transfer_requested_address_types_item : sig
+  type t =
+    | Aba
+    | Iban
+    | Sepa
+    | Sort_code
+    | Spei
+    | Swift
+    | Zengin
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The bank transfer type that this PaymentIntent is allowed to use for funding Permitted values include: [eu_bank_transfer], [gb_bank_transfer], [jp_bank_transfer], [mx_bank_transfer], or [us_bank_transfer].
+
+@canonical Stripe_api.Payment_method_options_customer_balance_bank_transfer_type *)
+module Payment_method_options_customer_balance_bank_transfer_type : sig
+  type t =
+    | Eu_bank_transfer
+    | Gb_bank_transfer
+    | Jp_bank_transfer
+    | Mx_bank_transfer
+    | Us_bank_transfer
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [bank_transfer] member of {!Stripe_api.Payment_method_options_customer_balance.t}.
+
+@canonical Stripe_api.Payment_method_options_customer_balance_bank_transfer *)
+module Payment_method_options_customer_balance_bank_transfer : sig
+  type t = {
+    eu_bank_transfer :
+      Payment_method_options_customer_balance_eu_bank_account.t option;
+    requested_address_types :
+      Payment_method_options_customer_balance_bank_transfer_requested_address_types_item
+      .t
+      list
+      option;
+        (** List of address types that should be returned in the financial_addresses response. If not specified, all valid types will be returned.
+
+Permitted values include: [sort_code], [zengin], [iban], or [spei]. *)
+    type_ : Payment_method_options_customer_balance_bank_transfer_type.t option;
+        (** The bank transfer type that this PaymentIntent is allowed to use for funding Permitted values include: [eu_bank_transfer], [gb_bank_transfer], [jp_bank_transfer], [mx_bank_transfer], or [us_bank_transfer]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?eu_bank_transfer:Payment_method_options_customer_balance_eu_bank_account.t ->
+    ?requested_address_types:
+      Payment_method_options_customer_balance_bank_transfer_requested_address_types_item
+      .t
+      list ->
+    ?type_:Payment_method_options_customer_balance_bank_transfer_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [customer_balance] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_customer_balance *)
+module Payment_method_options_customer_balance : sig
+  type t = {
+    bank_transfer :
+      Payment_method_options_customer_balance_bank_transfer.t option;
+    funding_type : string option;
+        (** The funding method type to be used when there are not enough funds in the customer balance. Permitted values include: [bank_transfer].
+
+Always ["bank_transfer"]: [make] sets it. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?bank_transfer:Payment_method_options_customer_balance_bank_transfer.t ->
+    ?funding_type:string ->
+    ?setup_future_usage:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [eps] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_eps *)
+module Payment_intent_payment_method_options_eps : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [fpx] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_fpx *)
+module Payment_method_options_fpx : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [giropay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_giropay *)
+module Payment_method_options_giropay : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [grabpay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_grabpay *)
+module Payment_method_options_grabpay : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [ideal] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_ideal *)
+module Payment_method_options_ideal : sig
+  type t = {
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [interac_present] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_interac_present *)
+module Payment_method_options_interac_present : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [kakao_pay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_flows_private_payment_methods_kakao_pay_payment_method_options *)
+module Payment_flows_private_payment_methods_kakao_pay_payment_method_options : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [klarna] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_klarna *)
+module Payment_method_options_klarna : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    preferred_locale : string option;
+        (** Preferred locale of the Klarna checkout page that the customer is redirected to. *)
+    setup_future_usage :
+      Payment_method_options_boleto_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?preferred_locale:string ->
+    ?setup_future_usage:Payment_method_options_boleto_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [konbini] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_konbini *)
+module Payment_method_options_konbini : sig
+  type t = {
+    confirmation_number : string option;
+        (** An optional 10 to 11 digit numeric-only string determining the confirmation code at applicable convenience stores. *)
+    expires_after_days : int option;
+        (** The number of calendar days (between 1 and 60) after which Konbini payment instructions will expire. For example, if a PaymentIntent is confirmed with Konbini and [expires_after_days] set to 2 on Monday JST, the instructions will expire on Wednesday 23:59:59 JST. *)
+    expires_at : Ptime.t option;
+        (** The timestamp at which the Konbini payment instructions will expire. Only one of [expires_after_days] or [expires_at] may be set. *)
+    product_description : string option;
+        (** A product descriptor of up to 22 characters, which will appear to customers at the convenience store. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?confirmation_number:string ->
+    ?expires_after_days:int ->
+    ?expires_at:Ptime.t ->
+    ?product_description:string ->
+    ?setup_future_usage:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [kr_card] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_kr_card *)
+module Payment_method_options_kr_card : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [link] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_link *)
+module Payment_intent_payment_method_options_link : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    persistent_token : string option;
+        (** \[Deprecated\] This is a legacy parameter that no longer has any function. *)
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?persistent_token:string ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [mb_way] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_mb_way *)
+module Payment_method_options_mb_way : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [mobilepay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_mobilepay *)
+module Payment_intent_payment_method_options_mobilepay : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?capture_method:string -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [multibanco] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_multibanco *)
+module Payment_method_options_multibanco : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [naver_pay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_flows_private_payment_methods_naver_pay_payment_method_options *)
+module Payment_flows_private_payment_methods_naver_pay_payment_method_options : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [nz_bank_account] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_nz_bank_account *)
+module Payment_intent_payment_method_options_nz_bank_account : sig
+  type t = {
+    setup_future_usage :
+      Payment_method_options_boleto_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+    target_date : string option;
+        (** Controls when Stripe will attempt to debit the funds from the customer's account. The date must be a string in YYYY-MM-DD format. The date must be in the future and between 3 and 15 calendar days from now. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?setup_future_usage:Payment_method_options_boleto_setup_future_usage.t ->
+    ?target_date:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [oxxo] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_oxxo *)
+module Payment_method_options_oxxo : sig
+  type t = {
+    expires_after_days : int;
+        (** The number of calendar days before an OXXO invoice expires. For example, if you create an OXXO invoice on Monday and you set expires_after_days to 2, the OXXO invoice will expire on Wednesday at 23:59 America/Mexico_City time. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : expires_after_days:int -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [p24] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_p24 *)
+module Payment_method_options_p24 : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [pay_by_bank] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_pay_by_bank *)
+module Payment_method_options_pay_by_bank : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [payco] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_flows_private_payment_methods_payco_payment_method_options *)
+module Payment_flows_private_payment_methods_payco_payment_method_options : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?capture_method:string -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [paynow] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_paynow *)
+module Payment_method_options_paynow : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [paypal] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_paypal *)
+module Payment_method_options_paypal : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    preferred_locale : string option;
+        (** Preferred locale of the PayPal checkout page that the customer is redirected to. *)
+    reference : string option;
+        (** A reference of the PayPal transaction visible to customer which is mapped to PayPal's invoice ID. This must be a globally unique ID if you have configured in your PayPal settings to block multiple payments per invoice ID. *)
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?preferred_locale:string ->
+    ?reference:string ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [paypay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_paypay *)
+module Payment_method_options_paypay : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The type of amount that will be collected. The amount charged must be exact or up to the value of [amount] param for [fixed] or [maximum] type respectively. Defaults to [maximum].
+
+@canonical Stripe_api.Mandate_options_payto_amount_type *)
+module Mandate_options_payto_amount_type : sig
+  type t =
+    | Fixed
+    | Maximum
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The periodicity at which payments will be collected. Defaults to [adhoc].
+
+@canonical Stripe_api.Mandate_options_payto_payment_schedule *)
+module Mandate_options_payto_payment_schedule : sig
+  type t =
+    | Adhoc
+    | Annual
+    | Daily
+    | Fortnightly
+    | Monthly
+    | Quarterly
+    | Semi_annual
+    | Weekly
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [mandate_options] member of {!Stripe_api.Payment_intent_payment_method_options_payto.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_mandate_options_payto *)
+module Payment_intent_payment_method_options_mandate_options_payto : sig
+  type t = {
+    amount : int64 option;
+        (** Amount that will be collected. It is required when [amount_type] is [fixed]. *)
+    amount_type : Mandate_options_payto_amount_type.t option;
+        (** The type of amount that will be collected. The amount charged must be exact or up to the value of [amount] param for [fixed] or [maximum] type respectively. Defaults to [maximum]. *)
+    end_date : string option;
+        (** Date, in YYYY-MM-DD format, after which payments will not be collected. Defaults to no end date. *)
+    payment_schedule : Mandate_options_payto_payment_schedule.t option;
+        (** The periodicity at which payments will be collected. Defaults to [adhoc]. *)
+    payments_per_period : int option;
+        (** The number of payments that will be made during a payment period. Defaults to 1 except for when [payment_schedule] is [adhoc]. In that case, it defaults to no limit. *)
+    purpose : Schemas_20d14b1e_2.Mandate_payto_purpose.t option;
+        (** The purpose for which payments are made. Has a default value based on your merchant category code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?amount_type:Mandate_options_payto_amount_type.t ->
+    ?end_date:string ->
+    ?payment_schedule:Mandate_options_payto_payment_schedule.t ->
+    ?payments_per_period:int ->
+    ?purpose:Schemas_20d14b1e_2.Mandate_payto_purpose.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [payto] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_payto *)
+module Payment_intent_payment_method_options_payto : sig
+  type t = {
+    mandate_options :
+      Payment_intent_payment_method_options_mandate_options_payto.t option;
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?mandate_options:
+      Payment_intent_payment_method_options_mandate_options_payto.t ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [mandate_options] member of {!Stripe_api.Payment_method_options_pix.t}.
+
+@canonical Stripe_api.Payment_method_options_mandate_options_pix *)
+module Payment_method_options_mandate_options_pix : sig
+  type t = {
+    amount : int64 option;  (** Amount to be charged for future payments. *)
+    amount_includes_iof :
+      Schemas_20d14b1e_2.Mandate_pix_amount_includes_iof.t option;
+        (** Determines if the amount includes the IOF tax. *)
+    amount_type : Schemas_20d14b1e_2.Mandate_pix_amount_type.t option;
+        (** Type of amount. *)
+    currency : string option;
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. *)
+    end_date : string option;
+        (** Date when the mandate expires and no further payments will be charged, in [YYYY-MM-DD]. *)
+    payment_schedule : Schemas_20d14b1e_2.Mandate_pix_payment_schedule.t option;
+        (** Schedule at which the future payments will be charged. *)
+    reference : string option;
+        (** Subscription name displayed to buyers in their bank app. *)
+    start_date : string option;
+        (** Start date of the mandate, in [YYYY-MM-DD]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?amount_includes_iof:Schemas_20d14b1e_2.Mandate_pix_amount_includes_iof.t ->
+    ?amount_type:Schemas_20d14b1e_2.Mandate_pix_amount_type.t ->
+    ?currency:string ->
+    ?end_date:string ->
+    ?payment_schedule:Schemas_20d14b1e_2.Mandate_pix_payment_schedule.t ->
+    ?reference:string ->
+    ?start_date:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [pix] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_pix *)
+module Payment_method_options_pix : sig
+  type t = {
+    amount_includes_iof :
+      Schemas_20d14b1e_2.Mandate_pix_amount_includes_iof.t option;
+        (** Determines if the amount includes the IOF tax. *)
+    expires_after_seconds : int option;
+        (** The number of seconds after PaymentIntent confirmation when the Pix expires (between 60 and 1209600, inclusive). If neither expiration option is supplied, defaults to 14400 seconds (4 hours). Mutually exclusive with [expires_at]. *)
+    expires_at : int64 option;
+        (** The absolute Unix timestamp at which the Pix expires. When supplied as an input, it must be between 60 and 1209600 seconds from the current time at validation, inclusive. If neither expiration option is supplied, the Pix expires 14400 seconds (4 hours) after PaymentIntent confirmation. Mutually exclusive with [expires_after_seconds]. *)
+    mandate_options : Payment_method_options_mandate_options_pix.t option;
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount_includes_iof:Schemas_20d14b1e_2.Mandate_pix_amount_includes_iof.t ->
+    ?expires_after_seconds:int ->
+    ?expires_at:int64 ->
+    ?mandate_options:Payment_method_options_mandate_options_pix.t ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [promptpay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_promptpay *)
+module Payment_method_options_promptpay : sig
+  type t = {
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}.
+
+@canonical Stripe_api.Payment_method_options_revolut_pay_setup_future_usage *)
+module Payment_method_options_revolut_pay_setup_future_usage : sig
+  type t =
+    | None
+    | Off_session
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [revolut_pay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_revolut_pay *)
+module Payment_method_options_revolut_pay : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage :
+      Payment_method_options_revolut_pay_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?setup_future_usage:Payment_method_options_revolut_pay_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [samsung_pay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_flows_private_payment_methods_samsung_pay_payment_method_options *)
+module Payment_flows_private_payment_methods_samsung_pay_payment_method_options : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?capture_method:string -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [satispay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_satispay *)
+module Payment_method_options_satispay : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage :
+      Payment_method_options_boleto_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_method:string ->
+    ?setup_future_usage:Payment_method_options_boleto_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [scalapay] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_scalapay *)
+module Payment_method_options_scalapay : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?capture_method:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [mandate_options] member of {!Stripe_api.Payment_intent_payment_method_options_sepa_debit.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_mandate_options_sepa_debit *)
+module Payment_intent_payment_method_options_mandate_options_sepa_debit : sig
+  type t = {
+    reference_prefix : string option;
+        (** Prefix used to generate the Mandate reference. Must be at most 12 characters long. Must consist of only uppercase letters, numbers, spaces, or the following special characters: '/', '_', '-', '&', '.'. Cannot begin with 'STRIPE'. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?reference_prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [sepa_debit] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_sepa_debit *)
+module Payment_intent_payment_method_options_sepa_debit : sig
+  type t = {
+    mandate_options :
+      Payment_intent_payment_method_options_mandate_options_sepa_debit.t option;
+    setup_future_usage :
+      Payment_method_options_boleto_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+    target_date : string option;
+        (** Controls when Stripe will attempt to debit the funds from the customer's account. The date must be a string in YYYY-MM-DD format. The date must be in the future and between 3 and 15 calendar days from now. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?mandate_options:
+      Payment_intent_payment_method_options_mandate_options_sepa_debit.t ->
+    ?setup_future_usage:Payment_method_options_boleto_setup_future_usage.t ->
+    ?target_date:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [sequra] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_sequra *)
+module Payment_method_options_sequra : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?capture_method:string -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Preferred language of the SOFORT authorization page that the customer is redirected to.
+
+@canonical Stripe_api.Payment_method_options_sofort_preferred_language *)
+module Payment_method_options_sofort_preferred_language : sig
+  type t =
+    | De
+    | En
+    | Es
+    | Fr
+    | It
+    | Nl
+    | Pl
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [sofort] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_sofort *)
+module Payment_method_options_sofort : sig
+  type t = {
+    preferred_language :
+      Payment_method_options_sofort_preferred_language.t option;
+        (** Preferred language of the SOFORT authorization page that the customer is redirected to. *)
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?preferred_language:Payment_method_options_sofort_preferred_language.t ->
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [sunbit] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_sunbit *)
+module Payment_method_options_sunbit : sig
+  type t = {
+    capture_method : string option;
+        (** Controls when the funds will be captured from the customer's account. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?capture_method:string -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [swish] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_intent_payment_method_options_swish *)
+module Payment_intent_payment_method_options_swish : sig
+  type t = {
+    reference : string option;
+        (** A reference for this payment to be displayed in the Swish app. *)
+    setup_future_usage : string option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?reference:string -> ?setup_future_usage:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [twint] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_twint *)
+module Payment_method_options_twint : sig
+  type t = {
+    setup_future_usage : Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?setup_future_usage:Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}.
+
+@canonical Stripe_api.Payment_method_options_upi_setup_future_usage *)
+module Payment_method_options_upi_setup_future_usage : sig
+  type t =
+    | Off_session
+    | On_session
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [upi] member of {!Stripe_api.Payment_intent_payment_method_options.t}.
+
+@canonical Stripe_api.Payment_method_options_upi *)
+module Payment_method_options_upi : sig
+  type t = {
+    setup_future_usage : Payment_method_options_upi_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?setup_future_usage:Payment_method_options_upi_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [account_subcategories] member of {!Stripe_api.Payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters.t}.
+
+@canonical Stripe_api.Checkout_financial_connections_payment_method_options_filters_account_subcategories_item *)
+module
+  Checkout_financial_connections_payment_method_options_filters_account_subcategories_item : sig
+  type t =
+    | Checking
+    | Savings
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [filters] member of {!Stripe_api.Linked_account_options_common.t}.
+
+@canonical Stripe_api.Payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters *)
+module
+  Payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters : sig
+  type t = {
+    account_subcategories :
+      Checkout_financial_connections_payment_method_options_filters_account_subcategories_item
+      .t
+      list
+      option;
+        (** The account subcategories to use to filter for possible accounts to link. Valid subcategories are [checking] and [savings]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?account_subcategories:
+      Checkout_financial_connections_payment_method_options_filters_account_subcategories_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [permissions] member of {!Stripe_api.Linked_account_options_common.t}.
+
+@canonical Stripe_api.Financial_connections_account_permissions_item *)
+module Financial_connections_account_permissions_item : sig
+  type t =
+    | Balances
+    | Ownership
+    | Payment_method
+    | Transactions
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [prefetch] member of {!Stripe_api.Linked_account_options_common.t}.
+
+@canonical Stripe_api.Financial_connections_session_prefetch_item *)
+module Financial_connections_session_prefetch_item : sig
+  type t =
+    | Balances
+    | Ownership
+    | Transactions
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [financial_connections] member of {!Stripe_api.Payment_intent_payment_method_options_us_bank_account.t}.
+
+@canonical Stripe_api.Linked_account_options_common *)
+module Linked_account_options_common : sig
+  type t = {
+    filters :
+      Payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters
+      .t
+      option;
+    permissions : Financial_connections_account_permissions_item.t list option;
+        (** The list of permissions to request. The [payment_method] permission must be included. *)
+    prefetch : Financial_connections_session_prefetch_item.t list option;
+        (** Data features requested to be retrieved upon account creation. *)
+    return_url : string option;
+        (** For webview integrations only. Upon completing OAuth login in the native browser, the user will be redirected to this URL to return to your app. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?filters:
+      Payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters
+      .t ->
+    ?permissions:Financial_connections_account_permissions_item.t list ->
+    ?prefetch:Financial_connections_session_prefetch_item.t list ->
+    ?return_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [mandate_options] member of {!Stripe_api.Payment_intent_payment_method_options_us_bank_account.t}.
+
+@canonical Stripe_api.Payment_method_options_us_bank_account_mandate_options *)
+module Payment_method_options_us_bank_account_mandate_options : sig
+  type t = {
+    collection_method : string option;  (** Mandate collection method *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?collection_method:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

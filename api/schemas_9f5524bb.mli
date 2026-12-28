@@ -680,7 +680,7 @@ Always ["financial_connections.account"]: [make] sets it. *)
     ownership_refresh : Bank_connections_resource_ownership_refresh.t option;
         (** The state of the most recent attempt to refresh the account owners. *)
     permissions :
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list
       option;
         (** The list of permissions granted by this account. *)
     status : Financial_connections_account_status.t;
@@ -730,7 +730,7 @@ If [category] is [investment] or [other], this will be [other]. *)
     ?ownership:Financial_connections_account_ownership.t ->
     ?ownership_refresh:Bank_connections_resource_ownership_refresh.t ->
     ?permissions:
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list ->
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list ->
     status:Financial_connections_account_status.t ->
     ?status_details:Bank_connections_resource_account_status_details.t ->
     subcategory:Financial_connections_account_subcategory.t ->

@@ -2151,7 +2151,7 @@ end
 module Subscriptions_trials_resource_end_behavior = struct
   type t = {
     missing_payment_method :
-      Schemas_20d14b1e_13
+      Schemas_20d14b1e_12
       .Subscriptions_trials_resource_end_behavior_missing_payment_method
       .t;
   }
@@ -2162,7 +2162,7 @@ module Subscriptions_trials_resource_end_behavior = struct
         (Jsont.Object.map ~kind:"Subscriptions_trials_resource_end_behavior"
            (fun missing_payment_method -> { missing_payment_method })
         |> Jsont.Object.mem "missing_payment_method"
-             Schemas_20d14b1e_13
+             Schemas_20d14b1e_12
              .Subscriptions_trials_resource_end_behavior_missing_payment_method
              .jsont ~enc:(fun (r : t) -> r.missing_payment_method)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))

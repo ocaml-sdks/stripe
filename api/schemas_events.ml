@@ -32,381 +32,61 @@ module Account_application_deauthorized = struct
   let make ~object_ () = { object_ }
 end
 
-module Source_3 = struct
-  type t = {
-    ach_credit_transfer :
-      Schemas_81db516f.Source_type_ach_credit_transfer.t option;
-    ach_debit : Schemas_81db516f.Source_type_ach_debit.t option;
-    acss_debit : Schemas_81db516f.Source_type_acss_debit.t option;
-    alipay : Schemas_81db516f.Source_type_alipay.t option;
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-    amount : int64 option;
-    au_becs_debit : Schemas_81db516f.Source_type_au_becs_debit.t option;
-    bancontact : Schemas_81db516f.Source_type_bancontact.t option;
-    card : Schemas_81db516f.Source_type_card.t option;
-    card_present : Schemas_81db516f.Source_type_card_present.t option;
-    client_secret : string;
-    code_verification : Schemas_81db516f.Source_code_verification_flow.t option;
-    created : Ptime.t option;
-    currency : string option;
-    customer : string option;
-    eps : Schemas_81db516f.Source_type_eps.t option;
-    flow : string;
-    giropay : Schemas_81db516f.Source_type_giropay.t option;
-    ideal : Schemas_81db516f.Source_type_ideal.t option;
-    klarna : Schemas_81db516f.Source_type_klarna.t option;
-    livemode : bool;
-    multibanco : Schemas_81db516f.Source_type_multibanco.t option;
-    owner : Schemas_81db516f.Source_owner.t option;
-    p24 : Schemas_81db516f.Source_type_p24.t option;
-    receiver : Schemas_81db516f.Source_receiver_flow.t option;
-    redirect : Schemas_81db516f.Source_redirect_flow.t option;
-    sepa_credit_transfer :
-      Schemas_81db516f.Source_type_sepa_credit_transfer.t option;
-    sepa_debit : Schemas_81db516f.Source_type_sepa_debit.t option;
-    sofort : Schemas_81db516f.Source_type_sofort.t option;
-    source_order : Schemas_81db516f.Source_order.t option;
-    statement_descriptor : string option;
-    status : string;
-    three_d_secure : Schemas_81db516f.Source_type_three_d_secure.t option;
-    type_ : Schemas_81db516f.Source_type.t;
-    usage : string option;
-    wechat : Schemas_81db516f.Source_type_wechat.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Source_3"
-           (fun
-             ach_credit_transfer
-             ach_debit
-             acss_debit
-             alipay
-             allow_redisplay
-             amount
-             au_becs_debit
-             bancontact
-             card
-             card_present
-             client_secret
-             code_verification
-             created
-             currency
-             customer
-             eps
-             flow
-             giropay
-             ideal
-             klarna
-             livemode
-             multibanco
-             owner
-             p24
-             receiver
-             redirect
-             sepa_credit_transfer
-             sepa_debit
-             sofort
-             source_order
-             statement_descriptor
-             status
-             three_d_secure
-             type_
-             usage
-             wechat
-           ->
-             {
-               ach_credit_transfer;
-               ach_debit;
-               acss_debit;
-               alipay;
-               allow_redisplay;
-               amount;
-               au_becs_debit;
-               bancontact;
-               card;
-               card_present;
-               client_secret;
-               code_verification;
-               created;
-               currency;
-               customer;
-               eps;
-               flow;
-               giropay;
-               ideal;
-               klarna;
-               livemode;
-               multibanco;
-               owner;
-               p24;
-               receiver;
-               redirect;
-               sepa_credit_transfer;
-               sepa_debit;
-               sofort;
-               source_order;
-               statement_descriptor;
-               status;
-               three_d_secure;
-               type_;
-               usage;
-               wechat;
-             })
-        |> Jsont.Object.mem "ach_credit_transfer"
-             (Jsont.option
-                Schemas_81db516f.Source_type_ach_credit_transfer.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.ach_credit_transfer)
-        |> Jsont.Object.mem "ach_debit"
-             (Jsont.option Schemas_81db516f.Source_type_ach_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.ach_debit)
-        |> Jsont.Object.mem "acss_debit"
-             (Jsont.option Schemas_81db516f.Source_type_acss_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.acss_debit)
-        |> Jsont.Object.mem "alipay"
-             (Jsont.option Schemas_81db516f.Source_type_alipay.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.alipay)
-        |> Jsont.Object.mem "allow_redisplay"
-             (Jsont.option Schemas_81db516f.Card_allow_redisplay.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.allow_redisplay)
-        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-        |> Jsont.Object.mem "au_becs_debit"
-             (Jsont.option Schemas_81db516f.Source_type_au_becs_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.au_becs_debit)
-        |> Jsont.Object.mem "bancontact"
-             (Jsont.option Schemas_81db516f.Source_type_bancontact.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.bancontact)
-        |> Jsont.Object.mem "card"
-             (Jsont.option Schemas_81db516f.Source_type_card.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.card)
-        |> Jsont.Object.mem "card_present"
-             (Jsont.option Schemas_81db516f.Source_type_card_present.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.card_present)
-        |> Jsont.Object.mem "client_secret"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.client_secret)
-        |> Jsont.Object.mem "code_verification"
-             (Jsont.option Schemas_81db516f.Source_code_verification_flow.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.code_verification)
-        |> Jsont.Object.mem "created"
-             (Openapi_runtime.optional Openapi_runtime.unix_time)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.created)
-        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
-        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.customer)
-        |> Jsont.Object.mem "eps"
-             (Jsont.option Schemas_81db516f.Source_type_eps.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.eps)
-        |> Jsont.Object.mem "flow" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.flow)
-        |> Jsont.Object.mem "giropay"
-             (Jsont.option Schemas_81db516f.Source_type_giropay.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.giropay)
-        |> Jsont.Object.mem "ideal"
-             (Jsont.option Schemas_81db516f.Source_type_ideal.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.ideal)
-        |> Jsont.Object.mem "klarna"
-             (Jsont.option Schemas_81db516f.Source_type_klarna.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.klarna)
-        |> Jsont.Object.mem "livemode"
-             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-             ~enc:(fun (r : t) -> r.livemode)
-        |> Jsont.Object.mem "multibanco"
-             (Jsont.option Schemas_81db516f.Source_type_multibanco.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.multibanco)
-        |> Jsont.Object.mem "owner"
-             (Jsont.option Schemas_81db516f.Source_owner.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-        |> Jsont.Object.mem "p24"
-             (Jsont.option Schemas_81db516f.Source_type_p24.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.p24)
-        |> Jsont.Object.mem "receiver"
-             (Jsont.option Schemas_81db516f.Source_receiver_flow.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.receiver)
-        |> Jsont.Object.mem "redirect"
-             (Jsont.option Schemas_81db516f.Source_redirect_flow.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.redirect)
-        |> Jsont.Object.mem "sepa_credit_transfer"
-             (Jsont.option
-                Schemas_81db516f.Source_type_sepa_credit_transfer.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sepa_credit_transfer)
-        |> Jsont.Object.mem "sepa_debit"
-             (Jsont.option Schemas_81db516f.Source_type_sepa_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sepa_debit)
-        |> Jsont.Object.mem "sofort"
-             (Jsont.option Schemas_81db516f.Source_type_sofort.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sofort)
-        |> Jsont.Object.mem "source_order"
-             (Jsont.option Schemas_81db516f.Source_order.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.source_order)
-        |> Jsont.Object.mem "statement_descriptor" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.statement_descriptor)
-        |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-        |> Jsont.Object.mem "three_d_secure"
-             (Jsont.option Schemas_81db516f.Source_type_three_d_secure.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.three_d_secure)
-        |> Jsont.Object.mem "type" Schemas_81db516f.Source_type.jsont
-             ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.mem "usage" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.usage)
-        |> Jsont.Object.mem "wechat"
-             (Jsont.option Schemas_81db516f.Source_type_wechat.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.wechat)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?ach_credit_transfer ?ach_debit ?acss_debit ?alipay ?allow_redisplay
-      ?amount ?au_becs_debit ?bancontact ?card ?card_present ~client_secret
-      ?code_verification ?created ?currency ?customer ?eps ~flow ?giropay ?ideal
-      ?klarna ~livemode ?multibanco ?owner ?p24 ?receiver ?redirect
-      ?sepa_credit_transfer ?sepa_debit ?sofort ?source_order
-      ?statement_descriptor ~status ?three_d_secure ~type_ ?usage ?wechat () =
-    {
-      ach_credit_transfer;
-      ach_debit;
-      acss_debit;
-      alipay;
-      allow_redisplay;
-      amount;
-      au_becs_debit;
-      bancontact;
-      card;
-      card_present;
-      client_secret;
-      code_verification;
-      created;
-      currency;
-      customer;
-      eps;
-      flow;
-      giropay;
-      ideal;
-      klarna;
-      livemode;
-      multibanco;
-      owner;
-      p24;
-      receiver;
-      redirect;
-      sepa_credit_transfer;
-      sepa_debit;
-      sofort;
-      source_order;
-      statement_descriptor;
-      status;
-      three_d_secure;
-      type_;
-      usage;
-      wechat;
-    }
-end
-
 module Customer_source_created_object = struct
-  type case =
+  type t =
     | Bank_account of Schemas_20d14b1e_13.Bank_account.t
-    | Card of Schemas_20d14b1e_13.Card_3.t
-    | Source of Source_3.t
+    | Card of Schemas_20d14b1e_13.Card.t
+    | Source of Schemas_81db516f.Source.t
     | Other of Jsont.json
 
-  type t = {
-    id : string;
-    metadata : string Openapi_runtime.String_map.t option;
-    object_ : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"object" in
-         let known = [ "bank_account"; "card"; "source" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Bank_account =
-           Jsont.Object.Case.map (Stdlib.Option.Some "bank_account")
-             (object_codec Schemas_20d14b1e_13.Bank_account.jsont)
-             ~dec:(fun x -> Bank_account x)
-         in
-         let case_Card =
-           Jsont.Object.Case.map (Stdlib.Option.Some "card")
-             (object_codec Schemas_20d14b1e_13.Card_3.jsont) ~dec:(fun x ->
-               Card x)
-         in
-         let case_Source =
-           Jsont.Object.Case.map (Stdlib.Option.Some "source")
-             (object_codec Source_3.jsont) ~dec:(fun x -> Source x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Customer_source_created_object"
-           (fun id metadata object_ -> { id; metadata; object_ })
-         |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "metadata"
-              (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.metadata)
-         |> Jsont.Object.case_mem "object"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.object_)
-              ~enc_case:(function
-                | Bank_account x -> Jsont.Object.Case.value case_Bank_account x
-                | Card x -> Jsont.Object.Case.value case_Card x
-                | Source x -> Jsont.Object.Case.value case_Source x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Bank_account;
-                  make case_Card;
-                  make case_Source;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Openapi_runtime.Tagged.union ~kind:"Customer_source_created_object"
+           ~tag:"object"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "bank_account" ->
+                 Bank_account
+                   (Openapi_runtime.Tagged.case
+                      Schemas_20d14b1e_13.Bank_account.jsont j)
+             | Stdlib.Option.Some "card" ->
+                 Card
+                   (Openapi_runtime.Tagged.case Schemas_20d14b1e_13.Card.jsont j)
+             | Stdlib.Option.Some "source" ->
+                 Source
+                   (Openapi_runtime.Tagged.case Schemas_81db516f.Source.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Bank_account x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "bank_account"
+                   Schemas_20d14b1e_13.Bank_account.jsont x
+             | Card x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "card"
+                   Schemas_20d14b1e_13.Card.jsont x
+             | Source x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "source"
+                   Schemas_81db516f.Source.jsont x
+             | Other j -> j)))
 
-  let make ~id ?metadata ~object_ () = { id; metadata; object_ }
+  module Shared__ = struct
+    type t = { id : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Customer_source_created_object" (fun id ->
+               { id })
+          |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let id = function
+    | Bank_account x -> x.id
+    | Card x -> x.id
+    | Source x -> x.id
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).id
 end
 
 module Account_external_account_created = struct
@@ -1378,596 +1058,64 @@ module Customer_source_deleted = struct
   let make ~object_ () = { object_ }
 end
 
-module Card_4 = struct
-  type t = {
-    account : Schemas_20d14b1e_13.Card_account.t option;
-    address_city : string option;
-    address_country : string option;
-    address_line1 : string option;
-    address_line1_check : string option;
-    address_line2 : string option;
-    address_state : string option;
-    address_zip : string option;
-    address_zip_check : string option;
-    available_payout_methods :
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list option;
-    brand : string;
-    country : string option;
-    currency : string option;
-    customer : Schemas_20d14b1e_13.Card_customer.t option;
-    cvc_check : string option;
-    default_for_currency : bool option;
-    description : string option;
-    dynamic_last4 : string option;
-    exp_month : int;
-    exp_year : int;
-    fingerprint : string option;
-    funding : string;
-    iin : string option;
-    issuer : string option;
-    last4 : string;
-    name : string option;
-    networks : Schemas_20d14b1e_2.Token_card_networks.t option;
-    regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
-    status : string option;
-    tokenization_method : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Card_4"
-           (fun
-             account
-             address_city
-             address_country
-             address_line1
-             address_line1_check
-             address_line2
-             address_state
-             address_zip
-             address_zip_check
-             available_payout_methods
-             brand
-             country
-             currency
-             customer
-             cvc_check
-             default_for_currency
-             description
-             dynamic_last4
-             exp_month
-             exp_year
-             fingerprint
-             funding
-             iin
-             issuer
-             last4
-             name
-             networks
-             regulated_status
-             status
-             tokenization_method
-           ->
-             {
-               account;
-               address_city;
-               address_country;
-               address_line1;
-               address_line1_check;
-               address_line2;
-               address_state;
-               address_zip;
-               address_zip_check;
-               available_payout_methods;
-               brand;
-               country;
-               currency;
-               customer;
-               cvc_check;
-               default_for_currency;
-               description;
-               dynamic_last4;
-               exp_month;
-               exp_year;
-               fingerprint;
-               funding;
-               iin;
-               issuer;
-               last4;
-               name;
-               networks;
-               regulated_status;
-               status;
-               tokenization_method;
-             })
-        |> Jsont.Object.mem "account"
-             (Jsont.option Schemas_20d14b1e_13.Card_account.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.account)
-        |> Jsont.Object.mem "address_city" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address_city)
-        |> Jsont.Object.mem "address_country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address_country)
-        |> Jsont.Object.mem "address_line1" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address_line1)
-        |> Jsont.Object.mem "address_line1_check" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address_line1_check)
-        |> Jsont.Object.mem "address_line2" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address_line2)
-        |> Jsont.Object.mem "address_state" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address_state)
-        |> Jsont.Object.mem "address_zip" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.address_zip)
-        |> Jsont.Object.mem "address_zip_check" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address_zip_check)
-        |> Jsont.Object.mem "available_payout_methods"
-             (Jsont.option
-                (Jsont.list
-                   Schemas_20d14b1e.Card_available_payout_methods_item.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.available_payout_methods)
-        |> Jsont.Object.mem "brand" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.brand)
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.currency)
-        |> Jsont.Object.mem "customer"
-             (Jsont.option Schemas_20d14b1e_13.Card_customer.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.customer)
-        |> Jsont.Object.mem "cvc_check" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cvc_check)
-        |> Jsont.Object.mem "default_for_currency" (Jsont.option Jsont.bool)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.default_for_currency)
-        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.description)
-        |> Jsont.Object.mem "dynamic_last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.dynamic_last4)
-        |> Jsont.Object.mem "exp_month" (Openapi_runtime.lenient 0 Jsont.int)
-             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_month)
-        |> Jsont.Object.mem "exp_year" (Openapi_runtime.lenient 0 Jsont.int)
-             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_year)
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.mem "funding" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.funding)
-        |> Jsont.Object.mem "iin" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.iin)
-        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.issuer)
-        |> Jsont.Object.mem "last4" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-        |> Jsont.Object.mem "networks"
-             (Jsont.option Schemas_20d14b1e_2.Token_card_networks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.networks)
-        |> Jsont.Object.mem "regulated_status"
-             (Jsont.option Schemas_20d14b1e_2.Card_regulated_status.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.regulated_status)
-        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.status)
-        |> Jsont.Object.mem "tokenization_method" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.tokenization_method)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?account ?address_city ?address_country ?address_line1
-      ?address_line1_check ?address_line2 ?address_state ?address_zip
-      ?address_zip_check ?available_payout_methods ~brand ?country ?currency
-      ?customer ?cvc_check ?default_for_currency ?description ?dynamic_last4
-      ~exp_month ~exp_year ?fingerprint ~funding ?iin ?issuer ~last4 ?name
-      ?networks ?regulated_status ?status ?tokenization_method () =
-    {
-      account;
-      address_city;
-      address_country;
-      address_line1;
-      address_line1_check;
-      address_line2;
-      address_state;
-      address_zip;
-      address_zip_check;
-      available_payout_methods;
-      brand;
-      country;
-      currency;
-      customer;
-      cvc_check;
-      default_for_currency;
-      description;
-      dynamic_last4;
-      exp_month;
-      exp_year;
-      fingerprint;
-      funding;
-      iin;
-      issuer;
-      last4;
-      name;
-      networks;
-      regulated_status;
-      status;
-      tokenization_method;
-    }
-end
-
-module Source_4 = struct
-  type t = {
-    ach_credit_transfer :
-      Schemas_81db516f.Source_type_ach_credit_transfer.t option;
-    ach_debit : Schemas_81db516f.Source_type_ach_debit.t option;
-    acss_debit : Schemas_81db516f.Source_type_acss_debit.t option;
-    alipay : Schemas_81db516f.Source_type_alipay.t option;
-    amount : int64 option;
-    au_becs_debit : Schemas_81db516f.Source_type_au_becs_debit.t option;
-    bancontact : Schemas_81db516f.Source_type_bancontact.t option;
-    card : Schemas_81db516f.Source_type_card.t option;
-    card_present : Schemas_81db516f.Source_type_card_present.t option;
-    client_secret : string;
-    code_verification : Schemas_81db516f.Source_code_verification_flow.t option;
-    created : Ptime.t option;
-    currency : string option;
-    customer : string option;
-    eps : Schemas_81db516f.Source_type_eps.t option;
-    flow : string;
-    giropay : Schemas_81db516f.Source_type_giropay.t option;
-    ideal : Schemas_81db516f.Source_type_ideal.t option;
-    klarna : Schemas_81db516f.Source_type_klarna.t option;
-    livemode : bool;
-    multibanco : Schemas_81db516f.Source_type_multibanco.t option;
-    owner : Schemas_81db516f.Source_owner.t option;
-    p24 : Schemas_81db516f.Source_type_p24.t option;
-    receiver : Schemas_81db516f.Source_receiver_flow.t option;
-    redirect : Schemas_81db516f.Source_redirect_flow.t option;
-    sepa_credit_transfer :
-      Schemas_81db516f.Source_type_sepa_credit_transfer.t option;
-    sepa_debit : Schemas_81db516f.Source_type_sepa_debit.t option;
-    sofort : Schemas_81db516f.Source_type_sofort.t option;
-    source_order : Schemas_81db516f.Source_order.t option;
-    statement_descriptor : string option;
-    status : string;
-    three_d_secure : Schemas_81db516f.Source_type_three_d_secure.t option;
-    type_ : Schemas_81db516f.Source_type.t;
-    usage : string option;
-    wechat : Schemas_81db516f.Source_type_wechat.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Source_4"
-           (fun
-             ach_credit_transfer
-             ach_debit
-             acss_debit
-             alipay
-             amount
-             au_becs_debit
-             bancontact
-             card
-             card_present
-             client_secret
-             code_verification
-             created
-             currency
-             customer
-             eps
-             flow
-             giropay
-             ideal
-             klarna
-             livemode
-             multibanco
-             owner
-             p24
-             receiver
-             redirect
-             sepa_credit_transfer
-             sepa_debit
-             sofort
-             source_order
-             statement_descriptor
-             status
-             three_d_secure
-             type_
-             usage
-             wechat
-           ->
-             {
-               ach_credit_transfer;
-               ach_debit;
-               acss_debit;
-               alipay;
-               amount;
-               au_becs_debit;
-               bancontact;
-               card;
-               card_present;
-               client_secret;
-               code_verification;
-               created;
-               currency;
-               customer;
-               eps;
-               flow;
-               giropay;
-               ideal;
-               klarna;
-               livemode;
-               multibanco;
-               owner;
-               p24;
-               receiver;
-               redirect;
-               sepa_credit_transfer;
-               sepa_debit;
-               sofort;
-               source_order;
-               statement_descriptor;
-               status;
-               three_d_secure;
-               type_;
-               usage;
-               wechat;
-             })
-        |> Jsont.Object.mem "ach_credit_transfer"
-             (Jsont.option
-                Schemas_81db516f.Source_type_ach_credit_transfer.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.ach_credit_transfer)
-        |> Jsont.Object.mem "ach_debit"
-             (Jsont.option Schemas_81db516f.Source_type_ach_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.ach_debit)
-        |> Jsont.Object.mem "acss_debit"
-             (Jsont.option Schemas_81db516f.Source_type_acss_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.acss_debit)
-        |> Jsont.Object.mem "alipay"
-             (Jsont.option Schemas_81db516f.Source_type_alipay.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.alipay)
-        |> Jsont.Object.mem "amount" (Jsont.option Openapi_runtime.int64)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-        |> Jsont.Object.mem "au_becs_debit"
-             (Jsont.option Schemas_81db516f.Source_type_au_becs_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.au_becs_debit)
-        |> Jsont.Object.mem "bancontact"
-             (Jsont.option Schemas_81db516f.Source_type_bancontact.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.bancontact)
-        |> Jsont.Object.mem "card"
-             (Jsont.option Schemas_81db516f.Source_type_card.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.card)
-        |> Jsont.Object.mem "card_present"
-             (Jsont.option Schemas_81db516f.Source_type_card_present.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.card_present)
-        |> Jsont.Object.mem "client_secret"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.client_secret)
-        |> Jsont.Object.mem "code_verification"
-             (Jsont.option Schemas_81db516f.Source_code_verification_flow.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.code_verification)
-        |> Jsont.Object.mem "created"
-             (Openapi_runtime.optional Openapi_runtime.unix_time)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.created)
-        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
-        |> Jsont.Object.mem "customer" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.customer)
-        |> Jsont.Object.mem "eps"
-             (Jsont.option Schemas_81db516f.Source_type_eps.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.eps)
-        |> Jsont.Object.mem "flow" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.flow)
-        |> Jsont.Object.mem "giropay"
-             (Jsont.option Schemas_81db516f.Source_type_giropay.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.giropay)
-        |> Jsont.Object.mem "ideal"
-             (Jsont.option Schemas_81db516f.Source_type_ideal.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.ideal)
-        |> Jsont.Object.mem "klarna"
-             (Jsont.option Schemas_81db516f.Source_type_klarna.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.klarna)
-        |> Jsont.Object.mem "livemode"
-             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-             ~enc:(fun (r : t) -> r.livemode)
-        |> Jsont.Object.mem "multibanco"
-             (Jsont.option Schemas_81db516f.Source_type_multibanco.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.multibanco)
-        |> Jsont.Object.mem "owner"
-             (Jsont.option Schemas_81db516f.Source_owner.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-        |> Jsont.Object.mem "p24"
-             (Jsont.option Schemas_81db516f.Source_type_p24.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.p24)
-        |> Jsont.Object.mem "receiver"
-             (Jsont.option Schemas_81db516f.Source_receiver_flow.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.receiver)
-        |> Jsont.Object.mem "redirect"
-             (Jsont.option Schemas_81db516f.Source_redirect_flow.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.redirect)
-        |> Jsont.Object.mem "sepa_credit_transfer"
-             (Jsont.option
-                Schemas_81db516f.Source_type_sepa_credit_transfer.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sepa_credit_transfer)
-        |> Jsont.Object.mem "sepa_debit"
-             (Jsont.option Schemas_81db516f.Source_type_sepa_debit.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sepa_debit)
-        |> Jsont.Object.mem "sofort"
-             (Jsont.option Schemas_81db516f.Source_type_sofort.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sofort)
-        |> Jsont.Object.mem "source_order"
-             (Jsont.option Schemas_81db516f.Source_order.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.source_order)
-        |> Jsont.Object.mem "statement_descriptor" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.statement_descriptor)
-        |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-        |> Jsont.Object.mem "three_d_secure"
-             (Jsont.option Schemas_81db516f.Source_type_three_d_secure.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.three_d_secure)
-        |> Jsont.Object.mem "type" Schemas_81db516f.Source_type.jsont
-             ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.mem "usage" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.usage)
-        |> Jsont.Object.mem "wechat"
-             (Jsont.option Schemas_81db516f.Source_type_wechat.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.wechat)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?ach_credit_transfer ?ach_debit ?acss_debit ?alipay ?amount
-      ?au_becs_debit ?bancontact ?card ?card_present ~client_secret
-      ?code_verification ?created ?currency ?customer ?eps ~flow ?giropay ?ideal
-      ?klarna ~livemode ?multibanco ?owner ?p24 ?receiver ?redirect
-      ?sepa_credit_transfer ?sepa_debit ?sofort ?source_order
-      ?statement_descriptor ~status ?three_d_secure ~type_ ?usage ?wechat () =
-    {
-      ach_credit_transfer;
-      ach_debit;
-      acss_debit;
-      alipay;
-      amount;
-      au_becs_debit;
-      bancontact;
-      card;
-      card_present;
-      client_secret;
-      code_verification;
-      created;
-      currency;
-      customer;
-      eps;
-      flow;
-      giropay;
-      ideal;
-      klarna;
-      livemode;
-      multibanco;
-      owner;
-      p24;
-      receiver;
-      redirect;
-      sepa_credit_transfer;
-      sepa_debit;
-      sofort;
-      source_order;
-      statement_descriptor;
-      status;
-      three_d_secure;
-      type_;
-      usage;
-      wechat;
-    }
-end
-
 module Customer_source_expiring_object = struct
-  type case = Card of Card_4.t | Source of Source_4.t | Other of Jsont.json
-
-  type t = {
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-    id : string;
-    metadata : string Openapi_runtime.String_map.t option;
-    object_ : case;
-  }
+  type t =
+    | Card of Schemas_20d14b1e_13.Card.t
+    | Source of Schemas_81db516f.Source.t
+    | Other of Jsont.json
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"object" in
-         let known = [ "card"; "source" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Card =
-           Jsont.Object.Case.map (Stdlib.Option.Some "card")
-             (object_codec Card_4.jsont) ~dec:(fun x -> Card x)
-         in
-         let case_Source =
-           Jsont.Object.Case.map (Stdlib.Option.Some "source")
-             (object_codec Source_4.jsont) ~dec:(fun x -> Source x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Customer_source_expiring_object"
-           (fun allow_redisplay id metadata object_ ->
-             { allow_redisplay; id; metadata; object_ })
-         |> Jsont.Object.mem "allow_redisplay"
-              (Jsont.option Schemas_81db516f.Card_allow_redisplay.jsont)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.allow_redisplay)
-         |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "metadata"
-              (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-              ~dec_absent:Stdlib.Option.None
-              ~enc:(fun (r : t) -> r.metadata)
-         |> Jsont.Object.case_mem "object"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.object_)
-              ~enc_case:(function
-                | Card x -> Jsont.Object.Case.value case_Card x
-                | Source x -> Jsont.Object.Case.value case_Source x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Card; make case_Source; make case_other ]
-         |> Jsont.Object.finish))
+        (Openapi_runtime.Tagged.union ~kind:"Customer_source_expiring_object"
+           ~tag:"object"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "card" ->
+                 Card
+                   (Openapi_runtime.Tagged.case Schemas_20d14b1e_13.Card.jsont j)
+             | Stdlib.Option.Some "source" ->
+                 Source
+                   (Openapi_runtime.Tagged.case Schemas_81db516f.Source.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Card x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "card"
+                   Schemas_20d14b1e_13.Card.jsont x
+             | Source x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "source"
+                   Schemas_81db516f.Source.jsont x
+             | Other j -> j)))
 
-  let make ?allow_redisplay ~id ?metadata ~object_ () =
-    { allow_redisplay; id; metadata; object_ }
+  module Shared__ = struct
+    type t = {
+      id : string;
+      metadata : string Openapi_runtime.String_map.t option;
+    }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Customer_source_expiring_object"
+             (fun id metadata -> { id; metadata })
+          |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "metadata"
+               (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+               ~dec_absent:Stdlib.Option.None
+               ~enc:(fun (r : t) -> r.metadata)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let id = function
+    | Card x -> x.id
+    | Source x -> x.id
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).id
+
+  let metadata = function
+    | Card x -> x.metadata
+    | Source x -> x.metadata
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).metadata
 end
 
 module Customer_source_expiring = struct
@@ -2477,4 +1625,65 @@ module Financial_connections_account_upcoming_account_number_expiry = struct
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~object_ () = { object_ }
+end
+
+module Financial_connections_account_upcoming_deactivation = struct
+  type t = { object_ : Schemas_9f5524bb.Financial_connections_account.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Financial_connections_account_upcoming_deactivation"
+           (fun object_ -> { object_ })
+        |> Jsont.Object.mem "object"
+             Schemas_9f5524bb.Financial_connections_account.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Financial_connections_authorization_status = struct
+  type t = Active | Inactive | Other of string
+
+  let of_string = function
+    | "active" -> Active
+    | "inactive" -> Inactive
+    | s -> Other s
+
+  let to_string = function
+    | Active -> "active"
+    | Inactive -> "inactive"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Financial_connections_authorization_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
+module
+  Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action =
+struct
+  type t = None | Relink_required | Other of string
+
+  let of_string = function
+    | "none" -> None
+    | "relink_required" -> Relink_required
+    | s -> Other s
+
+  let to_string = function
+    | None -> "none"
+    | Relink_required -> "relink_required"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end

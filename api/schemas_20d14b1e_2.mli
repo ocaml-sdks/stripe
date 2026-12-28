@@ -36,175 +36,6 @@ Always ["cash_balance"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** The code for the type of error.
-
-@canonical Stripe_api.Account_requirements_error_code *)
-module Account_requirements_error_code : sig
-  type t =
-    | External_request
-    | Information_missing
-    | Invalid_address_city_state_postal_code
-    | Invalid_address_cmra_address
-    | Invalid_address_highway_contract_box
-    | Invalid_address_private_mailbox
-    | Invalid_address_registered_agent_address
-    | Invalid_business_profile_name
-    | Invalid_business_profile_name_denylisted
-    | Invalid_company_name_denylisted
-    | Invalid_dob_age_over_maximum
-    | Invalid_dob_age_under_18
-    | Invalid_dob_age_under_minimum
-    | Invalid_product_description_length
-    | Invalid_product_description_url_match
-    | Invalid_representative_country
-    | Invalid_signator
-    | Invalid_statement_descriptor_business_mismatch
-    | Invalid_statement_descriptor_denylisted
-    | Invalid_statement_descriptor_length
-    | Invalid_statement_descriptor_prefix_denylisted
-    | Invalid_statement_descriptor_prefix_mismatch
-    | Invalid_street_address
-    | Invalid_tax_id
-    | Invalid_tax_id_format
-    | Invalid_tos_acceptance
-    | Invalid_url_denylisted
-    | Invalid_url_format
-    | Invalid_url_length
-    | Invalid_url_web_presence_detected
-    | Invalid_url_website_business_information_mismatch
-    | Invalid_url_website_empty
-    | Invalid_url_website_inaccessible
-    | Invalid_url_website_inaccessible_geoblocked
-    | Invalid_url_website_inaccessible_password_protected
-    | Invalid_url_website_incomplete
-    | Invalid_url_website_incomplete_cancellation_policy
-    | Invalid_url_website_incomplete_customer_service_details
-    | Invalid_url_website_incomplete_legal_restrictions
-    | Invalid_url_website_incomplete_refund_policy
-    | Invalid_url_website_incomplete_return_policy
-    | Invalid_url_website_incomplete_terms_and_conditions
-    | Invalid_url_website_incomplete_under_construction
-    | Invalid_url_website_other
-    | Invalid_value_other
-    | Unsupported_business_type
-    | Verification_directors_mismatch
-    | Verification_document_address_mismatch
-    | Verification_document_address_missing
-    | Verification_document_corrupt
-    | Verification_document_country_not_supported
-    | Verification_document_directors_mismatch
-    | Verification_document_dob_mismatch
-    | Verification_document_duplicate_type
-    | Verification_document_expired
-    | Verification_document_failed_copy
-    | Verification_document_failed_greyscale
-    | Verification_document_failed_other
-    | Verification_document_failed_test_mode
-    | Verification_document_fraudulent
-    | Verification_document_id_number_mismatch
-    | Verification_document_id_number_missing
-    | Verification_document_incomplete
-    | Verification_document_invalid
-    | Verification_document_issue_or_expiry_date_missing
-    | Verification_document_manipulated
-    | Verification_document_missing_back
-    | Verification_document_missing_front
-    | Verification_document_name_mismatch
-    | Verification_document_name_missing
-    | Verification_document_nationality_mismatch
-    | Verification_document_not_readable
-    | Verification_document_not_signed
-    | Verification_document_not_uploaded
-    | Verification_document_photo_mismatch
-    | Verification_document_too_large
-    | Verification_document_type_not_supported
-    | Verification_extraneous_directors
-    | Verification_failed_address_match
-    | Verification_failed_authorizer_authority
-    | Verification_failed_business_iec_number
-    | Verification_failed_document_match
-    | Verification_failed_id_number_match
-    | Verification_failed_keyed_identity
-    | Verification_failed_keyed_match
-    | Verification_failed_name_match
-    | Verification_failed_other
-    | Verification_failed_representative_authority
-    | Verification_failed_residential_address
-    | Verification_failed_tax_id_match
-    | Verification_failed_tax_id_not_issued
-    | Verification_legal_entity_structure_mismatch
-    | Verification_missing_directors
-    | Verification_missing_executives
-    | Verification_missing_owners
-    | Verification_rejected_ownership_exemption_reason
-    | Verification_requires_additional_memorandum_of_associations
-    | Verification_requires_additional_proof_of_registration
-    | Verification_supportability
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [errors] member of {!Stripe_api.External_account_requirements.t}.
-
-@canonical Stripe_api.Account_requirements_error *)
-module Account_requirements_error : sig
-  type t = {
-    code : Account_requirements_error_code.t;
-        (** The code for the type of error. *)
-    reason : string;
-        (** An informative message that indicates the error type and provides additional details about the error. *)
-    requirement : string;
-        (** The specific user onboarding requirement field (in the requirements hash) that needs to be resolved. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    code:Account_requirements_error_code.t ->
-    reason:string ->
-    requirement:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [future_requirements] member of {!Stripe_api.Bank_account_2.t}.
-
-@canonical Stripe_api.External_account_requirements *)
-module External_account_requirements : sig
-  type t = {
-    currently_due : string list option;
-        (** Fields that need to be resolved to keep the external account enabled. If not resolved by [current_deadline], these fields will appear in [past_due] as well, and the account is disabled. *)
-    errors : Account_requirements_error.t list option;
-        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
-    past_due : string list option;
-        (** Fields that haven't been resolved by [current_deadline]. These fields need to be resolved to enable the external account. *)
-    pending_verification : string list option;
-        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?currently_due:string list ->
-    ?errors:Account_requirements_error.t list ->
-    ?past_due:string list ->
-    ?pending_verification:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** An alternative of {!Stripe_api.Card_customer.t}.
 
 @canonical Stripe_api.Deleted_customer *)
@@ -2108,4 +1939,109 @@ module Payment_method_details_card_wallet_google_pay : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** The type of the card wallet, one of [apple_pay], [google_pay], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type.
+
+@canonical Stripe_api.Setup_attempt_payment_method_details_card_wallet_type *)
+module Setup_attempt_payment_method_details_card_wallet_type : sig
+  type t =
+    | Apple_pay
+    | Google_pay
+    | Link
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [wallet] member of {!Stripe_api.Setup_attempt_payment_method_details_card.t}.
+
+@canonical Stripe_api.Setup_attempt_payment_method_details_card_wallet *)
+module Setup_attempt_payment_method_details_card_wallet : sig
+  type t = {
+    apple_pay : Payment_method_details_card_wallet_apple_pay.t option;
+    google_pay : Payment_method_details_card_wallet_google_pay.t option;
+    type_ : Setup_attempt_payment_method_details_card_wallet_type.t;
+        (** The type of the card wallet, one of [apple_pay], [google_pay], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?apple_pay:Payment_method_details_card_wallet_apple_pay.t ->
+    ?google_pay:Payment_method_details_card_wallet_google_pay.t ->
+    type_:Setup_attempt_payment_method_details_card_wallet_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [card] member of {!Stripe_api.Setup_attempt_payment_method_details.t}.
+
+@canonical Stripe_api.Setup_attempt_payment_method_details_card *)
+module Setup_attempt_payment_method_details_card : sig
+  type t = {
+    brand : string option;
+        (** Card brand. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [jcb], [link], [mastercard], [unionpay], [visa] or [unknown]. *)
+    checks : Setup_attempt_payment_method_details_card_checks.t option;
+        (** Check results by Card networks on Card address and CVC at the time of authorization *)
+    country : string option;
+        (** Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected. *)
+    description : string option;
+        (** A high-level description of the type of cards issued in this range. (For internal use only and not typically available in standard API requests.) *)
+    exp_month : int option;
+        (** Two-digit number representing the card's expiration month. *)
+    exp_year : int option;
+        (** Four-digit number representing the card's expiration year. *)
+    fingerprint : string option;
+        (** Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+
+{e As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.} *)
+    funding : string option;
+        (** Card funding type. Can be [credit], [debit], [prepaid], or [unknown]. *)
+    iin : string option;
+        (** Issuer identification number of the card. (For internal use only and not typically available in standard API requests.) *)
+    issuer : string option;
+        (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
+    last4 : string option;  (** The last four digits of the card. *)
+    moto : bool option;
+        (** True if this payment was marked as MOTO and out of scope for SCA. *)
+    network : string option;
+        (** Identifies which network this charge was processed on. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [interac], [jcb], [link], [mastercard], [unionpay], [visa], or [unknown]. *)
+    three_d_secure : Three_d_secure_details.t option;
+        (** Populated if this authorization used 3D Secure authentication. *)
+    wallet : Setup_attempt_payment_method_details_card_wallet.t option;
+        (** If this Card is part of a card wallet, this contains the details of the card wallet. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?brand:string ->
+    ?checks:Setup_attempt_payment_method_details_card_checks.t ->
+    ?country:string ->
+    ?description:string ->
+    ?exp_month:int ->
+    ?exp_year:int ->
+    ?fingerprint:string ->
+    ?funding:string ->
+    ?iin:string ->
+    ?issuer:string ->
+    ?last4:string ->
+    ?moto:bool ->
+    ?network:string ->
+    ?three_d_secure:Three_d_secure_details.t ->
+    ?wallet:Setup_attempt_payment_method_details_card_wallet.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end

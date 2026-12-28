@@ -212,9 +212,9 @@ module Financial_connections_session = struct
       Bank_connections_resource_link_account_session_manual_entry.t option;
     object_ : string;
     permissions :
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list;
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list;
     prefetch :
-      Schemas_20d14b1e_9.Financial_connections_session_prefetch_item.t list
+      Schemas_20d14b1e_8.Financial_connections_session_prefetch_item.t list
       option;
     return_url : string option;
   }
@@ -294,7 +294,7 @@ module Financial_connections_session = struct
         |> Jsont.Object.mem "permissions"
              (Openapi_runtime.lenient []
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Financial_connections_account_permissions_item
                    .jsont))
              ~dec_absent:[]
@@ -302,7 +302,7 @@ module Financial_connections_session = struct
         |> Jsont.Object.mem "prefetch"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Financial_connections_session_prefetch_item
                    .jsont))
              ~dec_absent:Stdlib.Option.None

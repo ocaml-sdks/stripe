@@ -2,117 +2,6 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Transaction type: [tax_fund], [adjustment], [advance], [advance_funding], [anticipation_repayment], [application_fee], [application_fee_refund], [charge], [climate_order_purchase], [climate_order_refund], [connect_collection_transfer], [contribution], [inbound_transfer], [inbound_transfer_reversal], [issuing_authorization_hold], [issuing_authorization_release], [issuing_dispute], [issuing_dispute_provisional_credit], [issuing_dispute_provisional_credit_reversal], [issuing_transaction], [obligation_outbound], [obligation_reversal_inbound], [payment], [payment_failure_refund], [payment_network_reserve_hold], [payment_network_reserve_release], [payment_refund], [payment_reversal], [payment_unreconciled], [payout], [payout_cancel], [payout_failure], [payout_minimum_balance_hold], [payout_minimum_balance_release], [refund], [refund_failure], [reserve_transaction], [reserved_funds], [reserve_hold], [reserve_release], [stripe_fee], [stripe_fx_fee], [stripe_balance_payment_debit], [stripe_balance_payment_debit_reversal], [tax_fee], [topup], [topup_reversal], [transfer], [transfer_cancel], [transfer_failure], [transfer_refund], or [fee_credit_funding]. Learn more about {{:https://stripe.com/docs/reports/balance-transaction-types} balance transaction types and what they represent}. To classify transactions for accounting purposes, consider [reporting_category] instead.
-
-@canonical Stripe_api.Balance_transaction_type *)
-module Balance_transaction_type : sig
-  type t =
-    | Adjustment
-    | Advance
-    | Advance_funding
-    | Anticipation_repayment
-    | Application_fee
-    | Application_fee_refund
-    | Charge
-    | Climate_order_purchase
-    | Climate_order_refund
-    | Connect_collection_transfer
-    | Contribution
-    | Fee_credit_funding
-    | Inbound_transfer
-    | Inbound_transfer_reversal
-    | Issuing_authorization_hold
-    | Issuing_authorization_release
-    | Issuing_dispute
-    | Issuing_dispute_provisional_credit
-    | Issuing_dispute_provisional_credit_reversal
-    | Issuing_transaction
-    | Obligation_outbound
-    | Obligation_reversal_inbound
-    | Payment
-    | Payment_failure_refund
-    | Payment_network_reserve_hold
-    | Payment_network_reserve_release
-    | Payment_refund
-    | Payment_reversal
-    | Payment_unreconciled
-    | Payout
-    | Payout_cancel
-    | Payout_failure
-    | Payout_minimum_balance_hold
-    | Payout_minimum_balance_release
-    | Refund
-    | Refund_failure
-    | Reserve_hold
-    | Reserve_release
-    | Reserve_transaction
-    | Reserved_funds
-    | Stripe_balance_payment_debit
-    | Stripe_balance_payment_debit_reversal
-    | Stripe_fee
-    | Stripe_fx_fee
-    | Tax_fee
-    | Tax_fund
-    | Topup
-    | Topup_reversal
-    | Transfer
-    | Transfer_cancel
-    | Transfer_failure
-    | Transfer_refund
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of object that created the application fee.
-
-@canonical Stripe_api.Platform_earning_fee_source_type *)
-module Platform_earning_fee_source_type : sig
-  type t =
-    | Charge
-    | Payout
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [fee_source] member of {!Stripe_api.Application_fee.t}.
-
-@canonical Stripe_api.Platform_earning_fee_source *)
-module Platform_earning_fee_source : sig
-  type t = {
-    charge : string option;  (** Charge ID that created this application fee. *)
-    payout : string option;  (** Payout ID that created this application fee. *)
-    type_ : Platform_earning_fee_source_type.t;
-        (** Type of object that created the application fee. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?charge:string ->
-    ?payout:string ->
-    type_:Platform_earning_fee_source_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [fraud_details] member of {!Stripe_api.Charge.t}.
 
 @canonical Stripe_api.Charge_fraud_details *)
@@ -2477,5 +2366,60 @@ Always ["card"]: [make] sets it. *)
     ?type_:string ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [revolut_pay] member of {!Stripe_api.Payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_revolut_pay *)
+module Payment_method_details_revolut_pay : sig
+  type t = {
+    funding : Revolut_pay_underlying_payment_method_funding_details.t option;
+    transaction_id : string option;
+        (** The Revolut Pay transaction ID associated with this payment. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?funding:Revolut_pay_underlying_payment_method_funding_details.t ->
+    ?transaction_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [samsung_pay] member of {!Stripe_api.Payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_samsung_pay *)
+module Payment_method_details_samsung_pay : sig
+  type t = {
+    buyer_id : string option;
+        (** A unique identifier for the buyer as determined by the local payment processor. *)
+    transaction_id : string option;
+        (** The Samsung Pay transaction ID associated with this payment. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?buyer_id:string -> ?transaction_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [satispay] member of {!Stripe_api.Payment_method_details.t}.
+
+@canonical Stripe_api.Payment_method_details_satispay *)
+module Payment_method_details_satispay : sig
+  type t = {
+    transaction_id : string option;
+        (** The Satispay transaction ID associated with this payment. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?transaction_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

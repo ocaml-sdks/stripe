@@ -1347,7 +1347,7 @@ end
 module Subscriptions_trials_resource_end_behavior : sig
   type t = {
     missing_payment_method :
-      Schemas_20d14b1e_13
+      Schemas_20d14b1e_12
       .Subscriptions_trials_resource_end_behavior_missing_payment_method
       .t;
         (** Indicates how the subscription should change when the trial ends if the user did not provide a payment method. *)
@@ -1358,7 +1358,7 @@ module Subscriptions_trials_resource_end_behavior : sig
 
   val make :
     missing_payment_method:
-      Schemas_20d14b1e_13
+      Schemas_20d14b1e_12
       .Subscriptions_trials_resource_end_behavior_missing_payment_method
       .t ->
     unit ->

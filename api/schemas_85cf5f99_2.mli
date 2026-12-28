@@ -13,7 +13,7 @@ module Checkout_pix_payment_method_options : sig
     expires_after_seconds : int option;
         (** The number of seconds after which Pix payment will expire. *)
     mandate_options :
-      Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix.t option;
+      Schemas_20d14b1e_8.Payment_method_options_mandate_options_pix.t option;
     setup_future_usage :
       Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t option;
         (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -32,7 +32,7 @@ When processing card payments, Stripe uses [setup_future_usage] to help you comp
     ?amount_includes_iof:Schemas_20d14b1e_2.Mandate_pix_amount_includes_iof.t ->
     ?expires_after_seconds:int ->
     ?mandate_options:
-      Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix.t ->
+      Schemas_20d14b1e_8.Payment_method_options_mandate_options_pix.t ->
     ?setup_future_usage:
       Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t ->
     unit ->
@@ -48,7 +48,7 @@ module Checkout_revolut_pay_payment_method_options : sig
     capture_method : string option;
         (** Controls when the funds will be captured from the customer's account. *)
     setup_future_usage :
-      Schemas_20d14b1e_9.Payment_method_options_revolut_pay_setup_future_usage.t
+      Schemas_20d14b1e_8.Payment_method_options_revolut_pay_setup_future_usage.t
       option;
         (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
 
@@ -65,7 +65,7 @@ When processing card payments, Stripe uses [setup_future_usage] to help you comp
   val make :
     ?capture_method:string ->
     ?setup_future_usage:
-      Schemas_20d14b1e_9.Payment_method_options_revolut_pay_setup_future_usage.t ->
+      Schemas_20d14b1e_8.Payment_method_options_revolut_pay_setup_future_usage.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -345,7 +345,7 @@ end
 module Checkout_financial_connections_payment_method_options_filters : sig
   type t = {
     account_subcategories :
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Checkout_financial_connections_payment_method_options_filters_account_subcategories_item
       .t
       list
@@ -358,7 +358,7 @@ module Checkout_financial_connections_payment_method_options_filters : sig
 
   val make :
     ?account_subcategories:
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Checkout_financial_connections_payment_method_options_filters_account_subcategories_item
       .t
       list ->
@@ -375,11 +375,11 @@ module Checkout_financial_connections_payment_method_options : sig
     filters :
       Checkout_financial_connections_payment_method_options_filters.t option;
     permissions :
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list
       option;
         (** The list of permissions to request. The [payment_method] permission must be included. *)
     prefetch :
-      Schemas_20d14b1e_9.Financial_connections_session_prefetch_item.t list
+      Schemas_20d14b1e_8.Financial_connections_session_prefetch_item.t list
       option;
         (** Data features requested to be retrieved upon account creation. *)
     return_url : string option;
@@ -392,9 +392,9 @@ module Checkout_financial_connections_payment_method_options : sig
   val make :
     ?filters:Checkout_financial_connections_payment_method_options_filters.t ->
     ?permissions:
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list ->
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list ->
     ?prefetch:
-      Schemas_20d14b1e_9.Financial_connections_session_prefetch_item.t list ->
+      Schemas_20d14b1e_8.Financial_connections_session_prefetch_item.t list ->
     ?return_url:string ->
     unit ->
     t
@@ -1295,7 +1295,7 @@ Always ["checkout.session"]: [make] sets it. *)
       Schemas_85cf5f99.Checkout_session_payment_method_collection.t option;
         (** Configure whether a Checkout Session should collect a payment method. Can only be set in [subscription] mode. Defaults to [always]. *)
     payment_method_configuration_details :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t
       option;
@@ -1417,7 +1417,7 @@ For specific permissions, please refer to their dedicated subsections, such as [
     ?payment_method_collection:
       Schemas_85cf5f99.Checkout_session_payment_method_collection.t ->
     ?payment_method_configuration_details:
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t ->
     ?payment_method_options:Checkout_session_payment_method_options.t ->

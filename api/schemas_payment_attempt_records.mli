@@ -61,14 +61,14 @@ Always ["payment_attempt_record"]: [make] sets it. *)
     payment_record : string option;
         (** ID of the Payment Record this Payment Attempt Record belongs to. *)
     processor_details :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_processor_details
       .t;
         (** Processor information associated with this payment. *)
-    reported_by : Schemas_20d14b1e_10.Payment_record_reported_by.t;
+    reported_by : Schemas_20d14b1e_9.Payment_record_reported_by.t;
         (** Indicates who reported the payment. *)
     shipping_details :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_shipping_details
       .t
       option;
@@ -110,12 +110,12 @@ Always ["payment_attempt_record"]: [make] sets it. *)
       .t ->
     ?payment_record:string ->
     processor_details:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_processor_details
       .t ->
-    reported_by:Schemas_20d14b1e_10.Payment_record_reported_by.t ->
+    reported_by:Schemas_20d14b1e_9.Payment_record_reported_by.t ->
     ?shipping_details:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_shipping_details
       .t ->
     unit ->

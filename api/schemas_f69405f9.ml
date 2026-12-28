@@ -110,12 +110,12 @@ end
 module Account_capability_future_requirements = struct
   type t = {
     alternatives :
-      Schemas_20d14b1e_7.Account_requirements_alternative.t list option;
+      Schemas_20d14b1e_13.Account_requirements_alternative.t list option;
     current_deadline : Ptime.t option;
     currently_due : string list;
     disabled_reason :
       Account_capability_future_requirements_disabled_reason.t option;
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list;
+    errors : Schemas_20d14b1e_13.Account_requirements_error.t list;
     eventually_due : string list;
     past_due : string list;
     pending_verification : string list;
@@ -148,7 +148,7 @@ module Account_capability_future_requirements = struct
         |> Jsont.Object.mem "alternatives"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_7.Account_requirements_alternative.jsont))
+                   Schemas_20d14b1e_13.Account_requirements_alternative.jsont))
              ~dec_absent:Stdlib.Option.None
              ~enc:(fun (r : t) -> r.alternatives)
         |> Jsont.Object.mem "current_deadline"
@@ -166,7 +166,7 @@ module Account_capability_future_requirements = struct
                r.disabled_reason)
         |> Jsont.Object.mem "errors"
              (Openapi_runtime.lenient []
-                (Jsont.list Schemas_20d14b1e_2.Account_requirements_error.jsont))
+                (Jsont.list Schemas_20d14b1e_13.Account_requirements_error.jsont))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.errors)
         |> Jsont.Object.mem "eventually_due"
@@ -247,11 +247,11 @@ end
 module Account_capability_requirements = struct
   type t = {
     alternatives :
-      Schemas_20d14b1e_7.Account_requirements_alternative.t list option;
+      Schemas_20d14b1e_13.Account_requirements_alternative.t list option;
     current_deadline : Ptime.t option;
     currently_due : string list;
     disabled_reason : Account_capability_requirements_disabled_reason.t option;
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list;
+    errors : Schemas_20d14b1e_13.Account_requirements_error.t list;
     eventually_due : string list;
     past_due : string list;
     pending_verification : string list;
@@ -284,7 +284,7 @@ module Account_capability_requirements = struct
         |> Jsont.Object.mem "alternatives"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_7.Account_requirements_alternative.jsont))
+                   Schemas_20d14b1e_13.Account_requirements_alternative.jsont))
              ~dec_absent:Stdlib.Option.None
              ~enc:(fun (r : t) -> r.alternatives)
         |> Jsont.Object.mem "current_deadline"
@@ -301,7 +301,7 @@ module Account_capability_requirements = struct
                r.disabled_reason)
         |> Jsont.Object.mem "errors"
              (Openapi_runtime.lenient []
-                (Jsont.list Schemas_20d14b1e_2.Account_requirements_error.jsont))
+                (Jsont.list Schemas_20d14b1e_13.Account_requirements_error.jsont))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.errors)
         |> Jsont.Object.mem "eventually_due"

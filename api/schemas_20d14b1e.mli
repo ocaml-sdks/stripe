@@ -63,7 +63,7 @@ module Account_monthly_estimated_revenue : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [business_profile] member of {!Stripe_api.Account_2.t}.
+(** Type of the [business_profile] member of {!Stripe_api.Account_schema.t}.
 
 @canonical Stripe_api.Account_business_profile *)
 module Account_business_profile : sig
@@ -1539,7 +1539,7 @@ module Account_capabilities_zip_payments : sig
   (** JSON codec. *)
 end
 
-(** Type of the [capabilities] member of {!Stripe_api.Account_2.t}.
+(** Type of the [capabilities] member of {!Stripe_api.Account_schema.t}.
 
 @canonical Stripe_api.Account_capabilities *)
 module Account_capabilities : sig
@@ -2026,7 +2026,7 @@ module Legal_entity_company_verification : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [company] member of {!Stripe_api.Account_2.t}.
+(** Type of the [company] member of {!Stripe_api.Account_schema.t}.
 
 @canonical Stripe_api.Legal_entity_company *)
 module Legal_entity_company : sig
@@ -2268,7 +2268,7 @@ module Account_unification_account_controller_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [controller] member of {!Stripe_api.Account_2.t}.
+(** Type of the [controller] member of {!Stripe_api.Account_schema.t}.
 
 @canonical Stripe_api.Account_unification_account_controller *)
 module Account_unification_account_controller : sig
@@ -2302,7 +2302,7 @@ module Account_unification_account_controller : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [available_payout_methods] member of {!Stripe_api.Bank_account_2.t}.
+(** Type of the [available_payout_methods] member of {!Stripe_api.Card.t}.
 
 @canonical Stripe_api.Card_available_payout_methods_item *)
 module Card_available_payout_methods_item : sig

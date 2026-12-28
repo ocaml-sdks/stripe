@@ -55,470 +55,6 @@ module Cash_balance = struct
     }
 end
 
-module Account_requirements_error_code = struct
-  type t =
-    | External_request
-    | Information_missing
-    | Invalid_address_city_state_postal_code
-    | Invalid_address_cmra_address
-    | Invalid_address_highway_contract_box
-    | Invalid_address_private_mailbox
-    | Invalid_address_registered_agent_address
-    | Invalid_business_profile_name
-    | Invalid_business_profile_name_denylisted
-    | Invalid_company_name_denylisted
-    | Invalid_dob_age_over_maximum
-    | Invalid_dob_age_under_18
-    | Invalid_dob_age_under_minimum
-    | Invalid_product_description_length
-    | Invalid_product_description_url_match
-    | Invalid_representative_country
-    | Invalid_signator
-    | Invalid_statement_descriptor_business_mismatch
-    | Invalid_statement_descriptor_denylisted
-    | Invalid_statement_descriptor_length
-    | Invalid_statement_descriptor_prefix_denylisted
-    | Invalid_statement_descriptor_prefix_mismatch
-    | Invalid_street_address
-    | Invalid_tax_id
-    | Invalid_tax_id_format
-    | Invalid_tos_acceptance
-    | Invalid_url_denylisted
-    | Invalid_url_format
-    | Invalid_url_length
-    | Invalid_url_web_presence_detected
-    | Invalid_url_website_business_information_mismatch
-    | Invalid_url_website_empty
-    | Invalid_url_website_inaccessible
-    | Invalid_url_website_inaccessible_geoblocked
-    | Invalid_url_website_inaccessible_password_protected
-    | Invalid_url_website_incomplete
-    | Invalid_url_website_incomplete_cancellation_policy
-    | Invalid_url_website_incomplete_customer_service_details
-    | Invalid_url_website_incomplete_legal_restrictions
-    | Invalid_url_website_incomplete_refund_policy
-    | Invalid_url_website_incomplete_return_policy
-    | Invalid_url_website_incomplete_terms_and_conditions
-    | Invalid_url_website_incomplete_under_construction
-    | Invalid_url_website_other
-    | Invalid_value_other
-    | Unsupported_business_type
-    | Verification_directors_mismatch
-    | Verification_document_address_mismatch
-    | Verification_document_address_missing
-    | Verification_document_corrupt
-    | Verification_document_country_not_supported
-    | Verification_document_directors_mismatch
-    | Verification_document_dob_mismatch
-    | Verification_document_duplicate_type
-    | Verification_document_expired
-    | Verification_document_failed_copy
-    | Verification_document_failed_greyscale
-    | Verification_document_failed_other
-    | Verification_document_failed_test_mode
-    | Verification_document_fraudulent
-    | Verification_document_id_number_mismatch
-    | Verification_document_id_number_missing
-    | Verification_document_incomplete
-    | Verification_document_invalid
-    | Verification_document_issue_or_expiry_date_missing
-    | Verification_document_manipulated
-    | Verification_document_missing_back
-    | Verification_document_missing_front
-    | Verification_document_name_mismatch
-    | Verification_document_name_missing
-    | Verification_document_nationality_mismatch
-    | Verification_document_not_readable
-    | Verification_document_not_signed
-    | Verification_document_not_uploaded
-    | Verification_document_photo_mismatch
-    | Verification_document_too_large
-    | Verification_document_type_not_supported
-    | Verification_extraneous_directors
-    | Verification_failed_address_match
-    | Verification_failed_authorizer_authority
-    | Verification_failed_business_iec_number
-    | Verification_failed_document_match
-    | Verification_failed_id_number_match
-    | Verification_failed_keyed_identity
-    | Verification_failed_keyed_match
-    | Verification_failed_name_match
-    | Verification_failed_other
-    | Verification_failed_representative_authority
-    | Verification_failed_residential_address
-    | Verification_failed_tax_id_match
-    | Verification_failed_tax_id_not_issued
-    | Verification_legal_entity_structure_mismatch
-    | Verification_missing_directors
-    | Verification_missing_executives
-    | Verification_missing_owners
-    | Verification_rejected_ownership_exemption_reason
-    | Verification_requires_additional_memorandum_of_associations
-    | Verification_requires_additional_proof_of_registration
-    | Verification_supportability
-    | Other of string
-
-  let of_string = function
-    | "external_request" -> External_request
-    | "information_missing" -> Information_missing
-    | "invalid_address_city_state_postal_code" ->
-        Invalid_address_city_state_postal_code
-    | "invalid_address_cmra_address" -> Invalid_address_cmra_address
-    | "invalid_address_highway_contract_box" ->
-        Invalid_address_highway_contract_box
-    | "invalid_address_private_mailbox" -> Invalid_address_private_mailbox
-    | "invalid_address_registered_agent_address" ->
-        Invalid_address_registered_agent_address
-    | "invalid_business_profile_name" -> Invalid_business_profile_name
-    | "invalid_business_profile_name_denylisted" ->
-        Invalid_business_profile_name_denylisted
-    | "invalid_company_name_denylisted" -> Invalid_company_name_denylisted
-    | "invalid_dob_age_over_maximum" -> Invalid_dob_age_over_maximum
-    | "invalid_dob_age_under_18" -> Invalid_dob_age_under_18
-    | "invalid_dob_age_under_minimum" -> Invalid_dob_age_under_minimum
-    | "invalid_product_description_length" -> Invalid_product_description_length
-    | "invalid_product_description_url_match" ->
-        Invalid_product_description_url_match
-    | "invalid_representative_country" -> Invalid_representative_country
-    | "invalid_signator" -> Invalid_signator
-    | "invalid_statement_descriptor_business_mismatch" ->
-        Invalid_statement_descriptor_business_mismatch
-    | "invalid_statement_descriptor_denylisted" ->
-        Invalid_statement_descriptor_denylisted
-    | "invalid_statement_descriptor_length" ->
-        Invalid_statement_descriptor_length
-    | "invalid_statement_descriptor_prefix_denylisted" ->
-        Invalid_statement_descriptor_prefix_denylisted
-    | "invalid_statement_descriptor_prefix_mismatch" ->
-        Invalid_statement_descriptor_prefix_mismatch
-    | "invalid_street_address" -> Invalid_street_address
-    | "invalid_tax_id" -> Invalid_tax_id
-    | "invalid_tax_id_format" -> Invalid_tax_id_format
-    | "invalid_tos_acceptance" -> Invalid_tos_acceptance
-    | "invalid_url_denylisted" -> Invalid_url_denylisted
-    | "invalid_url_format" -> Invalid_url_format
-    | "invalid_url_length" -> Invalid_url_length
-    | "invalid_url_web_presence_detected" -> Invalid_url_web_presence_detected
-    | "invalid_url_website_business_information_mismatch" ->
-        Invalid_url_website_business_information_mismatch
-    | "invalid_url_website_empty" -> Invalid_url_website_empty
-    | "invalid_url_website_inaccessible" -> Invalid_url_website_inaccessible
-    | "invalid_url_website_inaccessible_geoblocked" ->
-        Invalid_url_website_inaccessible_geoblocked
-    | "invalid_url_website_inaccessible_password_protected" ->
-        Invalid_url_website_inaccessible_password_protected
-    | "invalid_url_website_incomplete" -> Invalid_url_website_incomplete
-    | "invalid_url_website_incomplete_cancellation_policy" ->
-        Invalid_url_website_incomplete_cancellation_policy
-    | "invalid_url_website_incomplete_customer_service_details" ->
-        Invalid_url_website_incomplete_customer_service_details
-    | "invalid_url_website_incomplete_legal_restrictions" ->
-        Invalid_url_website_incomplete_legal_restrictions
-    | "invalid_url_website_incomplete_refund_policy" ->
-        Invalid_url_website_incomplete_refund_policy
-    | "invalid_url_website_incomplete_return_policy" ->
-        Invalid_url_website_incomplete_return_policy
-    | "invalid_url_website_incomplete_terms_and_conditions" ->
-        Invalid_url_website_incomplete_terms_and_conditions
-    | "invalid_url_website_incomplete_under_construction" ->
-        Invalid_url_website_incomplete_under_construction
-    | "invalid_url_website_other" -> Invalid_url_website_other
-    | "invalid_value_other" -> Invalid_value_other
-    | "unsupported_business_type" -> Unsupported_business_type
-    | "verification_directors_mismatch" -> Verification_directors_mismatch
-    | "verification_document_address_mismatch" ->
-        Verification_document_address_mismatch
-    | "verification_document_address_missing" ->
-        Verification_document_address_missing
-    | "verification_document_corrupt" -> Verification_document_corrupt
-    | "verification_document_country_not_supported" ->
-        Verification_document_country_not_supported
-    | "verification_document_directors_mismatch" ->
-        Verification_document_directors_mismatch
-    | "verification_document_dob_mismatch" -> Verification_document_dob_mismatch
-    | "verification_document_duplicate_type" ->
-        Verification_document_duplicate_type
-    | "verification_document_expired" -> Verification_document_expired
-    | "verification_document_failed_copy" -> Verification_document_failed_copy
-    | "verification_document_failed_greyscale" ->
-        Verification_document_failed_greyscale
-    | "verification_document_failed_other" -> Verification_document_failed_other
-    | "verification_document_failed_test_mode" ->
-        Verification_document_failed_test_mode
-    | "verification_document_fraudulent" -> Verification_document_fraudulent
-    | "verification_document_id_number_mismatch" ->
-        Verification_document_id_number_mismatch
-    | "verification_document_id_number_missing" ->
-        Verification_document_id_number_missing
-    | "verification_document_incomplete" -> Verification_document_incomplete
-    | "verification_document_invalid" -> Verification_document_invalid
-    | "verification_document_issue_or_expiry_date_missing" ->
-        Verification_document_issue_or_expiry_date_missing
-    | "verification_document_manipulated" -> Verification_document_manipulated
-    | "verification_document_missing_back" -> Verification_document_missing_back
-    | "verification_document_missing_front" ->
-        Verification_document_missing_front
-    | "verification_document_name_mismatch" ->
-        Verification_document_name_mismatch
-    | "verification_document_name_missing" -> Verification_document_name_missing
-    | "verification_document_nationality_mismatch" ->
-        Verification_document_nationality_mismatch
-    | "verification_document_not_readable" -> Verification_document_not_readable
-    | "verification_document_not_signed" -> Verification_document_not_signed
-    | "verification_document_not_uploaded" -> Verification_document_not_uploaded
-    | "verification_document_photo_mismatch" ->
-        Verification_document_photo_mismatch
-    | "verification_document_too_large" -> Verification_document_too_large
-    | "verification_document_type_not_supported" ->
-        Verification_document_type_not_supported
-    | "verification_extraneous_directors" -> Verification_extraneous_directors
-    | "verification_failed_address_match" -> Verification_failed_address_match
-    | "verification_failed_authorizer_authority" ->
-        Verification_failed_authorizer_authority
-    | "verification_failed_business_iec_number" ->
-        Verification_failed_business_iec_number
-    | "verification_failed_document_match" -> Verification_failed_document_match
-    | "verification_failed_id_number_match" ->
-        Verification_failed_id_number_match
-    | "verification_failed_keyed_identity" -> Verification_failed_keyed_identity
-    | "verification_failed_keyed_match" -> Verification_failed_keyed_match
-    | "verification_failed_name_match" -> Verification_failed_name_match
-    | "verification_failed_other" -> Verification_failed_other
-    | "verification_failed_representative_authority" ->
-        Verification_failed_representative_authority
-    | "verification_failed_residential_address" ->
-        Verification_failed_residential_address
-    | "verification_failed_tax_id_match" -> Verification_failed_tax_id_match
-    | "verification_failed_tax_id_not_issued" ->
-        Verification_failed_tax_id_not_issued
-    | "verification_legal_entity_structure_mismatch" ->
-        Verification_legal_entity_structure_mismatch
-    | "verification_missing_directors" -> Verification_missing_directors
-    | "verification_missing_executives" -> Verification_missing_executives
-    | "verification_missing_owners" -> Verification_missing_owners
-    | "verification_rejected_ownership_exemption_reason" ->
-        Verification_rejected_ownership_exemption_reason
-    | "verification_requires_additional_memorandum_of_associations" ->
-        Verification_requires_additional_memorandum_of_associations
-    | "verification_requires_additional_proof_of_registration" ->
-        Verification_requires_additional_proof_of_registration
-    | "verification_supportability" -> Verification_supportability
-    | s -> Other s
-
-  let to_string = function
-    | External_request -> "external_request"
-    | Information_missing -> "information_missing"
-    | Invalid_address_city_state_postal_code ->
-        "invalid_address_city_state_postal_code"
-    | Invalid_address_cmra_address -> "invalid_address_cmra_address"
-    | Invalid_address_highway_contract_box ->
-        "invalid_address_highway_contract_box"
-    | Invalid_address_private_mailbox -> "invalid_address_private_mailbox"
-    | Invalid_address_registered_agent_address ->
-        "invalid_address_registered_agent_address"
-    | Invalid_business_profile_name -> "invalid_business_profile_name"
-    | Invalid_business_profile_name_denylisted ->
-        "invalid_business_profile_name_denylisted"
-    | Invalid_company_name_denylisted -> "invalid_company_name_denylisted"
-    | Invalid_dob_age_over_maximum -> "invalid_dob_age_over_maximum"
-    | Invalid_dob_age_under_18 -> "invalid_dob_age_under_18"
-    | Invalid_dob_age_under_minimum -> "invalid_dob_age_under_minimum"
-    | Invalid_product_description_length -> "invalid_product_description_length"
-    | Invalid_product_description_url_match ->
-        "invalid_product_description_url_match"
-    | Invalid_representative_country -> "invalid_representative_country"
-    | Invalid_signator -> "invalid_signator"
-    | Invalid_statement_descriptor_business_mismatch ->
-        "invalid_statement_descriptor_business_mismatch"
-    | Invalid_statement_descriptor_denylisted ->
-        "invalid_statement_descriptor_denylisted"
-    | Invalid_statement_descriptor_length ->
-        "invalid_statement_descriptor_length"
-    | Invalid_statement_descriptor_prefix_denylisted ->
-        "invalid_statement_descriptor_prefix_denylisted"
-    | Invalid_statement_descriptor_prefix_mismatch ->
-        "invalid_statement_descriptor_prefix_mismatch"
-    | Invalid_street_address -> "invalid_street_address"
-    | Invalid_tax_id -> "invalid_tax_id"
-    | Invalid_tax_id_format -> "invalid_tax_id_format"
-    | Invalid_tos_acceptance -> "invalid_tos_acceptance"
-    | Invalid_url_denylisted -> "invalid_url_denylisted"
-    | Invalid_url_format -> "invalid_url_format"
-    | Invalid_url_length -> "invalid_url_length"
-    | Invalid_url_web_presence_detected -> "invalid_url_web_presence_detected"
-    | Invalid_url_website_business_information_mismatch ->
-        "invalid_url_website_business_information_mismatch"
-    | Invalid_url_website_empty -> "invalid_url_website_empty"
-    | Invalid_url_website_inaccessible -> "invalid_url_website_inaccessible"
-    | Invalid_url_website_inaccessible_geoblocked ->
-        "invalid_url_website_inaccessible_geoblocked"
-    | Invalid_url_website_inaccessible_password_protected ->
-        "invalid_url_website_inaccessible_password_protected"
-    | Invalid_url_website_incomplete -> "invalid_url_website_incomplete"
-    | Invalid_url_website_incomplete_cancellation_policy ->
-        "invalid_url_website_incomplete_cancellation_policy"
-    | Invalid_url_website_incomplete_customer_service_details ->
-        "invalid_url_website_incomplete_customer_service_details"
-    | Invalid_url_website_incomplete_legal_restrictions ->
-        "invalid_url_website_incomplete_legal_restrictions"
-    | Invalid_url_website_incomplete_refund_policy ->
-        "invalid_url_website_incomplete_refund_policy"
-    | Invalid_url_website_incomplete_return_policy ->
-        "invalid_url_website_incomplete_return_policy"
-    | Invalid_url_website_incomplete_terms_and_conditions ->
-        "invalid_url_website_incomplete_terms_and_conditions"
-    | Invalid_url_website_incomplete_under_construction ->
-        "invalid_url_website_incomplete_under_construction"
-    | Invalid_url_website_other -> "invalid_url_website_other"
-    | Invalid_value_other -> "invalid_value_other"
-    | Unsupported_business_type -> "unsupported_business_type"
-    | Verification_directors_mismatch -> "verification_directors_mismatch"
-    | Verification_document_address_mismatch ->
-        "verification_document_address_mismatch"
-    | Verification_document_address_missing ->
-        "verification_document_address_missing"
-    | Verification_document_corrupt -> "verification_document_corrupt"
-    | Verification_document_country_not_supported ->
-        "verification_document_country_not_supported"
-    | Verification_document_directors_mismatch ->
-        "verification_document_directors_mismatch"
-    | Verification_document_dob_mismatch -> "verification_document_dob_mismatch"
-    | Verification_document_duplicate_type ->
-        "verification_document_duplicate_type"
-    | Verification_document_expired -> "verification_document_expired"
-    | Verification_document_failed_copy -> "verification_document_failed_copy"
-    | Verification_document_failed_greyscale ->
-        "verification_document_failed_greyscale"
-    | Verification_document_failed_other -> "verification_document_failed_other"
-    | Verification_document_failed_test_mode ->
-        "verification_document_failed_test_mode"
-    | Verification_document_fraudulent -> "verification_document_fraudulent"
-    | Verification_document_id_number_mismatch ->
-        "verification_document_id_number_mismatch"
-    | Verification_document_id_number_missing ->
-        "verification_document_id_number_missing"
-    | Verification_document_incomplete -> "verification_document_incomplete"
-    | Verification_document_invalid -> "verification_document_invalid"
-    | Verification_document_issue_or_expiry_date_missing ->
-        "verification_document_issue_or_expiry_date_missing"
-    | Verification_document_manipulated -> "verification_document_manipulated"
-    | Verification_document_missing_back -> "verification_document_missing_back"
-    | Verification_document_missing_front ->
-        "verification_document_missing_front"
-    | Verification_document_name_mismatch ->
-        "verification_document_name_mismatch"
-    | Verification_document_name_missing -> "verification_document_name_missing"
-    | Verification_document_nationality_mismatch ->
-        "verification_document_nationality_mismatch"
-    | Verification_document_not_readable -> "verification_document_not_readable"
-    | Verification_document_not_signed -> "verification_document_not_signed"
-    | Verification_document_not_uploaded -> "verification_document_not_uploaded"
-    | Verification_document_photo_mismatch ->
-        "verification_document_photo_mismatch"
-    | Verification_document_too_large -> "verification_document_too_large"
-    | Verification_document_type_not_supported ->
-        "verification_document_type_not_supported"
-    | Verification_extraneous_directors -> "verification_extraneous_directors"
-    | Verification_failed_address_match -> "verification_failed_address_match"
-    | Verification_failed_authorizer_authority ->
-        "verification_failed_authorizer_authority"
-    | Verification_failed_business_iec_number ->
-        "verification_failed_business_iec_number"
-    | Verification_failed_document_match -> "verification_failed_document_match"
-    | Verification_failed_id_number_match ->
-        "verification_failed_id_number_match"
-    | Verification_failed_keyed_identity -> "verification_failed_keyed_identity"
-    | Verification_failed_keyed_match -> "verification_failed_keyed_match"
-    | Verification_failed_name_match -> "verification_failed_name_match"
-    | Verification_failed_other -> "verification_failed_other"
-    | Verification_failed_representative_authority ->
-        "verification_failed_representative_authority"
-    | Verification_failed_residential_address ->
-        "verification_failed_residential_address"
-    | Verification_failed_tax_id_match -> "verification_failed_tax_id_match"
-    | Verification_failed_tax_id_not_issued ->
-        "verification_failed_tax_id_not_issued"
-    | Verification_legal_entity_structure_mismatch ->
-        "verification_legal_entity_structure_mismatch"
-    | Verification_missing_directors -> "verification_missing_directors"
-    | Verification_missing_executives -> "verification_missing_executives"
-    | Verification_missing_owners -> "verification_missing_owners"
-    | Verification_rejected_ownership_exemption_reason ->
-        "verification_rejected_ownership_exemption_reason"
-    | Verification_requires_additional_memorandum_of_associations ->
-        "verification_requires_additional_memorandum_of_associations"
-    | Verification_requires_additional_proof_of_registration ->
-        "verification_requires_additional_proof_of_registration"
-    | Verification_supportability -> "verification_supportability"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Account_requirements_error_code" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Account_requirements_error = struct
-  type t = {
-    code : Account_requirements_error_code.t;
-    reason : string;
-    requirement : string;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Account_requirements_error"
-           (fun code reason requirement -> { code; reason; requirement })
-        |> Jsont.Object.mem "code" Account_requirements_error_code.jsont
-             ~enc:(fun (r : t) -> r.code)
-        |> Jsont.Object.mem "reason" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
-        |> Jsont.Object.mem "requirement"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.requirement)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~code ~reason ~requirement () = { code; reason; requirement }
-end
-
-module External_account_requirements = struct
-  type t = {
-    currently_due : string list option;
-    errors : Account_requirements_error.t list option;
-    past_due : string list option;
-    pending_verification : string list option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"External_account_requirements"
-           (fun currently_due errors past_due pending_verification ->
-             { currently_due; errors; past_due; pending_verification })
-        |> Jsont.Object.mem "currently_due"
-             (Jsont.option (Jsont.list Jsont.string))
-             ~dec_absent:Stdlib.Option.None
-             ~enc:(fun (r : t) -> r.currently_due)
-        |> Jsont.Object.mem "errors"
-             (Jsont.option (Jsont.list Account_requirements_error.jsont))
-             ~dec_absent:Stdlib.Option.None
-             ~enc:(fun (r : t) -> r.errors)
-        |> Jsont.Object.mem "past_due"
-             (Jsont.option (Jsont.list Jsont.string))
-             ~dec_absent:Stdlib.Option.None
-             ~enc:(fun (r : t) -> r.past_due)
-        |> Jsont.Object.mem "pending_verification"
-             (Jsont.option (Jsont.list Jsont.string))
-             ~dec_absent:Stdlib.Option.None
-             ~enc:(fun (r : t) -> r.pending_verification)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?currently_due ?errors ?past_due ?pending_verification () =
-    { currently_due; errors; past_due; pending_verification }
-end
-
 module Deleted_customer = struct
   type t = { deleted : bool; id : string; object_ : string }
 
@@ -3052,4 +2588,177 @@ module Payment_method_details_card_wallet_google_pay = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Setup_attempt_payment_method_details_card_wallet_type = struct
+  type t = Apple_pay | Google_pay | Link | Other of string
+
+  let of_string = function
+    | "apple_pay" -> Apple_pay
+    | "google_pay" -> Google_pay
+    | "link" -> Link
+    | s -> Other s
+
+  let to_string = function
+    | Apple_pay -> "apple_pay"
+    | Google_pay -> "google_pay"
+    | Link -> "link"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Setup_attempt_payment_method_details_card_wallet_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
+module Setup_attempt_payment_method_details_card_wallet = struct
+  type t = {
+    apple_pay : Payment_method_details_card_wallet_apple_pay.t option;
+    google_pay : Payment_method_details_card_wallet_google_pay.t option;
+    type_ : Setup_attempt_payment_method_details_card_wallet_type.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Setup_attempt_payment_method_details_card_wallet"
+           (fun apple_pay google_pay type_ -> { apple_pay; google_pay; type_ })
+        |> Jsont.Object.mem "apple_pay"
+             (Jsont.option Payment_method_details_card_wallet_apple_pay.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apple_pay)
+        |> Jsont.Object.mem "google_pay"
+             (Jsont.option Payment_method_details_card_wallet_google_pay.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_pay)
+        |> Jsont.Object.mem "type"
+             Setup_attempt_payment_method_details_card_wallet_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?apple_pay ?google_pay ~type_ () = { apple_pay; google_pay; type_ }
+end
+
+module Setup_attempt_payment_method_details_card = struct
+  type t = {
+    brand : string option;
+    checks : Setup_attempt_payment_method_details_card_checks.t option;
+    country : string option;
+    description : string option;
+    exp_month : int option;
+    exp_year : int option;
+    fingerprint : string option;
+    funding : string option;
+    iin : string option;
+    issuer : string option;
+    last4 : string option;
+    moto : bool option;
+    network : string option;
+    three_d_secure : Three_d_secure_details.t option;
+    wallet : Setup_attempt_payment_method_details_card_wallet.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Setup_attempt_payment_method_details_card"
+           (fun
+             brand
+             checks
+             country
+             description
+             exp_month
+             exp_year
+             fingerprint
+             funding
+             iin
+             issuer
+             last4
+             moto
+             network
+             three_d_secure
+             wallet
+           ->
+             {
+               brand;
+               checks;
+               country;
+               description;
+               exp_month;
+               exp_year;
+               fingerprint;
+               funding;
+               iin;
+               issuer;
+               last4;
+               moto;
+               network;
+               three_d_secure;
+               wallet;
+             })
+        |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.mem "checks"
+             (Jsont.option
+                Setup_attempt_payment_method_details_card_checks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.checks)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_month)
+        |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_year)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "funding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.funding)
+        |> Jsont.Object.mem "iin" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iin)
+        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
+        |> Jsont.Object.mem "moto" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.moto)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "three_d_secure"
+             (Jsont.option Three_d_secure_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.three_d_secure)
+        |> Jsont.Object.mem "wallet"
+             (Jsont.option
+                Setup_attempt_payment_method_details_card_wallet.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.wallet)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?brand ?checks ?country ?description ?exp_month ?exp_year
+      ?fingerprint ?funding ?iin ?issuer ?last4 ?moto ?network ?three_d_secure
+      ?wallet () =
+    {
+      brand;
+      checks;
+      country;
+      description;
+      exp_month;
+      exp_year;
+      fingerprint;
+      funding;
+      iin;
+      issuer;
+      last4;
+      moto;
+      network;
+      three_d_secure;
+      wallet;
+    }
 end

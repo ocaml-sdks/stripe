@@ -55,7 +55,7 @@ end
 module Account_capability_future_requirements : sig
   type t = {
     alternatives :
-      Schemas_20d14b1e_7.Account_requirements_alternative.t list option;
+      Schemas_20d14b1e_13.Account_requirements_alternative.t list option;
         (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Multiple alternatives can reference the same [original_fields_due]. When this happens, any of these alternatives can serve as a pathway for attempting to resolve the fields. Additionally, providing [original_fields_due] again also serves as a pathway for attempting to resolve the fields. *)
     current_deadline : Ptime.t option;
         (** Date on which [future_requirements] becomes the main [requirements] hash and [future_requirements] becomes empty. After the transition, [currently_due] requirements may immediately become [past_due], but the account may also be given a grace period depending on the capability's enablement state prior to transitioning. *)
@@ -64,7 +64,7 @@ module Account_capability_future_requirements : sig
     disabled_reason :
       Account_capability_future_requirements_disabled_reason.t option;
         (** This is typed as an enum for consistency with [requirements.disabled_reason], but it safe to assume [future_requirements.disabled_reason] is null because fields in [future_requirements] will never disable the account. *)
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list;
+    errors : Schemas_20d14b1e_13.Account_requirements_error.t list;
         (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
     eventually_due : string list;
         (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well. *)
@@ -78,11 +78,11 @@ module Account_capability_future_requirements : sig
   (** JSON codec. *)
 
   val make :
-    ?alternatives:Schemas_20d14b1e_7.Account_requirements_alternative.t list ->
+    ?alternatives:Schemas_20d14b1e_13.Account_requirements_alternative.t list ->
     ?current_deadline:Ptime.t ->
     currently_due:string list ->
     ?disabled_reason:Account_capability_future_requirements_disabled_reason.t ->
-    errors:Schemas_20d14b1e_2.Account_requirements_error.t list ->
+    errors:Schemas_20d14b1e_13.Account_requirements_error.t list ->
     eventually_due:string list ->
     past_due:string list ->
     pending_verification:string list ->
@@ -124,7 +124,7 @@ end
 module Account_capability_requirements : sig
   type t = {
     alternatives :
-      Schemas_20d14b1e_7.Account_requirements_alternative.t list option;
+      Schemas_20d14b1e_13.Account_requirements_alternative.t list option;
         (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Multiple alternatives can reference the same [original_fields_due]. When this happens, any of these alternatives can serve as a pathway for attempting to resolve the fields. Additionally, providing [original_fields_due] again also serves as a pathway for attempting to resolve the fields. *)
     current_deadline : Ptime.t option;
         (** The date by which all required account information must be both submitted and verified. This includes fields listed in [currently_due] as well as those in [pending_verification]. If any required information is missing or unverified by this date, the account may be disabled. Note that [current_deadline] may change if additional [currently_due] requirements are requested. *)
@@ -132,7 +132,7 @@ module Account_capability_requirements : sig
         (** Fields that need to be resolved to keep the capability enabled. If not resolved by [current_deadline], these fields will appear in [past_due] as well, and the capability is disabled. *)
     disabled_reason : Account_capability_requirements_disabled_reason.t option;
         (** Description of why the capability is disabled. {{:https://docs.stripe.com/connect/handling-api-verification} Learn more about handling verification issues}. *)
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list;
+    errors : Schemas_20d14b1e_13.Account_requirements_error.t list;
         (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
     eventually_due : string list;
         (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and [current_deadline] becomes set. *)
@@ -146,11 +146,11 @@ module Account_capability_requirements : sig
   (** JSON codec. *)
 
   val make :
-    ?alternatives:Schemas_20d14b1e_7.Account_requirements_alternative.t list ->
+    ?alternatives:Schemas_20d14b1e_13.Account_requirements_alternative.t list ->
     ?current_deadline:Ptime.t ->
     currently_due:string list ->
     ?disabled_reason:Account_capability_requirements_disabled_reason.t ->
-    errors:Schemas_20d14b1e_2.Account_requirements_error.t list ->
+    errors:Schemas_20d14b1e_13.Account_requirements_error.t list ->
     eventually_due:string list ->
     past_due:string list ->
     pending_verification:string list ->

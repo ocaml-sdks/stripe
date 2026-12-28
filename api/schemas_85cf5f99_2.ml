@@ -8,7 +8,7 @@ module Checkout_pix_payment_method_options = struct
       Schemas_20d14b1e_2.Mandate_pix_amount_includes_iof.t option;
     expires_after_seconds : int option;
     mandate_options :
-      Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix.t option;
+      Schemas_20d14b1e_8.Payment_method_options_mandate_options_pix.t option;
     setup_future_usage :
       Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t option;
   }
@@ -39,7 +39,7 @@ module Checkout_pix_payment_method_options = struct
                r.expires_after_seconds)
         |> Jsont.Object.mem "mandate_options"
              (Jsont.option
-                Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix
+                Schemas_20d14b1e_8.Payment_method_options_mandate_options_pix
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.mandate_options)
@@ -65,7 +65,7 @@ module Checkout_revolut_pay_payment_method_options = struct
   type t = {
     capture_method : string option;
     setup_future_usage :
-      Schemas_20d14b1e_9.Payment_method_options_revolut_pay_setup_future_usage.t
+      Schemas_20d14b1e_8.Payment_method_options_revolut_pay_setup_future_usage.t
       option;
   }
 
@@ -80,7 +80,7 @@ module Checkout_revolut_pay_payment_method_options = struct
              ~enc:(fun (r : t) -> r.capture_method)
         |> Jsont.Object.mem "setup_future_usage"
              (Jsont.option
-                Schemas_20d14b1e_9
+                Schemas_20d14b1e_8
                 .Payment_method_options_revolut_pay_setup_future_usage
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -359,7 +359,7 @@ end
 module Checkout_financial_connections_payment_method_options_filters = struct
   type t = {
     account_subcategories :
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Checkout_financial_connections_payment_method_options_filters_account_subcategories_item
       .t
       list
@@ -375,7 +375,7 @@ module Checkout_financial_connections_payment_method_options_filters = struct
         |> Jsont.Object.mem "account_subcategories"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Checkout_financial_connections_payment_method_options_filters_account_subcategories_item
                    .jsont))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -390,10 +390,10 @@ module Checkout_financial_connections_payment_method_options = struct
     filters :
       Checkout_financial_connections_payment_method_options_filters.t option;
     permissions :
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list
       option;
     prefetch :
-      Schemas_20d14b1e_9.Financial_connections_session_prefetch_item.t list
+      Schemas_20d14b1e_8.Financial_connections_session_prefetch_item.t list
       option;
     return_url : string option;
   }
@@ -414,7 +414,7 @@ module Checkout_financial_connections_payment_method_options = struct
         |> Jsont.Object.mem "permissions"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Financial_connections_account_permissions_item
                    .jsont))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -422,7 +422,7 @@ module Checkout_financial_connections_payment_method_options = struct
         |> Jsont.Object.mem "prefetch"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Financial_connections_session_prefetch_item
                    .jsont))
              ~dec_absent:Stdlib.Option.None
@@ -1968,7 +1968,7 @@ module Checkout_session = struct
     payment_method_collection :
       Schemas_85cf5f99.Checkout_session_payment_method_collection.t option;
     payment_method_configuration_details :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t
       option;
@@ -2335,7 +2335,7 @@ module Checkout_session = struct
                r.payment_method_collection)
         |> Jsont.Object.mem "payment_method_configuration_details"
              (Jsont.option
-                Schemas_20d14b1e_8
+                Schemas_20d14b1e_7
                 .Payment_method_config_biz_payment_method_configuration_details
                 .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.payment_method_configuration_details)

@@ -2,1781 +2,11 @@
 
 [@@@warning "-30"]
 
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_version =
-struct
-  type t = M1_0_2 | M2_1_0 | M2_2_0 | M2_3_0 | M2_3_1 | Other of string
-
-  let of_string = function
-    | "1.0.2" -> M1_0_2
-    | "2.1.0" -> M2_1_0
-    | "2.2.0" -> M2_2_0
-    | "2.3.0" -> M2_3_0
-    | "2.3.1" -> M2_3_1
-    | s -> Other s
-
-  let to_string = function
-    | M1_0_2 -> "1.0.2"
-    | M2_1_0 -> "2.1.0"
-    | M2_2_0 -> "2.2.0"
-    | M2_3_0 -> "2.3.0"
-    | M2_3_1 -> "2.3.1"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_version"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure =
-struct
-  type t = {
-    authentication_flow :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
-      .t
-      option;
-    electronic_commerce_indicator :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
-      .t
-      option;
-    exemption_indicator :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
-      .t
-      option;
-    exemption_indicator_applied : bool option;
-    result : Schemas_20d14b1e_2.Three_d_secure_details_result.t option;
-    result_reason :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
-      .t
-      option;
-    version :
-      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_version
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure"
-           (fun
-             authentication_flow
-             electronic_commerce_indicator
-             exemption_indicator
-             exemption_indicator_applied
-             result
-             result_reason
-             version
-           ->
-             {
-               authentication_flow;
-               electronic_commerce_indicator;
-               exemption_indicator;
-               exemption_indicator_applied;
-               result;
-               result_reason;
-               version;
-             })
-        |> Jsont.Object.mem "authentication_flow"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_authentication_flow
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.authentication_flow)
-        |> Jsont.Object.mem "electronic_commerce_indicator"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.electronic_commerce_indicator)
-        |> Jsont.Object.mem "exemption_indicator"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.exemption_indicator)
-        |> Jsont.Object.mem "exemption_indicator_applied"
-             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-             ~enc:(fun (r : t) -> r.exemption_indicator_applied)
-        |> Jsont.Object.mem "result"
-             (Jsont.option
-                Schemas_20d14b1e_2.Three_d_secure_details_result.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.result)
-        |> Jsont.Object.mem "result_reason"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.result_reason)
-        |> Jsont.Object.mem "version"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_version
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.version)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?authentication_flow ?electronic_commerce_indicator
-      ?exemption_indicator ?exemption_indicator_applied ?result ?result_reason
-      ?version () =
-    {
-      authentication_flow;
-      electronic_commerce_indicator;
-      exemption_indicator;
-      exemption_indicator_applied;
-      result;
-      result_reason;
-      version;
-    }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_apple_pay =
-struct
-  type t = { type_ : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_apple_pay"
-           (fun type_ -> { type_ })
-        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_google_pay =
-struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link =
-struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet =
-struct
-  type t = {
-    apple_pay :
-      Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_apple_pay
-      .t
-      option;
-    dynamic_last4 : string option;
-    google_pay :
-      Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_google_pay
-      .t
-      option;
-    link :
-      Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link
-      .t
-      option;
-    type_ : string;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet"
-           (fun apple_pay dynamic_last4 google_pay link type_ ->
-             { apple_pay; dynamic_last4; google_pay; link; type_ })
-        |> Jsont.Object.mem "apple_pay"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_apple_pay
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.apple_pay)
-        |> Jsont.Object.mem "dynamic_last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.dynamic_last4)
-        |> Jsont.Object.mem "google_pay"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_google_pay
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.google_pay)
-        |> Jsont.Object.mem "link"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.link)
-        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?apple_pay ?dynamic_last4 ?google_pay ?link ~type_ () =
-    { apple_pay; dynamic_last4; google_pay; link; type_ }
-end
-
-module Payments_primitives_payment_records_resource_payment_method_card_details =
-struct
-  type t = {
-    authorization_code : string option;
-    brand :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_brand
-      .t
-      option;
-    capture_before : Ptime.t option;
-    checks :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_checks
-      .t
-      option;
-    country : string option;
-    description : string option;
-    exp_month : int option;
-    exp_year : int option;
-    fingerprint : string option;
-    funding :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_funding
-      .t
-      option;
-    iin : string option;
-    installments :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_installments
-      .t
-      option;
-    issuer : string option;
-    last4 : string option;
-    moto : bool option;
-    network :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_network
-      .t
-      option;
-    network_advice_code : string option;
-    network_decline_code : string option;
-    network_token :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_resource_network_token
-      .t
-      option;
-    network_transaction_id : string option;
-    stored_credential_usage :
-      Schemas_20d14b1e_9
-      .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
-      .t
-      option;
-    three_d_secure :
-      Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure
-      .t
-      option;
-    wallet :
-      Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details"
-           (fun
-             authorization_code
-             brand
-             capture_before
-             checks
-             country
-             description
-             exp_month
-             exp_year
-             fingerprint
-             funding
-             iin
-             installments
-             issuer
-             last4
-             moto
-             network
-             network_advice_code
-             network_decline_code
-             network_token
-             network_transaction_id
-             stored_credential_usage
-             three_d_secure
-             wallet
-           ->
-             {
-               authorization_code;
-               brand;
-               capture_before;
-               checks;
-               country;
-               description;
-               exp_month;
-               exp_year;
-               fingerprint;
-               funding;
-               iin;
-               installments;
-               issuer;
-               last4;
-               moto;
-               network;
-               network_advice_code;
-               network_decline_code;
-               network_token;
-               network_transaction_id;
-               stored_credential_usage;
-               three_d_secure;
-               wallet;
-             })
-        |> Jsont.Object.mem "authorization_code" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.authorization_code)
-        |> Jsont.Object.mem "brand"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_brand
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.brand)
-        |> Jsont.Object.mem "capture_before"
-             (Openapi_runtime.optional Openapi_runtime.unix_time)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.capture_before)
-        |> Jsont.Object.mem "checks"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_checks
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.checks)
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.description)
-        |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_month)
-        |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_year)
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.mem "funding"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_funding
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.funding)
-        |> Jsont.Object.mem "iin" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.iin)
-        |> Jsont.Object.mem "installments"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_installments
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.installments)
-        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.issuer)
-        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.mem "moto" (Jsont.option Jsont.bool)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.moto)
-        |> Jsont.Object.mem "network"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_network
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.network)
-        |> Jsont.Object.mem "network_advice_code" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.network_advice_code)
-        |> Jsont.Object.mem "network_decline_code" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.network_decline_code)
-        |> Jsont.Object.mem "network_token"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_resource_network_token
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.network_token)
-        |> Jsont.Object.mem "network_transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.network_transaction_id)
-        |> Jsont.Object.mem "stored_credential_usage"
-             (Jsont.option
-                Schemas_20d14b1e_9
-                .Payments_primitives_payment_records_resource_payment_method_card_details_stored_credential_usage
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.stored_credential_usage)
-        |> Jsont.Object.mem "three_d_secure"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.three_d_secure)
-        |> Jsont.Object.mem "wallet"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.wallet)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?authorization_code ?brand ?capture_before ?checks ?country
-      ?description ?exp_month ?exp_year ?fingerprint ?funding ?iin ?installments
-      ?issuer ?last4 ?moto ?network ?network_advice_code ?network_decline_code
-      ?network_token ?network_transaction_id ?stored_credential_usage
-      ?three_d_secure ?wallet () =
-    {
-      authorization_code;
-      brand;
-      capture_before;
-      checks;
-      country;
-      description;
-      exp_month;
-      exp_year;
-      fingerprint;
-      funding;
-      iin;
-      installments;
-      issuer;
-      last4;
-      moto;
-      network;
-      network_advice_code;
-      network_decline_code;
-      network_token;
-      network_transaction_id;
-      stored_credential_usage;
-      three_d_secure;
-      wallet;
-    }
-end
-
-module Payment_method_details_payment_record_cashapp = struct
-  type t = {
-    buyer_id : string option;
-    cashtag : string option;
-    transaction_id : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_cashapp"
-           (fun buyer_id cashtag transaction_id ->
-             { buyer_id; cashtag; transaction_id })
-        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
-        |> Jsont.Object.mem "cashtag" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cashtag)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?buyer_id ?cashtag ?transaction_id () =
-    { buyer_id; cashtag; transaction_id }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_custom_details =
-struct
-  type t = { display_name : string; type_ : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_custom_details"
-           (fun display_name type_ -> { display_name; type_ })
-        |> Jsont.Object.mem "display_name"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.display_name)
-        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~display_name ?type_ () = { display_name; type_ }
-end
-
-module Payment_method_details_payment_record_eps_bank = struct
-  type t =
-    | Arzte_und_apotheker_bank
-    | Austrian_anadi_bank_ag
-    | Bank_austria
-    | Bankhaus_carl_spangler
-    | Bankhaus_schelhammer_und_schattera_ag
-    | Bawag_psk_ag
-    | Bks_bank_ag
-    | Brull_kallmus_bank_ag
-    | Btv_vier_lander_bank
-    | Capital_bank_grawe_gruppe_ag
-    | Deutsche_bank_ag
-    | Dolomitenbank
-    | Easybank_ag
-    | Erste_bank_und_sparkassen
-    | Hypo_alpeadriabank_international_ag
-    | Hypo_bank_burgenland_aktiengesellschaft
-    | Hypo_noe_lb_fur_niederosterreich_u_wien
-    | Hypo_oberosterreich_salzburg_steiermark
-    | Hypo_tirol_bank_ag
-    | Hypo_vorarlberg_bank_ag
-    | Marchfelder_bank
-    | Oberbank_ag
-    | Raiffeisen_bankengruppe_osterreich
-    | Schoellerbank_ag
-    | Sparda_bank_wien
-    | Volksbank_gruppe
-    | Volkskreditbank_ag
-    | Vr_bank_braunau
-    | Other of string
-
-  let of_string = function
-    | "arzte_und_apotheker_bank" -> Arzte_und_apotheker_bank
-    | "austrian_anadi_bank_ag" -> Austrian_anadi_bank_ag
-    | "bank_austria" -> Bank_austria
-    | "bankhaus_carl_spangler" -> Bankhaus_carl_spangler
-    | "bankhaus_schelhammer_und_schattera_ag" ->
-        Bankhaus_schelhammer_und_schattera_ag
-    | "bawag_psk_ag" -> Bawag_psk_ag
-    | "bks_bank_ag" -> Bks_bank_ag
-    | "brull_kallmus_bank_ag" -> Brull_kallmus_bank_ag
-    | "btv_vier_lander_bank" -> Btv_vier_lander_bank
-    | "capital_bank_grawe_gruppe_ag" -> Capital_bank_grawe_gruppe_ag
-    | "deutsche_bank_ag" -> Deutsche_bank_ag
-    | "dolomitenbank" -> Dolomitenbank
-    | "easybank_ag" -> Easybank_ag
-    | "erste_bank_und_sparkassen" -> Erste_bank_und_sparkassen
-    | "hypo_alpeadriabank_international_ag" ->
-        Hypo_alpeadriabank_international_ag
-    | "hypo_bank_burgenland_aktiengesellschaft" ->
-        Hypo_bank_burgenland_aktiengesellschaft
-    | "hypo_noe_lb_fur_niederosterreich_u_wien" ->
-        Hypo_noe_lb_fur_niederosterreich_u_wien
-    | "hypo_oberosterreich_salzburg_steiermark" ->
-        Hypo_oberosterreich_salzburg_steiermark
-    | "hypo_tirol_bank_ag" -> Hypo_tirol_bank_ag
-    | "hypo_vorarlberg_bank_ag" -> Hypo_vorarlberg_bank_ag
-    | "marchfelder_bank" -> Marchfelder_bank
-    | "oberbank_ag" -> Oberbank_ag
-    | "raiffeisen_bankengruppe_osterreich" -> Raiffeisen_bankengruppe_osterreich
-    | "schoellerbank_ag" -> Schoellerbank_ag
-    | "sparda_bank_wien" -> Sparda_bank_wien
-    | "volksbank_gruppe" -> Volksbank_gruppe
-    | "volkskreditbank_ag" -> Volkskreditbank_ag
-    | "vr_bank_braunau" -> Vr_bank_braunau
-    | s -> Other s
-
-  let to_string = function
-    | Arzte_und_apotheker_bank -> "arzte_und_apotheker_bank"
-    | Austrian_anadi_bank_ag -> "austrian_anadi_bank_ag"
-    | Bank_austria -> "bank_austria"
-    | Bankhaus_carl_spangler -> "bankhaus_carl_spangler"
-    | Bankhaus_schelhammer_und_schattera_ag ->
-        "bankhaus_schelhammer_und_schattera_ag"
-    | Bawag_psk_ag -> "bawag_psk_ag"
-    | Bks_bank_ag -> "bks_bank_ag"
-    | Brull_kallmus_bank_ag -> "brull_kallmus_bank_ag"
-    | Btv_vier_lander_bank -> "btv_vier_lander_bank"
-    | Capital_bank_grawe_gruppe_ag -> "capital_bank_grawe_gruppe_ag"
-    | Deutsche_bank_ag -> "deutsche_bank_ag"
-    | Dolomitenbank -> "dolomitenbank"
-    | Easybank_ag -> "easybank_ag"
-    | Erste_bank_und_sparkassen -> "erste_bank_und_sparkassen"
-    | Hypo_alpeadriabank_international_ag ->
-        "hypo_alpeadriabank_international_ag"
-    | Hypo_bank_burgenland_aktiengesellschaft ->
-        "hypo_bank_burgenland_aktiengesellschaft"
-    | Hypo_noe_lb_fur_niederosterreich_u_wien ->
-        "hypo_noe_lb_fur_niederosterreich_u_wien"
-    | Hypo_oberosterreich_salzburg_steiermark ->
-        "hypo_oberosterreich_salzburg_steiermark"
-    | Hypo_tirol_bank_ag -> "hypo_tirol_bank_ag"
-    | Hypo_vorarlberg_bank_ag -> "hypo_vorarlberg_bank_ag"
-    | Marchfelder_bank -> "marchfelder_bank"
-    | Oberbank_ag -> "oberbank_ag"
-    | Raiffeisen_bankengruppe_osterreich -> "raiffeisen_bankengruppe_osterreich"
-    | Schoellerbank_ag -> "schoellerbank_ag"
-    | Sparda_bank_wien -> "sparda_bank_wien"
-    | Volksbank_gruppe -> "volksbank_gruppe"
-    | Volkskreditbank_ag -> "volkskreditbank_ag"
-    | Vr_bank_braunau -> "vr_bank_braunau"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Payment_method_details_payment_record_eps_bank"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module Payment_method_details_payment_record_eps = struct
-  type t = {
-    bank : Payment_method_details_payment_record_eps_bank.t option;
-    verified_name : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_eps"
-           (fun bank verified_name -> { bank; verified_name })
-        |> Jsont.Object.mem "bank"
-             (Jsont.option Payment_method_details_payment_record_eps_bank.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank)
-        |> Jsont.Object.mem "verified_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.verified_name)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?bank ?verified_name () = { bank; verified_name }
-end
-
-module Payment_method_details_payment_record_giropay = struct
-  type t = {
-    bank_code : string option;
-    bank_name : string option;
-    bic : string option;
-    verified_name : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_giropay"
-           (fun bank_code bank_name bic verified_name ->
-             { bank_code; bank_name; bic; verified_name })
-        |> Jsont.Object.mem "bank_code" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank_code)
-        |> Jsont.Object.mem "bank_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank_name)
-        |> Jsont.Object.mem "bic" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bic)
-        |> Jsont.Object.mem "verified_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.verified_name)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?bank_code ?bank_name ?bic ?verified_name () =
-    { bank_code; bank_name; bic; verified_name }
-end
-
-module Payment_method_details_payment_record_kakao_pay = struct
-  type t = { buyer_id : string option; transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_kakao_pay"
-           (fun buyer_id transaction_id -> { buyer_id; transaction_id })
-        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?buyer_id ?transaction_id () = { buyer_id; transaction_id }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details_resource_payer_details_address =
-struct
-  type t = { country : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details_resource_payer_details_address"
-           (fun country -> { country })
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?country () = { country }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details =
-struct
-  type t = {
-    address :
-      Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details_resource_payer_details_address
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details"
-           (fun address -> { address })
-        |> Jsont.Object.mem "address"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details_resource_payer_details_address
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.address)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?address () = { address }
-end
-
-module Payment_method_details_payment_record_klarna = struct
-  type t = {
-    location : string option;
-    payer_details :
-      Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details
-      .t
-      option;
-    payment_method_category : string option;
-    preferred_locale : string option;
-    reader : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_klarna"
-           (fun
-             location
-             payer_details
-             payment_method_category
-             preferred_locale
-             reader
-           ->
-             {
-               location;
-               payer_details;
-               payment_method_category;
-               preferred_locale;
-               reader;
-             })
-        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.location)
-        |> Jsont.Object.mem "payer_details"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.payer_details)
-        |> Jsont.Object.mem "payment_method_category"
-             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
-             ~enc:(fun (r : t) -> r.payment_method_category)
-        |> Jsont.Object.mem "preferred_locale" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.preferred_locale)
-        |> Jsont.Object.mem "reader" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.reader)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?location ?payer_details ?payment_method_category ?preferred_locale
-      ?reader () =
-    {
-      location;
-      payer_details;
-      payment_method_category;
-      preferred_locale;
-      reader;
-    }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_konbini_details_resource_store =
-struct
-  type t = {
-    chain :
-      Schemas_20d14b1e_6
-      .Payment_flows_private_payment_methods_konbini_details_resource_store_chain
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_konbini_details_resource_store"
-           (fun chain -> { chain })
-        |> Jsont.Object.mem "chain"
-             (Jsont.option
-                Schemas_20d14b1e_6
-                .Payment_flows_private_payment_methods_konbini_details_resource_store_chain
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.chain)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?chain () = { chain }
-end
-
-module Payment_method_details_payment_record_konbini = struct
-  type t = {
-    store :
-      Payments_primitives_payment_records_resource_payment_method_konbini_details_resource_store
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_konbini"
-           (fun store -> { store })
-        |> Jsont.Object.mem "store"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_konbini_details_resource_store
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.store)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?store () = { store }
-end
-
-module Payment_method_details_payment_record_link = struct
-  type t = { country : string option; funding_source_group : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_link"
-           (fun country funding_source_group ->
-             { country; funding_source_group })
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.mem "funding_source_group" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.funding_source_group)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?country ?funding_source_group () = { country; funding_source_group }
-end
-
-module Payment_method_details_payment_record_mb_way = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card =
-struct
-  type t = {
-    brand : string option;
-    country : string option;
-    exp_month : int option;
-    exp_year : int option;
-    last4 : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card"
-           (fun brand country exp_month exp_year last4 ->
-             { brand; country; exp_month; exp_year; last4 })
-        |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_month)
-        |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_year)
-        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?brand ?country ?exp_month ?exp_year ?last4 () =
-    { brand; country; exp_month; exp_year; last4 }
-end
-
-module Payment_method_details_payment_record_mobilepay = struct
-  type t = {
-    card :
-      Payments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_mobilepay" (fun card ->
-             { card })
-        |> Jsont.Object.mem "card"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card
-                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.card)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?card () = { card }
-end
-
-module Payment_method_details_payment_record_momo = struct
-  type t = { fingerprint : string option; mandate : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_momo"
-           (fun fingerprint mandate -> { fingerprint; mandate })
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.mem "mandate" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.mandate)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?fingerprint ?mandate () = { fingerprint; mandate }
-end
-
-module Payment_method_details_payment_record_multibanco = struct
-  type t = { entity : string option; reference : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_multibanco"
-           (fun entity reference -> { entity; reference })
-        |> Jsont.Object.mem "entity" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.entity)
-        |> Jsont.Object.mem "reference" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?entity ?reference () = { entity; reference }
-end
-
-module Payment_method_details_payment_record_naver_pay = struct
-  type t = { buyer_id : string option; transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_naver_pay"
-           (fun buyer_id transaction_id -> { buyer_id; transaction_id })
-        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?buyer_id ?transaction_id () = { buyer_id; transaction_id }
-end
-
-module Payment_method_details_payment_record_nz_bank_account = struct
-  type t = {
-    account_holder_name : string option;
-    bank_code : string;
-    bank_name : string;
-    branch_code : string;
-    expected_debit_date : string option;
-    last4 : string;
-    suffix : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_nz_bank_account"
-           (fun
-             account_holder_name
-             bank_code
-             bank_name
-             branch_code
-             expected_debit_date
-             last4
-             suffix
-           ->
-             {
-               account_holder_name;
-               bank_code;
-               bank_name;
-               branch_code;
-               expected_debit_date;
-               last4;
-               suffix;
-             })
-        |> Jsont.Object.mem "account_holder_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.account_holder_name)
-        |> Jsont.Object.mem "bank_code"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.bank_code)
-        |> Jsont.Object.mem "bank_name"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.bank_name)
-        |> Jsont.Object.mem "branch_code"
-             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.branch_code)
-        |> Jsont.Object.mem "expected_debit_date" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.expected_debit_date)
-        |> Jsont.Object.mem "last4" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.suffix)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?account_holder_name ~bank_code ~bank_name ~branch_code
-      ?expected_debit_date ~last4 ?suffix () =
-    {
-      account_holder_name;
-      bank_code;
-      bank_name;
-      branch_code;
-      expected_debit_date;
-      last4;
-      suffix;
-    }
-end
-
-module Payment_method_details_payment_record_oxxo = struct
-  type t = { number : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_oxxo"
-           (fun number -> { number })
-        |> Jsont.Object.mem "number" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.number)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?number () = { number }
-end
-
-module Payment_method_details_payment_record_p24 = struct
-  type t = {
-    bank : Schemas_20d14b1e_6.Payment_method_details_p24_bank.t option;
-    reference : string option;
-    verified_name : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_p24"
-           (fun bank reference verified_name ->
-             { bank; reference; verified_name })
-        |> Jsont.Object.mem "bank"
-             (Jsont.option
-                Schemas_20d14b1e_6.Payment_method_details_p24_bank.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank)
-        |> Jsont.Object.mem "reference" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference)
-        |> Jsont.Object.mem "verified_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.verified_name)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?bank ?reference ?verified_name () =
-    { bank; reference; verified_name }
-end
-
-module Payment_method_details_payment_record_pay_by_bank = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Payment_method_details_payment_record_payco = struct
-  type t = { buyer_id : string option; transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_payco"
-           (fun buyer_id transaction_id -> { buyer_id; transaction_id })
-        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?buyer_id ?transaction_id () = { buyer_id; transaction_id }
-end
-
-module Payment_method_details_payment_record_paynow = struct
-  type t = {
-    location : string option;
-    reader : string option;
-    reference : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_paynow"
-           (fun location reader reference -> { location; reader; reference })
-        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.location)
-        |> Jsont.Object.mem "reader" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.reader)
-        |> Jsont.Object.mem "reference" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?location ?reader ?reference () = { location; reader; reference }
-end
-
-module Payment_method_details_payment_record_paypay = struct
-  type t = { fingerprint : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_paypay"
-           (fun fingerprint -> { fingerprint })
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?fingerprint () = { fingerprint }
-end
-
-module Payment_method_details_payment_record_payto = struct
-  type t = {
-    bsb_number : string option;
-    last4 : string option;
-    mandate : string option;
-    pay_id : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_payto"
-           (fun bsb_number last4 mandate pay_id ->
-             { bsb_number; last4; mandate; pay_id })
-        |> Jsont.Object.mem "bsb_number" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bsb_number)
-        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.mem "mandate" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.mandate)
-        |> Jsont.Object.mem "pay_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pay_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?bsb_number ?last4 ?mandate ?pay_id () =
-    { bsb_number; last4; mandate; pay_id }
-end
-
-module Payment_method_details_payment_record_pix = struct
-  type t = { bank_transaction_id : string option; mandate : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_pix"
-           (fun bank_transaction_id mandate -> { bank_transaction_id; mandate })
-        |> Jsont.Object.mem "bank_transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.bank_transaction_id)
-        |> Jsont.Object.mem "mandate" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.mandate)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?bank_transaction_id ?mandate () = { bank_transaction_id; mandate }
-end
-
-module Payment_method_details_payment_record_promptpay = struct
-  type t = { reference : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_promptpay"
-           (fun reference -> { reference })
-        |> Jsont.Object.mem "reference" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?reference () = { reference }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card =
-struct
-  type t = {
-    brand : string option;
-    country : string option;
-    exp_month : int option;
-    exp_year : int option;
-    funding : string option;
-    last4 : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card"
-           (fun brand country exp_month exp_year funding last4 ->
-             { brand; country; exp_month; exp_year; funding; last4 })
-        |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_month)
-        |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.exp_year)
-        |> Jsont.Object.mem "funding" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.funding)
-        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?brand ?country ?exp_month ?exp_year ?funding ?last4 () =
-    { brand; country; exp_month; exp_year; funding; last4 }
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding =
-struct
-  type t = {
-    card :
-      Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card
-      .t
-      option;
-    type_ : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding"
-           (fun card type_ -> { card; type_ })
-        |> Jsont.Object.mem "card"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.card)
-        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?card ?type_ () = { card; type_ }
-end
-
-module Payment_method_details_payment_record_revolut_pay = struct
-  type t = {
-    funding :
-      Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding
-      .t
-      option;
-    transaction_id : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_revolut_pay"
-           (fun funding transaction_id -> { funding; transaction_id })
-        |> Jsont.Object.mem "funding"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.funding)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?funding ?transaction_id () = { funding; transaction_id }
-end
-
-module Payment_method_details_payment_record_samsung_pay = struct
-  type t = { buyer_id : string option; transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_samsung_pay"
-           (fun buyer_id transaction_id -> { buyer_id; transaction_id })
-        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?buyer_id ?transaction_id () = { buyer_id; transaction_id }
-end
-
-module Payment_method_details_payment_record_satispay = struct
-  type t = { transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_satispay"
-           (fun transaction_id -> { transaction_id })
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?transaction_id () = { transaction_id }
-end
-
-module Payment_method_details_payment_record_scalapay = struct
-  type t = { transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_scalapay"
-           (fun transaction_id -> { transaction_id })
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?transaction_id () = { transaction_id }
-end
-
-module Payment_method_details_payment_record_sepa_debit = struct
-  type t = {
-    bank_code : string option;
-    branch_code : string option;
-    country : string option;
-    expected_debit_date : string option;
-    fingerprint : string option;
-    last4 : string option;
-    mandate : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_sepa_debit"
-           (fun
-             bank_code
-             branch_code
-             country
-             expected_debit_date
-             fingerprint
-             last4
-             mandate
-           ->
-             {
-               bank_code;
-               branch_code;
-               country;
-               expected_debit_date;
-               fingerprint;
-               last4;
-               mandate;
-             })
-        |> Jsont.Object.mem "bank_code" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank_code)
-        |> Jsont.Object.mem "branch_code" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.branch_code)
-        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-        |> Jsont.Object.mem "expected_debit_date" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.expected_debit_date)
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
-        |> Jsont.Object.mem "mandate" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mandate)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?bank_code ?branch_code ?country ?expected_debit_date ?fingerprint
-      ?last4 ?mandate () =
-    {
-      bank_code;
-      branch_code;
-      country;
-      expected_debit_date;
-      fingerprint;
-      last4;
-      mandate;
-    }
-end
-
-module Payment_method_details_payment_record_sequra = struct
-  type t = { transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_sequra"
-           (fun transaction_id -> { transaction_id })
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?transaction_id () = { transaction_id }
-end
-
-module Payment_method_details_payment_record_sofort_preferred_language = struct
-  type t = De | En | Es | Fr | It | Nl | Pl | Other of string
-
-  let of_string = function
-    | "de" -> De
-    | "en" -> En
-    | "es" -> Es
-    | "fr" -> Fr
-    | "it" -> It
-    | "nl" -> Nl
-    | "pl" -> Pl
-    | s -> Other s
-
-  let to_string = function
-    | De -> "de"
-    | En -> "en"
-    | Es -> "es"
-    | Fr -> "fr"
-    | It -> "it"
-    | Nl -> "nl"
-    | Pl -> "pl"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Payment_method_details_payment_record_sofort_preferred_language"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module Payment_method_details_payment_record_sunbit = struct
-  type t = { transaction_id : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_sunbit"
-           (fun transaction_id -> { transaction_id })
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?transaction_id () = { transaction_id }
-end
-
-module Payment_method_details_payment_record_swish = struct
-  type t = {
-    fingerprint : string option;
-    payment_reference : string option;
-    verified_phone_last4 : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_swish"
-           (fun fingerprint payment_reference verified_phone_last4 ->
-             { fingerprint; payment_reference; verified_phone_last4 })
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.mem "payment_reference" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.payment_reference)
-        |> Jsont.Object.mem "verified_phone_last4" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.verified_phone_last4)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?fingerprint ?payment_reference ?verified_phone_last4 () =
-    { fingerprint; payment_reference; verified_phone_last4 }
-end
-
-module Payment_method_details_payment_record_twint = struct
-  type t = { mandate : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_twint"
-           (fun mandate -> { mandate })
-        |> Jsont.Object.mem "mandate" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.mandate)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?mandate () = { mandate }
-end
-
-module Payment_method_details_payment_record_upi = struct
-  type t = { vpa : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Payment_method_details_payment_record_upi"
-           (fun vpa -> { vpa })
-        |> Jsont.Object.mem "vpa" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.vpa)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?vpa () = { vpa }
-end
-
-module Payment_method_details_payment_record_us_bank_account_account_holder_type =
-struct
-  type t = Company | Individual | Other of string
-
-  let of_string = function
-    | "company" -> Company
-    | "individual" -> Individual
-    | s -> Other s
-
-  let to_string = function
-    | Company -> "company"
-    | Individual -> "individual"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Payment_method_details_payment_record_us_bank_account_account_holder_type"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module Payment_method_details_payment_record_us_bank_account_account_type =
-struct
-  type t = Checking | Savings | Other of string
-
-  let of_string = function
-    | "checking" -> Checking
-    | "savings" -> Savings
-    | s -> Other s
-
-  let to_string = function
-    | Checking -> "checking"
-    | Savings -> "savings"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Payment_method_details_payment_record_us_bank_account_account_type"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module Payment_method_details_payment_record_wechat_pay = struct
-  type t = {
-    fingerprint : string option;
-    location : string option;
-    reader : string option;
-    transaction_id : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_method_details_payment_record_wechat_pay"
-           (fun fingerprint location reader transaction_id ->
-             { fingerprint; location; reader; transaction_id })
-        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
-        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.location)
-        |> Jsont.Object.mem "reader" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.reader)
-        |> Jsont.Object.mem "transaction_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.transaction_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?fingerprint ?location ?reader ?transaction_id () =
-    { fingerprint; location; reader; transaction_id }
-end
-
-module Payment_method_details_payment_record_zip = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module
-  Payments_primitives_payment_records_resource_processor_details_resource_custom_details =
-struct
-  type t = { payment_reference : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_processor_details_resource_custom_details"
-           (fun payment_reference -> { payment_reference })
-        |> Jsont.Object.mem "payment_reference" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.payment_reference)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?payment_reference () = { payment_reference }
-end
-
-module Payments_primitives_payment_records_resource_processor_details = struct
-  type t = {
-    custom :
-      Payments_primitives_payment_records_resource_processor_details_resource_custom_details
-      .t
-      option;
-    type_ : string;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_processor_details"
-           (fun custom type_ -> { custom; type_ })
-        |> Jsont.Object.mem "custom"
-             (Jsont.option
-                Payments_primitives_payment_records_resource_processor_details_resource_custom_details
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.custom)
-        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?custom () = { custom; type_ = "custom" }
-end
-
-module Payment_record_reported_by = struct
-  type t = Self | Stripe | Other of string
-
-  let of_string = function "self" -> Self | "stripe" -> Stripe | s -> Other s
-  let to_string = function Self -> "self" | Stripe -> "stripe" | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Payment_record_reported_by" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Payments_primitives_payment_records_resource_shipping_details = struct
-  type t = {
-    address :
-      Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address.t;
-    name : string option;
-    phone : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payments_primitives_payment_records_resource_shipping_details"
-           (fun address name phone -> { address; name; phone })
-        |> Jsont.Object.mem "address"
-             Schemas_20d14b1e_9
-             .Payments_primitives_payment_records_resource_address
-             .jsont ~enc:(fun (r : t) -> r.address)
-        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-        |> Jsont.Object.mem "phone" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.phone)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~address ?name ?phone () = { address; name; phone }
-end
-
-module Payment_intent_processing_customer_notification = struct
-  type t = { approval_requested : bool option; completes_at : Ptime.t option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Payment_intent_processing_customer_notification"
-           (fun approval_requested completes_at ->
-             { approval_requested; completes_at })
-        |> Jsont.Object.mem "approval_requested" (Jsont.option Jsont.bool)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-               r.approval_requested)
-        |> Jsont.Object.mem "completes_at"
-             (Openapi_runtime.optional Openapi_runtime.unix_time)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.completes_at)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?approval_requested ?completes_at () =
-    { approval_requested; completes_at }
-end
-
 module Payment_intent_card_processing = struct
   type t = {
     customer_notification :
-      Payment_intent_processing_customer_notification.t option;
+      Schemas_20d14b1e_9.Payment_intent_processing_customer_notification.t
+      option;
   }
 
   let jsont =
@@ -1785,7 +15,10 @@ module Payment_intent_card_processing = struct
         (Jsont.Object.map ~kind:"Payment_intent_card_processing"
            (fun customer_notification -> { customer_notification })
         |> Jsont.Object.mem "customer_notification"
-             (Jsont.option Payment_intent_processing_customer_notification.jsont)
+             (Jsont.option
+                Schemas_20d14b1e_9
+                .Payment_intent_processing_customer_notification
+                .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.customer_notification)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -2068,7 +301,7 @@ module Setup_intent_next_action_verify_with_microdeposits = struct
     arrival_date : Ptime.t option;
     hosted_verification_url : string;
     microdeposit_type :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Setup_intent_next_action_verify_with_microdeposits_microdeposit_type
       .t
       option;
@@ -2090,7 +323,7 @@ module Setup_intent_next_action_verify_with_microdeposits = struct
              ~enc:(fun (r : t) -> r.hosted_verification_url)
         |> Jsont.Object.mem "microdeposit_type"
              (Jsont.option
-                Schemas_20d14b1e_8
+                Schemas_20d14b1e_7
                 .Setup_intent_next_action_verify_with_microdeposits_microdeposit_type
                 .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.microdeposit_type)
@@ -2113,7 +346,7 @@ module Setup_intent_next_action = struct
     redirect_to_url : Setup_intent_next_action_redirect_to_url.t option;
     type_ : string;
     upi_handle_redirect_or_display_qr_code :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_intent_next_action_upi_handle_redirect_or_display_qr_code
       .t
       option;
@@ -2171,7 +404,7 @@ module Setup_intent_next_action = struct
              ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "upi_handle_redirect_or_display_qr_code"
              (Jsont.option
-                Schemas_20d14b1e_8
+                Schemas_20d14b1e_7
                 .Payment_intent_next_action_upi_handle_redirect_or_display_qr_code
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2223,10 +456,10 @@ module Setup_intent_payment_method_options_mandate_options_acss_debit = struct
       Schemas_20d14b1e_2.Mandate_acss_debit_default_for_item.t list option;
     interval_description : string option;
     payment_schedule :
-      Schemas_20d14b1e_8.Checkout_acss_debit_mandate_options_payment_schedule.t
+      Schemas_20d14b1e_7.Checkout_acss_debit_mandate_options_payment_schedule.t
       option;
     transaction_type :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Invoice_payment_method_options_acss_debit_mandate_options_transaction_type
       .t
       option;
@@ -2266,13 +499,13 @@ module Setup_intent_payment_method_options_mandate_options_acss_debit = struct
                r.interval_description)
         |> Jsont.Object.mem "payment_schedule"
              (Jsont.option
-                Schemas_20d14b1e_8
+                Schemas_20d14b1e_7
                 .Checkout_acss_debit_mandate_options_payment_schedule
                 .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.payment_schedule)
         |> Jsont.Object.mem "transaction_type"
              (Jsont.option
-                Schemas_20d14b1e_8
+                Schemas_20d14b1e_7
                 .Invoice_payment_method_options_acss_debit_mandate_options_transaction_type
                 .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.transaction_type)
@@ -2697,10 +930,10 @@ end
 module Setup_intent_payment_method_options_mandate_options_payto = struct
   type t = {
     amount : int64 option;
-    amount_type : Schemas_20d14b1e_9.Mandate_options_payto_amount_type.t option;
+    amount_type : Schemas_20d14b1e_8.Mandate_options_payto_amount_type.t option;
     end_date : string option;
     payment_schedule :
-      Schemas_20d14b1e_9.Mandate_options_payto_payment_schedule.t option;
+      Schemas_20d14b1e_8.Mandate_options_payto_payment_schedule.t option;
     payments_per_period : int option;
     purpose : Schemas_20d14b1e_2.Mandate_payto_purpose.t option;
     start_date : string option;
@@ -2733,13 +966,13 @@ module Setup_intent_payment_method_options_mandate_options_payto = struct
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
         |> Jsont.Object.mem "amount_type"
              (Jsont.option
-                Schemas_20d14b1e_9.Mandate_options_payto_amount_type.jsont)
+                Schemas_20d14b1e_8.Mandate_options_payto_amount_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_type)
         |> Jsont.Object.mem "end_date" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_date)
         |> Jsont.Object.mem "payment_schedule"
              (Jsont.option
-                Schemas_20d14b1e_9.Mandate_options_payto_payment_schedule.jsont)
+                Schemas_20d14b1e_8.Mandate_options_payto_payment_schedule.jsont)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.payment_schedule)
         |> Jsont.Object.mem "payments_per_period" (Jsont.option Jsont.int)
@@ -2789,7 +1022,7 @@ end
 module Setup_intent_payment_method_options_pix = struct
   type t = {
     mandate_options :
-      Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix.t option;
+      Schemas_20d14b1e_8.Payment_method_options_mandate_options_pix.t option;
   }
 
   let jsont =
@@ -2799,7 +1032,7 @@ module Setup_intent_payment_method_options_pix = struct
            (fun mandate_options -> { mandate_options })
         |> Jsont.Object.mem "mandate_options"
              (Jsont.option
-                Schemas_20d14b1e_9.Payment_method_options_mandate_options_pix
+                Schemas_20d14b1e_8.Payment_method_options_mandate_options_pix
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.mandate_options)
@@ -2901,9 +1134,9 @@ end
 module Setup_intent_payment_method_options_us_bank_account = struct
   type t = {
     financial_connections :
-      Schemas_20d14b1e_9.Linked_account_options_common.t option;
+      Schemas_20d14b1e_8.Linked_account_options_common.t option;
     mandate_options :
-      Schemas_20d14b1e_9.Payment_method_options_us_bank_account_mandate_options
+      Schemas_20d14b1e_8.Payment_method_options_us_bank_account_mandate_options
       .t
       option;
     verification_method :
@@ -2922,12 +1155,12 @@ module Setup_intent_payment_method_options_us_bank_account = struct
              { financial_connections; mandate_options; verification_method })
         |> Jsont.Object.mem "financial_connections"
              (Jsont.option
-                Schemas_20d14b1e_9.Linked_account_options_common.jsont)
+                Schemas_20d14b1e_8.Linked_account_options_common.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.financial_connections)
         |> Jsont.Object.mem "mandate_options"
              (Jsont.option
-                Schemas_20d14b1e_9
+                Schemas_20d14b1e_8
                 .Payment_method_options_us_bank_account_mandate_options
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3191,4 +1424,1521 @@ module Payment_method_card_wallet_amex_express_checkout = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Payment_method_card_wallet_apple_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_card_wallet_google_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_card_wallet_link = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_card_wallet_masterpass = struct
+  type t = {
+    billing_address : Schemas_df129353.Address.t option;
+    email : string option;
+    name : string option;
+    shipping_address : Schemas_df129353.Address.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_card_wallet_masterpass"
+           (fun billing_address email name shipping_address ->
+             { billing_address; email; name; shipping_address })
+        |> Jsont.Object.mem "billing_address"
+             (Jsont.option Schemas_df129353.Address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.billing_address)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "shipping_address"
+             (Jsont.option Schemas_df129353.Address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.shipping_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?billing_address ?email ?name ?shipping_address () =
+    { billing_address; email; name; shipping_address }
+end
+
+module Payment_method_card_wallet_samsung_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_card_wallet_visa_checkout = struct
+  type t = {
+    billing_address : Schemas_df129353.Address.t option;
+    email : string option;
+    name : string option;
+    shipping_address : Schemas_df129353.Address.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_card_wallet_visa_checkout"
+           (fun billing_address email name shipping_address ->
+             { billing_address; email; name; shipping_address })
+        |> Jsont.Object.mem "billing_address"
+             (Jsont.option Schemas_df129353.Address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.billing_address)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "shipping_address"
+             (Jsont.option Schemas_df129353.Address.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.shipping_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?billing_address ?email ?name ?shipping_address () =
+    { billing_address; email; name; shipping_address }
+end
+
+module Payment_method_card_wallet = struct
+  type t = {
+    amex_express_checkout :
+      Payment_method_card_wallet_amex_express_checkout.t option;
+    apple_pay : Payment_method_card_wallet_apple_pay.t option;
+    dynamic_last4 : string option;
+    google_pay : Payment_method_card_wallet_google_pay.t option;
+    link : Payment_method_card_wallet_link.t option;
+    masterpass : Payment_method_card_wallet_masterpass.t option;
+    samsung_pay : Payment_method_card_wallet_samsung_pay.t option;
+    type_ : Schemas_20d14b1e_6.Payment_method_card_wallet_type.t;
+    visa_checkout : Payment_method_card_wallet_visa_checkout.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_card_wallet"
+           (fun
+             amex_express_checkout
+             apple_pay
+             dynamic_last4
+             google_pay
+             link
+             masterpass
+             samsung_pay
+             type_
+             visa_checkout
+           ->
+             {
+               amex_express_checkout;
+               apple_pay;
+               dynamic_last4;
+               google_pay;
+               link;
+               masterpass;
+               samsung_pay;
+               type_;
+               visa_checkout;
+             })
+        |> Jsont.Object.mem "amex_express_checkout"
+             (Jsont.option
+                Payment_method_card_wallet_amex_express_checkout.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amex_express_checkout)
+        |> Jsont.Object.mem "apple_pay"
+             (Jsont.option Payment_method_card_wallet_apple_pay.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apple_pay)
+        |> Jsont.Object.mem "dynamic_last4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.dynamic_last4)
+        |> Jsont.Object.mem "google_pay"
+             (Jsont.option Payment_method_card_wallet_google_pay.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_pay)
+        |> Jsont.Object.mem "link"
+             (Jsont.option Payment_method_card_wallet_link.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "masterpass"
+             (Jsont.option Payment_method_card_wallet_masterpass.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.masterpass)
+        |> Jsont.Object.mem "samsung_pay"
+             (Jsont.option Payment_method_card_wallet_samsung_pay.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.samsung_pay)
+        |> Jsont.Object.mem "type"
+             Schemas_20d14b1e_6.Payment_method_card_wallet_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "visa_checkout"
+             (Jsont.option Payment_method_card_wallet_visa_checkout.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visa_checkout)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?amex_express_checkout ?apple_pay ?dynamic_last4 ?google_pay ?link
+      ?masterpass ?samsung_pay ~type_ ?visa_checkout () =
+    {
+      amex_express_checkout;
+      apple_pay;
+      dynamic_last4;
+      google_pay;
+      link;
+      masterpass;
+      samsung_pay;
+      type_;
+      visa_checkout;
+    }
+end
+
+module Payment_method_card_present_networks = struct
+  type t = { available : string list; preferred : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_card_present_networks"
+           (fun available preferred -> { available; preferred })
+        |> Jsont.Object.mem "available"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.mem "preferred" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.preferred)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~available ?preferred () = { available; preferred }
+end
+
+module Payment_method_card_present = struct
+  type t = {
+    brand : string option;
+    brand_product : string option;
+    cardholder_name : string option;
+    country : string option;
+    description : string option;
+    exp_month : int;
+    exp_year : int;
+    fingerprint : string option;
+    funding : string option;
+    iin : string option;
+    issuer : string option;
+    last4 : string option;
+    networks : Payment_method_card_present_networks.t option;
+    offline :
+      Schemas_20d14b1e_2.Payment_method_details_card_present_offline.t option;
+    preferred_locales : string list option;
+    read_method :
+      Schemas_20d14b1e_2.Payment_method_card_present_read_method.t option;
+    wallet :
+      Schemas_20d14b1e_2
+      .Payment_flows_private_payment_methods_card_present_common_wallet
+      .t
+      option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_card_present"
+           (fun
+             brand
+             brand_product
+             cardholder_name
+             country
+             description
+             exp_month
+             exp_year
+             fingerprint
+             funding
+             iin
+             issuer
+             last4
+             networks
+             offline
+             preferred_locales
+             read_method
+             wallet
+           ->
+             {
+               brand;
+               brand_product;
+               cardholder_name;
+               country;
+               description;
+               exp_month;
+               exp_year;
+               fingerprint;
+               funding;
+               iin;
+               issuer;
+               last4;
+               networks;
+               offline;
+               preferred_locales;
+               read_method;
+               wallet;
+             })
+        |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.mem "brand_product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.brand_product)
+        |> Jsont.Object.mem "cardholder_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.cardholder_name)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "exp_month" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_month)
+        |> Jsont.Object.mem "exp_year" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_year)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "funding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.funding)
+        |> Jsont.Object.mem "iin" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iin)
+        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option Payment_method_card_present_networks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "offline"
+             (Jsont.option
+                Schemas_20d14b1e_2.Payment_method_details_card_present_offline
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.offline)
+        |> Jsont.Object.mem "preferred_locales"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.preferred_locales)
+        |> Jsont.Object.mem "read_method"
+             (Jsont.option
+                Schemas_20d14b1e_2.Payment_method_card_present_read_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_method)
+        |> Jsont.Object.mem "wallet"
+             (Jsont.option
+                Schemas_20d14b1e_2
+                .Payment_flows_private_payment_methods_card_present_common_wallet
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wallet)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?brand ?brand_product ?cardholder_name ?country ?description
+      ~exp_month ~exp_year ?fingerprint ?funding ?iin ?issuer ?last4 ?networks
+      ?offline ?preferred_locales ?read_method ?wallet () =
+    {
+      brand;
+      brand_product;
+      cardholder_name;
+      country;
+      description;
+      exp_month;
+      exp_year;
+      fingerprint;
+      funding;
+      iin;
+      issuer;
+      last4;
+      networks;
+      offline;
+      preferred_locales;
+      read_method;
+      wallet;
+    }
+end
+
+module Payment_method_cashapp = struct
+  type t = { buyer_id : string option; cashtag : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_cashapp"
+           (fun buyer_id cashtag -> { buyer_id; cashtag })
+        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
+        |> Jsont.Object.mem "cashtag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cashtag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?buyer_id ?cashtag () = { buyer_id; cashtag }
+end
+
+module Payment_method_crypto = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Custom_logo = struct
+  type t = { content_type : string option; url : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_logo" (fun content_type url ->
+             { content_type; url })
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?content_type ~url () = { content_type; url }
+end
+
+module Payment_method_custom = struct
+  type t = {
+    display_name : string option;
+    logo : Custom_logo.t option;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_custom"
+           (fun display_name logo type_ -> { display_name; logo; type_ })
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "logo" (Jsont.option Custom_logo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logo)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?display_name ?logo ~type_ () = { display_name; logo; type_ }
+end
+
+module Payment_method_customer_balance = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_eps = struct
+  type t = { bank : Schemas_20d14b1e_6.Payment_method_eps_bank.t option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_eps" (fun bank -> { bank })
+        |> Jsont.Object.mem "bank"
+             (Jsont.option Schemas_20d14b1e_6.Payment_method_eps_bank.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?bank () = { bank }
+end
+
+module Payment_method_fpx_bank = struct
+  type t =
+    | Affin_bank
+    | Agrobank
+    | Alliance_bank
+    | Ambank
+    | Bank_islam
+    | Bank_muamalat
+    | Bank_of_china
+    | Bank_rakyat
+    | Bnp_paribas
+    | Bsn
+    | Cimb
+    | Citibank
+    | Deutsche_bank
+    | Hong_leong_bank
+    | Hsbc
+    | Kfh
+    | Maybank2e
+    | Maybank2u
+    | Mbsb_bank
+    | Ocbc
+    | Pb_enterprise
+    | Public_bank
+    | Rhb
+    | Standard_chartered
+    | Uob
+    | Other of string
+
+  let of_string = function
+    | "affin_bank" -> Affin_bank
+    | "agrobank" -> Agrobank
+    | "alliance_bank" -> Alliance_bank
+    | "ambank" -> Ambank
+    | "bank_islam" -> Bank_islam
+    | "bank_muamalat" -> Bank_muamalat
+    | "bank_of_china" -> Bank_of_china
+    | "bank_rakyat" -> Bank_rakyat
+    | "bnp_paribas" -> Bnp_paribas
+    | "bsn" -> Bsn
+    | "cimb" -> Cimb
+    | "citibank" -> Citibank
+    | "deutsche_bank" -> Deutsche_bank
+    | "hong_leong_bank" -> Hong_leong_bank
+    | "hsbc" -> Hsbc
+    | "kfh" -> Kfh
+    | "maybank2e" -> Maybank2e
+    | "maybank2u" -> Maybank2u
+    | "mbsb_bank" -> Mbsb_bank
+    | "ocbc" -> Ocbc
+    | "pb_enterprise" -> Pb_enterprise
+    | "public_bank" -> Public_bank
+    | "rhb" -> Rhb
+    | "standard_chartered" -> Standard_chartered
+    | "uob" -> Uob
+    | s -> Other s
+
+  let to_string = function
+    | Affin_bank -> "affin_bank"
+    | Agrobank -> "agrobank"
+    | Alliance_bank -> "alliance_bank"
+    | Ambank -> "ambank"
+    | Bank_islam -> "bank_islam"
+    | Bank_muamalat -> "bank_muamalat"
+    | Bank_of_china -> "bank_of_china"
+    | Bank_rakyat -> "bank_rakyat"
+    | Bnp_paribas -> "bnp_paribas"
+    | Bsn -> "bsn"
+    | Cimb -> "cimb"
+    | Citibank -> "citibank"
+    | Deutsche_bank -> "deutsche_bank"
+    | Hong_leong_bank -> "hong_leong_bank"
+    | Hsbc -> "hsbc"
+    | Kfh -> "kfh"
+    | Maybank2e -> "maybank2e"
+    | Maybank2u -> "maybank2u"
+    | Mbsb_bank -> "mbsb_bank"
+    | Ocbc -> "ocbc"
+    | Pb_enterprise -> "pb_enterprise"
+    | Public_bank -> "public_bank"
+    | Rhb -> "rhb"
+    | Standard_chartered -> "standard_chartered"
+    | Uob -> "uob"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payment_method_fpx_bank" ~dec:of_string ~enc:to_string
+           Jsont.string))
+end
+
+module Payment_method_fpx = struct
+  type t = {
+    account_holder_type :
+      Schemas_20d14b1e_6.Payment_method_fpx_account_holder_type.t option;
+    bank : Payment_method_fpx_bank.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_fpx"
+           (fun account_holder_type bank -> { account_holder_type; bank })
+        |> Jsont.Object.mem "account_holder_type"
+             (Jsont.option
+                Schemas_20d14b1e_6.Payment_method_fpx_account_holder_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.account_holder_type)
+        |> Jsont.Object.mem "bank" Payment_method_fpx_bank.jsont
+             ~enc:(fun (r : t) -> r.bank)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?account_holder_type ~bank () = { account_holder_type; bank }
+end
+
+module Payment_method_giropay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_grabpay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_ideal_bank = struct
+  type t =
+    | Abn_amro
+    | Adyen
+    | Asn_bank
+    | Bunq
+    | Buut
+    | Finom
+    | Handelsbanken
+    | Ing
+    | Knab
+    | Mollie
+    | Moneyou
+    | N26
+    | Nn
+    | Rabobank
+    | Regiobank
+    | Revolut
+    | Sns_bank
+    | Triodos_bank
+    | Van_lanschot
+    | Yoursafe
+    | Other of string
+
+  let of_string = function
+    | "abn_amro" -> Abn_amro
+    | "adyen" -> Adyen
+    | "asn_bank" -> Asn_bank
+    | "bunq" -> Bunq
+    | "buut" -> Buut
+    | "finom" -> Finom
+    | "handelsbanken" -> Handelsbanken
+    | "ing" -> Ing
+    | "knab" -> Knab
+    | "mollie" -> Mollie
+    | "moneyou" -> Moneyou
+    | "n26" -> N26
+    | "nn" -> Nn
+    | "rabobank" -> Rabobank
+    | "regiobank" -> Regiobank
+    | "revolut" -> Revolut
+    | "sns_bank" -> Sns_bank
+    | "triodos_bank" -> Triodos_bank
+    | "van_lanschot" -> Van_lanschot
+    | "yoursafe" -> Yoursafe
+    | s -> Other s
+
+  let to_string = function
+    | Abn_amro -> "abn_amro"
+    | Adyen -> "adyen"
+    | Asn_bank -> "asn_bank"
+    | Bunq -> "bunq"
+    | Buut -> "buut"
+    | Finom -> "finom"
+    | Handelsbanken -> "handelsbanken"
+    | Ing -> "ing"
+    | Knab -> "knab"
+    | Mollie -> "mollie"
+    | Moneyou -> "moneyou"
+    | N26 -> "n26"
+    | Nn -> "nn"
+    | Rabobank -> "rabobank"
+    | Regiobank -> "regiobank"
+    | Revolut -> "revolut"
+    | Sns_bank -> "sns_bank"
+    | Triodos_bank -> "triodos_bank"
+    | Van_lanschot -> "van_lanschot"
+    | Yoursafe -> "yoursafe"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payment_method_ideal_bank" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Payment_method_ideal_bic = struct
+  type t =
+    | ABNANL2A
+    | ADYBNL2A
+    | ASNBNL21
+    | BITSNL2A
+    | BUNQNL2A
+    | BUUTNL2A
+    | FNOMNL22
+    | FVLBNL22
+    | HANDNL2A
+    | INGBNL2A
+    | KNABNL2H
+    | MLLENL2A
+    | MOYONL21
+    | NNBANL2G
+    | NTSBDEB1
+    | RABONL2U
+    | RBRBNL21
+    | REVOIE23
+    | REVOLT21
+    | SNSBNL2A
+    | TRIONL2U
+    | Other of string
+
+  let of_string = function
+    | "ABNANL2A" -> ABNANL2A
+    | "ADYBNL2A" -> ADYBNL2A
+    | "ASNBNL21" -> ASNBNL21
+    | "BITSNL2A" -> BITSNL2A
+    | "BUNQNL2A" -> BUNQNL2A
+    | "BUUTNL2A" -> BUUTNL2A
+    | "FNOMNL22" -> FNOMNL22
+    | "FVLBNL22" -> FVLBNL22
+    | "HANDNL2A" -> HANDNL2A
+    | "INGBNL2A" -> INGBNL2A
+    | "KNABNL2H" -> KNABNL2H
+    | "MLLENL2A" -> MLLENL2A
+    | "MOYONL21" -> MOYONL21
+    | "NNBANL2G" -> NNBANL2G
+    | "NTSBDEB1" -> NTSBDEB1
+    | "RABONL2U" -> RABONL2U
+    | "RBRBNL21" -> RBRBNL21
+    | "REVOIE23" -> REVOIE23
+    | "REVOLT21" -> REVOLT21
+    | "SNSBNL2A" -> SNSBNL2A
+    | "TRIONL2U" -> TRIONL2U
+    | s -> Other s
+
+  let to_string = function
+    | ABNANL2A -> "ABNANL2A"
+    | ADYBNL2A -> "ADYBNL2A"
+    | ASNBNL21 -> "ASNBNL21"
+    | BITSNL2A -> "BITSNL2A"
+    | BUNQNL2A -> "BUNQNL2A"
+    | BUUTNL2A -> "BUUTNL2A"
+    | FNOMNL22 -> "FNOMNL22"
+    | FVLBNL22 -> "FVLBNL22"
+    | HANDNL2A -> "HANDNL2A"
+    | INGBNL2A -> "INGBNL2A"
+    | KNABNL2H -> "KNABNL2H"
+    | MLLENL2A -> "MLLENL2A"
+    | MOYONL21 -> "MOYONL21"
+    | NNBANL2G -> "NNBANL2G"
+    | NTSBDEB1 -> "NTSBDEB1"
+    | RABONL2U -> "RABONL2U"
+    | RBRBNL21 -> "RBRBNL21"
+    | REVOIE23 -> "REVOIE23"
+    | REVOLT21 -> "REVOLT21"
+    | SNSBNL2A -> "SNSBNL2A"
+    | TRIONL2U -> "TRIONL2U"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payment_method_ideal_bic" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Payment_method_ideal = struct
+  type t = {
+    bank : Payment_method_ideal_bank.t option;
+    bic : Payment_method_ideal_bic.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_ideal" (fun bank bic ->
+             { bank; bic })
+        |> Jsont.Object.mem "bank"
+             (Jsont.option Payment_method_ideal_bank.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank)
+        |> Jsont.Object.mem "bic" (Jsont.option Payment_method_ideal_bic.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?bank ?bic () = { bank; bic }
+end
+
+module Payment_method_interac_present = struct
+  type t = {
+    brand : string option;
+    cardholder_name : string option;
+    country : string option;
+    description : string option;
+    exp_month : int;
+    exp_year : int;
+    fingerprint : string option;
+    funding : string option;
+    iin : string option;
+    issuer : string option;
+    last4 : string option;
+    networks : Payment_method_card_present_networks.t option;
+    preferred_locales : string list option;
+    read_method :
+      Schemas_20d14b1e_2.Payment_method_card_present_read_method.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_interac_present"
+           (fun
+             brand
+             cardholder_name
+             country
+             description
+             exp_month
+             exp_year
+             fingerprint
+             funding
+             iin
+             issuer
+             last4
+             networks
+             preferred_locales
+             read_method
+           ->
+             {
+               brand;
+               cardholder_name;
+               country;
+               description;
+               exp_month;
+               exp_year;
+               fingerprint;
+               funding;
+               iin;
+               issuer;
+               last4;
+               networks;
+               preferred_locales;
+               read_method;
+             })
+        |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.mem "cardholder_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.cardholder_name)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "exp_month" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_month)
+        |> Jsont.Object.mem "exp_year" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.exp_year)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "funding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.funding)
+        |> Jsont.Object.mem "iin" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iin)
+        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option Payment_method_card_present_networks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "preferred_locales"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.preferred_locales)
+        |> Jsont.Object.mem "read_method"
+             (Jsont.option
+                Schemas_20d14b1e_2.Payment_method_card_present_read_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?brand ?cardholder_name ?country ?description ~exp_month ~exp_year
+      ?fingerprint ?funding ?iin ?issuer ?last4 ?networks ?preferred_locales
+      ?read_method () =
+    {
+      brand;
+      cardholder_name;
+      country;
+      description;
+      exp_month;
+      exp_year;
+      fingerprint;
+      funding;
+      iin;
+      issuer;
+      last4;
+      networks;
+      preferred_locales;
+      read_method;
+    }
+end
+
+module Payment_method_kakao_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_flows_private_payment_methods_klarna_dob = struct
+  type t = { day : int option; month : int option; year : int option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Payment_flows_private_payment_methods_klarna_dob"
+           (fun day month year -> { day; month; year })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?day ?month ?year () = { day; month; year }
+end
+
+module Payment_method_klarna = struct
+  type t = { dob : Payment_flows_private_payment_methods_klarna_dob.t option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_klarna" (fun dob -> { dob })
+        |> Jsont.Object.mem "dob"
+             (Jsont.option
+                Payment_flows_private_payment_methods_klarna_dob.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dob)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?dob () = { dob }
+end
+
+module Payment_method_konbini = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_kr_card = struct
+  type t = {
+    brand : Schemas_20d14b1e_6.Payment_method_kr_card_brand.t option;
+    last4 : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_kr_card" (fun brand last4 ->
+             { brand; last4 })
+        |> Jsont.Object.mem "brand"
+             (Jsont.option Schemas_20d14b1e_6.Payment_method_kr_card_brand.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?brand ?last4 () = { brand; last4 }
+end
+
+module Payment_method_link = struct
+  type t = { email : string option; persistent_token : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_link"
+           (fun email persistent_token -> { email; persistent_token })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "persistent_token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.persistent_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?email ?persistent_token () = { email; persistent_token }
+end
+
+module Payment_method_mb_way = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_mobilepay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_multibanco = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_naver_pay_funding = struct
+  type t = Card | Points | Other of string
+
+  let of_string = function "card" -> Card | "points" -> Points | s -> Other s
+  let to_string = function Card -> "card" | Points -> "points" | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payment_method_naver_pay_funding" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Payment_method_naver_pay = struct
+  type t = {
+    buyer_id : string option;
+    funding : Payment_method_naver_pay_funding.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_naver_pay"
+           (fun buyer_id funding -> { buyer_id; funding })
+        |> Jsont.Object.mem "buyer_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.buyer_id)
+        |> Jsont.Object.mem "funding" Payment_method_naver_pay_funding.jsont
+             ~enc:(fun (r : t) -> r.funding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?buyer_id ~funding () = { buyer_id; funding }
+end
+
+module Payment_method_nz_bank_account = struct
+  type t = {
+    account_holder_name : string option;
+    bank_code : string;
+    bank_name : string;
+    branch_code : string;
+    last4 : string;
+    suffix : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_nz_bank_account"
+           (fun
+             account_holder_name bank_code bank_name branch_code last4 suffix ->
+             {
+               account_holder_name;
+               bank_code;
+               bank_name;
+               branch_code;
+               last4;
+               suffix;
+             })
+        |> Jsont.Object.mem "account_holder_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.account_holder_name)
+        |> Jsont.Object.mem "bank_code"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bank_code)
+        |> Jsont.Object.mem "bank_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bank_name)
+        |> Jsont.Object.mem "branch_code"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.branch_code)
+        |> Jsont.Object.mem "last4" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.last4)
+        |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.suffix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?account_holder_name ~bank_code ~bank_name ~branch_code ~last4
+      ?suffix () =
+    { account_holder_name; bank_code; bank_name; branch_code; last4; suffix }
+end
+
+module Payment_method_oxxo = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_p24_bank = struct
+  type t =
+    | Alior_bank
+    | Bank_millennium
+    | Bank_nowy_bfg_sa
+    | Bank_pekao_sa
+    | Banki_spbdzielcze
+    | Blik
+    | Bnp_paribas
+    | Boz
+    | Citi_handlowy
+    | Credit_agricole
+    | Envelobank
+    | Etransfer_pocztowy24
+    | Getin_bank
+    | Ideabank
+    | Ing
+    | Inteligo
+    | Mbank_mtransfer
+    | Nest_przelew
+    | Noble_pay
+    | Pbac_z_ipko
+    | Plus_bank
+    | Santander_przelew24
+    | Tmobile_usbugi_bankowe
+    | Toyota_bank
+    | Velobank
+    | Volkswagen_bank
+    | Other of string
+
+  let of_string = function
+    | "alior_bank" -> Alior_bank
+    | "bank_millennium" -> Bank_millennium
+    | "bank_nowy_bfg_sa" -> Bank_nowy_bfg_sa
+    | "bank_pekao_sa" -> Bank_pekao_sa
+    | "banki_spbdzielcze" -> Banki_spbdzielcze
+    | "blik" -> Blik
+    | "bnp_paribas" -> Bnp_paribas
+    | "boz" -> Boz
+    | "citi_handlowy" -> Citi_handlowy
+    | "credit_agricole" -> Credit_agricole
+    | "envelobank" -> Envelobank
+    | "etransfer_pocztowy24" -> Etransfer_pocztowy24
+    | "getin_bank" -> Getin_bank
+    | "ideabank" -> Ideabank
+    | "ing" -> Ing
+    | "inteligo" -> Inteligo
+    | "mbank_mtransfer" -> Mbank_mtransfer
+    | "nest_przelew" -> Nest_przelew
+    | "noble_pay" -> Noble_pay
+    | "pbac_z_ipko" -> Pbac_z_ipko
+    | "plus_bank" -> Plus_bank
+    | "santander_przelew24" -> Santander_przelew24
+    | "tmobile_usbugi_bankowe" -> Tmobile_usbugi_bankowe
+    | "toyota_bank" -> Toyota_bank
+    | "velobank" -> Velobank
+    | "volkswagen_bank" -> Volkswagen_bank
+    | s -> Other s
+
+  let to_string = function
+    | Alior_bank -> "alior_bank"
+    | Bank_millennium -> "bank_millennium"
+    | Bank_nowy_bfg_sa -> "bank_nowy_bfg_sa"
+    | Bank_pekao_sa -> "bank_pekao_sa"
+    | Banki_spbdzielcze -> "banki_spbdzielcze"
+    | Blik -> "blik"
+    | Bnp_paribas -> "bnp_paribas"
+    | Boz -> "boz"
+    | Citi_handlowy -> "citi_handlowy"
+    | Credit_agricole -> "credit_agricole"
+    | Envelobank -> "envelobank"
+    | Etransfer_pocztowy24 -> "etransfer_pocztowy24"
+    | Getin_bank -> "getin_bank"
+    | Ideabank -> "ideabank"
+    | Ing -> "ing"
+    | Inteligo -> "inteligo"
+    | Mbank_mtransfer -> "mbank_mtransfer"
+    | Nest_przelew -> "nest_przelew"
+    | Noble_pay -> "noble_pay"
+    | Pbac_z_ipko -> "pbac_z_ipko"
+    | Plus_bank -> "plus_bank"
+    | Santander_przelew24 -> "santander_przelew24"
+    | Tmobile_usbugi_bankowe -> "tmobile_usbugi_bankowe"
+    | Toyota_bank -> "toyota_bank"
+    | Velobank -> "velobank"
+    | Volkswagen_bank -> "volkswagen_bank"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payment_method_p24_bank" ~dec:of_string ~enc:to_string
+           Jsont.string))
+end
+
+module Payment_method_p24 = struct
+  type t = { bank : Payment_method_p24_bank.t option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_p24" (fun bank -> { bank })
+        |> Jsont.Object.mem "bank" (Jsont.option Payment_method_p24_bank.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bank)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?bank () = { bank }
+end
+
+module Payment_method_pay_by_bank = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_payco = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_paynow = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_paypal = struct
+  type t = {
+    country : string option;
+    payer_email : string option;
+    payer_id : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_paypal"
+           (fun country payer_email payer_id ->
+             { country; payer_email; payer_id })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "payer_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payer_email)
+        |> Jsont.Object.mem "payer_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payer_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?country ?payer_email ?payer_id () =
+    { country; payer_email; payer_id }
+end
+
+module Payment_method_paypay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_payto = struct
+  type t = {
+    bsb_number : string option;
+    last4 : string option;
+    pay_id : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_payto"
+           (fun bsb_number last4 pay_id -> { bsb_number; last4; pay_id })
+        |> Jsont.Object.mem "bsb_number" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bsb_number)
+        |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last4)
+        |> Jsont.Object.mem "pay_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pay_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?bsb_number ?last4 ?pay_id () = { bsb_number; last4; pay_id }
+end
+
+module Payment_method_pix = struct
+  type t = { fingerprint : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_pix" (fun fingerprint ->
+             { fingerprint })
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?fingerprint () = { fingerprint }
+end
+
+module Payment_method_promptpay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_revolut_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_samsung_pay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_satispay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_scalapay = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_sequra = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_sofort = struct
+  type t = { country : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_sofort" (fun country ->
+             { country })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?country () = { country }
+end
+
+module Payment_method_sunbit = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_swish = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_twint = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Payment_method_type = struct
+  type t =
+    | Acss_debit
+    | Affirm
+    | Afterpay_clearpay
+    | Alipay
+    | Alma
+    | Amazon_pay
+    | Au_becs_debit
+    | Bacs_debit
+    | Bancontact
+    | Billie
+    | Bizum
+    | Blik
+    | Boleto
+    | Card
+    | Card_present
+    | Cashapp
+    | Crypto
+    | Custom
+    | Customer_balance
+    | Eps
+    | Fpx
+    | Giropay
+    | Grabpay
+    | Ideal
+    | Interac_present
+    | Kakao_pay
+    | Klarna
+    | Konbini
+    | Kr_card
+    | Link
+    | Mb_way
+    | Mobilepay
+    | Multibanco
+    | Naver_pay
+    | Nz_bank_account
+    | Oxxo
+    | P24
+    | Pay_by_bank
+    | Payco
+    | Paynow
+    | Paypal
+    | Paypay
+    | Payto
+    | Pix
+    | Promptpay
+    | Revolut_pay
+    | Samsung_pay
+    | Satispay
+    | Scalapay
+    | Sepa_debit
+    | Sequra
+    | Sofort
+    | Sunbit
+    | Swish
+    | Twint
+    | Upi
+    | Us_bank_account
+    | Wechat_pay
+    | Zip
+    | Other of string
+
+  let of_string = function
+    | "acss_debit" -> Acss_debit
+    | "affirm" -> Affirm
+    | "afterpay_clearpay" -> Afterpay_clearpay
+    | "alipay" -> Alipay
+    | "alma" -> Alma
+    | "amazon_pay" -> Amazon_pay
+    | "au_becs_debit" -> Au_becs_debit
+    | "bacs_debit" -> Bacs_debit
+    | "bancontact" -> Bancontact
+    | "billie" -> Billie
+    | "bizum" -> Bizum
+    | "blik" -> Blik
+    | "boleto" -> Boleto
+    | "card" -> Card
+    | "card_present" -> Card_present
+    | "cashapp" -> Cashapp
+    | "crypto" -> Crypto
+    | "custom" -> Custom
+    | "customer_balance" -> Customer_balance
+    | "eps" -> Eps
+    | "fpx" -> Fpx
+    | "giropay" -> Giropay
+    | "grabpay" -> Grabpay
+    | "ideal" -> Ideal
+    | "interac_present" -> Interac_present
+    | "kakao_pay" -> Kakao_pay
+    | "klarna" -> Klarna
+    | "konbini" -> Konbini
+    | "kr_card" -> Kr_card
+    | "link" -> Link
+    | "mb_way" -> Mb_way
+    | "mobilepay" -> Mobilepay
+    | "multibanco" -> Multibanco
+    | "naver_pay" -> Naver_pay
+    | "nz_bank_account" -> Nz_bank_account
+    | "oxxo" -> Oxxo
+    | "p24" -> P24
+    | "pay_by_bank" -> Pay_by_bank
+    | "payco" -> Payco
+    | "paynow" -> Paynow
+    | "paypal" -> Paypal
+    | "paypay" -> Paypay
+    | "payto" -> Payto
+    | "pix" -> Pix
+    | "promptpay" -> Promptpay
+    | "revolut_pay" -> Revolut_pay
+    | "samsung_pay" -> Samsung_pay
+    | "satispay" -> Satispay
+    | "scalapay" -> Scalapay
+    | "sepa_debit" -> Sepa_debit
+    | "sequra" -> Sequra
+    | "sofort" -> Sofort
+    | "sunbit" -> Sunbit
+    | "swish" -> Swish
+    | "twint" -> Twint
+    | "upi" -> Upi
+    | "us_bank_account" -> Us_bank_account
+    | "wechat_pay" -> Wechat_pay
+    | "zip" -> Zip
+    | s -> Other s
+
+  let to_string = function
+    | Acss_debit -> "acss_debit"
+    | Affirm -> "affirm"
+    | Afterpay_clearpay -> "afterpay_clearpay"
+    | Alipay -> "alipay"
+    | Alma -> "alma"
+    | Amazon_pay -> "amazon_pay"
+    | Au_becs_debit -> "au_becs_debit"
+    | Bacs_debit -> "bacs_debit"
+    | Bancontact -> "bancontact"
+    | Billie -> "billie"
+    | Bizum -> "bizum"
+    | Blik -> "blik"
+    | Boleto -> "boleto"
+    | Card -> "card"
+    | Card_present -> "card_present"
+    | Cashapp -> "cashapp"
+    | Crypto -> "crypto"
+    | Custom -> "custom"
+    | Customer_balance -> "customer_balance"
+    | Eps -> "eps"
+    | Fpx -> "fpx"
+    | Giropay -> "giropay"
+    | Grabpay -> "grabpay"
+    | Ideal -> "ideal"
+    | Interac_present -> "interac_present"
+    | Kakao_pay -> "kakao_pay"
+    | Klarna -> "klarna"
+    | Konbini -> "konbini"
+    | Kr_card -> "kr_card"
+    | Link -> "link"
+    | Mb_way -> "mb_way"
+    | Mobilepay -> "mobilepay"
+    | Multibanco -> "multibanco"
+    | Naver_pay -> "naver_pay"
+    | Nz_bank_account -> "nz_bank_account"
+    | Oxxo -> "oxxo"
+    | P24 -> "p24"
+    | Pay_by_bank -> "pay_by_bank"
+    | Payco -> "payco"
+    | Paynow -> "paynow"
+    | Paypal -> "paypal"
+    | Paypay -> "paypay"
+    | Payto -> "payto"
+    | Pix -> "pix"
+    | Promptpay -> "promptpay"
+    | Revolut_pay -> "revolut_pay"
+    | Samsung_pay -> "samsung_pay"
+    | Satispay -> "satispay"
+    | Scalapay -> "scalapay"
+    | Sepa_debit -> "sepa_debit"
+    | Sequra -> "sequra"
+    | Sofort -> "sofort"
+    | Sunbit -> "sunbit"
+    | Swish -> "swish"
+    | Twint -> "twint"
+    | Upi -> "upi"
+    | Us_bank_account -> "us_bank_account"
+    | Wechat_pay -> "wechat_pay"
+    | Zip -> "zip"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payment_method_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
+end
+
+module Payment_method_upi = struct
+  type t = { vpa : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_upi" (fun vpa -> { vpa })
+        |> Jsont.Object.mem "vpa" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.vpa)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?vpa () = { vpa }
 end

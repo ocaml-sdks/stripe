@@ -2112,7 +2112,7 @@ module Checkout_acss_debit_mandate_options = struct
       Schemas_20d14b1e_2.Mandate_acss_debit_default_for_item.t list option;
     interval_description : string option;
     payment_schedule :
-      Schemas_20d14b1e_8.Checkout_acss_debit_mandate_options_payment_schedule.t
+      Schemas_20d14b1e_7.Checkout_acss_debit_mandate_options_payment_schedule.t
       option;
     transaction_type :
       Checkout_acss_debit_mandate_options_transaction_type.t option;
@@ -2150,7 +2150,7 @@ module Checkout_acss_debit_mandate_options = struct
                r.interval_description)
         |> Jsont.Object.mem "payment_schedule"
              (Jsont.option
-                Schemas_20d14b1e_8
+                Schemas_20d14b1e_7
                 .Checkout_acss_debit_mandate_options_payment_schedule
                 .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.payment_schedule)
@@ -2852,17 +2852,17 @@ end
 module Checkout_customer_balance_bank_transfer_payment_method_options = struct
   type t = {
     eu_bank_transfer :
-      Schemas_20d14b1e_9.Payment_method_options_customer_balance_eu_bank_account
+      Schemas_20d14b1e_8.Payment_method_options_customer_balance_eu_bank_account
       .t
       option;
     requested_address_types :
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Payment_method_options_customer_balance_bank_transfer_requested_address_types_item
       .t
       list
       option;
     type_ :
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Payment_method_options_customer_balance_bank_transfer_type
       .t
       option;
@@ -2878,7 +2878,7 @@ module Checkout_customer_balance_bank_transfer_payment_method_options = struct
              { eu_bank_transfer; requested_address_types; type_ })
         |> Jsont.Object.mem "eu_bank_transfer"
              (Jsont.option
-                Schemas_20d14b1e_9
+                Schemas_20d14b1e_8
                 .Payment_method_options_customer_balance_eu_bank_account
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2886,14 +2886,14 @@ module Checkout_customer_balance_bank_transfer_payment_method_options = struct
         |> Jsont.Object.mem "requested_address_types"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Payment_method_options_customer_balance_bank_transfer_requested_address_types_item
                    .jsont))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.requested_address_types)
         |> Jsont.Object.mem "type"
              (Jsont.option
-                Schemas_20d14b1e_9
+                Schemas_20d14b1e_8
                 .Payment_method_options_customer_balance_bank_transfer_type
                 .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.type_)
@@ -3336,10 +3336,10 @@ end
 module Mandate_options_payto = struct
   type t = {
     amount : int64 option;
-    amount_type : Schemas_20d14b1e_9.Mandate_options_payto_amount_type.t option;
+    amount_type : Schemas_20d14b1e_8.Mandate_options_payto_amount_type.t option;
     end_date : string option;
     payment_schedule :
-      Schemas_20d14b1e_9.Mandate_options_payto_payment_schedule.t option;
+      Schemas_20d14b1e_8.Mandate_options_payto_payment_schedule.t option;
     payments_per_period : int option;
     purpose : Schemas_20d14b1e_2.Mandate_payto_purpose.t option;
     start_date : string option;
@@ -3371,13 +3371,13 @@ module Mandate_options_payto = struct
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
         |> Jsont.Object.mem "amount_type"
              (Jsont.option
-                Schemas_20d14b1e_9.Mandate_options_payto_amount_type.jsont)
+                Schemas_20d14b1e_8.Mandate_options_payto_amount_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount_type)
         |> Jsont.Object.mem "end_date" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_date)
         |> Jsont.Object.mem "payment_schedule"
              (Jsont.option
-                Schemas_20d14b1e_9.Mandate_options_payto_payment_schedule.jsont)
+                Schemas_20d14b1e_8.Mandate_options_payto_payment_schedule.jsont)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
                r.payment_schedule)
         |> Jsont.Object.mem "payments_per_period" (Jsont.option Jsont.int)

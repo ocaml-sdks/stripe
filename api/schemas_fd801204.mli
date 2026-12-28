@@ -483,7 +483,7 @@ end
 module Quote_test_clock : sig
   type t =
     | String of string
-    | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
+    | Test_helpers_test_clock of Schemas_20d14b1e_11.Test_helpers_test_clock.t
         (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

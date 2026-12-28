@@ -2,71 +2,6 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Whether the card was present at the point of sale for the authorization.
-
-@canonical Stripe_api.Issuing_authorization_card_presence *)
-module Issuing_authorization_card_presence : sig
-  type t =
-    | Not_present
-    | Present
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The cardholder to whom this authorization belongs.
-
-@canonical Stripe_api.Issuing_authorization_cardholder *)
-module Issuing_authorization_cardholder : sig
-  type t =
-    | String of string
-    | Issuing_cardholder of Schemas_20d14b1e_4.Issuing_cardholder.t
-        (** An Issuing [Cardholder] object represents an individual or business entity who is {{:https://docs.stripe.com/issuing} issued} cards.
-
-Related guide: {{:https://docs.stripe.com/issuing/cards/virtual/issue-cards#create-cardholder} How to create a cardholder} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [cardholder_prompt_data] member of {!Stripe_api.Issuing_authorization_fleet_data.t}.
-
-@canonical Stripe_api.Issuing_authorization_fleet_cardholder_prompt_data *)
-module Issuing_authorization_fleet_cardholder_prompt_data : sig
-  type t = {
-    alphanumeric_id : string option;
-        (** \[Deprecated\] An alphanumeric ID, though typical point of sales only support numeric entry. The card program can be configured to prompt for a vehicle ID, driver ID, or generic ID. *)
-    driver_id : string option;  (** Driver ID. *)
-    odometer : int option;  (** Odometer reading. *)
-    unspecified_id : string option;
-        (** An alphanumeric ID. This field is used when a vehicle ID, driver ID, or generic ID is entered by the cardholder, but the merchant or card network did not specify the prompt type. *)
-    user_id : string option;  (** User ID. *)
-    vehicle_number : string option;  (** Vehicle number. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?alphanumeric_id:string ->
-    ?driver_id:string ->
-    ?odometer:int ->
-    ?unspecified_id:string ->
-    ?user_id:string ->
-    ?vehicle_number:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** The type of purchase.
 
 @canonical Stripe_api.Issuing_authorization_fleet_data_purchase_type *)
@@ -189,7 +124,8 @@ end
 module Issuing_authorization_fleet_data : sig
   type t = {
     cardholder_prompt_data :
-      Issuing_authorization_fleet_cardholder_prompt_data.t option;
+      Schemas_20d14b1e_4.Issuing_authorization_fleet_cardholder_prompt_data.t
+      option;
         (** Answers to prompts presented to the cardholder at the point of sale. Prompted fields vary depending on the configuration of your physical fleet cards. Typical points of sale support only numeric entry. *)
     purchase_type : Issuing_authorization_fleet_data_purchase_type.t option;
         (** The type of purchase. *)
@@ -204,7 +140,8 @@ module Issuing_authorization_fleet_data : sig
   (** JSON codec. *)
 
   val make :
-    ?cardholder_prompt_data:Issuing_authorization_fleet_cardholder_prompt_data.t ->
+    ?cardholder_prompt_data:
+      Schemas_20d14b1e_4.Issuing_authorization_fleet_cardholder_prompt_data.t ->
     ?purchase_type:Issuing_authorization_fleet_data_purchase_type.t ->
     ?reported_breakdown:Issuing_authorization_fleet_reported_breakdown.t ->
     ?service_type:Issuing_authorization_fleet_data_service_type.t ->
@@ -2444,4 +2381,115 @@ module Topup_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** Transaction type: [tax_fund], [adjustment], [advance], [advance_funding], [anticipation_repayment], [application_fee], [application_fee_refund], [charge], [climate_order_purchase], [climate_order_refund], [connect_collection_transfer], [contribution], [inbound_transfer], [inbound_transfer_reversal], [issuing_authorization_hold], [issuing_authorization_release], [issuing_dispute], [issuing_dispute_provisional_credit], [issuing_dispute_provisional_credit_reversal], [issuing_transaction], [obligation_outbound], [obligation_reversal_inbound], [payment], [payment_failure_refund], [payment_network_reserve_hold], [payment_network_reserve_release], [payment_refund], [payment_reversal], [payment_unreconciled], [payout], [payout_cancel], [payout_failure], [payout_minimum_balance_hold], [payout_minimum_balance_release], [refund], [refund_failure], [reserve_transaction], [reserved_funds], [reserve_hold], [reserve_release], [stripe_fee], [stripe_fx_fee], [stripe_balance_payment_debit], [stripe_balance_payment_debit_reversal], [tax_fee], [topup], [topup_reversal], [transfer], [transfer_cancel], [transfer_failure], [transfer_refund], or [fee_credit_funding]. Learn more about {{:https://stripe.com/docs/reports/balance-transaction-types} balance transaction types and what they represent}. To classify transactions for accounting purposes, consider [reporting_category] instead.
+
+@canonical Stripe_api.Balance_transaction_type *)
+module Balance_transaction_type : sig
+  type t =
+    | Adjustment
+    | Advance
+    | Advance_funding
+    | Anticipation_repayment
+    | Application_fee
+    | Application_fee_refund
+    | Charge
+    | Climate_order_purchase
+    | Climate_order_refund
+    | Connect_collection_transfer
+    | Contribution
+    | Fee_credit_funding
+    | Inbound_transfer
+    | Inbound_transfer_reversal
+    | Issuing_authorization_hold
+    | Issuing_authorization_release
+    | Issuing_dispute
+    | Issuing_dispute_provisional_credit
+    | Issuing_dispute_provisional_credit_reversal
+    | Issuing_transaction
+    | Obligation_outbound
+    | Obligation_reversal_inbound
+    | Payment
+    | Payment_failure_refund
+    | Payment_network_reserve_hold
+    | Payment_network_reserve_release
+    | Payment_refund
+    | Payment_reversal
+    | Payment_unreconciled
+    | Payout
+    | Payout_cancel
+    | Payout_failure
+    | Payout_minimum_balance_hold
+    | Payout_minimum_balance_release
+    | Refund
+    | Refund_failure
+    | Reserve_hold
+    | Reserve_release
+    | Reserve_transaction
+    | Reserved_funds
+    | Stripe_balance_payment_debit
+    | Stripe_balance_payment_debit_reversal
+    | Stripe_fee
+    | Stripe_fx_fee
+    | Tax_fee
+    | Tax_fund
+    | Topup
+    | Topup_reversal
+    | Transfer
+    | Transfer_cancel
+    | Transfer_failure
+    | Transfer_refund
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of object that created the application fee.
+
+@canonical Stripe_api.Platform_earning_fee_source_type *)
+module Platform_earning_fee_source_type : sig
+  type t =
+    | Charge
+    | Payout
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [fee_source] member of {!Stripe_api.Application_fee.t}.
+
+@canonical Stripe_api.Platform_earning_fee_source *)
+module Platform_earning_fee_source : sig
+  type t = {
+    charge : string option;  (** Charge ID that created this application fee. *)
+    payout : string option;  (** Payout ID that created this application fee. *)
+    type_ : Platform_earning_fee_source_type.t;
+        (** Type of object that created the application fee. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?charge:string ->
+    ?payout:string ->
+    type_:Platform_earning_fee_source_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end

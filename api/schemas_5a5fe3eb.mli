@@ -247,7 +247,7 @@ Always ["credit_note_line_item"]: [make] sets it. *)
     tax_rates : Schemas_a6ac4c1d.Tax_rate.t list;
         (** The tax rates which apply to the line item. *)
     taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
         (** The tax information of the line item. *)
     type_ : Credit_note_line_item_type.t;
@@ -274,7 +274,7 @@ Always ["credit_note_line_item"]: [make] sets it. *)
     pretax_credit_amounts:Credit_notes_pretax_credit_amount.t list ->
     ?quantity:int ->
     tax_rates:Schemas_a6ac4c1d.Tax_rate.t list ->
-    ?taxes:Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list ->
+    ?taxes:Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list ->
     type_:Credit_note_line_item_type.t ->
     ?unit_amount:int64 ->
     ?unit_amount_decimal:string ->
@@ -613,7 +613,7 @@ Always ["credit_note"]: [make] sets it. *)
     total_excluding_tax : int64 option;
         (** The integer amount in cents (or local equivalent) representing the total amount of the credit note, excluding tax, but including discounts. *)
     total_taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
         (** The aggregate tax information for all line items. *)
     type_ : Credit_note_type.t;
@@ -657,7 +657,7 @@ Always ["credit_note"]: [make] sets it. *)
     total:int64 ->
     ?total_excluding_tax:int64 ->
     ?total_taxes:
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list ->
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list ->
     type_:Credit_note_type.t ->
     ?voided_at:Ptime.t ->
     unit ->

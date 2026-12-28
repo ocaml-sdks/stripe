@@ -2,135 +2,21 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Type of the [shipping_address] member of {!Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction.t}.
-
-@canonical Stripe_api.Dispute_transaction_shipping_address *)
-module Dispute_transaction_shipping_address : sig
-  type t = {
-    city : string option;  (** City, district, suburb, town, or village. *)
-    country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
-    line1 : string option;
-        (** Address line 1, such as the street, PO Box, or company name. *)
-    line2 : string option;
-        (** Address line 2, such as the apartment, suite, unit, or building. *)
-    postal_code : string option;  (** ZIP or postal code. *)
-    state : string option;
-        (** State, county, province, or region ({{:https://en.wikipedia.org/wiki/ISO_3166-2} ISO 3166-2}). *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?city:string ->
-    ?country:string ->
-    ?line1:string ->
-    ?line2:string ->
-    ?postal_code:string ->
-    ?state:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [disputed_transaction] member of {!Stripe_api.Dispute_enhanced_evidence_visa_compelling_evidence3.t}.
-
-@canonical Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction *)
-module Dispute_visa_compelling_evidence3_disputed_transaction : sig
-  type t = {
-    customer_account_id : string option;
-        (** User Account ID used to log into business platform. Must be recognizable by the user. *)
-    customer_device_fingerprint : string option;
-        (** Unique identifier of the cardholder’s device derived from a combination of at least two hardware and software attributes. Must be at least 20 characters. *)
-    customer_device_id : string option;
-        (** Unique identifier of the cardholder’s device such as a device serial number (e.g., International Mobile Equipment Identity \[IMEI\]). Must be at least 15 characters. *)
-    customer_email_address : string option;
-        (** The email address of the customer. *)
-    customer_purchase_ip : string option;
-        (** The IP address that the customer used when making the purchase. *)
-    merchandise_or_services :
-      Schemas_20d14b1e_3
-      .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
-      .t
-      option;
-        (** Categorization of disputed payment. *)
-    product_description : string option;
-        (** A description of the product or service that was sold. *)
-    shipping_address : Dispute_transaction_shipping_address.t option;
-        (** The address to which a physical product was shipped. All fields are required for Visa Compelling Evidence 3.0 evidence submission. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?customer_account_id:string ->
-    ?customer_device_fingerprint:string ->
-    ?customer_device_id:string ->
-    ?customer_email_address:string ->
-    ?customer_purchase_ip:string ->
-    ?merchandise_or_services:
-      Schemas_20d14b1e_3
-      .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
-      .t ->
-    ?product_description:string ->
-    ?shipping_address:Dispute_transaction_shipping_address.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [prior_undisputed_transactions] member of {!Stripe_api.Dispute_enhanced_evidence_visa_compelling_evidence3.t}.
-
-@canonical Stripe_api.Dispute_visa_compelling_evidence3_prior_undisputed_transaction *)
-module Dispute_visa_compelling_evidence3_prior_undisputed_transaction : sig
-  type t = {
-    charge : string;
-        (** Stripe charge ID for the Visa Compelling Evidence 3.0 eligible prior charge. *)
-    customer_account_id : string option;
-        (** User Account ID used to log into business platform. Must be recognizable by the user. *)
-    customer_device_fingerprint : string option;
-        (** Unique identifier of the cardholder’s device derived from a combination of at least two hardware and software attributes. Must be at least 20 characters. *)
-    customer_device_id : string option;
-        (** Unique identifier of the cardholder’s device such as a device serial number (e.g., International Mobile Equipment Identity \[IMEI\]). Must be at least 15 characters. *)
-    customer_email_address : string option;
-        (** The email address of the customer. *)
-    customer_purchase_ip : string option;
-        (** The IP address that the customer used when making the purchase. *)
-    product_description : string option;
-        (** A description of the product or service that was sold. *)
-    shipping_address : Dispute_transaction_shipping_address.t option;
-        (** The address to which a physical product was shipped. All fields are required for Visa Compelling Evidence 3.0 evidence submission. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    charge:string ->
-    ?customer_account_id:string ->
-    ?customer_device_fingerprint:string ->
-    ?customer_device_id:string ->
-    ?customer_email_address:string ->
-    ?customer_purchase_ip:string ->
-    ?product_description:string ->
-    ?shipping_address:Dispute_transaction_shipping_address.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [visa_compelling_evidence_3] member of {!Stripe_api.Dispute_enhanced_evidence.t}.
 
 @canonical Stripe_api.Dispute_enhanced_evidence_visa_compelling_evidence3 *)
 module Dispute_enhanced_evidence_visa_compelling_evidence3 : sig
   type t = {
     disputed_transaction :
-      Dispute_visa_compelling_evidence3_disputed_transaction.t option;
+      Schemas_20d14b1e_3.Dispute_visa_compelling_evidence3_disputed_transaction
+      .t
+      option;
         (** Disputed transaction details for Visa Compelling Evidence 3.0 evidence submission. *)
     prior_undisputed_transactions :
-      Dispute_visa_compelling_evidence3_prior_undisputed_transaction.t list;
+      Schemas_20d14b1e_3
+      .Dispute_visa_compelling_evidence3_prior_undisputed_transaction
+      .t
+      list;
         (** List of exactly two prior undisputed transaction objects for Visa Compelling Evidence 3.0 evidence submission. *)
   }
 
@@ -139,9 +25,13 @@ module Dispute_enhanced_evidence_visa_compelling_evidence3 : sig
 
   val make :
     ?disputed_transaction:
-      Dispute_visa_compelling_evidence3_disputed_transaction.t ->
+      Schemas_20d14b1e_3.Dispute_visa_compelling_evidence3_disputed_transaction
+      .t ->
     prior_undisputed_transactions:
-      Dispute_visa_compelling_evidence3_prior_undisputed_transaction.t list ->
+      Schemas_20d14b1e_3
+      .Dispute_visa_compelling_evidence3_prior_undisputed_transaction
+      .t
+      list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2739,6 +2629,71 @@ Always ["issuing.card"]: [make] sets it. *)
     status:Issuing_card_status.t ->
     type_:Issuing_card_type.t ->
     ?wallets:Issuing_card_wallets.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether the card was present at the point of sale for the authorization.
+
+@canonical Stripe_api.Issuing_authorization_card_presence *)
+module Issuing_authorization_card_presence : sig
+  type t =
+    | Not_present
+    | Present
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The cardholder to whom this authorization belongs.
+
+@canonical Stripe_api.Issuing_authorization_cardholder *)
+module Issuing_authorization_cardholder : sig
+  type t =
+    | String of string
+    | Issuing_cardholder of Issuing_cardholder.t
+        (** An Issuing [Cardholder] object represents an individual or business entity who is {{:https://docs.stripe.com/issuing} issued} cards.
+
+Related guide: {{:https://docs.stripe.com/issuing/cards/virtual/issue-cards#create-cardholder} How to create a cardholder} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [cardholder_prompt_data] member of {!Stripe_api.Issuing_authorization_fleet_data.t}.
+
+@canonical Stripe_api.Issuing_authorization_fleet_cardholder_prompt_data *)
+module Issuing_authorization_fleet_cardholder_prompt_data : sig
+  type t = {
+    alphanumeric_id : string option;
+        (** \[Deprecated\] An alphanumeric ID, though typical point of sales only support numeric entry. The card program can be configured to prompt for a vehicle ID, driver ID, or generic ID. *)
+    driver_id : string option;  (** Driver ID. *)
+    odometer : int option;  (** Odometer reading. *)
+    unspecified_id : string option;
+        (** An alphanumeric ID. This field is used when a vehicle ID, driver ID, or generic ID is entered by the cardholder, but the merchant or card network did not specify the prompt type. *)
+    user_id : string option;  (** User ID. *)
+    vehicle_number : string option;  (** Vehicle number. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?alphanumeric_id:string ->
+    ?driver_id:string ->
+    ?odometer:int ->
+    ?unspecified_id:string ->
+    ?user_id:string ->
+    ?vehicle_number:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

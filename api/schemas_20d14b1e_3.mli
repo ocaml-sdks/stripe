@@ -2,117 +2,6 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** The type of the card wallet, one of [apple_pay], [google_pay], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type.
-
-@canonical Stripe_api.Setup_attempt_payment_method_details_card_wallet_type *)
-module Setup_attempt_payment_method_details_card_wallet_type : sig
-  type t =
-    | Apple_pay
-    | Google_pay
-    | Link
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [wallet] member of {!Stripe_api.Setup_attempt_payment_method_details_card.t}.
-
-@canonical Stripe_api.Setup_attempt_payment_method_details_card_wallet *)
-module Setup_attempt_payment_method_details_card_wallet : sig
-  type t = {
-    apple_pay :
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t option;
-    google_pay :
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t option;
-    type_ : Setup_attempt_payment_method_details_card_wallet_type.t;
-        (** The type of the card wallet, one of [apple_pay], [google_pay], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?apple_pay:Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t ->
-    ?google_pay:
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t ->
-    type_:Setup_attempt_payment_method_details_card_wallet_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [card] member of {!Stripe_api.Setup_attempt_payment_method_details.t}.
-
-@canonical Stripe_api.Setup_attempt_payment_method_details_card *)
-module Setup_attempt_payment_method_details_card : sig
-  type t = {
-    brand : string option;
-        (** Card brand. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [jcb], [link], [mastercard], [unionpay], [visa] or [unknown]. *)
-    checks :
-      Schemas_20d14b1e_2.Setup_attempt_payment_method_details_card_checks.t
-      option;
-        (** Check results by Card networks on Card address and CVC at the time of authorization *)
-    country : string option;
-        (** Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected. *)
-    description : string option;
-        (** A high-level description of the type of cards issued in this range. (For internal use only and not typically available in standard API requests.) *)
-    exp_month : int option;
-        (** Two-digit number representing the card's expiration month. *)
-    exp_year : int option;
-        (** Four-digit number representing the card's expiration year. *)
-    fingerprint : string option;
-        (** Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
-
-{e As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.} *)
-    funding : string option;
-        (** Card funding type. Can be [credit], [debit], [prepaid], or [unknown]. *)
-    iin : string option;
-        (** Issuer identification number of the card. (For internal use only and not typically available in standard API requests.) *)
-    issuer : string option;
-        (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
-    last4 : string option;  (** The last four digits of the card. *)
-    moto : bool option;
-        (** True if this payment was marked as MOTO and out of scope for SCA. *)
-    network : string option;
-        (** Identifies which network this charge was processed on. Can be [amex], [cartes_bancaires], [diners], [discover], [eftpos_au], [interac], [jcb], [link], [mastercard], [unionpay], [visa], or [unknown]. *)
-    three_d_secure : Schemas_20d14b1e_2.Three_d_secure_details.t option;
-        (** Populated if this authorization used 3D Secure authentication. *)
-    wallet : Setup_attempt_payment_method_details_card_wallet.t option;
-        (** If this Card is part of a card wallet, this contains the details of the card wallet. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?brand:string ->
-    ?checks:
-      Schemas_20d14b1e_2.Setup_attempt_payment_method_details_card_checks.t ->
-    ?country:string ->
-    ?description:string ->
-    ?exp_month:int ->
-    ?exp_year:int ->
-    ?fingerprint:string ->
-    ?funding:string ->
-    ?iin:string ->
-    ?issuer:string ->
-    ?last4:string ->
-    ?moto:bool ->
-    ?network:string ->
-    ?three_d_secure:Schemas_20d14b1e_2.Three_d_secure_details.t ->
-    ?wallet:Setup_attempt_payment_method_details_card_wallet.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [cashapp] member of {!Stripe_api.Setup_attempt_payment_method_details.t}.
 
 @canonical Stripe_api.Setup_attempt_payment_method_details_cashapp *)
@@ -2463,4 +2352,121 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** Type of the [shipping_address] member of {!Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction.t}.
+
+@canonical Stripe_api.Dispute_transaction_shipping_address *)
+module Dispute_transaction_shipping_address : sig
+  type t = {
+    city : string option;  (** City, district, suburb, town, or village. *)
+    country : string option;
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+    line1 : string option;
+        (** Address line 1, such as the street, PO Box, or company name. *)
+    line2 : string option;
+        (** Address line 2, such as the apartment, suite, unit, or building. *)
+    postal_code : string option;  (** ZIP or postal code. *)
+    state : string option;
+        (** State, county, province, or region ({{:https://en.wikipedia.org/wiki/ISO_3166-2} ISO 3166-2}). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?city:string ->
+    ?country:string ->
+    ?line1:string ->
+    ?line2:string ->
+    ?postal_code:string ->
+    ?state:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [disputed_transaction] member of {!Stripe_api.Dispute_enhanced_evidence_visa_compelling_evidence3.t}.
+
+@canonical Stripe_api.Dispute_visa_compelling_evidence3_disputed_transaction *)
+module Dispute_visa_compelling_evidence3_disputed_transaction : sig
+  type t = {
+    customer_account_id : string option;
+        (** User Account ID used to log into business platform. Must be recognizable by the user. *)
+    customer_device_fingerprint : string option;
+        (** Unique identifier of the cardholder’s device derived from a combination of at least two hardware and software attributes. Must be at least 20 characters. *)
+    customer_device_id : string option;
+        (** Unique identifier of the cardholder’s device such as a device serial number (e.g., International Mobile Equipment Identity \[IMEI\]). Must be at least 15 characters. *)
+    customer_email_address : string option;
+        (** The email address of the customer. *)
+    customer_purchase_ip : string option;
+        (** The IP address that the customer used when making the purchase. *)
+    merchandise_or_services :
+      Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
+      .t
+      option;
+        (** Categorization of disputed payment. *)
+    product_description : string option;
+        (** A description of the product or service that was sold. *)
+    shipping_address : Dispute_transaction_shipping_address.t option;
+        (** The address to which a physical product was shipped. All fields are required for Visa Compelling Evidence 3.0 evidence submission. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?customer_account_id:string ->
+    ?customer_device_fingerprint:string ->
+    ?customer_device_id:string ->
+    ?customer_email_address:string ->
+    ?customer_purchase_ip:string ->
+    ?merchandise_or_services:
+      Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
+      .t ->
+    ?product_description:string ->
+    ?shipping_address:Dispute_transaction_shipping_address.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [prior_undisputed_transactions] member of {!Stripe_api.Dispute_enhanced_evidence_visa_compelling_evidence3.t}.
+
+@canonical Stripe_api.Dispute_visa_compelling_evidence3_prior_undisputed_transaction *)
+module Dispute_visa_compelling_evidence3_prior_undisputed_transaction : sig
+  type t = {
+    charge : string;
+        (** Stripe charge ID for the Visa Compelling Evidence 3.0 eligible prior charge. *)
+    customer_account_id : string option;
+        (** User Account ID used to log into business platform. Must be recognizable by the user. *)
+    customer_device_fingerprint : string option;
+        (** Unique identifier of the cardholder’s device derived from a combination of at least two hardware and software attributes. Must be at least 20 characters. *)
+    customer_device_id : string option;
+        (** Unique identifier of the cardholder’s device such as a device serial number (e.g., International Mobile Equipment Identity \[IMEI\]). Must be at least 15 characters. *)
+    customer_email_address : string option;
+        (** The email address of the customer. *)
+    customer_purchase_ip : string option;
+        (** The IP address that the customer used when making the purchase. *)
+    product_description : string option;
+        (** A description of the product or service that was sold. *)
+    shipping_address : Dispute_transaction_shipping_address.t option;
+        (** The address to which a physical product was shipped. All fields are required for Visa Compelling Evidence 3.0 evidence submission. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    charge:string ->
+    ?customer_account_id:string ->
+    ?customer_device_fingerprint:string ->
+    ?customer_device_id:string ->
+    ?customer_email_address:string ->
+    ?customer_purchase_ip:string ->
+    ?product_description:string ->
+    ?shipping_address:Dispute_transaction_shipping_address.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end

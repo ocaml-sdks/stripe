@@ -2,73 +2,13 @@
 
 [@@@warning "-30"]
 
-module Financial_connections_account_upcoming_deactivation = struct
-  type t = { object_ : Schemas_9f5524bb.Financial_connections_account.t }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Financial_connections_account_upcoming_deactivation"
-           (fun object_ -> { object_ })
-        |> Jsont.Object.mem "object"
-             Schemas_9f5524bb.Financial_connections_account.jsont
-             ~enc:(fun (r : t) -> r.object_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~object_ () = { object_ }
-end
-
-module Financial_connections_authorization_status = struct
-  type t = Active | Inactive | Other of string
-
-  let of_string = function
-    | "active" -> Active
-    | "inactive" -> Inactive
-    | s -> Other s
-
-  let to_string = function
-    | Active -> "active"
-    | Inactive -> "inactive"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Financial_connections_authorization_status"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module
-  Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action =
-struct
-  type t = None | Relink_required | Other of string
-
-  let of_string = function
-    | "none" -> None
-    | "relink_required" -> Relink_required
-    | s -> Other s
-
-  let to_string = function
-    | None -> "none"
-    | Relink_required -> "relink_required"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
 module
   Bank_connections_resource_authorization_status_details_api_resource_active_status_details =
 struct
   type t = {
     action :
-      Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
+      Schemas_events
+      .Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
       .t;
     expected_deactivation_date : Ptime.t option;
   }
@@ -82,7 +22,8 @@ struct
            (fun action expected_deactivation_date ->
              { action; expected_deactivation_date })
         |> Jsont.Object.mem "action"
-             Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
+             Schemas_events
+             .Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
              .jsont ~enc:(fun (r : t) -> r.action)
         |> Jsont.Object.mem "expected_deactivation_date"
              (Openapi_runtime.optional Openapi_runtime.unix_time)
@@ -183,7 +124,7 @@ module Financial_connections_authorization = struct
     institution_name : string;
     livemode : bool;
     object_ : string;
-    status : Financial_connections_authorization_status.t;
+    status : Schemas_events.Financial_connections_authorization_status.t;
     status_details : Bank_connections_resource_authorization_status_details.t;
   }
 
@@ -204,7 +145,7 @@ module Financial_connections_authorization = struct
         |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.mem "status"
-             Financial_connections_authorization_status.jsont
+             Schemas_events.Financial_connections_authorization_status.jsont
              ~enc:(fun (r : t) -> r.status)
         |> Jsont.Object.mem "status_details"
              Bank_connections_resource_authorization_status_details.jsont
@@ -1293,13 +1234,13 @@ module Payout_updated = struct
 end
 
 module Person_created = struct
-  type t = { object_ : Schemas_20d14b1e_7.Person.t }
+  type t = { object_ : Schemas_20d14b1e_13.Person.t }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Person_created" (fun object_ -> { object_ })
-        |> Jsont.Object.mem "object" Schemas_20d14b1e_7.Person.jsont
+        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Person.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -1307,13 +1248,13 @@ module Person_created = struct
 end
 
 module Person_deleted = struct
-  type t = { object_ : Schemas_20d14b1e_7.Person.t }
+  type t = { object_ : Schemas_20d14b1e_13.Person.t }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Person_deleted" (fun object_ -> { object_ })
-        |> Jsont.Object.mem "object" Schemas_20d14b1e_7.Person.jsont
+        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Person.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -1321,13 +1262,13 @@ module Person_deleted = struct
 end
 
 module Person_updated = struct
-  type t = { object_ : Schemas_20d14b1e_7.Person.t }
+  type t = { object_ : Schemas_20d14b1e_13.Person.t }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Person_updated" (fun object_ -> { object_ })
-        |> Jsont.Object.mem "object" Schemas_20d14b1e_7.Person.jsont
+        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Person.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -1586,6 +1527,49 @@ module Refund_created = struct
       (lazy
         (Jsont.Object.map ~kind:"Refund_created" (fun object_ -> { object_ })
         |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Refund.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Refund_failed = struct
+  type t = { object_ : Schemas_20d14b1e_13.Refund.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Refund_failed" (fun object_ -> { object_ })
+        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Refund.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Refund_updated = struct
+  type t = { object_ : Schemas_20d14b1e_13.Refund.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Refund_updated" (fun object_ -> { object_ })
+        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Refund.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Reporting_report_run_failed = struct
+  type t = { object_ : Schemas_13292edd.Reporting_report_run.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reporting_report_run_failed" (fun object_ ->
+             { object_ })
+        |> Jsont.Object.mem "object" Schemas_13292edd.Reporting_report_run.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 

@@ -5,8 +5,8 @@
 module Credit_balance = struct
   type t = {
     available_balance :
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
-    ledger_balance : Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
+    ledger_balance : Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
   }
 
   let jsont =
@@ -16,10 +16,10 @@ module Credit_balance = struct
            (fun available_balance ledger_balance ->
              { available_balance; ledger_balance })
         |> Jsont.Object.mem "available_balance"
-             Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.jsont
+             Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.jsont
              ~enc:(fun (r : t) -> r.available_balance)
         |> Jsont.Object.mem "ledger_balance"
-             Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.jsont
+             Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.jsont
              ~enc:(fun (r : t) -> r.ledger_balance)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 

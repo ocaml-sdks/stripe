@@ -2,64 +2,6 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Type of the [revolut_pay] member of {!Stripe_api.Payment_method_details.t}.
-
-@canonical Stripe_api.Payment_method_details_revolut_pay *)
-module Payment_method_details_revolut_pay : sig
-  type t = {
-    funding :
-      Schemas_20d14b1e_6.Revolut_pay_underlying_payment_method_funding_details.t
-      option;
-    transaction_id : string option;
-        (** The Revolut Pay transaction ID associated with this payment. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?funding:
-      Schemas_20d14b1e_6.Revolut_pay_underlying_payment_method_funding_details.t ->
-    ?transaction_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [samsung_pay] member of {!Stripe_api.Payment_method_details.t}.
-
-@canonical Stripe_api.Payment_method_details_samsung_pay *)
-module Payment_method_details_samsung_pay : sig
-  type t = {
-    buyer_id : string option;
-        (** A unique identifier for the buyer as determined by the local payment processor. *)
-    transaction_id : string option;
-        (** The Samsung Pay transaction ID associated with this payment. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?buyer_id:string -> ?transaction_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [satispay] member of {!Stripe_api.Payment_method_details.t}.
-
-@canonical Stripe_api.Payment_method_details_satispay *)
-module Payment_method_details_satispay : sig
-  type t = {
-    transaction_id : string option;
-        (** The Satispay transaction ID associated with this payment. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?transaction_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [scalapay] member of {!Stripe_api.Payment_method_details.t}.
 
 @canonical Stripe_api.Payment_method_details_scalapay *)
@@ -455,1555 +397,6 @@ module Radar_review_resource_session : sig
     ?device:string ->
     ?platform:string ->
     ?version:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [alternatives] member of {!Stripe_api.Account_future_requirements.t}.
-
-@canonical Stripe_api.Account_requirements_alternative *)
-module Account_requirements_alternative : sig
-  type t = {
-    alternative_fields_due : string list;
-        (** Fields that can be provided to resolve all fields in [original_fields_due]. *)
-    original_fields_due : string list;
-        (** Fields that are due and can be resolved by providing all fields in [alternative_fields_due]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alternative_fields_due:string list ->
-    original_fields_due:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** This is typed as an enum for consistency with [requirements.disabled_reason].
-
-@canonical Stripe_api.Account_future_requirements_disabled_reason *)
-module Account_future_requirements_disabled_reason : sig
-  type t =
-    | Action_required_requested_capabilities
-    | Listed
-    | Other_2
-    | Platform_paused
-    | Rejected_fraud
-    | Rejected_incomplete_verification
-    | Rejected_listed
-    | Rejected_other
-    | Rejected_platform_fraud
-    | Rejected_platform_other
-    | Rejected_platform_terms_of_service
-    | Rejected_terms_of_service
-    | Requirements_past_due
-    | Requirements_pending_verification
-    | Under_review
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [future_requirements] member of {!Stripe_api.Account_2.t}.
-
-@canonical Stripe_api.Account_future_requirements *)
-module Account_future_requirements : sig
-  type t = {
-    alternatives : Account_requirements_alternative.t list option;
-        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
-    current_deadline : Ptime.t option;
-        (** Date on which [future_requirements] becomes the main [requirements] hash and [future_requirements] becomes empty. After the transition, [currently_due] requirements may immediately become [past_due], but the account may also be given a grace period depending on its enablement state prior to transitioning. *)
-    currently_due : string list option;
-        (** Fields that need to be resolved to keep the account enabled. If not resolved by [future_requirements[current_deadline]], these fields will transition to the main [requirements] hash. *)
-    disabled_reason : Account_future_requirements_disabled_reason.t option;
-        (** This is typed as an enum for consistency with [requirements.disabled_reason]. *)
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list option;
-        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
-    eventually_due : string list option;
-        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well. *)
-    past_due : string list option;
-        (** Fields that haven't been resolved by [requirements.current_deadline]. These fields need to be resolved to enable the capability on the account. [future_requirements.past_due] is a subset of [requirements.past_due]. *)
-    pending_verification : string list option;
-        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?alternatives:Account_requirements_alternative.t list ->
-    ?current_deadline:Ptime.t ->
-    ?currently_due:string list ->
-    ?disabled_reason:Account_future_requirements_disabled_reason.t ->
-    ?errors:Schemas_20d14b1e_2.Account_requirements_error.t list ->
-    ?eventually_due:string list ->
-    ?past_due:string list ->
-    ?pending_verification:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [groups] member of {!Stripe_api.Account_2.t}.
-
-@canonical Stripe_api.Account_group_membership *)
-module Account_group_membership : sig
-  type t = {
-    payments_pricing : string option;
-        (** The group the account is in to determine their payments pricing, and null if the account is on customized pricing. {{:https://docs.stripe.com/connect/platform-pricing-tools} See the Platform pricing tool documentation} for details. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?payments_pricing:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [account] member of {!Stripe_api.Person_additional_tos_acceptances.t}.
-
-@canonical Stripe_api.Person_additional_tos_acceptance *)
-module Person_additional_tos_acceptance : sig
-  type t = {
-    date : Ptime.t option;
-        (** The Unix timestamp marking when the legal guardian accepted the service agreement. *)
-    ip : string option;
-        (** The IP address from which the legal guardian accepted the service agreement. *)
-    user_agent : string option;
-        (** The user agent of the browser from which the legal guardian accepted the service agreement. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?date:Ptime.t -> ?ip:string -> ?user_agent:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [additional_tos_acceptances] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Person_additional_tos_acceptances *)
-module Person_additional_tos_acceptances : sig
-  type t = {
-    account : Person_additional_tos_acceptance.t option;
-        (** Details on the legal guardian's acceptance of the main Stripe service agreement. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?account:Person_additional_tos_acceptance.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [dob] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Legal_entity_dob *)
-module Legal_entity_dob : sig
-  type t = {
-    day : int option;  (** The day of birth, between 1 and 31. *)
-    month : int option;  (** The month of birth, between 1 and 12. *)
-    year : int option;  (** The four-digit year of birth. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?day:int -> ?month:int -> ?year:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [future_requirements] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Person_future_requirements *)
-module Person_future_requirements : sig
-  type t = {
-    alternatives : Account_requirements_alternative.t list option;
-        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
-    currently_due : string list;
-        (** Fields that need to be resolved to keep the person's account enabled. If not resolved by the account's [future_requirements[current_deadline]], these fields will transition to the main [requirements] hash, and may immediately become [past_due], but the account may also be given a grace period depending on the account's enablement state prior to transition. *)
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list;
-        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
-    eventually_due : string list;
-        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and the account's [future_requirements[current_deadline]] becomes set. *)
-    past_due : string list;
-        (** Fields that haven't been resolved by the account's [requirements.current_deadline]. These fields need to be resolved to enable the person's account. [future_requirements.past_due] is a subset of [requirements.past_due]. *)
-    pending_verification : string list;
-        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?alternatives:Account_requirements_alternative.t list ->
-    currently_due:string list ->
-    errors:Schemas_20d14b1e_2.Account_requirements_error.t list ->
-    eventually_due:string list ->
-    past_due:string list ->
-    pending_verification:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.
-
-@canonical Stripe_api.Person_political_exposure *)
-module Person_political_exposure : sig
-  type t =
-    | Existing
-    | None
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [relationship] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Person_relationship *)
-module Person_relationship : sig
-  type t = {
-    authorizer : bool option;
-        (** Whether the person is the authorizer of the account's representative. *)
-    director : bool option;
-        (** Whether the person is a director of the account's legal entity. Directors are typically members of the governing board of the company, or responsible for ensuring the company meets its regulatory obligations. *)
-    executive : bool option;
-        (** Whether the person has significant responsibility to control, manage, or direct the organization. *)
-    legal_guardian : bool option;
-        (** Whether the person is the legal guardian of the account's representative. *)
-    owner : bool option;
-        (** Whether the person is an owner of the account’s legal entity. *)
-    percent_ownership : float option;
-        (** The percent owned by the person of the account's legal entity. *)
-    representative : bool option;
-        (** Whether the person is authorized as the primary representative of the account. This is the person nominated by the business to provide information about themselves, and general information about the account. There can only be one representative at any given time. At the time the account is created, this person should be set to the person responsible for opening the account. *)
-    title : string option;
-        (** The person's title (e.g., CEO, Support Engineer). *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?authorizer:bool ->
-    ?director:bool ->
-    ?executive:bool ->
-    ?legal_guardian:bool ->
-    ?owner:bool ->
-    ?percent_ownership:float ->
-    ?representative:bool ->
-    ?title:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [requirements] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Person_requirements *)
-module Person_requirements : sig
-  type t = {
-    alternatives : Account_requirements_alternative.t list option;
-        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
-    currently_due : string list;
-        (** Fields that need to be resolved to keep the person's account enabled. If not resolved by the account's [current_deadline], these fields will appear in [past_due] as well, and the account is disabled. *)
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list;
-        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
-    eventually_due : string list;
-        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and the account's [current_deadline] becomes set. *)
-    past_due : string list;
-        (** Fields that haven't been resolved by [current_deadline]. These fields need to be resolved to enable the person's account. *)
-    pending_verification : string list;
-        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?alternatives:Account_requirements_alternative.t list ->
-    currently_due:string list ->
-    errors:Schemas_20d14b1e_2.Account_requirements_error.t list ->
-    eventually_due:string list ->
-    past_due:string list ->
-    pending_verification:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [ethnicity] member of {!Stripe_api.Person_ethnicity_details.t}.
-
-@canonical Stripe_api.Person_ethnicity_details_ethnicity_item *)
-module Person_ethnicity_details_ethnicity_item : sig
-  type t =
-    | Cuban
-    | Hispanic_or_latino
-    | Mexican
-    | Not_hispanic_or_latino
-    | Other_hispanic_or_latino
-    | Prefer_not_to_answer
-    | Puerto_rican
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [ethnicity_details] member of {!Stripe_api.Person_us_cfpb_data.t}.
-
-@canonical Stripe_api.Person_ethnicity_details *)
-module Person_ethnicity_details : sig
-  type t = {
-    ethnicity : Person_ethnicity_details_ethnicity_item.t list option;
-        (** The persons ethnicity *)
-    ethnicity_other : string option;
-        (** Please specify your origin, when other is selected. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ethnicity:Person_ethnicity_details_ethnicity_item.t list ->
-    ?ethnicity_other:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [race] member of {!Stripe_api.Person_race_details.t}.
-
-@canonical Stripe_api.Person_race_details_race_item *)
-module Person_race_details_race_item : sig
-  type t =
-    | African_american
-    | American_indian_or_alaska_native
-    | Asian
-    | Asian_indian
-    | Black_or_african_american
-    | Chinese
-    | Ethiopian
-    | Filipino
-    | Guamanian_or_chamorro
-    | Haitian
-    | Jamaican
-    | Japanese
-    | Korean
-    | Native_hawaiian
-    | Native_hawaiian_or_other_pacific_islander
-    | Nigerian
-    | Other_asian
-    | Other_black_or_african_american
-    | Other_pacific_islander
-    | Prefer_not_to_answer
-    | Samoan
-    | Somali
-    | Vietnamese
-    | White
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [race_details] member of {!Stripe_api.Person_us_cfpb_data.t}.
-
-@canonical Stripe_api.Person_race_details *)
-module Person_race_details : sig
-  type t = {
-    race : Person_race_details_race_item.t list option;
-        (** The persons race. *)
-    race_other : string option;
-        (** Please specify your race, when other is selected. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?race:Person_race_details_race_item.t list ->
-    ?race_other:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [us_cfpb_data] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Person_us_cfpb_data *)
-module Person_us_cfpb_data : sig
-  type t = {
-    ethnicity_details : Person_ethnicity_details.t option;
-        (** The persons ethnicity details *)
-    race_details : Person_race_details.t option;
-        (** The persons race details *)
-    self_identified_gender : string option;
-        (** The persons self-identified gender *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ethnicity_details:Person_ethnicity_details.t ->
-    ?race_details:Person_race_details.t ->
-    ?self_identified_gender:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The back of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document].
-
-@canonical Stripe_api.Legal_entity_person_verification_document_back *)
-module Legal_entity_person_verification_document_back : sig
-  type t =
-    | String of string
-    | File of Schemas_a8fb6bb2.File.t
-        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
-
-Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The front of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document].
-
-@canonical Stripe_api.Legal_entity_person_verification_document_front *)
-module Legal_entity_person_verification_document_front : sig
-  type t =
-    | String of string
-    | File of Schemas_a8fb6bb2.File.t
-        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
-
-Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [additional_document] member of {!Stripe_api.Legal_entity_person_verification.t}.
-
-@canonical Stripe_api.Legal_entity_person_verification_document *)
-module Legal_entity_person_verification_document : sig
-  type t = {
-    back : Legal_entity_person_verification_document_back.t option;
-        (** The back of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document]. *)
-    details : string option;
-        (** A user-displayable string describing the verification state of this document. For example, if a document is uploaded and the picture is too fuzzy, this may say "Identity document is too unclear to read". *)
-    details_code : string option;
-        (** One of [document_corrupt], [document_country_not_supported], [document_expired], [document_failed_copy], [document_failed_other], [document_failed_test_mode], [document_fraudulent], [document_failed_greyscale], [document_incomplete], [document_invalid], [document_manipulated], [document_missing_back], [document_missing_front], [document_not_readable], [document_not_uploaded], [document_photo_mismatch], [document_too_large], or [document_type_not_supported]. A machine-readable code specifying the verification state for this document. *)
-    front : Legal_entity_person_verification_document_front.t option;
-        (** The front of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?back:Legal_entity_person_verification_document_back.t ->
-    ?details:string ->
-    ?details_code:string ->
-    ?front:Legal_entity_person_verification_document_front.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [verification] member of {!Stripe_api.Person.t}.
-
-@canonical Stripe_api.Legal_entity_person_verification *)
-module Legal_entity_person_verification : sig
-  type t = {
-    additional_document : Legal_entity_person_verification_document.t option;
-        (** A document showing address, either a passport, local ID card, or utility bill from a well-known utility company. *)
-    details : string option;
-        (** A user-displayable string describing the verification state for the person. For example, this may say "Provided identity information could not be verified". *)
-    details_code : string option;
-        (** One of [document_address_mismatch], [document_dob_mismatch], [document_duplicate_type], [document_id_number_mismatch], [document_name_mismatch], [document_nationality_mismatch], [failed_keyed_identity], or [failed_other]. A machine-readable code specifying the verification state for the person. *)
-    document : Legal_entity_person_verification_document.t option;
-    status : string;
-        (** The state of verification for the person. Possible values are [unverified], [pending], or [verified]. Please refer {{:https://docs.stripe.com/connect/handling-api-verification} guide} to handle verification updates. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?additional_document:Legal_entity_person_verification_document.t ->
-    ?details:string ->
-    ?details_code:string ->
-    ?document:Legal_entity_person_verification_document.t ->
-    status:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** This is an object representing a person associated with a Stripe account.
-
-A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
-
-See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboarding} or {{:https://docs.stripe.com/connect/express-accounts} Express onboarding} documentation for information about prefilling information and account onboarding steps. Learn more about {{:https://docs.stripe.com/connect/handling-api-verification#person-information} handling identity verification with the API}.
-
-@canonical Stripe_api.Person *)
-module Person : sig
-  type t = {
-    account : string option;  (** The account the person is associated with. *)
-    additional_tos_acceptances : Person_additional_tos_acceptances.t option;
-    address : Schemas_df129353.Address.t option;
-    address_kana : Schemas_20d14b1e.Legal_entity_japan_address.t option;
-        (** The Kana variation of the person's address (Japan only). *)
-    address_kanji : Schemas_20d14b1e.Legal_entity_japan_address.t option;
-        (** The Kanji variation of the person's address (Japan only). *)
-    created : Ptime.t option;
-        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    dob : Legal_entity_dob.t option;
-    email : string option;
-        (** The person's email address. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    first_name : string option;
-        (** The person's first name. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    first_name_kana : string option;
-        (** The Kana variation of the person's first name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    first_name_kanji : string option;
-        (** The Kanji variation of the person's first name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    full_name_aliases : string list option;
-        (** A list of alternate names or aliases that the person is known by. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    future_requirements : Person_future_requirements.t option;
-        (** Information about the {{:https://docs.stripe.com/connect/custom-accounts/future-requirements} upcoming new requirements for this person}, including what information needs to be collected, and by when. *)
-    gender : string option;  (** The person's gender. *)
-    id : string;  (** Unique identifier for the object. *)
-    id_number_provided : bool option;
-        (** Whether the person's [id_number] was provided. True if either the full ID number was provided or if only the required part of the ID number was provided (ex. last four of an individual's SSN for the US indicated by [ssn_last_4_provided]). *)
-    id_number_secondary_provided : bool option;
-        (** Whether the person's [id_number_secondary] was provided. *)
-    last_name : string option;
-        (** The person's last name. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    last_name_kana : string option;
-        (** The Kana variation of the person's last name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    last_name_kanji : string option;
-        (** The Kanji variation of the person's last name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
-    maiden_name : string option;  (** The person's maiden name. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    nationality : string option;
-        (** The country where the person is a national. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value.
-
-Always ["person"]: [make] sets it. *)
-    phone : string option;  (** The person's phone number. *)
-    political_exposure : Person_political_exposure.t option;
-        (** Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction. *)
-    registered_address : Schemas_df129353.Address.t option;
-    relationship : Person_relationship.t option;
-    requirements : Person_requirements.t option;
-        (** Information about the requirements for this person, including what information needs to be collected, and by when. *)
-    ssn_last_4_provided : bool option;
-        (** Whether the last four digits of the person's Social Security number have been provided (U.S. only). *)
-    us_cfpb_data : Person_us_cfpb_data.t option;
-        (** Demographic data related to the person. *)
-    verification : Legal_entity_person_verification.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:string ->
-    ?additional_tos_acceptances:Person_additional_tos_acceptances.t ->
-    ?address:Schemas_df129353.Address.t ->
-    ?address_kana:Schemas_20d14b1e.Legal_entity_japan_address.t ->
-    ?address_kanji:Schemas_20d14b1e.Legal_entity_japan_address.t ->
-    ?created:Ptime.t ->
-    ?dob:Legal_entity_dob.t ->
-    ?email:string ->
-    ?first_name:string ->
-    ?first_name_kana:string ->
-    ?first_name_kanji:string ->
-    ?full_name_aliases:string list ->
-    ?future_requirements:Person_future_requirements.t ->
-    ?gender:string ->
-    id:string ->
-    ?id_number_provided:bool ->
-    ?id_number_secondary_provided:bool ->
-    ?last_name:string ->
-    ?last_name_kana:string ->
-    ?last_name_kanji:string ->
-    ?maiden_name:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    ?nationality:string ->
-    ?phone:string ->
-    ?political_exposure:Person_political_exposure.t ->
-    ?registered_address:Schemas_df129353.Address.t ->
-    ?relationship:Person_relationship.t ->
-    ?requirements:Person_requirements.t ->
-    ?ssn_last_4_provided:bool ->
-    ?us_cfpb_data:Person_us_cfpb_data.t ->
-    ?verification:Legal_entity_person_verification.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** If the account is disabled, this enum describes why. {{:https://docs.stripe.com/connect/handling-api-verification} Learn more about handling verification issues}.
-
-@canonical Stripe_api.Account_requirements_disabled_reason *)
-module Account_requirements_disabled_reason : sig
-  type t =
-    | Action_required_requested_capabilities
-    | Listed
-    | Other_2
-    | Platform_paused
-    | Rejected_fraud
-    | Rejected_incomplete_verification
-    | Rejected_listed
-    | Rejected_other
-    | Rejected_platform_fraud
-    | Rejected_platform_other
-    | Rejected_platform_terms_of_service
-    | Rejected_terms_of_service
-    | Requirements_past_due
-    | Requirements_pending_verification
-    | Under_review
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [requirements] member of {!Stripe_api.Account_2.t}.
-
-@canonical Stripe_api.Account_requirements *)
-module Account_requirements : sig
-  type t = {
-    alternatives : Account_requirements_alternative.t list option;
-        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
-    current_deadline : Ptime.t option;
-        (** Date by which the fields in [currently_due] must be collected to keep the account enabled. These fields may disable the account sooner if the next threshold is reached before they are collected. *)
-    currently_due : string list option;
-        (** Fields that need to be resolved to keep the account enabled. If not resolved by [current_deadline], these fields will appear in [past_due] as well, and the account will be disabled. *)
-    disabled_reason : Account_requirements_disabled_reason.t option;
-        (** If the account is disabled, this enum describes why. {{:https://docs.stripe.com/connect/handling-api-verification} Learn more about handling verification issues}. *)
-    errors : Schemas_20d14b1e_2.Account_requirements_error.t list option;
-        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
-    eventually_due : string list option;
-        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and [current_deadline] becomes set. *)
-    past_due : string list option;
-        (** Fields that haven't been resolved by [current_deadline]. These fields need to be resolved to enable the account. *)
-    pending_verification : string list option;
-        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?alternatives:Account_requirements_alternative.t list ->
-    ?current_deadline:Ptime.t ->
-    ?currently_due:string list ->
-    ?disabled_reason:Account_requirements_disabled_reason.t ->
-    ?errors:Schemas_20d14b1e_2.Account_requirements_error.t list ->
-    ?eventually_due:string list ->
-    ?past_due:string list ->
-    ?pending_verification:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [bacs_debit_payments] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_bacs_debit_payments_settings *)
-module Account_bacs_debit_payments_settings : sig
-  type t = {
-    display_name : string option;
-        (** The Bacs Direct Debit display name for this account. For payments made with Bacs Direct Debit, this name appears on the mandate as the statement descriptor. Mobile banking apps display it as the name of the business. To use custom branding, set the Bacs Direct Debit Display Name during or right after creation. Custom branding incurs an additional monthly fee for the platform. The fee appears 5 business days after requesting Bacs. If you don't set the display name before requesting Bacs capability, it's automatically set as "Stripe" and the account is onboarded to Stripe branding, which is free. *)
-    service_user_number : string option;
-        (** The Bacs Direct Debit Service user number for this account. For payments made with Bacs Direct Debit, this number is a unique identifier of the account with our banking partners. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?display_name:string -> ?service_user_number:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) An icon for the account. Must be square and at least 128px x 128px.
-
-@canonical Stripe_api.Account_branding_settings_icon *)
-module Account_branding_settings_icon : sig
-  type t =
-    | String of string
-    | File of Schemas_a8fb6bb2.File.t
-        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
-
-Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) A logo for the account that will be used in Checkout instead of the icon and without the account's name next to it if provided. Must be at least 128px x 128px.
-
-@canonical Stripe_api.Account_branding_settings_logo *)
-module Account_branding_settings_logo : sig
-  type t =
-    | String of string
-    | File of Schemas_a8fb6bb2.File.t
-        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
-
-Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [branding] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_branding_settings *)
-module Account_branding_settings : sig
-  type t = {
-    icon : Account_branding_settings_icon.t option;
-        (** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) An icon for the account. Must be square and at least 128px x 128px. *)
-    logo : Account_branding_settings_logo.t option;
-        (** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) A logo for the account that will be used in Checkout instead of the icon and without the account's name next to it if provided. Must be at least 128px x 128px. *)
-    primary_color : string option;
-        (** A CSS hex color value representing the primary branding color for this account *)
-    secondary_color : string option;
-        (** A CSS hex color value representing the secondary branding color for this account *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?icon:Account_branding_settings_icon.t ->
-    ?logo:Account_branding_settings_logo.t ->
-    ?primary_color:string ->
-    ?secondary_color:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tos_acceptance] member of {!Stripe_api.Account_card_issuing_settings.t}.
-
-@canonical Stripe_api.Card_issuing_account_terms_of_service *)
-module Card_issuing_account_terms_of_service : sig
-  type t = {
-    date : int64 option;
-        (** The Unix timestamp marking when the account representative accepted the service agreement. *)
-    ip : string option;
-        (** The IP address from which the account representative accepted the service agreement. *)
-    user_agent : string option;
-        (** The user agent of the browser from which the account representative accepted the service agreement. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?date:int64 -> ?ip:string -> ?user_agent:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [card_issuing] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_card_issuing_settings *)
-module Account_card_issuing_settings : sig
-  type t = { tos_acceptance : Card_issuing_account_terms_of_service.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?tos_acceptance:Card_issuing_account_terms_of_service.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [decline_on] member of {!Stripe_api.Account_card_payments_settings.t}.
-
-@canonical Stripe_api.Account_decline_charge_on *)
-module Account_decline_charge_on : sig
-  type t = {
-    avs_failure : bool;
-        (** Whether Stripe automatically declines charges with an incorrect ZIP or postal code. This setting only applies when a ZIP or postal code is provided and they fail bank verification. *)
-    cvc_failure : bool;
-        (** Whether Stripe automatically declines charges with an incorrect CVC. This setting only applies when a CVC is provided and it fails bank verification. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : avs_failure:bool -> cvc_failure:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [card_payments] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_card_payments_settings *)
-module Account_card_payments_settings : sig
-  type t = {
-    decline_on : Account_decline_charge_on.t option;
-    statement_descriptor_prefix : string option;
-        (** The default text that appears on credit card statements when a charge is made. This field prefixes any dynamic [statement_descriptor] specified on the charge. [statement_descriptor_prefix] is useful for maximizing descriptor space for the dynamic portion. *)
-    statement_descriptor_prefix_kana : string option;
-        (** The Kana variation of the default text that appears on credit card statements when a charge is made (Japan only). This field prefixes any dynamic [statement_descriptor_suffix_kana] specified on the charge. [statement_descriptor_prefix_kana] is useful for maximizing descriptor space for the dynamic portion. *)
-    statement_descriptor_prefix_kanji : string option;
-        (** The Kanji variation of the default text that appears on credit card statements when a charge is made (Japan only). This field prefixes any dynamic [statement_descriptor_suffix_kanji] specified on the charge. [statement_descriptor_prefix_kanji] is useful for maximizing descriptor space for the dynamic portion. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?decline_on:Account_decline_charge_on.t ->
-    ?statement_descriptor_prefix:string ->
-    ?statement_descriptor_prefix_kana:string ->
-    ?statement_descriptor_prefix_kanji:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [dashboard] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_dashboard_settings *)
-module Account_dashboard_settings : sig
-  type t = {
-    display_name : string option;
-        (** The display name for this account. This is used on the Stripe Dashboard to differentiate between accounts. *)
-    timezone : string option;
-        (** The timezone used in the Stripe Dashboard for this account. A list of possible time zone values is maintained at the {{:http://www.iana.org/time-zones} IANA Time Zone Database}. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?display_name:string -> ?timezone:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The Connect Application being referenced when [type] is [application].
-
-@canonical Stripe_api.Tax_i_ds_owner_application *)
-module Tax_i_ds_owner_application : sig
-  type t =
-    | String of string
-    | Application of Schemas_d504134a.Application.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of owner referenced.
-
-@canonical Stripe_api.Tax_i_ds_owner_type *)
-module Tax_i_ds_owner_type : sig
-  type t =
-    | Account
-    | Application
-    | Customer
-    | Self
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the tax ID, one of [ad_nrt], [ae_trn], [al_tin], [am_tin], [ao_tin], [ar_cuit], [au_abn], [au_acn], [au_arn], [au_wpn], [aw_tin], [az_tin], [ba_tin], [bb_tin], [bd_bin], [bf_ifu], [bg_uic], [bh_vat], [bj_ifu], [bo_tin], [br_cnpj], [br_cpf], [bs_tin], [bw_vat], [by_tin], [ca_bn], [ca_gst_hst], [ca_pst_bc], [ca_pst_mb], [ca_pst_sk], [ca_qst], [cd_nif], [ch_uid], [ch_vat], [ci_vat], [cl_tin], [cm_niu], [cn_tin], [co_nit], [cr_tin], [cv_nif], [cz_dic], [de_stn], [do_rcn], [ec_ruc], [eg_tin], [es_cif], [et_tin], [eu_oss_vat], [eu_vat], [fo_vat], [fr_siren], [fr_siret], [fr_spi], [gb_vat], [ge_vat], [gh_tin], [gi_tin], [gn_nif], [hk_br], [hr_oib], [hu_tin], [ic_nif], [id_npwp], [il_vat], [in_gst], [is_kt], [is_vat], [it_cf], [jp_cn], [jp_rn], [jp_trn], [ke_pin], [kg_tin], [kh_tin], [kr_brn], [kz_bin], [la_tin], [li_uid], [li_vat], [lk_vat], [ma_vat], [md_cf], [md_vat], [me_pib], [mk_vat], [mr_nif], [mu_vat], [mx_rfc], [my_frp], [my_itn], [my_sst], [mz_nuit], [ng_tin], [no_vat], [no_voec], [np_pan], [nz_bn], [nz_gst], [om_vat], [pe_ruc], [ph_tin], [pl_nip], [pt_nif], [py_ruc], [ro_tin], [rs_pib], [ru_inn], [ru_kpp], [sa_vat], [sg_gst], [sg_uen], [si_tin], [sm_coe], [sn_ninea], [sr_fin], [sv_nit], [th_vat], [tj_tin], [tr_tin], [tt_bir], [tt_vat], [tw_vat], [tz_vat], [ua_vat], [ug_tin], [us_ein], [uy_ruc], [uz_tin], [uz_vat], [ve_rif], [vn_tin], [za_vat], [zm_tin], or [zw_tin]. Note that some legacy tax IDs have type [unknown]
-
-@canonical Stripe_api.Tax_id_type *)
-module Tax_id_type : sig
-  type t =
-    | Ad_nrt
-    | Ae_trn
-    | Al_tin
-    | Am_tin
-    | Ao_tin
-    | Ar_cuit
-    | Au_abn
-    | Au_acn
-    | Au_arn
-    | Au_wpn
-    | Aw_tin
-    | Az_tin
-    | Ba_tin
-    | Bb_tin
-    | Bd_bin
-    | Bf_ifu
-    | Bg_uic
-    | Bh_vat
-    | Bj_ifu
-    | Bo_tin
-    | Br_cnpj
-    | Br_cpf
-    | Bs_tin
-    | Bw_vat
-    | By_tin
-    | Ca_bn
-    | Ca_gst_hst
-    | Ca_pst_bc
-    | Ca_pst_mb
-    | Ca_pst_sk
-    | Ca_qst
-    | Cd_nif
-    | Ch_uid
-    | Ch_vat
-    | Ci_vat
-    | Cl_tin
-    | Cm_niu
-    | Cn_tin
-    | Co_nit
-    | Cr_tin
-    | Cv_nif
-    | Cz_dic
-    | De_stn
-    | Do_rcn
-    | Ec_ruc
-    | Eg_tin
-    | Es_cif
-    | Et_tin
-    | Eu_oss_vat
-    | Eu_vat
-    | Fo_vat
-    | Fr_siren
-    | Fr_siret
-    | Fr_spi
-    | Gb_vat
-    | Ge_vat
-    | Gh_tin
-    | Gi_tin
-    | Gn_nif
-    | Hk_br
-    | Hr_oib
-    | Hu_tin
-    | Ic_nif
-    | Id_npwp
-    | Il_vat
-    | In_gst
-    | Is_kt
-    | Is_vat
-    | It_cf
-    | Jp_cn
-    | Jp_rn
-    | Jp_trn
-    | Ke_pin
-    | Kg_tin
-    | Kh_tin
-    | Kr_brn
-    | Kz_bin
-    | La_tin
-    | Li_uid
-    | Li_vat
-    | Lk_vat
-    | Ma_vat
-    | Md_cf
-    | Md_vat
-    | Me_pib
-    | Mk_vat
-    | Mr_nif
-    | Mu_vat
-    | Mx_rfc
-    | My_frp
-    | My_itn
-    | My_sst
-    | Mz_nuit
-    | Ng_tin
-    | No_vat
-    | No_voec
-    | Np_pan
-    | Nz_bn
-    | Nz_gst
-    | Om_vat
-    | Pe_ruc
-    | Ph_tin
-    | Pl_nip
-    | Pt_nif
-    | Py_ruc
-    | Ro_tin
-    | Rs_pib
-    | Ru_inn
-    | Ru_kpp
-    | Sa_vat
-    | Sg_gst
-    | Sg_uen
-    | Si_tin
-    | Sm_coe
-    | Sn_ninea
-    | Sr_fin
-    | Sv_nit
-    | Th_vat
-    | Tj_tin
-    | Tr_tin
-    | Tt_bir
-    | Tt_vat
-    | Tw_vat
-    | Tz_vat
-    | Ua_vat
-    | Ug_tin
-    | Unknown
-    | Us_ein
-    | Uy_ruc
-    | Uz_tin
-    | Uz_vat
-    | Ve_rif
-    | Vn_tin
-    | Za_vat
-    | Zm_tin
-    | Zw_tin
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Verification status, one of [pending], [verified], [unverified], or [unavailable].
-
-@canonical Stripe_api.Tax_id_verification_status *)
-module Tax_id_verification_status : sig
-  type t =
-    | Pending
-    | Unavailable
-    | Unverified
-    | Verified
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [verification] member of {!Stripe_api.Tax_id.t}.
-
-@canonical Stripe_api.Tax_id_verification *)
-module Tax_id_verification : sig
-  type t = {
-    status : Tax_id_verification_status.t;
-        (** Verification status, one of [pending], [verified], [unverified], or [unavailable]. *)
-    verified_address : string option;  (** Verified address. *)
-    verified_name : string option;  (** Verified name. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    status:Tax_id_verification_status.t ->
-    ?verified_address:string ->
-    ?verified_name:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Whether to save the payment method after a payment is completed for a one-time invoice or a subscription invoice when the customer already has a default payment method on the hosted invoice page.
-
-@canonical Stripe_api.Account_invoices_settings_hosted_payment_method_save *)
-module Account_invoices_settings_hosted_payment_method_save : sig
-  type t =
-    | Always
-    | Never
-    | Offer
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [payments] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_payments_settings *)
-module Account_payments_settings : sig
-  type t = {
-    statement_descriptor : string option;
-        (** The default text that appears on credit card statements when a charge is made. This field prefixes any dynamic [statement_descriptor] specified on the charge. *)
-    statement_descriptor_kana : string option;
-        (** The Kana variation of [statement_descriptor] used for charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
-    statement_descriptor_kanji : string option;
-        (** The Kanji variation of [statement_descriptor] used for charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
-    statement_descriptor_prefix_kana : string option;
-        (** The Kana variation of [statement_descriptor_prefix] used for card charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
-    statement_descriptor_prefix_kanji : string option;
-        (** The Kanji variation of [statement_descriptor_prefix] used for card charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?statement_descriptor:string ->
-    ?statement_descriptor_kana:string ->
-    ?statement_descriptor_kanji:string ->
-    ?statement_descriptor_prefix_kana:string ->
-    ?statement_descriptor_prefix_kanji:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [schedule] member of {!Stripe_api.Account_payout_settings.t}.
-
-@canonical Stripe_api.Transfer_schedule *)
-module Transfer_schedule : sig
-  type t = {
-    delay_days : int;
-        (** The number of days charges for the account will be held before being paid out. *)
-    interval : string;
-        (** How frequently funds will be paid out. One of [manual] (payouts only created via API call), [daily], [weekly], or [monthly]. *)
-    monthly_anchor : int option;
-        (** The day of the month funds will be paid out. Only shown if [interval] is monthly. Payouts scheduled between the 29th and 31st of the month are sent on the last day of shorter months. *)
-    monthly_payout_days : int64 list option;
-        (** The days of the month funds will be paid out. Only shown if [interval] is monthly. Payouts scheduled between the 29th and 31st of the month are sent on the last day of shorter months. *)
-    weekly_anchor : string option;
-        (** The day of the week funds will be paid out, of the style 'monday', 'tuesday', etc. Only shown if [interval] is weekly. *)
-    weekly_payout_days :
-      Schemas_a991d41b.Transfer_schedule_weekly_payout_days_item.t list option;
-        (** The days of the week when available funds are paid out, specified as an array, for example, \[[monday], [tuesday]\]. Only shown if [interval] is weekly. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    delay_days:int ->
-    interval:string ->
-    ?monthly_anchor:int ->
-    ?monthly_payout_days:int64 list ->
-    ?weekly_anchor:string ->
-    ?weekly_payout_days:
-      Schemas_a991d41b.Transfer_schedule_weekly_payout_days_item.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [payouts] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_payout_settings *)
-module Account_payout_settings : sig
-  type t = {
-    debit_negative_balances : bool;
-        (** A Boolean indicating if Stripe should try to reclaim negative balances from an attached bank account. See {{:https://docs.stripe.com/connect/account-balances} Understanding Connect account balances} for details. The default value is [false] when {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, otherwise [true]. *)
-    schedule : Transfer_schedule.t;
-    statement_descriptor : string option;
-        (** The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    debit_negative_balances:bool ->
-    schedule:Transfer_schedule.t ->
-    ?statement_descriptor:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The type of goods your business sells. Use [digital_content] if you sell digital content. Use [other] for all other types of goods or services.
-
-@canonical Stripe_api.Account_paypay_payments_settings_goods_type *)
-module Account_paypay_payments_settings_goods_type : sig
-  type t =
-    | Digital_content
-    | Other_2
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [accessible] member of {!Stripe_api.Account_paypay_site_settings.t}.
-
-@canonical Stripe_api.Account_paypay_site_accessible_settings *)
-module Account_paypay_site_accessible_settings : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [in_development] member of {!Stripe_api.Account_paypay_site_settings.t}.
-
-@canonical Stripe_api.Account_paypay_site_in_development_settings *)
-module Account_paypay_site_in_development_settings : sig
-  type t = {
-    password_provided : bool option;
-        (** Field to indicate that the website password has been provided. *)
-    username : string option;
-        (** The username needed to access your business's website. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?password_provided:bool -> ?username:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [restricted] member of {!Stripe_api.Account_paypay_site_settings.t}.
-
-@canonical Stripe_api.Account_paypay_site_restricted_settings *)
-module Account_paypay_site_restricted_settings : sig
-  type t = {
-    payment_flow_file : string option;
-        (** File explaining the payment flow for your business. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?payment_flow_file:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The status of your business's website.
-
-@canonical Stripe_api.Account_paypay_site_settings_type *)
-module Account_paypay_site_settings_type : sig
-  type t =
-    | Accessible
-    | In_development
-    | Restricted
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [site] member of {!Stripe_api.Account_paypay_payments_settings.t}.
-
-@canonical Stripe_api.Account_paypay_site_settings *)
-module Account_paypay_site_settings : sig
-  type t = {
-    accessible : Account_paypay_site_accessible_settings.t option;
-    in_development : Account_paypay_site_in_development_settings.t option;
-    restricted : Account_paypay_site_restricted_settings.t option;
-    type_ : Account_paypay_site_settings_type.t option;
-        (** The status of your business's website. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?accessible:Account_paypay_site_accessible_settings.t ->
-    ?in_development:Account_paypay_site_in_development_settings.t ->
-    ?restricted:Account_paypay_site_restricted_settings.t ->
-    ?type_:Account_paypay_site_settings_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [paypay_payments] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_paypay_payments_settings *)
-module Account_paypay_payments_settings : sig
-  type t = {
-    additional_files : string list option;
-        (** Additional files that are required to support the onboarding process of your business. *)
-    goods_type : Account_paypay_payments_settings_goods_type.t option;
-        (** The type of goods your business sells. Use [digital_content] if you sell digital content. Use [other] for all other types of goods or services. *)
-    site : Account_paypay_site_settings.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?additional_files:string list ->
-    ?goods_type:Account_paypay_payments_settings_goods_type.t ->
-    ?site:Account_paypay_site_settings.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [sepa_debit_payments] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_sepa_debit_payments_settings *)
-module Account_sepa_debit_payments_settings : sig
-  type t = {
-    creditor_id : string option;
-        (** SEPA creditor identifier that identifies the company making the payment. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?creditor_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tos_acceptance] member of {!Stripe_api.Account_treasury_settings.t}.
-
-@canonical Stripe_api.Account_terms_of_service *)
-module Account_terms_of_service : sig
-  type t = {
-    date : int64 option;
-        (** The Unix timestamp marking when the account representative accepted the service agreement. *)
-    ip : string option;
-        (** The IP address from which the account representative accepted the service agreement. *)
-    user_agent : string option;
-        (** The user agent of the browser from which the account representative accepted the service agreement. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?date:int64 -> ?ip:string -> ?user_agent:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [treasury] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_treasury_settings *)
-module Account_treasury_settings : sig
-  type t = { tos_acceptance : Account_terms_of_service.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?tos_acceptance:Account_terms_of_service.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tos_acceptance] member of {!Stripe_api.Account_2.t}.
-
-@canonical Stripe_api.Account_tos_acceptance *)
-module Account_tos_acceptance : sig
-  type t = {
-    date : Ptime.t option;
-        (** The Unix timestamp marking when the account representative accepted their service agreement *)
-    ip : string option;
-        (** The IP address from which the account representative accepted their service agreement *)
-    service_agreement : string option;  (** The user's service agreement type *)
-    user_agent : string option;
-        (** The user agent of the browser from which the account representative accepted their service agreement *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?date:Ptime.t ->
-    ?ip:string ->
-    ?service_agreement:string ->
-    ?user_agent:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The Stripe account type. Can be [standard], [express], [custom], or [none].
-
-@canonical Stripe_api.Account_type *)
-module Account_type : sig
-  type t =
-    | Custom
-    | Express
-    | None
-    | Standard
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** [Source] objects allow you to accept a variety of payment methods. They represent a customer's payment instrument, and can be used with the Stripe API just like a [Card] object: once chargeable, they can be charged, or can be attached to customers.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guides: {{:https://docs.stripe.com/sources} Sources API} and {{:https://docs.stripe.com/sources/customers} Sources & Customers}.
-
-@canonical Stripe_api.Source_2 *)
-module Source_2 : sig
-  type t = {
-    ach_credit_transfer :
-      Schemas_81db516f.Source_type_ach_credit_transfer.t option;
-    ach_debit : Schemas_81db516f.Source_type_ach_debit.t option;
-    acss_debit : Schemas_81db516f.Source_type_acss_debit.t option;
-    alipay : Schemas_81db516f.Source_type_alipay.t option;
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-        (** This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”. *)
-    amount : int64 option;
-        (** A positive integer in the smallest currency unit (that is, 100 cents for $1.00, or 1 for ¥1, Japanese Yen being a zero-decimal currency) representing the total amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for [single_use] sources. *)
-    au_becs_debit : Schemas_81db516f.Source_type_au_becs_debit.t option;
-    bancontact : Schemas_81db516f.Source_type_bancontact.t option;
-    card : Schemas_81db516f.Source_type_card.t option;
-    card_present : Schemas_81db516f.Source_type_card_present.t option;
-    client_secret : string;
-        (** The client secret of the source. Used for client-side retrieval using a publishable key. *)
-    code_verification : Schemas_81db516f.Source_code_verification_flow.t option;
-    created : Ptime.t option;
-        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    currency : string option;
-        (** Three-letter {{:https://stripe.com/docs/currencies} ISO code for the currency} associated with the source. This is the currency for which the source will be chargeable once ready. Required for [single_use] sources. *)
-    customer : string option;
-        (** The ID of the customer to which this source is attached. This will not be present when the source has not been attached to a customer. *)
-    eps : Schemas_81db516f.Source_type_eps.t option;
-    flow : string;
-        (** The authentication [flow] of the source. [flow] is one of [redirect], [receiver], [code_verification], [none]. *)
-    giropay : Schemas_81db516f.Source_type_giropay.t option;
-    ideal : Schemas_81db516f.Source_type_ideal.t option;
-    klarna : Schemas_81db516f.Source_type_klarna.t option;
-    livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    multibanco : Schemas_81db516f.Source_type_multibanco.t option;
-    owner : Schemas_81db516f.Source_owner.t option;
-        (** Information about the owner of the payment instrument that may be used or required by particular source types. *)
-    p24 : Schemas_81db516f.Source_type_p24.t option;
-    receiver : Schemas_81db516f.Source_receiver_flow.t option;
-    redirect : Schemas_81db516f.Source_redirect_flow.t option;
-    sepa_credit_transfer :
-      Schemas_81db516f.Source_type_sepa_credit_transfer.t option;
-    sepa_debit : Schemas_81db516f.Source_type_sepa_debit.t option;
-    sofort : Schemas_81db516f.Source_type_sofort.t option;
-    source_order : Schemas_81db516f.Source_order.t option;
-    statement_descriptor : string option;
-        (** Extra information about a source. This will appear on your customer's statement every time you charge the source. *)
-    status : string;
-        (** The status of the source, one of [canceled], [chargeable], [consumed], [failed], or [pending]. Only [chargeable] sources can be used to create a charge. *)
-    three_d_secure : Schemas_81db516f.Source_type_three_d_secure.t option;
-    type_ : Schemas_81db516f.Source_type.t;
-        (** The [type] of the source. The [type] is a payment method, one of [ach_credit_transfer], [ach_debit], [alipay], [bancontact], [card], [card_present], [eps], [giropay], [ideal], [multibanco], [klarna], [p24], [sepa_debit], [sofort], [three_d_secure], or [wechat]. An additional hash is included on the source with a name matching this value. It contains additional information specific to the {{:https://docs.stripe.com/sources} payment method} used. *)
-    usage : string option;
-        (** Either [reusable] or [single_use]. Whether this source should be reusable or not. Some source types may or may not be reusable by construction, while others may leave the option at creation. If an incompatible value is passed, an error will be returned. *)
-    wechat : Schemas_81db516f.Source_type_wechat.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ach_credit_transfer:Schemas_81db516f.Source_type_ach_credit_transfer.t ->
-    ?ach_debit:Schemas_81db516f.Source_type_ach_debit.t ->
-    ?acss_debit:Schemas_81db516f.Source_type_acss_debit.t ->
-    ?alipay:Schemas_81db516f.Source_type_alipay.t ->
-    ?allow_redisplay:Schemas_81db516f.Card_allow_redisplay.t ->
-    ?amount:int64 ->
-    ?au_becs_debit:Schemas_81db516f.Source_type_au_becs_debit.t ->
-    ?bancontact:Schemas_81db516f.Source_type_bancontact.t ->
-    ?card:Schemas_81db516f.Source_type_card.t ->
-    ?card_present:Schemas_81db516f.Source_type_card_present.t ->
-    client_secret:string ->
-    ?code_verification:Schemas_81db516f.Source_code_verification_flow.t ->
-    ?created:Ptime.t ->
-    ?currency:string ->
-    ?customer:string ->
-    ?eps:Schemas_81db516f.Source_type_eps.t ->
-    flow:string ->
-    ?giropay:Schemas_81db516f.Source_type_giropay.t ->
-    ?ideal:Schemas_81db516f.Source_type_ideal.t ->
-    ?klarna:Schemas_81db516f.Source_type_klarna.t ->
-    livemode:bool ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    ?multibanco:Schemas_81db516f.Source_type_multibanco.t ->
-    ?owner:Schemas_81db516f.Source_owner.t ->
-    ?p24:Schemas_81db516f.Source_type_p24.t ->
-    ?receiver:Schemas_81db516f.Source_receiver_flow.t ->
-    ?redirect:Schemas_81db516f.Source_redirect_flow.t ->
-    ?sepa_credit_transfer:Schemas_81db516f.Source_type_sepa_credit_transfer.t ->
-    ?sepa_debit:Schemas_81db516f.Source_type_sepa_debit.t ->
-    ?sofort:Schemas_81db516f.Source_type_sofort.t ->
-    ?source_order:Schemas_81db516f.Source_order.t ->
-    ?statement_descriptor:string ->
-    status:string ->
-    ?three_d_secure:Schemas_81db516f.Source_type_three_d_secure.t ->
-    type_:Schemas_81db516f.Source_type.t ->
-    ?usage:string ->
-    ?wechat:Schemas_81db516f.Source_type_wechat.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2585,4 +978,1700 @@ module Payment_intent_next_action_konbini_ministop : sig
 
   val make : ?confirmation_number:string -> payment_code:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [seicomart] member of {!Stripe_api.Payment_intent_next_action_konbini_stores.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_konbini_seicomart *)
+module Payment_intent_next_action_konbini_seicomart : sig
+  type t = {
+    confirmation_number : string option;  (** The confirmation number. *)
+    payment_code : string;  (** The payment code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?confirmation_number:string -> payment_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [stores] member of {!Stripe_api.Payment_intent_next_action_konbini.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_konbini_stores *)
+module Payment_intent_next_action_konbini_stores : sig
+  type t = {
+    familymart : Payment_intent_next_action_konbini_familymart.t option;
+        (** FamilyMart instruction details. *)
+    lawson : Payment_intent_next_action_konbini_lawson.t option;
+        (** Lawson instruction details. *)
+    ministop : Payment_intent_next_action_konbini_ministop.t option;
+        (** Ministop instruction details. *)
+    seicomart : Payment_intent_next_action_konbini_seicomart.t option;
+        (** Seicomart instruction details. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?familymart:Payment_intent_next_action_konbini_familymart.t ->
+    ?lawson:Payment_intent_next_action_konbini_lawson.t ->
+    ?ministop:Payment_intent_next_action_konbini_ministop.t ->
+    ?seicomart:Payment_intent_next_action_konbini_seicomart.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [konbini_display_details] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_konbini *)
+module Payment_intent_next_action_konbini : sig
+  type t = {
+    expires_at : Ptime.t option;
+        (** The timestamp at which the pending Konbini payment expires. *)
+    hosted_voucher_url : string option;
+        (** The URL for the Konbini payment instructions page, which allows customers to view and print a Konbini voucher. *)
+    stores : Payment_intent_next_action_konbini_stores.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?expires_at:Ptime.t ->
+    ?hosted_voucher_url:string ->
+    stores:Payment_intent_next_action_konbini_stores.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [multibanco_display_details] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_display_multibanco_details *)
+module Payment_intent_next_action_display_multibanco_details : sig
+  type t = {
+    entity : string option;
+        (** Entity number associated with this Multibanco payment. *)
+    expires_at : Ptime.t option;
+        (** The timestamp at which the Multibanco voucher expires. *)
+    hosted_voucher_url : string option;
+        (** The URL for the hosted Multibanco voucher page, which allows customers to view a Multibanco voucher. *)
+    reference : string option;
+        (** Reference number associated with this Multibanco payment. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?entity:string ->
+    ?expires_at:Ptime.t ->
+    ?hosted_voucher_url:string ->
+    ?reference:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [oxxo_display_details] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_display_oxxo_details *)
+module Payment_intent_next_action_display_oxxo_details : sig
+  type t = {
+    expires_after : Ptime.t option;
+        (** The timestamp after which the OXXO voucher expires. *)
+    hosted_voucher_url : string option;
+        (** The URL for the hosted OXXO voucher page, which allows customers to view and print an OXXO voucher. *)
+    number : string option;  (** OXXO reference number. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?expires_after:Ptime.t ->
+    ?hosted_voucher_url:string ->
+    ?number:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [paynow_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_paynow_display_qr_code *)
+module Payment_intent_next_action_paynow_display_qr_code : sig
+  type t = {
+    data : string;
+        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
+    hosted_instructions_url : string option;
+        (** The URL to the hosted PayNow instructions page, which allows customers to view the PayNow QR code. *)
+    image_url_png : string;
+        (** The image_url_png string used to render QR code *)
+    image_url_svg : string;
+        (** The image_url_svg string used to render QR code *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    data:string ->
+    ?hosted_instructions_url:string ->
+    image_url_png:string ->
+    image_url_svg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [pix_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_pix_display_qr_code *)
+module Payment_intent_next_action_pix_display_qr_code : sig
+  type t = {
+    data : string option;
+        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
+    expires_at : int64 option;
+        (** The date (unix timestamp) when the PIX expires. *)
+    hosted_instructions_url : string option;
+        (** The URL to the hosted pix instructions page, which allows customers to view the pix QR code. *)
+    image_url_png : string option;
+        (** The image_url_png string used to render png QR code *)
+    image_url_svg : string option;
+        (** The image_url_svg string used to render svg QR code *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?data:string ->
+    ?expires_at:int64 ->
+    ?hosted_instructions_url:string ->
+    ?image_url_png:string ->
+    ?image_url_svg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [promptpay_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_promptpay_display_qr_code *)
+module Payment_intent_next_action_promptpay_display_qr_code : sig
+  type t = {
+    data : string;
+        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
+    hosted_instructions_url : string;
+        (** The URL to the hosted PromptPay instructions page, which allows customers to view the PromptPay QR code. *)
+    image_url_png : string;
+        (** The PNG path used to render the QR code, can be used as the source in an HTML img tag *)
+    image_url_svg : string;
+        (** The SVG path used to render the QR code, can be used as the source in an HTML img tag *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    data:string ->
+    hosted_instructions_url:string ->
+    image_url_png:string ->
+    image_url_svg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [redirect_to_url] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_redirect_to_url *)
+module Payment_intent_next_action_redirect_to_url : sig
+  type t = {
+    return_url : string option;
+        (** If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion. *)
+    url : string option;
+        (** The URL you must redirect your customer to in order to authenticate the payment. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?return_url:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [qr_code] member of {!Stripe_api.Payment_intent_next_action_swish_handle_redirect_or_display_qr_code.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_swish_qr_code *)
+module Payment_intent_next_action_swish_qr_code : sig
+  type t = {
+    data : string;
+        (** The raw data string used to generate QR code, it should be used together with QR code library. *)
+    expires_at : Ptime.t option;
+        (** The timestamp at which the QR code expires. *)
+    image_url_png : string;
+        (** The image_url_png string used to render QR code *)
+    image_url_svg : string;
+        (** The image_url_svg string used to render QR code *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    data:string ->
+    ?expires_at:Ptime.t ->
+    image_url_png:string ->
+    image_url_svg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [swish_handle_redirect_or_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_swish_handle_redirect_or_display_qr_code *)
+module Payment_intent_next_action_swish_handle_redirect_or_display_qr_code : sig
+  type t = {
+    hosted_instructions_url : string;
+        (** The URL to the hosted Swish instructions page, which allows customers to view the QR code. *)
+    mobile_auth_url : string;
+        (** The url for mobile redirect based auth (for internal use only and not typically available in standard API requests). *)
+    qr_code : Payment_intent_next_action_swish_qr_code.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    hosted_instructions_url:string ->
+    mobile_auth_url:string ->
+    qr_code:Payment_intent_next_action_swish_qr_code.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [qr_code] member of {!Stripe_api.Payment_intent_next_action_upi_handle_redirect_or_display_qr_code.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_upiqr_code *)
+module Payment_intent_next_action_upiqr_code : sig
+  type t = {
+    expires_at : Ptime.t option;
+        (** The date (unix timestamp) when the QR code expires. *)
+    image_url_png : string;
+        (** The image_url_png string used to render QR code *)
+    image_url_svg : string;
+        (** The image_url_svg string used to render QR code *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?expires_at:Ptime.t ->
+    image_url_png:string ->
+    image_url_svg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [upi_handle_redirect_or_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_upi_handle_redirect_or_display_qr_code *)
+module Payment_intent_next_action_upi_handle_redirect_or_display_qr_code : sig
+  type t = {
+    hosted_instructions_url : string;
+        (** The URL to the hosted UPI instructions page, which allows customers to view the QR code. *)
+    qr_code : Payment_intent_next_action_upiqr_code.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    hosted_instructions_url:string ->
+    qr_code:Payment_intent_next_action_upiqr_code.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The type of the microdeposit sent to the customer. Used to distinguish between different verification methods.
+
+@canonical Stripe_api.Setup_intent_next_action_verify_with_microdeposits_microdeposit_type *)
+module Setup_intent_next_action_verify_with_microdeposits_microdeposit_type : sig
+  type t =
+    | Amounts
+    | Descriptor_code
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [verify_with_microdeposits] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_verify_with_microdeposits *)
+module Payment_intent_next_action_verify_with_microdeposits : sig
+  type t = {
+    arrival_date : Ptime.t option;
+        (** The timestamp when the microdeposits are expected to land. Null for instant microdeposits. *)
+    hosted_verification_url : string;
+        (** The URL for the hosted verification page, which allows customers to verify their bank account. *)
+    microdeposit_type :
+      Setup_intent_next_action_verify_with_microdeposits_microdeposit_type.t
+      option;
+        (** The type of the microdeposit sent to the customer. Used to distinguish between different verification methods. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?arrival_date:Ptime.t ->
+    hosted_verification_url:string ->
+    ?microdeposit_type:
+      Setup_intent_next_action_verify_with_microdeposits_microdeposit_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [wechat_pay_display_qr_code] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_wechat_pay_display_qr_code *)
+module Payment_intent_next_action_wechat_pay_display_qr_code : sig
+  type t = {
+    data : string;  (** The data being used to generate QR code *)
+    hosted_instructions_url : string;
+        (** The URL to the hosted WeChat Pay instructions page, which allows customers to view the WeChat Pay QR code. *)
+    image_data_url : string;
+        (** The base64 image data for a pre-generated QR code *)
+    image_url_png : string;
+        (** The image_url_png string used to render QR code *)
+    image_url_svg : string;
+        (** The image_url_svg string used to render QR code *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    data:string ->
+    hosted_instructions_url:string ->
+    image_data_url:string ->
+    image_url_png:string ->
+    image_url_svg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [wechat_pay_redirect_to_android_app] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_wechat_pay_redirect_to_android_app *)
+module Payment_intent_next_action_wechat_pay_redirect_to_android_app : sig
+  type t = {
+    app_id : string;
+        (** app_id is the APP ID registered on WeChat open platform *)
+    nonce_str : string;  (** nonce_str is a random string *)
+    package : string;  (** package is static value *)
+    partner_id : string;  (** an unique merchant ID assigned by WeChat Pay *)
+    prepay_id : string;  (** an unique trading ID assigned by WeChat Pay *)
+    sign : string;  (** A signature *)
+    timestamp : string;  (** Specifies the current time in epoch format *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    app_id:string ->
+    nonce_str:string ->
+    package:string ->
+    partner_id:string ->
+    prepay_id:string ->
+    sign:string ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [wechat_pay_redirect_to_ios_app] member of {!Stripe_api.Payment_intent_next_action.t}.
+
+@canonical Stripe_api.Payment_intent_next_action_wechat_pay_redirect_to_ios_app *)
+module Payment_intent_next_action_wechat_pay_redirect_to_ios_app : sig
+  type t = {
+    native_url : string;
+        (** An universal link that redirect to WeChat Pay app *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : native_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [next_action] member of {!Stripe_api.Payment_intent.t}.
+
+@canonical Stripe_api.Payment_intent_next_action *)
+module Payment_intent_next_action : sig
+  type t = {
+    alipay_handle_redirect :
+      Payment_intent_next_action_alipay_handle_redirect.t option;
+    blik_authorize : Payment_intent_next_action_blik_authorize.t option;
+    boleto_display_details : Payment_intent_next_action_boleto.t option;
+    card_await_notification :
+      Payment_intent_next_action_card_await_notification.t option;
+    cashapp_handle_redirect_or_display_qr_code :
+      Payment_intent_next_action_cashapp_handle_redirect_or_display_qr_code.t
+      option;
+    display_bank_transfer_instructions :
+      Payment_intent_next_action_display_bank_transfer_instructions.t option;
+    klarna_display_qr_code :
+      Payment_intent_next_action_klarna_display_qr_code.t option;
+    konbini_display_details : Payment_intent_next_action_konbini.t option;
+    multibanco_display_details :
+      Payment_intent_next_action_display_multibanco_details.t option;
+    oxxo_display_details :
+      Payment_intent_next_action_display_oxxo_details.t option;
+    paynow_display_qr_code :
+      Payment_intent_next_action_paynow_display_qr_code.t option;
+    pix_display_qr_code :
+      Payment_intent_next_action_pix_display_qr_code.t option;
+    promptpay_display_qr_code :
+      Payment_intent_next_action_promptpay_display_qr_code.t option;
+    redirect_to_url : Payment_intent_next_action_redirect_to_url.t option;
+    swish_handle_redirect_or_display_qr_code :
+      Payment_intent_next_action_swish_handle_redirect_or_display_qr_code.t
+      option;
+    type_ : string;
+        (** Type of the next action to perform. Refer to the other child attributes under [next_action] for available values. Examples include: [redirect_to_url], [use_stripe_sdk], [alipay_handle_redirect], [oxxo_display_details], or [verify_with_microdeposits]. *)
+    upi_handle_redirect_or_display_qr_code :
+      Payment_intent_next_action_upi_handle_redirect_or_display_qr_code.t option;
+    use_stripe_sdk : Jsont.json option;
+        (** When confirming a PaymentIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js. *)
+    verify_with_microdeposits :
+      Payment_intent_next_action_verify_with_microdeposits.t option;
+    wechat_pay_display_qr_code :
+      Payment_intent_next_action_wechat_pay_display_qr_code.t option;
+    wechat_pay_redirect_to_android_app :
+      Payment_intent_next_action_wechat_pay_redirect_to_android_app.t option;
+    wechat_pay_redirect_to_ios_app :
+      Payment_intent_next_action_wechat_pay_redirect_to_ios_app.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?alipay_handle_redirect:Payment_intent_next_action_alipay_handle_redirect.t ->
+    ?blik_authorize:Payment_intent_next_action_blik_authorize.t ->
+    ?boleto_display_details:Payment_intent_next_action_boleto.t ->
+    ?card_await_notification:
+      Payment_intent_next_action_card_await_notification.t ->
+    ?cashapp_handle_redirect_or_display_qr_code:
+      Payment_intent_next_action_cashapp_handle_redirect_or_display_qr_code.t ->
+    ?display_bank_transfer_instructions:
+      Payment_intent_next_action_display_bank_transfer_instructions.t ->
+    ?klarna_display_qr_code:Payment_intent_next_action_klarna_display_qr_code.t ->
+    ?konbini_display_details:Payment_intent_next_action_konbini.t ->
+    ?multibanco_display_details:
+      Payment_intent_next_action_display_multibanco_details.t ->
+    ?oxxo_display_details:Payment_intent_next_action_display_oxxo_details.t ->
+    ?paynow_display_qr_code:Payment_intent_next_action_paynow_display_qr_code.t ->
+    ?pix_display_qr_code:Payment_intent_next_action_pix_display_qr_code.t ->
+    ?promptpay_display_qr_code:
+      Payment_intent_next_action_promptpay_display_qr_code.t ->
+    ?redirect_to_url:Payment_intent_next_action_redirect_to_url.t ->
+    ?swish_handle_redirect_or_display_qr_code:
+      Payment_intent_next_action_swish_handle_redirect_or_display_qr_code.t ->
+    type_:string ->
+    ?upi_handle_redirect_or_display_qr_code:
+      Payment_intent_next_action_upi_handle_redirect_or_display_qr_code.t ->
+    ?use_stripe_sdk:Jsont.json ->
+    ?verify_with_microdeposits:
+      Payment_intent_next_action_verify_with_microdeposits.t ->
+    ?wechat_pay_display_qr_code:
+      Payment_intent_next_action_wechat_pay_display_qr_code.t ->
+    ?wechat_pay_redirect_to_android_app:
+      Payment_intent_next_action_wechat_pay_redirect_to_android_app.t ->
+    ?wechat_pay_redirect_to_ios_app:
+      Payment_intent_next_action_wechat_pay_redirect_to_ios_app.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [affiliate] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate : sig
+  type t = {
+    code : string option;  (** Affiliate code. *)
+    name : string option;  (** Affiliate name. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?code:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Unit for the distance.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit : sig
+  type t =
+    | Kilometers
+    | Miles
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [distance] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance : sig
+  type t = {
+    amount : int64 option;  (** Distance amount. *)
+    unit :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit
+      .t
+      option;
+        (** Unit for the distance. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?unit:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance_unit
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [date_of_birth] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth : sig
+  type t = {
+    day : int option;  (** Day of birth. *)
+    month : int option;  (** Month of birth. *)
+    year : int option;  (** Year of birth. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?day:int -> ?month:int -> ?year:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [drivers] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver : sig
+  type t = {
+    date_of_birth :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth
+      .t
+      option;
+    driver_identification_number : string option;
+        (** Driver's identification number. *)
+    driver_tax_number : string option;  (** Driver's tax number. *)
+    name : string option;  (** Full name of the driver. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?date_of_birth:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth
+      .t ->
+    ?driver_identification_number:string ->
+    ?driver_tax_number:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [drop_off] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location : sig
+  type t = {
+    address : Schemas_df129353.Address.t option;
+    location_name : string option;  (** Name of the location. *)
+    time : Ptime.t option;  (** Time associated with the location. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?address:Schemas_df129353.Address.t ->
+    ?location_name:string ->
+    ?time:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of insurance.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type : sig
+  type t =
+    | Liability_supplement
+    | Loss_damage_waiver
+    | Other_2
+    | Partial_damage_waiver
+    | Personal_accident
+    | Personal_effects
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [insurances] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance : sig
+  type t = {
+    amount : int64 option;  (** Amount of the insurance. *)
+    currency : string option;  (** Currency for the insurance price. *)
+    insurance_company_name : string option;
+        (** Name of the insurance company. *)
+    insurance_type :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type
+      .t
+      option;
+        (** Type of insurance. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?currency:string ->
+    ?insurance_company_name:string ->
+    ?insurance_type:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance_insurance_type
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [discounts] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts : sig
+  type t = {
+    corporate_client_code : string option;
+        (** Corporate client discount code. *)
+    coupon : string option;  (** Coupon code applied. *)
+    maximum_free_miles_or_kilometers : int option;
+        (** Maximum free miles or kilometers included. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?corporate_client_code:string ->
+    ?coupon:string ->
+    ?maximum_free_miles_or_kilometers:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of extra charge.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type : sig
+  type t =
+    | Extra_mileage
+    | Gas
+    | Gps
+    | Late_charge
+    | One_way_drop_off
+    | Other_2
+    | Parking
+    | Phone
+    | Regular_mileage
+    | Towing
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [extra_charges] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge : sig
+  type t = {
+    amount : int64 option;  (** Amount of the extra charge. *)
+    type_ :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type
+      .t
+      option;
+        (** Type of extra charge. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?type_:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge_type
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Unit for the rate.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit : sig
+  type t =
+    | Kilometers
+    | Miles
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [tax_items] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item : sig
+  type t = {
+    amount : int64 option;  (** Tax amount. *)
+    rate : int option;  (** Tax rate. *)
+    type_ : string option;  (** Type of tax. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?amount:int64 -> ?rate:int -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tax] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax : sig
+  type t = {
+    tax_exempt_indicator : bool option;
+        (** Indicates whether the rental is tax-exempt. *)
+    tax_items :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item
+      .t
+      list
+      option;
+        (** Tax details. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?tax_exempt_indicator:bool ->
+    ?tax_items:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [total] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total : sig
+  type t = {
+    amount : int64 option;  (** Total amount. *)
+    currency : string option;  (** Currency for the total amount. *)
+    discounts :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts
+      .t
+      option;
+    extra_charges :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge
+      .t
+      list
+      option;
+        (** Additional charges for the rental. *)
+    rate_per_unit : int option;  (** Rate per unit. *)
+    rate_unit :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit
+      .t
+      option;
+        (** Unit for the rate. *)
+    tax :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?currency:string ->
+    ?discounts:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts
+      .t ->
+    ?extra_charges:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge
+      .t
+      list ->
+    ?rate_per_unit:int ->
+    ?rate_unit:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total_rate_unit
+      .t ->
+    ?tax:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the vehicle.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type : sig
+  type t =
+    | Cargo_van
+    | Compact
+    | Economy
+    | Exotic
+    | Exotic_suv
+    | Fifteen_passenger_van
+    | Four_wheel_drive
+    | Full_size
+    | Intermediate
+    | Large_suv
+    | Large_truck
+    | Luxury
+    | Medium_suv
+    | Midsize
+    | Mini
+    | Minivan
+    | Miscellaneous
+    | Moped
+    | Moving_van
+    | Premium
+    | Regular
+    | Small_medium_truck
+    | Small_suv
+    | Special
+    | Standard
+    | Stretch
+    | Subcompact
+    | Taxi
+    | Twelve_foot_truck
+    | Twelve_passenger_van
+    | Twenty_foot_truck
+    | Twenty_four_foot_truck
+    | Twenty_six_foot_truck
+    | Unique
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Class of the vehicle.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class : sig
+  type t =
+    | Business
+    | Economy
+    | First_class
+    | Premium_economy
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [vehicle] member of {!Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle *)
+module
+  Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle : sig
+  type t = {
+    make : string option;  (** Make of the vehicle. *)
+    model : string option;  (** Model of the vehicle. *)
+    odometer : int option;  (** Odometer reading. *)
+    type_ :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type
+      .t
+      option;
+        (** Type of the vehicle. *)
+    vehicle_class :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class
+      .t
+      option;
+        (** Class of the vehicle. *)
+    vehicle_identification_number : string option;
+        (** Vehicle identification number. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?make:string ->
+    ?model:string ->
+    ?odometer:int ->
+    ?type_:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_type
+      .t ->
+    ?vehicle_class:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle_vehicle_class
+      .t ->
+    ?vehicle_identification_number:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [car_rental_data] member of {!Stripe_api.Payment_flows_payment_details.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_car_rental_data_resource_car_rental *)
+module Payment_flows_industry_metadata_car_rental_data_resource_car_rental : sig
+  type t = {
+    affiliate :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate
+      .t
+      option;
+    booking_number : string option;
+        (** The booking number associated with the car rental. *)
+    carrier_name : string option;  (** The name of the car rental company. *)
+    customer_service_phone_number : string option;
+        (** The customer service phone number of the car rental company. *)
+    days_rented : int option;  (** Number of days the car is being rented. *)
+    distance :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance
+      .t
+      option;
+    drivers :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver
+      .t
+      list
+      option;
+        (** The details of the drivers associated with the rental. *)
+    drop_off :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
+      .t
+      option;
+    insurances :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance
+      .t
+      list
+      option;
+        (** Insurance details for the car rental. *)
+    no_show_indicator : bool option;
+        (** Indicates if the customer did not keep nor cancel their booking. *)
+    pickup :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
+      .t
+      option;
+    renter_name : string option;  (** Name of the person renting the vehicle. *)
+    total :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total
+      .t
+      option;
+    vehicle :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?affiliate:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate
+      .t ->
+    ?booking_number:string ->
+    ?carrier_name:string ->
+    ?customer_service_phone_number:string ->
+    ?days_rented:int ->
+    ?distance:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance
+      .t ->
+    ?drivers:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver
+      .t
+      list ->
+    ?drop_off:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
+      .t ->
+    ?insurances:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance
+      .t
+      list ->
+    ?no_show_indicator:bool ->
+    ?pickup:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location
+      .t ->
+    ?renter_name:string ->
+    ?total:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total
+      .t ->
+    ?vehicle:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of accommodation.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type : sig
+  type t =
+    | Apartment
+    | Cabana
+    | House
+    | Penthouse
+    | Room
+    | Standard
+    | Suite
+    | Villa
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [accommodation] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation : sig
+  type t = {
+    accommodation_type :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type
+      .t
+      option;
+        (** Type of accommodation. *)
+    bed_type : string option;  (** Bed type. *)
+    daily_rate_amount : int64 option;  (** Daily accommodation rate in cents. *)
+    nights : int option;  (** Number of nights. *)
+    number_of_rooms : int option;
+        (** Number of rooms, cabanas, apartments, and so on. *)
+    rate_type : string option;  (** Rate type. *)
+    smoking_indicator : bool option;  (** Whether smoking is allowed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?accommodation_type:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation_accommodation_type
+      .t ->
+    ?bed_type:string ->
+    ?daily_rate_amount:int64 ->
+    ?nights:int ->
+    ?number_of_rooms:int ->
+    ?rate_type:string ->
+    ?smoking_indicator:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [affiliate] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate : sig
+  type t = {
+    code : string option;  (** Affiliate partner code. *)
+    name : string option;  (** Affiliate partner name. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?code:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [guests] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest : sig
+  type t = { name : string option  (** Guest's full name. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of host.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type : sig
+  type t =
+    | Hostel
+    | Hotel
+    | Owner
+    | Rental_agency
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [host] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host : sig
+  type t = {
+    address : Schemas_df129353.Address.t option;
+    country_of_domicile : string option;  (** Host's country of domicile. *)
+    host_reference : string option;  (** Reference number for the host. *)
+    host_type :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type
+      .t
+      option;
+        (** Type of host. *)
+    name : string option;  (** Name of the lodging property or host. *)
+    number_of_reservations : int option;
+        (** Total number of reservations for the host. *)
+    property_phone_number : string option;  (** Property phone number. *)
+    registered_at : Ptime.t option;  (** Host's registration date. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?address:Schemas_df129353.Address.t ->
+    ?country_of_domicile:string ->
+    ?host_reference:string ->
+    ?host_type:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host_host_type
+      .t ->
+    ?name:string ->
+    ?number_of_reservations:int ->
+    ?property_phone_number:string ->
+    ?registered_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of insurance coverage.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type : sig
+  type t =
+    | Bankruptcy
+    | Cancelation
+    | Emergency
+    | Medical
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [insurances] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance : sig
+  type t = {
+    amount : int64 option;  (** Price of the insurance coverage in cents. *)
+    currency : string option;  (** Currency of the insurance amount. *)
+    insurance_company_name : string option;
+        (** Name of the insurance company. *)
+    insurance_type :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type
+      .t
+      option;
+        (** Type of insurance coverage. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?currency:string ->
+    ?insurance_company_name:string ->
+    ?insurance_type:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance_insurance_type
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [discounts] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount : sig
+  type t = {
+    corporate_client_code : string option;
+        (** Corporate client discount code. *)
+    coupon : string option;  (** Coupon code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?corporate_client_code:string -> ?coupon:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of extra charge.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type : sig
+  type t =
+    | Gift_shop
+    | Laundry
+    | Mini_bar
+    | Other_2
+    | Phone
+    | Restaurant
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [extra_charges] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge : sig
+  type t = {
+    amount : int64 option;  (** Amount of the extra charge in cents. *)
+    type_ :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type
+      .t
+      option;
+        (** Type of extra charge. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?type_:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge_type
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tax_items] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item : sig
+  type t = {
+    amount : int64 option;  (** Tax amount in cents. *)
+    rate : int option;  (** Tax rate. *)
+    type_ : string option;  (** Type of tax applied. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?amount:int64 -> ?rate:int -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tax] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax : sig
+  type t = {
+    tax_exempt_indicator : bool option;
+        (** Indicates whether the transaction is tax exempt. *)
+    tax_items :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item
+      .t
+      list
+      option;
+        (** Tax details. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?tax_exempt_indicator:bool ->
+    ?tax_items:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [total] member of {!Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total *)
+module
+  Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total : sig
+  type t = {
+    amount : int64 option;
+        (** Total price of the lodging reservation in cents. *)
+    cash_advances : int64 option;  (** Cash advances in cents. *)
+    currency : string option;  (** Currency of the total amount. *)
+    discounts :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount
+      .t
+      option;
+    extra_charges :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge
+      .t
+      list
+      option;
+        (** Additional charges for the lodging. *)
+    prepaid_amount : int64 option;  (** Prepaid amount in cents. *)
+    tax :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:int64 ->
+    ?cash_advances:int64 ->
+    ?currency:string ->
+    ?discounts:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount
+      .t ->
+    ?extra_charges:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge
+      .t
+      list ->
+    ?prepaid_amount:int64 ->
+    ?tax:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [lodging_data] member of {!Stripe_api.Payment_flows_payment_details.t}.
+
+@canonical Stripe_api.Payment_flows_industry_metadata_lodging_data_resource_lodging *)
+module Payment_flows_industry_metadata_lodging_data_resource_lodging : sig
+  type t = {
+    accommodation :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation
+      .t
+      option;
+    affiliate :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate
+      .t
+      option;
+    booking_number : string option;
+        (** Booking confirmation number for the lodging. *)
+    checkin_at : Ptime.t option;  (** Check-in date. *)
+    checkout_at : Ptime.t option;  (** Check-out date. *)
+    customer_service_phone_number : string option;
+        (** Customer service phone number for the lodging company. *)
+    fire_safety_act_compliance_indicator : bool option;
+        (** Whether the lodging is compliant with any hotel fire safety regulations. *)
+    guests :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest
+      .t
+      list
+      option;
+        (** List of guests for the lodging. *)
+    host :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host
+      .t
+      option;
+    insurances :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance
+      .t
+      list
+      option;
+        (** List of insurances for the lodging. *)
+    no_show_indicator : bool option;  (** Whether the renter is a no-show. *)
+    renter_id_number : string option;  (** Renter ID number for the lodging. *)
+    renter_name : string option;  (** Renter name for the lodging. *)
+    total :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?accommodation:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation
+      .t ->
+    ?affiliate:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate
+      .t ->
+    ?booking_number:string ->
+    ?checkin_at:Ptime.t ->
+    ?checkout_at:Ptime.t ->
+    ?customer_service_phone_number:string ->
+    ?fire_safety_act_compliance_indicator:bool ->
+    ?guests:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest
+      .t
+      list ->
+    ?host:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host
+      .t ->
+    ?insurances:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance
+      .t
+      list ->
+    ?no_show_indicator:bool ->
+    ?renter_id_number:string ->
+    ?renter_name:string ->
+    ?total:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [payment_details] member of {!Stripe_api.Payment_intent.t}.
+
+@canonical Stripe_api.Payment_flows_payment_details *)
+module Payment_flows_payment_details : sig
+  type t = {
+    car_rental_data :
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t list
+      option;
+    customer_reference : string option;
+        (** A unique value to identify the customer. This field is available only for card payments.
+
+This field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. *)
+    lodging_data :
+      Payment_flows_industry_metadata_lodging_data_resource_lodging.t list
+      option;
+    order_reference : string option;
+        (** A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
+
+For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?car_rental_data:
+      Payment_flows_industry_metadata_car_rental_data_resource_car_rental.t list ->
+    ?customer_reference:string ->
+    ?lodging_data:
+      Payment_flows_industry_metadata_lodging_data_resource_lodging.t list ->
+    ?order_reference:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [payment_method_configuration_details] member of {!Stripe_api.Payment_intent.t}.
+
+@canonical Stripe_api.Payment_method_config_biz_payment_method_configuration_details *)
+module Payment_method_config_biz_payment_method_configuration_details : sig
+  type t = {
+    id : string;  (** ID of the payment method configuration used. *)
+    parent : string option;
+        (** ID of the parent payment method configuration used. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> ?parent:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Payment schedule for the mandate.
+
+@canonical Stripe_api.Checkout_acss_debit_mandate_options_payment_schedule *)
+module Checkout_acss_debit_mandate_options_payment_schedule : sig
+  type t =
+    | Combined
+    | Interval
+    | Sporadic
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Transaction type of the mandate.
+
+@canonical Stripe_api.Invoice_payment_method_options_acss_debit_mandate_options_transaction_type *)
+module
+  Invoice_payment_method_options_acss_debit_mandate_options_transaction_type : sig
+  type t =
+    | Business
+    | Personal
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end

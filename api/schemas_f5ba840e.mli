@@ -11,7 +11,7 @@ You can't store or use tokens more than once. To store card or bank account info
 @canonical Stripe_api.Token *)
 module Token : sig
   type t = {
-    bank_account : Schemas_20d14b1e_13.Bank_account_2.t option;
+    bank_account : Schemas_20d14b1e_13.Bank_account.t option;
         (** These bank accounts are payment methods on [Customer] objects.
 
 On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
@@ -44,7 +44,7 @@ Always ["token"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
-    ?bank_account:Schemas_20d14b1e_13.Bank_account_2.t ->
+    ?bank_account:Schemas_20d14b1e_13.Bank_account.t ->
     ?card:Schemas_20d14b1e_13.Card.t ->
     ?client_ip:string ->
     ?created:Ptime.t ->

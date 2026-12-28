@@ -2,1138 +2,1392 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Type of the [current_phase] member of {!Stripe_api.Subscription_schedule_2.t}.
-
-@canonical Stripe_api.Subscription_schedule_current_phase *)
-module Subscription_schedule_current_phase : sig
-  type t = {
-    end_date : Ptime.t option;
-        (** The end of this phase of the subscription schedule. *)
-    start_date : Ptime.t option;
-        (** The start of this phase of the subscription schedule. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?end_date:Ptime.t -> ?start_date:Ptime.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Possible values are [phase_start] or [automatic]. If [phase_start] then billing cycle anchor of the subscription is set to the start of the phase when entering the phase. If [automatic] then the billing cycle anchor is automatically modified as needed when entering the phase. For more information, see the billing cycle {{:https://docs.stripe.com/billing/subscriptions/billing-cycle} documentation}.
-
-@canonical Stripe_api.Subscription_schedules_resource_default_settings_billing_cycle_anchor *)
-module Subscription_schedules_resource_default_settings_billing_cycle_anchor : sig
-  type t =
-    | Automatic
-    | Phase_start
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Either [charge_automatically], or [send_invoice]. When charging automatically, Stripe will attempt to pay the underlying subscription at the end of each billing cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as [active].
-
-@canonical Stripe_api.Subscription_schedule_phase_configuration_collection_method *)
-module Subscription_schedule_phase_configuration_collection_method : sig
-  type t =
-    | Charge_automatically
-    | Send_invoice
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Behavior of the subscription schedule and underlying subscription when it ends. Possible values are [release] or [cancel] with the default being [release]. [release] will end the subscription schedule and keep the underlying subscription running. [cancel] will end the subscription schedule and cancel the underlying subscription.
-
-@canonical Stripe_api.Subscription_schedule_2_end_behavior *)
-module Subscription_schedule_2_end_behavior : sig
-  type t =
-    | Cancel
-    | None
-    | Release
-    | Renew
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The type of outstanding usage billing behavior.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type *)
-module
-  Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type : sig
-  type t =
-    | None
-    | Pause_at
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [outstanding_usage_through] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_bill_for.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_outstanding_usage_through *)
-module Subscription_schedules_resource_pause_schedule_outstanding_usage_through : sig
-  type t = {
-    type_ :
-      Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type
-      .t;
-        (** The type of outstanding usage billing behavior. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:
-      Subscription_schedules_resource_pause_schedule_outstanding_usage_through_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The type of unused time credit behavior.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_unused_time_from_type *)
-module Subscription_schedules_resource_pause_schedule_unused_time_from_type : sig
-  type t =
-    | Item_current_period_start
-    | None
-    | Pause_at
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [unused_time_from] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_bill_for.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_unused_time_from *)
-module Subscription_schedules_resource_pause_schedule_unused_time_from : sig
-  type t = {
-    type_ :
-      Subscription_schedules_resource_pause_schedule_unused_time_from_type.t;
-        (** The type of unused time credit behavior. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Subscription_schedules_resource_pause_schedule_unused_time_from_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [bill_for] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_pause_settings.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_bill_for *)
-module Subscription_schedules_resource_pause_schedule_bill_for : sig
-  type t = {
-    outstanding_usage_through :
-      Subscription_schedules_resource_pause_schedule_outstanding_usage_through.t;
-    unused_time_from :
-      Subscription_schedules_resource_pause_schedule_unused_time_from.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    outstanding_usage_through:
-      Subscription_schedules_resource_pause_schedule_outstanding_usage_through.t ->
-    unused_time_from:
-      Subscription_schedules_resource_pause_schedule_unused_time_from.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Determines how to handle debits and credits when pausing.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior *)
-module
-  Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior : sig
-  type t =
-    | Invoice
-    | Pending_invoice_item
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [settings] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_pause.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_pause_settings *)
-module Subscription_schedules_resource_pause_schedule_pause_settings : sig
-  type t = {
-    bill_for : Subscription_schedules_resource_pause_schedule_bill_for.t;
-    invoicing_behavior :
-      Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior
-      .t;
-        (** Determines how to handle debits and credits when pausing. *)
-    type_ : string;
-        (** The type of pause settings.
-
-Always ["subscription"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    bill_for:Subscription_schedules_resource_pause_schedule_bill_for.t ->
-    invoicing_behavior:
-      Subscription_schedules_resource_pause_schedule_pause_settings_invoicing_behavior
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [error] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_pause_status.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_status_error *)
-module Subscription_schedules_resource_pause_schedule_status_error : sig
-  type t = {
-    code : string option;  (** A machine-readable error code. *)
-    message : string;  (** A description of the error. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?code:string -> message:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The lifecycle state of the pause operation.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_pause_status_type *)
-module Subscription_schedules_resource_pause_schedule_pause_status_type : sig
-  type t =
-    | Error
-    | Scheduled
-    | Succeeded
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [status] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_pause.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_pause_status *)
-module Subscription_schedules_resource_pause_schedule_pause_status : sig
-  type t = {
-    error :
-      Subscription_schedules_resource_pause_schedule_status_error.t option;
-    type_ : Subscription_schedules_resource_pause_schedule_pause_status_type.t;
-        (** The lifecycle state of the pause operation. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?error:Subscription_schedules_resource_pause_schedule_status_error.t ->
-    type_:Subscription_schedules_resource_pause_schedule_pause_status_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [pause] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_pause *)
-module Subscription_schedules_resource_pause_schedule_pause : sig
-  type t = {
-    pause_at : Ptime.t option;  (** Time at which the subscription pauses. *)
-    settings :
-      Subscription_schedules_resource_pause_schedule_pause_settings.t option;
-        (** Settings controlling billing behavior during the pause. *)
-    status : Subscription_schedules_resource_pause_schedule_pause_status.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?pause_at:Ptime.t ->
-    ?settings:Subscription_schedules_resource_pause_schedule_pause_settings.t ->
-    status:Subscription_schedules_resource_pause_schedule_pause_status.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The billing cycle anchor that applies when the subscription is resumed.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor *)
-module
-  Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor : sig
-  type t =
-    | Resume_at
-    | Unchanged
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Controls whether Stripe attempts payment on the resumption invoice and how that affects the subscription's status.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior *)
-module
-  Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior : sig
-  type t =
-    | Resume_on_payment_attempt
-    | Resume_on_payment_success
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Determines how to handle prorations resulting from the billing_cycle_anchor change on resume.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior *)
-module
-  Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior : sig
-  type t =
-    | Always_invoice
-    | Create_prorations
-    | None
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [settings] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_resume.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume_settings *)
-module Subscription_schedules_resource_pause_schedule_resume_settings : sig
-  type t = {
-    billing_cycle_anchor :
-      Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor
-      .t;
-        (** The billing cycle anchor that applies when the subscription is resumed. *)
-    payment_behavior :
-      Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior
-      .t;
-        (** Controls whether Stripe attempts payment on the resumption invoice and how that affects the subscription's status. *)
-    proration_behavior :
-      Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior
-      .t;
-        (** Determines how to handle prorations resulting from the billing_cycle_anchor change on resume. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    billing_cycle_anchor:
-      Subscription_schedules_resource_pause_schedule_resume_settings_billing_cycle_anchor
-      .t ->
-    payment_behavior:
-      Subscription_schedules_resource_pause_schedule_resume_settings_payment_behavior
-      .t ->
-    proration_behavior:
-      Subscription_schedules_resource_pause_schedule_resume_settings_proration_behavior
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The lifecycle state of the resume operation.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume_status_type *)
-module Subscription_schedules_resource_pause_schedule_resume_status_type : sig
-  type t =
-    | Error
-    | Pending
-    | Requires_action
-    | Scheduled
-    | Succeeded
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [status] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule_resume.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume_status *)
-module Subscription_schedules_resource_pause_schedule_resume_status : sig
-  type t = {
-    error :
-      Subscription_schedules_resource_pause_schedule_status_error.t option;
-    type_ : Subscription_schedules_resource_pause_schedule_resume_status_type.t;
-        (** The lifecycle state of the resume operation. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?error:Subscription_schedules_resource_pause_schedule_status_error.t ->
-    type_:Subscription_schedules_resource_pause_schedule_resume_status_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [resume] member of {!Stripe_api.Subscription_schedules_resource_pause_schedule.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule_resume *)
-module Subscription_schedules_resource_pause_schedule_resume : sig
-  type t = {
-    resume_at : Ptime.t option;  (** Time at which the subscription resumes. *)
-    settings : Subscription_schedules_resource_pause_schedule_resume_settings.t;
-    status : Subscription_schedules_resource_pause_schedule_resume_status.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?resume_at:Ptime.t ->
-    settings:Subscription_schedules_resource_pause_schedule_resume_settings.t ->
-    status:Subscription_schedules_resource_pause_schedule_resume_status.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [pause_schedules] member of {!Stripe_api.Subscription_schedule_2.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_pause_schedule *)
-module Subscription_schedules_resource_pause_schedule : sig
-  type t = {
-    key : string;  (** A unique identifier for this pause schedule. *)
-    pause : Subscription_schedules_resource_pause_schedule_pause.t;
-    resume : Subscription_schedules_resource_pause_schedule_resume.t option;
-        (** Details about when and how the subscription resumes. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    key:string ->
-    pause:Subscription_schedules_resource_pause_schedule_pause.t ->
-    ?resume:Subscription_schedules_resource_pause_schedule_resume.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ID of the coupon to create a new discount for.
-
-@canonical Stripe_api.Stackable_discount_with_discount_settings_coupon *)
-module Stackable_discount_with_discount_settings_coupon : sig
-  type t =
-    | String of string
-    | Coupon of Schemas_382a3a94.Coupon.t
-        (** A coupon defines a fixed or custom discount. Fixed discounts take a percentage or amount off, while {{:https://docs.stripe.com/billing/subscriptions/script-coupons} custom coupons} use scripts to calculate discounts dynamically for subscriptions and invoices. You can apply coupons to customers' {{:https://docs.stripe.com/api#subscriptions} subscriptions}, {{:https://docs.stripe.com/api#invoices} invoices}, {{:https://docs.stripe.com/api/checkout/sessions} Checkout Sessions}, {{:https://docs.stripe.com/api#quotes} quotes}, and other supported billing objects. The optional {{:https://docs.stripe.com/api/coupons/object#coupon_object-applies_to-products} applies_to.products} property limits which product line items are eligible for the discount, independently of where you apply the coupon. Coupons don't work with conventional one-off {{:https://docs.stripe.com/api/charges/create} charges} or {{:https://docs.stripe.com/api/payment_intents} payment intents}. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Select how to calculate the end of the invoice item period.
-
-@canonical Stripe_api.Subscription_schedules_resource_invoice_item_period_resource_period_end_type *)
-module
-  Subscription_schedules_resource_invoice_item_period_resource_period_end_type : sig
-  type t =
-    | Min_item_period_end
-    | Phase_end
-    | Timestamp
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [end] member of {!Stripe_api.Subscription_schedule_add_invoice_item_period.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_invoice_item_period_resource_period_end *)
-module Subscription_schedules_resource_invoice_item_period_resource_period_end : sig
-  type t = {
-    timestamp : Ptime.t option;
-        (** A precise Unix timestamp for the end of the invoice item period. Must be greater than or equal to [period.start]. *)
-    type_ :
-      Subscription_schedules_resource_invoice_item_period_resource_period_end_type
-      .t;
-        (** Select how to calculate the end of the invoice item period. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?timestamp:Ptime.t ->
-    type_:
-      Subscription_schedules_resource_invoice_item_period_resource_period_end_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Select how to calculate the start of the invoice item period.
-
-@canonical Stripe_api.Subscription_schedules_resource_invoice_item_period_resource_period_start_type *)
-module
-  Subscription_schedules_resource_invoice_item_period_resource_period_start_type : sig
-  type t =
-    | Max_item_period_start
-    | Phase_start
-    | Timestamp
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [start] member of {!Stripe_api.Subscription_schedule_add_invoice_item_period.t}.
-
-@canonical Stripe_api.Subscription_schedules_resource_invoice_item_period_resource_period_start *)
-module Subscription_schedules_resource_invoice_item_period_resource_period_start : sig
-  type t = {
-    timestamp : Ptime.t option;
-        (** A precise Unix timestamp for the start of the invoice item period. Must be less than or equal to [period.end]. *)
-    type_ :
-      Subscription_schedules_resource_invoice_item_period_resource_period_start_type
-      .t;
-        (** Select how to calculate the start of the invoice item period. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?timestamp:Ptime.t ->
-    type_:
-      Subscription_schedules_resource_invoice_item_period_resource_period_start_type
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [period] member of {!Stripe_api.Subscription_schedule_add_invoice_item.t}.
-
-@canonical Stripe_api.Subscription_schedule_add_invoice_item_period *)
-module Subscription_schedule_add_invoice_item_period : sig
-  type t = {
-    end_ :
-      Subscription_schedules_resource_invoice_item_period_resource_period_end.t;
-    start :
-      Subscription_schedules_resource_invoice_item_period_resource_period_start
-      .t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    end_:
-      Subscription_schedules_resource_invoice_item_period_resource_period_end.t ->
-    start:
-      Subscription_schedules_resource_invoice_item_period_resource_period_start
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ID of the price used to generate the invoice item.
-
-@canonical Stripe_api.Subscription_schedule_add_invoice_item_price *)
-module Subscription_schedule_add_invoice_item_price : sig
-  type t =
-    | String of string
-    | Price of Schemas_dfb9ec2a.Price.t
-        (** Prices define the unit cost, currency, and (optional) billing cycle for both recurring and one-time purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and prices help you track payment terms. Different physical goods or levels of service should be represented by products, and pricing options should be represented by prices. This approach lets you change prices without having to change your provisioning scheme.
-
-For example, you might have a single "gold" product that has prices for $10/month, $100/year, and €9 once.
-
-Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription}, {{:https://docs.stripe.com/billing/invoices/create} create an invoice}, and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
-    | Deleted_price of Schemas_71357c3a.Deleted_price.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Possible values are [phase_start] or [automatic]. If [phase_start] then billing cycle anchor of the subscription is set to the start of the phase when entering the phase. If [automatic] then the billing cycle anchor is automatically modified as needed when entering the phase. For more information, see the billing cycle {{:https://docs.stripe.com/billing/subscriptions/billing-cycle} documentation}.
-
-@canonical Stripe_api.Subscription_schedule_phase_configuration_billing_cycle_anchor *)
-module Subscription_schedule_phase_configuration_billing_cycle_anchor : sig
-  type t =
-    | Automatic
-    | Phase_start
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** ID of the plan to which the customer should be subscribed.
-
-@canonical Stripe_api.Subscription_schedule_configuration_item_plan *)
-module Subscription_schedule_configuration_item_plan : sig
-  type t =
-    | String of string
-    | Plan of Schemas_8f7af3f3.Plan.t
-        (** You can now model subscriptions more flexibly using the {{:https://docs.stripe.com/api#prices} Prices API}. It replaces the Plans API and is backwards compatible to simplify your migration.
-
-Plans define the base price, currency, and billing cycle for recurring purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and plans help you track pricing. Different physical goods or levels of service should be represented by products, and pricing options should be represented by plans. This approach lets you change prices without having to change your provisioning scheme.
-
-For example, you might have a single "gold" product that has plans for $10/month, $100/year, €9/month, and €90/year.
-
-Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription} and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
-    | Deleted_plan of Schemas_8f7af3f3.Deleted_plan.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** ID of the price to which the customer should be subscribed.
-
-@canonical Stripe_api.Subscription_schedule_configuration_item_price *)
-module Subscription_schedule_configuration_item_price : sig
-  type t =
-    | String of string
-    | Price of Schemas_dfb9ec2a.Price.t
-        (** Prices define the unit cost, currency, and (optional) billing cycle for both recurring and one-time purchases of products. {{:https://docs.stripe.com/api#products} Products} help you track inventory or provisioning, and prices help you track payment terms. Different physical goods or levels of service should be represented by products, and pricing options should be represented by prices. This approach lets you change prices without having to change your provisioning scheme.
-
-For example, you might have a single "gold" product that has prices for $10/month, $100/year, and €9 once.
-
-Related guides: {{:https://docs.stripe.com/billing/subscriptions/set-up-subscription} Set up a subscription}, {{:https://docs.stripe.com/billing/invoices/create} create an invoice}, and more about {{:https://docs.stripe.com/products-prices/overview} products and prices}. *)
-    | Deleted_price of Schemas_71357c3a.Deleted_price.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** When transitioning phases, controls how prorations are handled (if any). Possible values are [create_prorations], [none], and [always_invoice].
-
-@canonical Stripe_api.Subscription_schedule_phase_configuration_proration_behavior *)
-module Subscription_schedule_phase_configuration_proration_behavior : sig
-  type t =
-    | Always_invoice
-    | Create_prorations
-    | None
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The present status of the subscription schedule. Possible values are [not_started], [active], [completed], [released], and [canceled]. You can read more about the different states in our {{:https://docs.stripe.com/billing/subscriptions/subscription-schedules} behavior guide}.
-
-@canonical Stripe_api.Subscription_schedule_2_status *)
-module Subscription_schedule_2_status : sig
-  type t =
-    | Active
-    | Canceled
-    | Completed
-    | Not_started
-    | Released
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** ID of the test clock this subscription schedule belongs to.
-
-@canonical Stripe_api.Subscription_schedule_2_test_clock *)
-module Subscription_schedule_2_test_clock : sig
-  type t =
-    | String of string
-    | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Possible values are [incomplete], [incomplete_expired], [trialing], [active], [past_due], [canceled], [unpaid], or [paused].
-
-For [collection_method=charge_automatically] a subscription moves into [incomplete] if the initial payment attempt fails. A subscription in this status can only have metadata and default_source updated. Once the first invoice is paid, the subscription moves into an [active] status. If the first invoice is not paid within 23 hours, the subscription transitions to [incomplete_expired]. This is a terminal status, the open invoice will be voided and no further invoices will be generated.
-
-A subscription that is currently in a trial period is [trialing] and moves to [active] when the trial period is over.
-
-A subscription can enter a [paused] status in several ways, including {{:https://docs.stripe.com/billing/subscriptions/trials/free-trials#create-free-trials-without-payment} when a trial ends without a payment method} or when you pause it using the {{:https://docs.stripe.com/api/subscriptions/pause} pause endpoint}. A [paused] subscription doesn't advance to a new billing period or generate invoices until it resumes. The [paused] status is different from {{:https://docs.stripe.com/billing/subscriptions/pause-payment} pausing collection}, which still generates invoices and leaves the subscription's status unchanged.
-
-If subscription [collection_method=charge_automatically], it becomes [past_due] when payment is required but cannot be paid (due to failed payment or awaiting additional user actions). Once Stripe has exhausted all payment retry attempts, the subscription will become [canceled] or [unpaid] (depending on your subscriptions settings).
-
-If subscription [collection_method=send_invoice] it becomes [past_due] when its invoice is not paid by the due date, and [canceled] or [unpaid] if it is still not paid by an additional deadline after that. Note that when a subscription has a status of [unpaid], no subsequent invoices will be attempted (invoices will be created, but then immediately automatically closed). After receiving updated payment information from a customer, you may choose to reopen and pay their closed invoices.
-
-@canonical Stripe_api.Subscription_status *)
-module Subscription_status : sig
-  type t =
-    | Active
-    | Canceled
-    | Incomplete
-    | Incomplete_expired
-    | Past_due
-    | Paused
-    | Trialing
-    | Unpaid
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The reason that the subscription was paused.
-
-@canonical Stripe_api.Subscriptions_resource_paused_status_details_subscription_type *)
-module Subscriptions_resource_paused_status_details_subscription_type : sig
-  type t =
-    | Final_payment_failure
-    | First_payment_failure
-    | Pause_requested
-    | System
-    | Trial_end_without_payment_method
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Information on the [type=subscription] pause.
-
-@canonical Stripe_api.Subscriptions_resource_paused_status_details_subscription *)
-module Subscriptions_resource_paused_status_details_subscription : sig
-  type t = {
-    type_ : Subscriptions_resource_paused_status_details_subscription_type.t;
-        (** The reason that the subscription was paused. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Subscriptions_resource_paused_status_details_subscription_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Indicates when and why the subscription transitioned to the paused status.
-
-@canonical Stripe_api.Subscriptions_resource_paused_status_details_public *)
-module Subscriptions_resource_paused_status_details_public : sig
-  type t = {
-    subscription : Subscriptions_resource_paused_status_details_subscription.t;
-        (** Information on the [type=subscription] pause. *)
-    transitioned_at : Ptime.t option;
-        (** Unix timestamp in seconds of when the subscription status transitioned to [paused]. *)
-    type_ : string;
-        (** The type of pause.
-
-Always ["subscription"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    subscription:Subscriptions_resource_paused_status_details_subscription.t ->
-    ?transitioned_at:Ptime.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Describes changes to the subscription's status.
-
-@canonical Stripe_api.Subscriptions_resource_status_details_public *)
-module Subscriptions_resource_status_details_public : sig
-  type t = {
-    paused : Subscriptions_resource_paused_status_details_public.t;
-        (** Indicates when and why the subscription transitioned to the paused status. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    paused:Subscriptions_resource_paused_status_details_public.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ID of the test clock this subscription belongs to.
-
-@canonical Stripe_api.Subscription_test_clock *)
-module Subscription_test_clock : sig
-  type t =
-    | String of string
-    | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Indicates how the subscription's billing cycle anchor is reset when a trial ends. If not set, the default is [now].
-
-@canonical Stripe_api.Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor *)
-module Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor : sig
-  type t =
-    | Now
-    | Unchanged
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Indicates how the subscription should change when the trial ends if the user did not provide a payment method.
-
-@canonical Stripe_api.Subscriptions_trials_resource_end_behavior_missing_payment_method *)
-module Subscriptions_trials_resource_end_behavior_missing_payment_method : sig
-  type t =
-    | Cancel
-    | Create_invoice
-    | Pause
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Defines how a subscription behaves when a trial ends.
-
-@canonical Stripe_api.Subscriptions_resource_trial_settings_end_behavior *)
-module Subscriptions_resource_trial_settings_end_behavior : sig
-  type t = {
-    billing_cycle_anchor :
-      Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor.t
-      option;
-        (** Indicates how the subscription's billing cycle anchor is reset when a trial ends. If not set, the default is [now]. *)
-    missing_payment_method :
-      Subscriptions_trials_resource_end_behavior_missing_payment_method.t;
-        (** Indicates how the subscription should change when the trial ends if the user did not provide a payment method. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?billing_cycle_anchor:
-      Subscriptions_resource_trial_settings_end_behavior_billing_cycle_anchor.t ->
-    missing_payment_method:
-      Subscriptions_trials_resource_end_behavior_missing_payment_method.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Configures how this subscription behaves during the trial period.
-
-@canonical Stripe_api.Subscriptions_resource_trial_settings_trial_settings *)
-module Subscriptions_resource_trial_settings_trial_settings : sig
-  type t = {
-    end_behavior : Subscriptions_resource_trial_settings_end_behavior.t;
-        (** Defines how a subscription behaves when a trial ends. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    end_behavior:Subscriptions_resource_trial_settings_end_behavior.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Surfaces if automatic tax computation is possible given the current customer location information.
-
-@canonical Stripe_api.Customer_tax_automatic_tax *)
-module Customer_tax_automatic_tax : sig
-  type t =
-    | Failed
-    | Not_collecting
-    | Supported
-    | Unrecognized_location
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The data source used to infer the customer's location.
-
-@canonical Stripe_api.Customer_tax_location_source *)
-module Customer_tax_location_source : sig
-  type t =
-    | Billing_address
-    | Ip_address
-    | Payment_method
-    | Shipping_destination
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [location] member of {!Stripe_api.Customer_tax.t}.
-
-@canonical Stripe_api.Customer_tax_location *)
-module Customer_tax_location : sig
-  type t = {
-    country : string;  (** The identified tax country of the customer. *)
-    source : Customer_tax_location_source.t;
-        (** The data source used to infer the customer's location. *)
-    state : string option;
-        (** The identified tax state, county, province, or region of the customer. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    country:string ->
-    source:Customer_tax_location_source.t ->
-    ?state:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The tax calculation provider used for location resolution. Defaults to [stripe] when not using a {{:https://docs.stripe.com/tax/third-party-apps} third-party provider}.
-
-@canonical Stripe_api.Customer_tax_provider *)
-module Customer_tax_provider : sig
-  type t =
-    | Anrok
-    | Avalara
-    | Sphere
-    | Stripe
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [tax] member of {!Stripe_api.Customer.t}.
-
-@canonical Stripe_api.Customer_tax *)
-module Customer_tax : sig
-  type t = {
-    automatic_tax : Customer_tax_automatic_tax.t;
-        (** Surfaces if automatic tax computation is possible given the current customer location information. *)
-    ip_address : string option;
-        (** A recent IP address of the customer used for tax reporting and tax location inference. *)
-    location : Customer_tax_location.t option;
-        (** The identified tax location of the customer. *)
-    provider : Customer_tax_provider.t;
-        (** The tax calculation provider used for location resolution. Defaults to [stripe] when not using a {{:https://docs.stripe.com/tax/third-party-apps} third-party provider}. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    automatic_tax:Customer_tax_automatic_tax.t ->
-    ?ip_address:string ->
-    ?location:Customer_tax_location.t ->
-    provider:Customer_tax_provider.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Describes the customer's tax exemption status, which is [none], [exempt], or [reverse]. When set to [reverse], invoice and receipt PDFs include the following text: {b "Reverse charge"}.
-
-@canonical Stripe_api.Customer_tax_exempt *)
-module Customer_tax_exempt : sig
-  type t =
-    | Exempt
-    | None
-    | Reverse
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** ID of the test clock that this customer belongs to.
 
 @canonical Stripe_api.Customer_test_clock *)
 module Customer_test_clock : sig
   type t =
     | String of string
-    | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
+    | Test_helpers_test_clock of Schemas_20d14b1e_11.Test_helpers_test_clock.t
         (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The code for the type of error.
+
+@canonical Stripe_api.Account_requirements_error_code *)
+module Account_requirements_error_code : sig
+  type t =
+    | External_request
+    | Information_missing
+    | Invalid_address_city_state_postal_code
+    | Invalid_address_cmra_address
+    | Invalid_address_highway_contract_box
+    | Invalid_address_private_mailbox
+    | Invalid_address_registered_agent_address
+    | Invalid_business_profile_name
+    | Invalid_business_profile_name_denylisted
+    | Invalid_company_name_denylisted
+    | Invalid_dob_age_over_maximum
+    | Invalid_dob_age_under_18
+    | Invalid_dob_age_under_minimum
+    | Invalid_product_description_length
+    | Invalid_product_description_url_match
+    | Invalid_representative_country
+    | Invalid_signator
+    | Invalid_statement_descriptor_business_mismatch
+    | Invalid_statement_descriptor_denylisted
+    | Invalid_statement_descriptor_length
+    | Invalid_statement_descriptor_prefix_denylisted
+    | Invalid_statement_descriptor_prefix_mismatch
+    | Invalid_street_address
+    | Invalid_tax_id
+    | Invalid_tax_id_format
+    | Invalid_tos_acceptance
+    | Invalid_url_denylisted
+    | Invalid_url_format
+    | Invalid_url_length
+    | Invalid_url_web_presence_detected
+    | Invalid_url_website_business_information_mismatch
+    | Invalid_url_website_empty
+    | Invalid_url_website_inaccessible
+    | Invalid_url_website_inaccessible_geoblocked
+    | Invalid_url_website_inaccessible_password_protected
+    | Invalid_url_website_incomplete
+    | Invalid_url_website_incomplete_cancellation_policy
+    | Invalid_url_website_incomplete_customer_service_details
+    | Invalid_url_website_incomplete_legal_restrictions
+    | Invalid_url_website_incomplete_refund_policy
+    | Invalid_url_website_incomplete_return_policy
+    | Invalid_url_website_incomplete_terms_and_conditions
+    | Invalid_url_website_incomplete_under_construction
+    | Invalid_url_website_other
+    | Invalid_value_other
+    | Unsupported_business_type
+    | Verification_directors_mismatch
+    | Verification_document_address_mismatch
+    | Verification_document_address_missing
+    | Verification_document_corrupt
+    | Verification_document_country_not_supported
+    | Verification_document_directors_mismatch
+    | Verification_document_dob_mismatch
+    | Verification_document_duplicate_type
+    | Verification_document_expired
+    | Verification_document_failed_copy
+    | Verification_document_failed_greyscale
+    | Verification_document_failed_other
+    | Verification_document_failed_test_mode
+    | Verification_document_fraudulent
+    | Verification_document_id_number_mismatch
+    | Verification_document_id_number_missing
+    | Verification_document_incomplete
+    | Verification_document_invalid
+    | Verification_document_issue_or_expiry_date_missing
+    | Verification_document_manipulated
+    | Verification_document_missing_back
+    | Verification_document_missing_front
+    | Verification_document_name_mismatch
+    | Verification_document_name_missing
+    | Verification_document_nationality_mismatch
+    | Verification_document_not_readable
+    | Verification_document_not_signed
+    | Verification_document_not_uploaded
+    | Verification_document_photo_mismatch
+    | Verification_document_too_large
+    | Verification_document_type_not_supported
+    | Verification_extraneous_directors
+    | Verification_failed_address_match
+    | Verification_failed_authorizer_authority
+    | Verification_failed_business_iec_number
+    | Verification_failed_document_match
+    | Verification_failed_id_number_match
+    | Verification_failed_keyed_identity
+    | Verification_failed_keyed_match
+    | Verification_failed_name_match
+    | Verification_failed_other
+    | Verification_failed_representative_authority
+    | Verification_failed_residential_address
+    | Verification_failed_tax_id_match
+    | Verification_failed_tax_id_not_issued
+    | Verification_legal_entity_structure_mismatch
+    | Verification_missing_directors
+    | Verification_missing_executives
+    | Verification_missing_owners
+    | Verification_rejected_ownership_exemption_reason
+    | Verification_requires_additional_memorandum_of_associations
+    | Verification_requires_additional_proof_of_registration
+    | Verification_supportability
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [errors] member of {!Stripe_api.External_account_requirements.t}.
+
+@canonical Stripe_api.Account_requirements_error *)
+module Account_requirements_error : sig
+  type t = {
+    code : Account_requirements_error_code.t;
+        (** The code for the type of error. *)
+    reason : string;
+        (** An informative message that indicates the error type and provides additional details about the error. *)
+    requirement : string;
+        (** The specific user onboarding requirement field (in the requirements hash) that needs to be resolved. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    code:Account_requirements_error_code.t ->
+    reason:string ->
+    requirement:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [future_requirements] member of {!Stripe_api.Bank_account.t}.
+
+@canonical Stripe_api.External_account_requirements *)
+module External_account_requirements : sig
+  type t = {
+    currently_due : string list option;
+        (** Fields that need to be resolved to keep the external account enabled. If not resolved by [current_deadline], these fields will appear in [past_due] as well, and the account is disabled. *)
+    errors : Account_requirements_error.t list option;
+        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
+    past_due : string list option;
+        (** Fields that haven't been resolved by [current_deadline]. These fields need to be resolved to enable the external account. *)
+    pending_verification : string list option;
+        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?currently_due:string list ->
+    ?errors:Account_requirements_error.t list ->
+    ?past_due:string list ->
+    ?pending_verification:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [alternatives] member of {!Stripe_api.Account_future_requirements.t}.
+
+@canonical Stripe_api.Account_requirements_alternative *)
+module Account_requirements_alternative : sig
+  type t = {
+    alternative_fields_due : string list;
+        (** Fields that can be provided to resolve all fields in [original_fields_due]. *)
+    original_fields_due : string list;
+        (** Fields that are due and can be resolved by providing all fields in [alternative_fields_due]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alternative_fields_due:string list ->
+    original_fields_due:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** This is typed as an enum for consistency with [requirements.disabled_reason].
+
+@canonical Stripe_api.Account_future_requirements_disabled_reason *)
+module Account_future_requirements_disabled_reason : sig
+  type t =
+    | Action_required_requested_capabilities
+    | Listed
+    | Other_2
+    | Platform_paused
+    | Rejected_fraud
+    | Rejected_incomplete_verification
+    | Rejected_listed
+    | Rejected_other
+    | Rejected_platform_fraud
+    | Rejected_platform_other
+    | Rejected_platform_terms_of_service
+    | Rejected_terms_of_service
+    | Requirements_past_due
+    | Requirements_pending_verification
+    | Under_review
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [future_requirements] member of {!Stripe_api.Account_schema.t}.
+
+@canonical Stripe_api.Account_future_requirements *)
+module Account_future_requirements : sig
+  type t = {
+    alternatives : Account_requirements_alternative.t list option;
+        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
+    current_deadline : Ptime.t option;
+        (** Date on which [future_requirements] becomes the main [requirements] hash and [future_requirements] becomes empty. After the transition, [currently_due] requirements may immediately become [past_due], but the account may also be given a grace period depending on its enablement state prior to transitioning. *)
+    currently_due : string list option;
+        (** Fields that need to be resolved to keep the account enabled. If not resolved by [future_requirements[current_deadline]], these fields will transition to the main [requirements] hash. *)
+    disabled_reason : Account_future_requirements_disabled_reason.t option;
+        (** This is typed as an enum for consistency with [requirements.disabled_reason]. *)
+    errors : Account_requirements_error.t list option;
+        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
+    eventually_due : string list option;
+        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well. *)
+    past_due : string list option;
+        (** Fields that haven't been resolved by [requirements.current_deadline]. These fields need to be resolved to enable the capability on the account. [future_requirements.past_due] is a subset of [requirements.past_due]. *)
+    pending_verification : string list option;
+        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?alternatives:Account_requirements_alternative.t list ->
+    ?current_deadline:Ptime.t ->
+    ?currently_due:string list ->
+    ?disabled_reason:Account_future_requirements_disabled_reason.t ->
+    ?errors:Account_requirements_error.t list ->
+    ?eventually_due:string list ->
+    ?past_due:string list ->
+    ?pending_verification:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [groups] member of {!Stripe_api.Account_schema.t}.
+
+@canonical Stripe_api.Account_group_membership *)
+module Account_group_membership : sig
+  type t = {
+    payments_pricing : string option;
+        (** The group the account is in to determine their payments pricing, and null if the account is on customized pricing. {{:https://docs.stripe.com/connect/platform-pricing-tools} See the Platform pricing tool documentation} for details. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?payments_pricing:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [account] member of {!Stripe_api.Person_additional_tos_acceptances.t}.
+
+@canonical Stripe_api.Person_additional_tos_acceptance *)
+module Person_additional_tos_acceptance : sig
+  type t = {
+    date : Ptime.t option;
+        (** The Unix timestamp marking when the legal guardian accepted the service agreement. *)
+    ip : string option;
+        (** The IP address from which the legal guardian accepted the service agreement. *)
+    user_agent : string option;
+        (** The user agent of the browser from which the legal guardian accepted the service agreement. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?date:Ptime.t -> ?ip:string -> ?user_agent:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [additional_tos_acceptances] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Person_additional_tos_acceptances *)
+module Person_additional_tos_acceptances : sig
+  type t = {
+    account : Person_additional_tos_acceptance.t option;
+        (** Details on the legal guardian's acceptance of the main Stripe service agreement. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?account:Person_additional_tos_acceptance.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [dob] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Legal_entity_dob *)
+module Legal_entity_dob : sig
+  type t = {
+    day : int option;  (** The day of birth, between 1 and 31. *)
+    month : int option;  (** The month of birth, between 1 and 12. *)
+    year : int option;  (** The four-digit year of birth. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?day:int -> ?month:int -> ?year:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [future_requirements] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Person_future_requirements *)
+module Person_future_requirements : sig
+  type t = {
+    alternatives : Account_requirements_alternative.t list option;
+        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
+    currently_due : string list;
+        (** Fields that need to be resolved to keep the person's account enabled. If not resolved by the account's [future_requirements[current_deadline]], these fields will transition to the main [requirements] hash, and may immediately become [past_due], but the account may also be given a grace period depending on the account's enablement state prior to transition. *)
+    errors : Account_requirements_error.t list;
+        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
+    eventually_due : string list;
+        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and the account's [future_requirements[current_deadline]] becomes set. *)
+    past_due : string list;
+        (** Fields that haven't been resolved by the account's [requirements.current_deadline]. These fields need to be resolved to enable the person's account. [future_requirements.past_due] is a subset of [requirements.past_due]. *)
+    pending_verification : string list;
+        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?alternatives:Account_requirements_alternative.t list ->
+    currently_due:string list ->
+    errors:Account_requirements_error.t list ->
+    eventually_due:string list ->
+    past_due:string list ->
+    pending_verification:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.
+
+@canonical Stripe_api.Person_political_exposure *)
+module Person_political_exposure : sig
+  type t =
+    | Existing
+    | None
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [relationship] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Person_relationship *)
+module Person_relationship : sig
+  type t = {
+    authorizer : bool option;
+        (** Whether the person is the authorizer of the account's representative. *)
+    director : bool option;
+        (** Whether the person is a director of the account's legal entity. Directors are typically members of the governing board of the company, or responsible for ensuring the company meets its regulatory obligations. *)
+    executive : bool option;
+        (** Whether the person has significant responsibility to control, manage, or direct the organization. *)
+    legal_guardian : bool option;
+        (** Whether the person is the legal guardian of the account's representative. *)
+    owner : bool option;
+        (** Whether the person is an owner of the account’s legal entity. *)
+    percent_ownership : float option;
+        (** The percent owned by the person of the account's legal entity. *)
+    representative : bool option;
+        (** Whether the person is authorized as the primary representative of the account. This is the person nominated by the business to provide information about themselves, and general information about the account. There can only be one representative at any given time. At the time the account is created, this person should be set to the person responsible for opening the account. *)
+    title : string option;
+        (** The person's title (e.g., CEO, Support Engineer). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?authorizer:bool ->
+    ?director:bool ->
+    ?executive:bool ->
+    ?legal_guardian:bool ->
+    ?owner:bool ->
+    ?percent_ownership:float ->
+    ?representative:bool ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [requirements] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Person_requirements *)
+module Person_requirements : sig
+  type t = {
+    alternatives : Account_requirements_alternative.t list option;
+        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
+    currently_due : string list;
+        (** Fields that need to be resolved to keep the person's account enabled. If not resolved by the account's [current_deadline], these fields will appear in [past_due] as well, and the account is disabled. *)
+    errors : Account_requirements_error.t list;
+        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
+    eventually_due : string list;
+        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and the account's [current_deadline] becomes set. *)
+    past_due : string list;
+        (** Fields that haven't been resolved by [current_deadline]. These fields need to be resolved to enable the person's account. *)
+    pending_verification : string list;
+        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?alternatives:Account_requirements_alternative.t list ->
+    currently_due:string list ->
+    errors:Account_requirements_error.t list ->
+    eventually_due:string list ->
+    past_due:string list ->
+    pending_verification:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [ethnicity] member of {!Stripe_api.Person_ethnicity_details.t}.
+
+@canonical Stripe_api.Person_ethnicity_details_ethnicity_item *)
+module Person_ethnicity_details_ethnicity_item : sig
+  type t =
+    | Cuban
+    | Hispanic_or_latino
+    | Mexican
+    | Not_hispanic_or_latino
+    | Other_hispanic_or_latino
+    | Prefer_not_to_answer
+    | Puerto_rican
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [ethnicity_details] member of {!Stripe_api.Person_us_cfpb_data.t}.
+
+@canonical Stripe_api.Person_ethnicity_details *)
+module Person_ethnicity_details : sig
+  type t = {
+    ethnicity : Person_ethnicity_details_ethnicity_item.t list option;
+        (** The persons ethnicity *)
+    ethnicity_other : string option;
+        (** Please specify your origin, when other is selected. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ethnicity:Person_ethnicity_details_ethnicity_item.t list ->
+    ?ethnicity_other:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [race] member of {!Stripe_api.Person_race_details.t}.
+
+@canonical Stripe_api.Person_race_details_race_item *)
+module Person_race_details_race_item : sig
+  type t =
+    | African_american
+    | American_indian_or_alaska_native
+    | Asian
+    | Asian_indian
+    | Black_or_african_american
+    | Chinese
+    | Ethiopian
+    | Filipino
+    | Guamanian_or_chamorro
+    | Haitian
+    | Jamaican
+    | Japanese
+    | Korean
+    | Native_hawaiian
+    | Native_hawaiian_or_other_pacific_islander
+    | Nigerian
+    | Other_asian
+    | Other_black_or_african_american
+    | Other_pacific_islander
+    | Prefer_not_to_answer
+    | Samoan
+    | Somali
+    | Vietnamese
+    | White
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [race_details] member of {!Stripe_api.Person_us_cfpb_data.t}.
+
+@canonical Stripe_api.Person_race_details *)
+module Person_race_details : sig
+  type t = {
+    race : Person_race_details_race_item.t list option;
+        (** The persons race. *)
+    race_other : string option;
+        (** Please specify your race, when other is selected. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?race:Person_race_details_race_item.t list ->
+    ?race_other:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [us_cfpb_data] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Person_us_cfpb_data *)
+module Person_us_cfpb_data : sig
+  type t = {
+    ethnicity_details : Person_ethnicity_details.t option;
+        (** The persons ethnicity details *)
+    race_details : Person_race_details.t option;
+        (** The persons race details *)
+    self_identified_gender : string option;
+        (** The persons self-identified gender *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ethnicity_details:Person_ethnicity_details.t ->
+    ?race_details:Person_race_details.t ->
+    ?self_identified_gender:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The back of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document].
+
+@canonical Stripe_api.Legal_entity_person_verification_document_back *)
+module Legal_entity_person_verification_document_back : sig
+  type t =
+    | String of string
+    | File of Schemas_a8fb6bb2.File.t
+        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
+
+Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The front of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document].
+
+@canonical Stripe_api.Legal_entity_person_verification_document_front *)
+module Legal_entity_person_verification_document_front : sig
+  type t =
+    | String of string
+    | File of Schemas_a8fb6bb2.File.t
+        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
+
+Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [additional_document] member of {!Stripe_api.Legal_entity_person_verification.t}.
+
+@canonical Stripe_api.Legal_entity_person_verification_document *)
+module Legal_entity_person_verification_document : sig
+  type t = {
+    back : Legal_entity_person_verification_document_back.t option;
+        (** The back of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document]. *)
+    details : string option;
+        (** A user-displayable string describing the verification state of this document. For example, if a document is uploaded and the picture is too fuzzy, this may say "Identity document is too unclear to read". *)
+    details_code : string option;
+        (** One of [document_corrupt], [document_country_not_supported], [document_expired], [document_failed_copy], [document_failed_other], [document_failed_test_mode], [document_fraudulent], [document_failed_greyscale], [document_incomplete], [document_invalid], [document_manipulated], [document_missing_back], [document_missing_front], [document_not_readable], [document_not_uploaded], [document_photo_mismatch], [document_too_large], or [document_type_not_supported]. A machine-readable code specifying the verification state for this document. *)
+    front : Legal_entity_person_verification_document_front.t option;
+        (** The front of an ID returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [identity_document]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?back:Legal_entity_person_verification_document_back.t ->
+    ?details:string ->
+    ?details_code:string ->
+    ?front:Legal_entity_person_verification_document_front.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [verification] member of {!Stripe_api.Person.t}.
+
+@canonical Stripe_api.Legal_entity_person_verification *)
+module Legal_entity_person_verification : sig
+  type t = {
+    additional_document : Legal_entity_person_verification_document.t option;
+        (** A document showing address, either a passport, local ID card, or utility bill from a well-known utility company. *)
+    details : string option;
+        (** A user-displayable string describing the verification state for the person. For example, this may say "Provided identity information could not be verified". *)
+    details_code : string option;
+        (** One of [document_address_mismatch], [document_dob_mismatch], [document_duplicate_type], [document_id_number_mismatch], [document_name_mismatch], [document_nationality_mismatch], [failed_keyed_identity], or [failed_other]. A machine-readable code specifying the verification state for the person. *)
+    document : Legal_entity_person_verification_document.t option;
+    status : string;
+        (** The state of verification for the person. Possible values are [unverified], [pending], or [verified]. Please refer {{:https://docs.stripe.com/connect/handling-api-verification} guide} to handle verification updates. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?additional_document:Legal_entity_person_verification_document.t ->
+    ?details:string ->
+    ?details_code:string ->
+    ?document:Legal_entity_person_verification_document.t ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** This is an object representing a person associated with a Stripe account.
+
+A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
+
+See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboarding} or {{:https://docs.stripe.com/connect/express-accounts} Express onboarding} documentation for information about prefilling information and account onboarding steps. Learn more about {{:https://docs.stripe.com/connect/handling-api-verification#person-information} handling identity verification with the API}.
+
+@canonical Stripe_api.Person *)
+module Person : sig
+  type t = {
+    account : string option;  (** The account the person is associated with. *)
+    additional_tos_acceptances : Person_additional_tos_acceptances.t option;
+    address : Schemas_df129353.Address.t option;
+    address_kana : Schemas_20d14b1e.Legal_entity_japan_address.t option;
+        (** The Kana variation of the person's address (Japan only). *)
+    address_kanji : Schemas_20d14b1e.Legal_entity_japan_address.t option;
+        (** The Kanji variation of the person's address (Japan only). *)
+    created : Ptime.t option;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    dob : Legal_entity_dob.t option;
+    email : string option;
+        (** The person's email address. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    first_name : string option;
+        (** The person's first name. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    first_name_kana : string option;
+        (** The Kana variation of the person's first name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    first_name_kanji : string option;
+        (** The Kanji variation of the person's first name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    full_name_aliases : string list option;
+        (** A list of alternate names or aliases that the person is known by. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    future_requirements : Person_future_requirements.t option;
+        (** Information about the {{:https://docs.stripe.com/connect/custom-accounts/future-requirements} upcoming new requirements for this person}, including what information needs to be collected, and by when. *)
+    gender : string option;  (** The person's gender. *)
+    id : string;  (** Unique identifier for the object. *)
+    id_number_provided : bool option;
+        (** Whether the person's [id_number] was provided. True if either the full ID number was provided or if only the required part of the ID number was provided (ex. last four of an individual's SSN for the US indicated by [ssn_last_4_provided]). *)
+    id_number_secondary_provided : bool option;
+        (** Whether the person's [id_number_secondary] was provided. *)
+    last_name : string option;
+        (** The person's last name. Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    last_name_kana : string option;
+        (** The Kana variation of the person's last name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    last_name_kanji : string option;
+        (** The Kanji variation of the person's last name (Japan only). Also available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe]. *)
+    maiden_name : string option;  (** The person's maiden name. *)
+    metadata : string Openapi_runtime.String_map.t option;
+        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
+    nationality : string option;
+        (** The country where the person is a national. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["person"]: [make] sets it. *)
+    phone : string option;  (** The person's phone number. *)
+    political_exposure : Person_political_exposure.t option;
+        (** Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction. *)
+    registered_address : Schemas_df129353.Address.t option;
+    relationship : Person_relationship.t option;
+    requirements : Person_requirements.t option;
+        (** Information about the requirements for this person, including what information needs to be collected, and by when. *)
+    ssn_last_4_provided : bool option;
+        (** Whether the last four digits of the person's Social Security number have been provided (U.S. only). *)
+    us_cfpb_data : Person_us_cfpb_data.t option;
+        (** Demographic data related to the person. *)
+    verification : Legal_entity_person_verification.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?account:string ->
+    ?additional_tos_acceptances:Person_additional_tos_acceptances.t ->
+    ?address:Schemas_df129353.Address.t ->
+    ?address_kana:Schemas_20d14b1e.Legal_entity_japan_address.t ->
+    ?address_kanji:Schemas_20d14b1e.Legal_entity_japan_address.t ->
+    ?created:Ptime.t ->
+    ?dob:Legal_entity_dob.t ->
+    ?email:string ->
+    ?first_name:string ->
+    ?first_name_kana:string ->
+    ?first_name_kanji:string ->
+    ?full_name_aliases:string list ->
+    ?future_requirements:Person_future_requirements.t ->
+    ?gender:string ->
+    id:string ->
+    ?id_number_provided:bool ->
+    ?id_number_secondary_provided:bool ->
+    ?last_name:string ->
+    ?last_name_kana:string ->
+    ?last_name_kanji:string ->
+    ?maiden_name:string ->
+    ?metadata:string Openapi_runtime.String_map.t ->
+    ?nationality:string ->
+    ?phone:string ->
+    ?political_exposure:Person_political_exposure.t ->
+    ?registered_address:Schemas_df129353.Address.t ->
+    ?relationship:Person_relationship.t ->
+    ?requirements:Person_requirements.t ->
+    ?ssn_last_4_provided:bool ->
+    ?us_cfpb_data:Person_us_cfpb_data.t ->
+    ?verification:Legal_entity_person_verification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** If the account is disabled, this enum describes why. {{:https://docs.stripe.com/connect/handling-api-verification} Learn more about handling verification issues}.
+
+@canonical Stripe_api.Account_requirements_disabled_reason *)
+module Account_requirements_disabled_reason : sig
+  type t =
+    | Action_required_requested_capabilities
+    | Listed
+    | Other_2
+    | Platform_paused
+    | Rejected_fraud
+    | Rejected_incomplete_verification
+    | Rejected_listed
+    | Rejected_other
+    | Rejected_platform_fraud
+    | Rejected_platform_other
+    | Rejected_platform_terms_of_service
+    | Rejected_terms_of_service
+    | Requirements_past_due
+    | Requirements_pending_verification
+    | Under_review
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [requirements] member of {!Stripe_api.Account_schema.t}.
+
+@canonical Stripe_api.Account_requirements *)
+module Account_requirements : sig
+  type t = {
+    alternatives : Account_requirements_alternative.t list option;
+        (** Fields that are due and can be resolved by providing the corresponding alternative fields instead. Many alternatives can list the same [original_fields_due], and any of these alternatives can serve as a pathway for attempting to resolve the fields again. Re-providing [original_fields_due] also serves as a pathway for attempting to resolve the fields again. *)
+    current_deadline : Ptime.t option;
+        (** Date by which the fields in [currently_due] must be collected to keep the account enabled. These fields may disable the account sooner if the next threshold is reached before they are collected. *)
+    currently_due : string list option;
+        (** Fields that need to be resolved to keep the account enabled. If not resolved by [current_deadline], these fields will appear in [past_due] as well, and the account will be disabled. *)
+    disabled_reason : Account_requirements_disabled_reason.t option;
+        (** If the account is disabled, this enum describes why. {{:https://docs.stripe.com/connect/handling-api-verification} Learn more about handling verification issues}. *)
+    errors : Account_requirements_error.t list option;
+        (** Fields that are [currently_due] and need to be collected again because validation or verification failed. *)
+    eventually_due : string list option;
+        (** Fields you must collect when all thresholds are reached. As they become required, they appear in [currently_due] as well, and [current_deadline] becomes set. *)
+    past_due : string list option;
+        (** Fields that haven't been resolved by [current_deadline]. These fields need to be resolved to enable the account. *)
+    pending_verification : string list option;
+        (** Fields that are being reviewed, or might become required depending on the results of a review. If the review fails, these fields can move to [eventually_due], [currently_due], [past_due] or [alternatives]. Fields might appear in [eventually_due], [currently_due], [past_due] or [alternatives] and in [pending_verification] if one verification fails but another is still pending. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?alternatives:Account_requirements_alternative.t list ->
+    ?current_deadline:Ptime.t ->
+    ?currently_due:string list ->
+    ?disabled_reason:Account_requirements_disabled_reason.t ->
+    ?errors:Account_requirements_error.t list ->
+    ?eventually_due:string list ->
+    ?past_due:string list ->
+    ?pending_verification:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [bacs_debit_payments] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_bacs_debit_payments_settings *)
+module Account_bacs_debit_payments_settings : sig
+  type t = {
+    display_name : string option;
+        (** The Bacs Direct Debit display name for this account. For payments made with Bacs Direct Debit, this name appears on the mandate as the statement descriptor. Mobile banking apps display it as the name of the business. To use custom branding, set the Bacs Direct Debit Display Name during or right after creation. Custom branding incurs an additional monthly fee for the platform. The fee appears 5 business days after requesting Bacs. If you don't set the display name before requesting Bacs capability, it's automatically set as "Stripe" and the account is onboarded to Stripe branding, which is free. *)
+    service_user_number : string option;
+        (** The Bacs Direct Debit Service user number for this account. For payments made with Bacs Direct Debit, this number is a unique identifier of the account with our banking partners. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?display_name:string -> ?service_user_number:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) An icon for the account. Must be square and at least 128px x 128px.
+
+@canonical Stripe_api.Account_branding_settings_icon *)
+module Account_branding_settings_icon : sig
+  type t =
+    | String of string
+    | File of Schemas_a8fb6bb2.File.t
+        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
+
+Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) A logo for the account that will be used in Checkout instead of the icon and without the account's name next to it if provided. Must be at least 128px x 128px.
+
+@canonical Stripe_api.Account_branding_settings_logo *)
+module Account_branding_settings_logo : sig
+  type t =
+    | String of string
+    | File of Schemas_a8fb6bb2.File.t
+        (** This object represents files hosted on Stripe's servers. You can upload files with the {{:https://docs.stripe.com/api#create_file} create file} request (for example, when uploading dispute evidence). Stripe also creates files independently (for example, the results of a {{:#scheduled_queries} Sigma scheduled query}).
+
+Related guide: {{:https://docs.stripe.com/file-upload} File upload guide} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [branding] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_branding_settings *)
+module Account_branding_settings : sig
+  type t = {
+    icon : Account_branding_settings_icon.t option;
+        (** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) An icon for the account. Must be square and at least 128px x 128px. *)
+    logo : Account_branding_settings_logo.t option;
+        (** (ID of a {{:https://stripe.com/docs/guides/file-upload} file upload}) A logo for the account that will be used in Checkout instead of the icon and without the account's name next to it if provided. Must be at least 128px x 128px. *)
+    primary_color : string option;
+        (** A CSS hex color value representing the primary branding color for this account *)
+    secondary_color : string option;
+        (** A CSS hex color value representing the secondary branding color for this account *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?icon:Account_branding_settings_icon.t ->
+    ?logo:Account_branding_settings_logo.t ->
+    ?primary_color:string ->
+    ?secondary_color:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tos_acceptance] member of {!Stripe_api.Account_card_issuing_settings.t}.
+
+@canonical Stripe_api.Card_issuing_account_terms_of_service *)
+module Card_issuing_account_terms_of_service : sig
+  type t = {
+    date : int64 option;
+        (** The Unix timestamp marking when the account representative accepted the service agreement. *)
+    ip : string option;
+        (** The IP address from which the account representative accepted the service agreement. *)
+    user_agent : string option;
+        (** The user agent of the browser from which the account representative accepted the service agreement. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?date:int64 -> ?ip:string -> ?user_agent:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [card_issuing] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_card_issuing_settings *)
+module Account_card_issuing_settings : sig
+  type t = { tos_acceptance : Card_issuing_account_terms_of_service.t option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?tos_acceptance:Card_issuing_account_terms_of_service.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [decline_on] member of {!Stripe_api.Account_card_payments_settings.t}.
+
+@canonical Stripe_api.Account_decline_charge_on *)
+module Account_decline_charge_on : sig
+  type t = {
+    avs_failure : bool;
+        (** Whether Stripe automatically declines charges with an incorrect ZIP or postal code. This setting only applies when a ZIP or postal code is provided and they fail bank verification. *)
+    cvc_failure : bool;
+        (** Whether Stripe automatically declines charges with an incorrect CVC. This setting only applies when a CVC is provided and it fails bank verification. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : avs_failure:bool -> cvc_failure:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [card_payments] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_card_payments_settings *)
+module Account_card_payments_settings : sig
+  type t = {
+    decline_on : Account_decline_charge_on.t option;
+    statement_descriptor_prefix : string option;
+        (** The default text that appears on credit card statements when a charge is made. This field prefixes any dynamic [statement_descriptor] specified on the charge. [statement_descriptor_prefix] is useful for maximizing descriptor space for the dynamic portion. *)
+    statement_descriptor_prefix_kana : string option;
+        (** The Kana variation of the default text that appears on credit card statements when a charge is made (Japan only). This field prefixes any dynamic [statement_descriptor_suffix_kana] specified on the charge. [statement_descriptor_prefix_kana] is useful for maximizing descriptor space for the dynamic portion. *)
+    statement_descriptor_prefix_kanji : string option;
+        (** The Kanji variation of the default text that appears on credit card statements when a charge is made (Japan only). This field prefixes any dynamic [statement_descriptor_suffix_kanji] specified on the charge. [statement_descriptor_prefix_kanji] is useful for maximizing descriptor space for the dynamic portion. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?decline_on:Account_decline_charge_on.t ->
+    ?statement_descriptor_prefix:string ->
+    ?statement_descriptor_prefix_kana:string ->
+    ?statement_descriptor_prefix_kanji:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [dashboard] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_dashboard_settings *)
+module Account_dashboard_settings : sig
+  type t = {
+    display_name : string option;
+        (** The display name for this account. This is used on the Stripe Dashboard to differentiate between accounts. *)
+    timezone : string option;
+        (** The timezone used in the Stripe Dashboard for this account. A list of possible time zone values is maintained at the {{:http://www.iana.org/time-zones} IANA Time Zone Database}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?display_name:string -> ?timezone:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether to save the payment method after a payment is completed for a one-time invoice or a subscription invoice when the customer already has a default payment method on the hosted invoice page.
+
+@canonical Stripe_api.Account_invoices_settings_hosted_payment_method_save *)
+module Account_invoices_settings_hosted_payment_method_save : sig
+  type t =
+    | Always
+    | Never
+    | Offer
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [payments] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_payments_settings *)
+module Account_payments_settings : sig
+  type t = {
+    statement_descriptor : string option;
+        (** The default text that appears on credit card statements when a charge is made. This field prefixes any dynamic [statement_descriptor] specified on the charge. *)
+    statement_descriptor_kana : string option;
+        (** The Kana variation of [statement_descriptor] used for charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
+    statement_descriptor_kanji : string option;
+        (** The Kanji variation of [statement_descriptor] used for charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
+    statement_descriptor_prefix_kana : string option;
+        (** The Kana variation of [statement_descriptor_prefix] used for card charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
+    statement_descriptor_prefix_kanji : string option;
+        (** The Kanji variation of [statement_descriptor_prefix] used for card charges in Japan. Japanese statement descriptors have {{:https://docs.stripe.com/get-started/account/statement-descriptors#set-japanese-statement-descriptors} special requirements}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?statement_descriptor:string ->
+    ?statement_descriptor_kana:string ->
+    ?statement_descriptor_kanji:string ->
+    ?statement_descriptor_prefix_kana:string ->
+    ?statement_descriptor_prefix_kanji:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [schedule] member of {!Stripe_api.Account_payout_settings.t}.
+
+@canonical Stripe_api.Transfer_schedule *)
+module Transfer_schedule : sig
+  type t = {
+    delay_days : int;
+        (** The number of days charges for the account will be held before being paid out. *)
+    interval : string;
+        (** How frequently funds will be paid out. One of [manual] (payouts only created via API call), [daily], [weekly], or [monthly]. *)
+    monthly_anchor : int option;
+        (** The day of the month funds will be paid out. Only shown if [interval] is monthly. Payouts scheduled between the 29th and 31st of the month are sent on the last day of shorter months. *)
+    monthly_payout_days : int64 list option;
+        (** The days of the month funds will be paid out. Only shown if [interval] is monthly. Payouts scheduled between the 29th and 31st of the month are sent on the last day of shorter months. *)
+    weekly_anchor : string option;
+        (** The day of the week funds will be paid out, of the style 'monday', 'tuesday', etc. Only shown if [interval] is weekly. *)
+    weekly_payout_days :
+      Schemas_a991d41b.Transfer_schedule_weekly_payout_days_item.t list option;
+        (** The days of the week when available funds are paid out, specified as an array, for example, \[[monday], [tuesday]\]. Only shown if [interval] is weekly. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    delay_days:int ->
+    interval:string ->
+    ?monthly_anchor:int ->
+    ?monthly_payout_days:int64 list ->
+    ?weekly_anchor:string ->
+    ?weekly_payout_days:
+      Schemas_a991d41b.Transfer_schedule_weekly_payout_days_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [payouts] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_payout_settings *)
+module Account_payout_settings : sig
+  type t = {
+    debit_negative_balances : bool;
+        (** A Boolean indicating if Stripe should try to reclaim negative balances from an attached bank account. See {{:https://docs.stripe.com/connect/account-balances} Understanding Connect account balances} for details. The default value is [false] when {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, otherwise [true]. *)
+    schedule : Transfer_schedule.t;
+    statement_descriptor : string option;
+        (** The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    debit_negative_balances:bool ->
+    schedule:Transfer_schedule.t ->
+    ?statement_descriptor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The type of goods your business sells. Use [digital_content] if you sell digital content. Use [other] for all other types of goods or services.
+
+@canonical Stripe_api.Account_paypay_payments_settings_goods_type *)
+module Account_paypay_payments_settings_goods_type : sig
+  type t =
+    | Digital_content
+    | Other_2
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [accessible] member of {!Stripe_api.Account_paypay_site_settings.t}.
+
+@canonical Stripe_api.Account_paypay_site_accessible_settings *)
+module Account_paypay_site_accessible_settings : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [in_development] member of {!Stripe_api.Account_paypay_site_settings.t}.
+
+@canonical Stripe_api.Account_paypay_site_in_development_settings *)
+module Account_paypay_site_in_development_settings : sig
+  type t = {
+    password_provided : bool option;
+        (** Field to indicate that the website password has been provided. *)
+    username : string option;
+        (** The username needed to access your business's website. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?password_provided:bool -> ?username:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [restricted] member of {!Stripe_api.Account_paypay_site_settings.t}.
+
+@canonical Stripe_api.Account_paypay_site_restricted_settings *)
+module Account_paypay_site_restricted_settings : sig
+  type t = {
+    payment_flow_file : string option;
+        (** File explaining the payment flow for your business. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?payment_flow_file:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The status of your business's website.
+
+@canonical Stripe_api.Account_paypay_site_settings_type *)
+module Account_paypay_site_settings_type : sig
+  type t =
+    | Accessible
+    | In_development
+    | Restricted
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [site] member of {!Stripe_api.Account_paypay_payments_settings.t}.
+
+@canonical Stripe_api.Account_paypay_site_settings *)
+module Account_paypay_site_settings : sig
+  type t = {
+    accessible : Account_paypay_site_accessible_settings.t option;
+    in_development : Account_paypay_site_in_development_settings.t option;
+    restricted : Account_paypay_site_restricted_settings.t option;
+    type_ : Account_paypay_site_settings_type.t option;
+        (** The status of your business's website. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?accessible:Account_paypay_site_accessible_settings.t ->
+    ?in_development:Account_paypay_site_in_development_settings.t ->
+    ?restricted:Account_paypay_site_restricted_settings.t ->
+    ?type_:Account_paypay_site_settings_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [paypay_payments] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_paypay_payments_settings *)
+module Account_paypay_payments_settings : sig
+  type t = {
+    additional_files : string list option;
+        (** Additional files that are required to support the onboarding process of your business. *)
+    goods_type : Account_paypay_payments_settings_goods_type.t option;
+        (** The type of goods your business sells. Use [digital_content] if you sell digital content. Use [other] for all other types of goods or services. *)
+    site : Account_paypay_site_settings.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?additional_files:string list ->
+    ?goods_type:Account_paypay_payments_settings_goods_type.t ->
+    ?site:Account_paypay_site_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [sepa_debit_payments] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_sepa_debit_payments_settings *)
+module Account_sepa_debit_payments_settings : sig
+  type t = {
+    creditor_id : string option;
+        (** SEPA creditor identifier that identifies the company making the payment. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?creditor_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tos_acceptance] member of {!Stripe_api.Account_treasury_settings.t}.
+
+@canonical Stripe_api.Account_terms_of_service *)
+module Account_terms_of_service : sig
+  type t = {
+    date : int64 option;
+        (** The Unix timestamp marking when the account representative accepted the service agreement. *)
+    ip : string option;
+        (** The IP address from which the account representative accepted the service agreement. *)
+    user_agent : string option;
+        (** The user agent of the browser from which the account representative accepted the service agreement. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?date:int64 -> ?ip:string -> ?user_agent:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [treasury] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_treasury_settings *)
+module Account_treasury_settings : sig
+  type t = { tos_acceptance : Account_terms_of_service.t option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?tos_acceptance:Account_terms_of_service.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tos_acceptance] member of {!Stripe_api.Account_schema.t}.
+
+@canonical Stripe_api.Account_tos_acceptance *)
+module Account_tos_acceptance : sig
+  type t = {
+    date : Ptime.t option;
+        (** The Unix timestamp marking when the account representative accepted their service agreement *)
+    ip : string option;
+        (** The IP address from which the account representative accepted their service agreement *)
+    service_agreement : string option;  (** The user's service agreement type *)
+    user_agent : string option;
+        (** The user agent of the browser from which the account representative accepted their service agreement *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?date:Ptime.t ->
+    ?ip:string ->
+    ?service_agreement:string ->
+    ?user_agent:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The Stripe account type. Can be [standard], [express], [custom], or [none].
+
+@canonical Stripe_api.Account_type *)
+module Account_type : sig
+  type t =
+    | Custom
+    | Express
+    | None
+    | Standard
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1157,87 +1411,6 @@ For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** These bank accounts are payment methods on [Customer] objects.
-
-On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
-
-Related guide: {{:https://docs.stripe.com/payments/bank-debits-transfers} Bank debits and transfers}
-
-@canonical Stripe_api.Bank_account_2 *)
-and Bank_account_2 : sig
-  type t = {
-    account : Bank_account_account.t option;
-        (** The account this bank account belongs to. Only applicable on Accounts (not customers or recipients) This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_bank_accounts/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    account_holder_name : string option;
-        (** The name of the person or business that owns the bank account. *)
-    account_holder_type : string option;
-        (** The type of entity that holds the account. This can be either [individual] or [company]. *)
-    account_type : string option;
-        (** The bank account type. This can only be [checking] or [savings] in most countries. In Japan, this can only be [futsu] or [toza]. *)
-    available_payout_methods :
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list option;
-        (** A set of available payout methods for this bank account. Only values from this set should be passed as the [method] when creating a payout. *)
-    bank_name : string option;
-        (** Name of the bank associated with the routing number (e.g., [WELLS FARGO]). *)
-    country : string;
-        (** Two-letter ISO code representing the country the bank account is located in. *)
-    currency : string;
-        (** Three-letter {{:https://stripe.com/docs/payouts} ISO code for the currency} paid out to the bank account. *)
-    customer : Bank_account_customer.t option;
-        (** The ID of the customer that the bank account is associated with. *)
-    default_for_currency : bool option;
-        (** Whether this bank account is the default external account for its currency. *)
-    fingerprint : string option;
-        (** Uniquely identifies this particular bank account. You can use this attribute to check whether two bank accounts are the same. *)
-    future_requirements :
-      Schemas_20d14b1e_2.External_account_requirements.t option;
-        (** Information about the {{:https://docs.stripe.com/connect/custom-accounts/future-requirements} upcoming new requirements for the bank account}, including what information needs to be collected, and by when. *)
-    id : string;  (** Unique identifier for the object. *)
-    last4 : string;  (** The last four digits of the bank account number. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value.
-
-Always ["bank_account"]: [make] sets it. *)
-    requirements : Schemas_20d14b1e_2.External_account_requirements.t option;
-        (** Information about the requirements for the bank account, including what information needs to be collected. *)
-    routing_number : string option;
-        (** The routing transit number for the bank account. *)
-    status : string;
-        (** For bank accounts, possible values are [new], [validated], [verified], [verification_failed], [tokenized_account_number_deactivated] or [errored]. A bank account that hasn't had any activity or validation performed is [new]. If Stripe can determine that the bank account exists, its status will be [validated]. Note that there often isn’t enough information to know (e.g., for smaller credit unions), and the validation is not always run. If customer bank account verification has succeeded, the bank account status will be [verified]. If the verification failed for any reason, such as microdeposit failure, the status will be [verification_failed]. If the status is [tokenized_account_number_deactivated], the account utilizes a tokenized account number which has been deactivated due to expiration or revocation. This account will need to be reverified to continue using it for money movement. If a payout sent to this bank account fails, we'll set the status to [errored] and will not continue to send {{:https://stripe.com/docs/payouts#payout-schedule} scheduled payouts} until the bank details are updated.
-
-For external accounts, possible values are [new], [errored], [verification_failed], and [tokenized_account_number_deactivated]. If a payout fails, the status is set to [errored] and scheduled payouts are stopped until account details are updated. In the US and India, if we can't {{:https://support.stripe.com/questions/bank-account-ownership-verification} verify the owner of the bank account}, we'll set the status to [verification_failed]. Other validations aren't run against external accounts because they're only used for payouts. This means the other statuses don't apply. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:Bank_account_account.t ->
-    ?account_holder_name:string ->
-    ?account_holder_type:string ->
-    ?account_type:string ->
-    ?available_payout_methods:
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list ->
-    ?bank_name:string ->
-    country:string ->
-    currency:string ->
-    ?customer:Bank_account_customer.t ->
-    ?default_for_currency:bool ->
-    ?fingerprint:string ->
-    ?future_requirements:Schemas_20d14b1e_2.External_account_requirements.t ->
-    id:string ->
-    last4:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    ?requirements:Schemas_20d14b1e_2.External_account_requirements.t ->
-    ?routing_number:string ->
-    status:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The account this card belongs to. Only applicable on Accounts (not customers or recipients) This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true].
@@ -1411,7 +1584,7 @@ This is an object representing a Stripe account. You can retrieve it to see prop
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
-    | Bank_account_2 of Bank_account_2.t
+    | Bank_account of Bank_account.t
         (** These bank accounts are payment methods on [Customer] objects.
 
 On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
@@ -1937,7 +2110,7 @@ and Setup_attempt_payment_method_details : sig
     boleto :
       Schemas_20d14b1e_2.Setup_attempt_payment_method_details_boleto.t option;
     card :
-      Schemas_20d14b1e_3.Setup_attempt_payment_method_details_card.t option;
+      Schemas_20d14b1e_2.Setup_attempt_payment_method_details_card.t option;
     card_present : Setup_attempt_payment_method_details_card_present.t option;
     cashapp :
       Schemas_20d14b1e_3.Setup_attempt_payment_method_details_cashapp.t option;
@@ -1997,7 +2170,7 @@ and Setup_attempt_payment_method_details : sig
     ?bancontact:Setup_attempt_payment_method_details_bancontact.t ->
     ?blik:Schemas_20d14b1e_2.Setup_attempt_payment_method_details_blik.t ->
     ?boleto:Schemas_20d14b1e_2.Setup_attempt_payment_method_details_boleto.t ->
-    ?card:Schemas_20d14b1e_3.Setup_attempt_payment_method_details_card.t ->
+    ?card:Schemas_20d14b1e_2.Setup_attempt_payment_method_details_card.t ->
     ?card_present:Setup_attempt_payment_method_details_card_present.t ->
     ?cashapp:Schemas_20d14b1e_3.Setup_attempt_payment_method_details_cashapp.t ->
     ?ideal:Setup_attempt_payment_method_details_ideal.t ->
@@ -3331,9 +3504,9 @@ and Issuing_authorization : sig
     card : Schemas_20d14b1e_4.Issuing_card.t;
         (** You can {{:https://docs.stripe.com/issuing} create physical or virtual cards} that are issued to cardholders. *)
     card_presence :
-      Schemas_20d14b1e_5.Issuing_authorization_card_presence.t option;
+      Schemas_20d14b1e_4.Issuing_authorization_card_presence.t option;
         (** Whether the card was present at the point of sale for the authorization. *)
-    cardholder : Schemas_20d14b1e_5.Issuing_authorization_cardholder.t option;
+    cardholder : Schemas_20d14b1e_4.Issuing_authorization_cardholder.t option;
         (** The cardholder to whom this authorization belongs. *)
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
@@ -3395,8 +3568,8 @@ Always ["issuing.authorization"]: [make] sets it. *)
       Schemas_20d14b1e_4.Issuing_authorization_authorization_method.t ->
     balance_transactions:Balance_transaction.t list ->
     card:Schemas_20d14b1e_4.Issuing_card.t ->
-    ?card_presence:Schemas_20d14b1e_5.Issuing_authorization_card_presence.t ->
-    ?cardholder:Schemas_20d14b1e_5.Issuing_authorization_cardholder.t ->
+    ?card_presence:Schemas_20d14b1e_4.Issuing_authorization_card_presence.t ->
+    ?cardholder:Schemas_20d14b1e_4.Issuing_authorization_cardholder.t ->
     ?created:Ptime.t ->
     currency:string ->
     ?fleet:Schemas_20d14b1e_5.Issuing_authorization_fleet_data.t ->
@@ -3463,7 +3636,7 @@ end
 and Payout_destination : sig
   type t =
     | String of string
-    | Bank_account_2 of Bank_account_2.t
+    | Bank_account of Bank_account.t
         (** These bank accounts are payment methods on [Customer] objects.
 
 On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
@@ -3843,7 +4016,7 @@ Always ["balance_transaction"]: [make] sets it. *)
         (** This transaction relates to the Stripe object. *)
     status : string;
         (** The transaction's net funds status in the Stripe balance, which are either [available] or [pending]. *)
-    type_ : Schemas_20d14b1e_6.Balance_transaction_type.t;
+    type_ : Schemas_20d14b1e_5.Balance_transaction_type.t;
         (** Transaction type: [tax_fund], [adjustment], [advance], [advance_funding], [anticipation_repayment], [application_fee], [application_fee_refund], [charge], [climate_order_purchase], [climate_order_refund], [connect_collection_transfer], [contribution], [inbound_transfer], [inbound_transfer_reversal], [issuing_authorization_hold], [issuing_authorization_release], [issuing_dispute], [issuing_dispute_provisional_credit], [issuing_dispute_provisional_credit_reversal], [issuing_transaction], [obligation_outbound], [obligation_reversal_inbound], [payment], [payment_failure_refund], [payment_network_reserve_hold], [payment_network_reserve_release], [payment_refund], [payment_reversal], [payment_unreconciled], [payout], [payout_cancel], [payout_failure], [payout_minimum_balance_hold], [payout_minimum_balance_release], [refund], [refund_failure], [reserve_transaction], [reserved_funds], [reserve_hold], [reserve_release], [stripe_fee], [stripe_fx_fee], [stripe_balance_payment_debit], [stripe_balance_payment_debit_reversal], [tax_fee], [topup], [topup_reversal], [transfer], [transfer_cancel], [transfer_failure], [transfer_refund], or [fee_credit_funding]. Learn more about {{:https://stripe.com/docs/reports/balance-transaction-types} balance transaction types and what they represent}. To classify transactions for accounting purposes, consider [reporting_category] instead. *)
   }
 
@@ -3865,7 +4038,7 @@ Always ["balance_transaction"]: [make] sets it. *)
     reporting_category:string ->
     ?source:Balance_transaction_source.t ->
     status:string ->
-    type_:Schemas_20d14b1e_6.Balance_transaction_type.t ->
+    type_:Schemas_20d14b1e_5.Balance_transaction_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3959,7 +4132,7 @@ and Application_fee : sig
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
     currency : string;
         (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
-    fee_source : Schemas_20d14b1e_6.Platform_earning_fee_source.t option;
+    fee_source : Schemas_20d14b1e_5.Platform_earning_fee_source.t option;
         (** Polymorphic source of the application fee. Includes the ID of the object the application fee was created from. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
@@ -3988,7 +4161,7 @@ Always ["application_fee"]: [make] sets it. *)
     charge:Application_fee_charge.t ->
     ?created:Ptime.t ->
     currency:string ->
-    ?fee_source:Schemas_20d14b1e_6.Platform_earning_fee_source.t ->
+    ?fee_source:Schemas_20d14b1e_5.Platform_earning_fee_source.t ->
     id:string ->
     livemode:bool ->
     ?originating_transaction:Application_fee_originating_transaction.t ->
@@ -4540,10 +4713,10 @@ and Payment_method_details : sig
     pix : Schemas_20d14b1e_6.Payment_method_details_pix.t option;
     promptpay : Schemas_20d14b1e_6.Payment_method_details_promptpay.t option;
     revolut_pay :
-      Schemas_20d14b1e_7.Payment_method_details_revolut_pay.t option;
+      Schemas_20d14b1e_6.Payment_method_details_revolut_pay.t option;
     samsung_pay :
-      Schemas_20d14b1e_7.Payment_method_details_samsung_pay.t option;
-    satispay : Schemas_20d14b1e_7.Payment_method_details_satispay.t option;
+      Schemas_20d14b1e_6.Payment_method_details_samsung_pay.t option;
+    satispay : Schemas_20d14b1e_6.Payment_method_details_satispay.t option;
     scalapay : Schemas_20d14b1e_7.Payment_method_details_scalapay.t option;
     sepa_credit_transfer :
       Schemas_20d14b1e_7.Payment_method_details_sepa_credit_transfer.t option;
@@ -4617,9 +4790,9 @@ and Payment_method_details : sig
     ?payto:Schemas_20d14b1e_6.Payment_method_details_payto.t ->
     ?pix:Schemas_20d14b1e_6.Payment_method_details_pix.t ->
     ?promptpay:Schemas_20d14b1e_6.Payment_method_details_promptpay.t ->
-    ?revolut_pay:Schemas_20d14b1e_7.Payment_method_details_revolut_pay.t ->
-    ?samsung_pay:Schemas_20d14b1e_7.Payment_method_details_samsung_pay.t ->
-    ?satispay:Schemas_20d14b1e_7.Payment_method_details_satispay.t ->
+    ?revolut_pay:Schemas_20d14b1e_6.Payment_method_details_revolut_pay.t ->
+    ?samsung_pay:Schemas_20d14b1e_6.Payment_method_details_samsung_pay.t ->
+    ?satispay:Schemas_20d14b1e_6.Payment_method_details_satispay.t ->
     ?scalapay:Schemas_20d14b1e_7.Payment_method_details_scalapay.t ->
     ?sepa_credit_transfer:
       Schemas_20d14b1e_7.Payment_method_details_sepa_credit_transfer.t ->
@@ -4771,516 +4944,26 @@ Learn more about {{:https://docs.stripe.com/radar} Radar} and reviewing payments
   (** JSON codec. *)
 end
 
-(** ID of the customer.
-
-@canonical Stripe_api.Tax_id_customer *)
-and Tax_id_customer : sig
-  type t =
-    | String of string
-    | Customer of Customer.t
-        (** This object represents a customer of your business. Use it to {{:https://docs.stripe.com/invoicing/customer} create recurring charges}, {{:https://docs.stripe.com/payments/save-during-payment} save payment} and contact information, and track payments that belong to the same customer. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The account being referenced when [type] is [account].
-
-@canonical Stripe_api.Tax_i_ds_owner_account *)
-and Tax_i_ds_owner_account : sig
-  type t =
-    | String of string
-    | Account of Account.t
-        (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
-
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
-
-For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
-
-For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The customer being referenced when [type] is [customer].
-
-@canonical Stripe_api.Tax_i_ds_owner_customer *)
-and Tax_i_ds_owner_customer : sig
-  type t =
-    | String of string
-    | Customer of Customer.t
-        (** This object represents a customer of your business. Use it to {{:https://docs.stripe.com/invoicing/customer} create recurring charges}, {{:https://docs.stripe.com/payments/save-during-payment} save payment} and contact information, and track payments that belong to the same customer. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [owner] member of {!Stripe_api.Tax_id.t}.
-
-@canonical Stripe_api.Tax_i_ds_owner *)
-and Tax_i_ds_owner : sig
-  type t = {
-    account : Tax_i_ds_owner_account.t option;
-        (** The account being referenced when [type] is [account]. *)
-    application : Schemas_20d14b1e_7.Tax_i_ds_owner_application.t option;
-        (** The Connect Application being referenced when [type] is [application]. *)
-    customer : Tax_i_ds_owner_customer.t option;
-        (** The customer being referenced when [type] is [customer]. *)
-    customer_account : string option;
-        (** The Account representing the customer being referenced when [type] is [customer]. *)
-    type_ : Schemas_20d14b1e_7.Tax_i_ds_owner_type.t;
-        (** Type of owner referenced. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:Tax_i_ds_owner_account.t ->
-    ?application:Schemas_20d14b1e_7.Tax_i_ds_owner_application.t ->
-    ?customer:Tax_i_ds_owner_customer.t ->
-    ?customer_account:string ->
-    type_:Schemas_20d14b1e_7.Tax_i_ds_owner_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** You can add one or multiple tax IDs to a {{:https://docs.stripe.com/api/customers} customer} or account. Customer and account tax IDs get displayed on related invoices and credit notes.
-
-Related guides: {{:https://docs.stripe.com/billing/taxes/tax-ids} Customer tax identification numbers}, {{:https://docs.stripe.com/invoicing/connect#account-tax-ids} Account tax IDs}
-
-@canonical Stripe_api.Tax_id *)
-and Tax_id : sig
-  type t = {
-    country : string option;
-        (** Two-letter ISO code representing the country of the tax ID. *)
-    created : Ptime.t option;
-        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    customer : Tax_id_customer.t option;  (** ID of the customer. *)
-    customer_account : string option;
-        (** ID of the Account representing the customer. *)
-    id : string;  (** Unique identifier for the object. *)
-    livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value.
-
-Always ["tax_id"]: [make] sets it. *)
-    owner : Tax_i_ds_owner.t option;
-        (** The account or customer the tax ID belongs to. *)
-    type_ : Schemas_20d14b1e_7.Tax_id_type.t;
-        (** Type of the tax ID, one of [ad_nrt], [ae_trn], [al_tin], [am_tin], [ao_tin], [ar_cuit], [au_abn], [au_acn], [au_arn], [au_wpn], [aw_tin], [az_tin], [ba_tin], [bb_tin], [bd_bin], [bf_ifu], [bg_uic], [bh_vat], [bj_ifu], [bo_tin], [br_cnpj], [br_cpf], [bs_tin], [bw_vat], [by_tin], [ca_bn], [ca_gst_hst], [ca_pst_bc], [ca_pst_mb], [ca_pst_sk], [ca_qst], [cd_nif], [ch_uid], [ch_vat], [ci_vat], [cl_tin], [cm_niu], [cn_tin], [co_nit], [cr_tin], [cv_nif], [cz_dic], [de_stn], [do_rcn], [ec_ruc], [eg_tin], [es_cif], [et_tin], [eu_oss_vat], [eu_vat], [fo_vat], [fr_siren], [fr_siret], [fr_spi], [gb_vat], [ge_vat], [gh_tin], [gi_tin], [gn_nif], [hk_br], [hr_oib], [hu_tin], [ic_nif], [id_npwp], [il_vat], [in_gst], [is_kt], [is_vat], [it_cf], [jp_cn], [jp_rn], [jp_trn], [ke_pin], [kg_tin], [kh_tin], [kr_brn], [kz_bin], [la_tin], [li_uid], [li_vat], [lk_vat], [ma_vat], [md_cf], [md_vat], [me_pib], [mk_vat], [mr_nif], [mu_vat], [mx_rfc], [my_frp], [my_itn], [my_sst], [mz_nuit], [ng_tin], [no_vat], [no_voec], [np_pan], [nz_bn], [nz_gst], [om_vat], [pe_ruc], [ph_tin], [pl_nip], [pt_nif], [py_ruc], [ro_tin], [rs_pib], [ru_inn], [ru_kpp], [sa_vat], [sg_gst], [sg_uen], [si_tin], [sm_coe], [sn_ninea], [sr_fin], [sv_nit], [th_vat], [tj_tin], [tr_tin], [tt_bir], [tt_vat], [tw_vat], [tz_vat], [ua_vat], [ug_tin], [us_ein], [uy_ruc], [uz_tin], [uz_vat], [ve_rif], [vn_tin], [za_vat], [zm_tin], or [zw_tin]. Note that some legacy tax IDs have type [unknown] *)
-    value : string;  (** Value of the tax ID. *)
-    verification : Schemas_20d14b1e_7.Tax_id_verification.t option;
-        (** Tax ID verification information. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?country:string ->
-    ?created:Ptime.t ->
-    ?customer:Tax_id_customer.t ->
-    ?customer_account:string ->
-    id:string ->
-    livemode:bool ->
-    ?owner:Tax_i_ds_owner.t ->
-    type_:Schemas_20d14b1e_7.Tax_id_type.t ->
-    value:string ->
-    ?verification:Schemas_20d14b1e_7.Tax_id_verification.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [default_account_tax_ids] member of {!Stripe_api.Account_invoices_settings.t}.
-
-@canonical Stripe_api.Account_invoices_settings_default_account_tax_ids_item *)
-and Account_invoices_settings_default_account_tax_ids_item : sig
-  type t =
-    | String of string
-    | Tax_id of Tax_id.t
-        (** You can add one or multiple tax IDs to a {{:https://docs.stripe.com/api/customers} customer} or account. Customer and account tax IDs get displayed on related invoices and credit notes.
-
-Related guides: {{:https://docs.stripe.com/billing/taxes/tax-ids} Customer tax identification numbers}, {{:https://docs.stripe.com/invoicing/connect#account-tax-ids} Account tax IDs} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [invoices] member of {!Stripe_api.Account_settings.t}.
-
-@canonical Stripe_api.Account_invoices_settings *)
-and Account_invoices_settings : sig
-  type t = {
-    default_account_tax_ids :
-      Account_invoices_settings_default_account_tax_ids_item.t list option;
-        (** The list of default Account Tax IDs to automatically include on invoices. Account Tax IDs get added when an invoice is finalized. *)
-    hosted_payment_method_save :
-      Schemas_20d14b1e_7.Account_invoices_settings_hosted_payment_method_save.t
-      option;
-        (** Whether to save the payment method after a payment is completed for a one-time invoice or a subscription invoice when the customer already has a default payment method on the hosted invoice page. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?default_account_tax_ids:
-      Account_invoices_settings_default_account_tax_ids_item.t list ->
-    ?hosted_payment_method_save:
-      Schemas_20d14b1e_7.Account_invoices_settings_hosted_payment_method_save.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [settings] member of {!Stripe_api.Account_2.t}.
-
-@canonical Stripe_api.Account_settings *)
-and Account_settings : sig
-  type t = {
-    bacs_debit_payments :
-      Schemas_20d14b1e_7.Account_bacs_debit_payments_settings.t option;
-    branding : Schemas_20d14b1e_7.Account_branding_settings.t;
-    card_issuing : Schemas_20d14b1e_7.Account_card_issuing_settings.t option;
-    card_payments : Schemas_20d14b1e_7.Account_card_payments_settings.t;
-    dashboard : Schemas_20d14b1e_7.Account_dashboard_settings.t;
-    invoices : Account_invoices_settings.t option;
-    payments : Schemas_20d14b1e_7.Account_payments_settings.t;
-    payouts : Schemas_20d14b1e_7.Account_payout_settings.t option;
-    paypay_payments :
-      Schemas_20d14b1e_7.Account_paypay_payments_settings.t option;
-    sepa_debit_payments :
-      Schemas_20d14b1e_7.Account_sepa_debit_payments_settings.t option;
-    treasury : Schemas_20d14b1e_7.Account_treasury_settings.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?bacs_debit_payments:
-      Schemas_20d14b1e_7.Account_bacs_debit_payments_settings.t ->
-    branding:Schemas_20d14b1e_7.Account_branding_settings.t ->
-    ?card_issuing:Schemas_20d14b1e_7.Account_card_issuing_settings.t ->
-    card_payments:Schemas_20d14b1e_7.Account_card_payments_settings.t ->
-    dashboard:Schemas_20d14b1e_7.Account_dashboard_settings.t ->
-    ?invoices:Account_invoices_settings.t ->
-    payments:Schemas_20d14b1e_7.Account_payments_settings.t ->
-    ?payouts:Schemas_20d14b1e_7.Account_payout_settings.t ->
-    ?paypay_payments:Schemas_20d14b1e_7.Account_paypay_payments_settings.t ->
-    ?sepa_debit_payments:
-      Schemas_20d14b1e_7.Account_sepa_debit_payments_settings.t ->
-    ?treasury:Schemas_20d14b1e_7.Account_treasury_settings.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
-
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
-
-For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
-
-For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}.
-
-@canonical Stripe_api.Account_2 *)
-and Account_2 : sig
-  type t = {
-    business_profile : Schemas_20d14b1e.Account_business_profile.t option;
-        (** Business information about the account. *)
-    business_type : Schemas_20d14b1e.Account_business_type.t option;
-        (** The business type. *)
-    capabilities : Schemas_20d14b1e.Account_capabilities.t option;
-    charges_enabled : bool option;
-        (** Whether the account can process charges. *)
-    company : Schemas_20d14b1e.Legal_entity_company.t option;
-    controller :
-      Schemas_20d14b1e.Account_unification_account_controller.t option;
-    country : string option;  (** The account's country. *)
-    created : Ptime.t option;
-        (** Time at which the account was connected. Measured in seconds since the Unix epoch. *)
-    default_currency : string option;
-        (** Three-letter ISO currency code representing the default currency for the account. This must be a currency that {{:https://stripe.com/docs/payouts} Stripe supports in the account's country}. *)
-    details_submitted : bool option;
-        (** Whether account details have been submitted. Accounts with Stripe Dashboard access, which includes Standard accounts, cannot receive payouts before this is true. Accounts where this is false should be directed to {{:https://docs.stripe.com/connect/onboarding} an onboarding flow} to finish submitting account details. *)
-    email : string option;
-        (** An email address associated with the account. It's not used for authentication and Stripe doesn't market to this field without explicit approval from the platform. *)
-    external_accounts : Account_external_accounts.t option;
-        (** External accounts (bank accounts and debit cards) currently attached to this account. External accounts are only returned for requests where [controller[is_controller]] is true. *)
-    future_requirements :
-      Schemas_20d14b1e_7.Account_future_requirements.t option;
-    groups : Schemas_20d14b1e_7.Account_group_membership.t option;
-        (** The groups associated with the account. *)
-    individual : Schemas_20d14b1e_7.Person.t option;
-        (** This is an object representing a person associated with a Stripe account.
-
-A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
-
-See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboarding} or {{:https://docs.stripe.com/connect/express-accounts} Express onboarding} documentation for information about prefilling information and account onboarding steps. Learn more about {{:https://docs.stripe.com/connect/handling-api-verification#person-information} handling identity verification with the API}. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    payouts_enabled : bool option;
-        (** Whether the funds in this account can be paid out. *)
-    requirements : Schemas_20d14b1e_7.Account_requirements.t option;
-    settings : Account_settings.t option;
-        (** Options for customizing how the account functions within Stripe. *)
-    tos_acceptance : Schemas_20d14b1e_7.Account_tos_acceptance.t option;
-    type_ : Schemas_20d14b1e_7.Account_type.t option;
-        (** The Stripe account type. Can be [standard], [express], [custom], or [none]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?business_profile:Schemas_20d14b1e.Account_business_profile.t ->
-    ?business_type:Schemas_20d14b1e.Account_business_type.t ->
-    ?capabilities:Schemas_20d14b1e.Account_capabilities.t ->
-    ?charges_enabled:bool ->
-    ?company:Schemas_20d14b1e.Legal_entity_company.t ->
-    ?controller:Schemas_20d14b1e.Account_unification_account_controller.t ->
-    ?country:string ->
-    ?created:Ptime.t ->
-    ?default_currency:string ->
-    ?details_submitted:bool ->
-    ?email:string ->
-    ?external_accounts:Account_external_accounts.t ->
-    ?future_requirements:Schemas_20d14b1e_7.Account_future_requirements.t ->
-    ?groups:Schemas_20d14b1e_7.Account_group_membership.t ->
-    ?individual:Schemas_20d14b1e_7.Person.t ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    ?payouts_enabled:bool ->
-    ?requirements:Schemas_20d14b1e_7.Account_requirements.t ->
-    ?settings:Account_settings.t ->
-    ?tos_acceptance:Schemas_20d14b1e_7.Account_tos_acceptance.t ->
-    ?type_:Schemas_20d14b1e_7.Account_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** These bank accounts are payment methods on [Customer] objects.
-
-On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
-
-Related guide: {{:https://docs.stripe.com/payments/bank-debits-transfers} Bank debits and transfers}
-
-@canonical Stripe_api.Bank_account_3 *)
-and Bank_account_3 : sig
-  type t = {
-    account : Bank_account_account.t option;
-        (** The account this bank account belongs to. Only applicable on Accounts (not customers or recipients) This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_bank_accounts/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    account_holder_name : string option;
-        (** The name of the person or business that owns the bank account. *)
-    account_holder_type : string option;
-        (** The type of entity that holds the account. This can be either [individual] or [company]. *)
-    account_type : string option;
-        (** The bank account type. This can only be [checking] or [savings] in most countries. In Japan, this can only be [futsu] or [toza]. *)
-    available_payout_methods :
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list option;
-        (** A set of available payout methods for this bank account. Only values from this set should be passed as the [method] when creating a payout. *)
-    bank_name : string option;
-        (** Name of the bank associated with the routing number (e.g., [WELLS FARGO]). *)
-    country : string;
-        (** Two-letter ISO code representing the country the bank account is located in. *)
-    currency : string;
-        (** Three-letter {{:https://stripe.com/docs/payouts} ISO code for the currency} paid out to the bank account. *)
-    customer : Bank_account_customer.t option;
-        (** The ID of the customer that the bank account is associated with. *)
-    default_for_currency : bool option;
-        (** Whether this bank account is the default external account for its currency. *)
-    fingerprint : string option;
-        (** Uniquely identifies this particular bank account. You can use this attribute to check whether two bank accounts are the same. *)
-    future_requirements :
-      Schemas_20d14b1e_2.External_account_requirements.t option;
-        (** Information about the {{:https://docs.stripe.com/connect/custom-accounts/future-requirements} upcoming new requirements for the bank account}, including what information needs to be collected, and by when. *)
-    last4 : string;  (** The last four digits of the bank account number. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    requirements : Schemas_20d14b1e_2.External_account_requirements.t option;
-        (** Information about the requirements for the bank account, including what information needs to be collected. *)
-    routing_number : string option;
-        (** The routing transit number for the bank account. *)
-    status : string;
-        (** For bank accounts, possible values are [new], [validated], [verified], [verification_failed], [tokenized_account_number_deactivated] or [errored]. A bank account that hasn't had any activity or validation performed is [new]. If Stripe can determine that the bank account exists, its status will be [validated]. Note that there often isn’t enough information to know (e.g., for smaller credit unions), and the validation is not always run. If customer bank account verification has succeeded, the bank account status will be [verified]. If the verification failed for any reason, such as microdeposit failure, the status will be [verification_failed]. If the status is [tokenized_account_number_deactivated], the account utilizes a tokenized account number which has been deactivated due to expiration or revocation. This account will need to be reverified to continue using it for money movement. If a payout sent to this bank account fails, we'll set the status to [errored] and will not continue to send {{:https://stripe.com/docs/payouts#payout-schedule} scheduled payouts} until the bank details are updated.
-
-For external accounts, possible values are [new], [errored], [verification_failed], and [tokenized_account_number_deactivated]. If a payout fails, the status is set to [errored] and scheduled payouts are stopped until account details are updated. In the US and India, if we can't {{:https://support.stripe.com/questions/bank-account-ownership-verification} verify the owner of the bank account}, we'll set the status to [verification_failed]. Other validations aren't run against external accounts because they're only used for payouts. This means the other statuses don't apply. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:Bank_account_account.t ->
-    ?account_holder_name:string ->
-    ?account_holder_type:string ->
-    ?account_type:string ->
-    ?available_payout_methods:
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list ->
-    ?bank_name:string ->
-    country:string ->
-    currency:string ->
-    ?customer:Bank_account_customer.t ->
-    ?default_for_currency:bool ->
-    ?fingerprint:string ->
-    ?future_requirements:Schemas_20d14b1e_2.External_account_requirements.t ->
-    last4:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    ?requirements:Schemas_20d14b1e_2.External_account_requirements.t ->
-    ?routing_number:string ->
-    status:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** You can store multiple cards on a customer in order to charge the customer later. You can also store multiple debit cards on a recipient in order to transfer to those cards later.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guide: {{:https://docs.stripe.com/sources/cards} Card payments with Sources}
-
-@canonical Stripe_api.Card_2 *)
-and Card_2 : sig
-  type t = {
-    account : Card_account.t option;
-        (** The account this card belongs to. Only applicable on Accounts (not customers or recipients) This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    address_city : string option;  (** City/District/Suburb/Town/Village. *)
-    address_country : string option;
-        (** Billing address country, if provided when creating card. *)
-    address_line1 : string option;
-        (** Address line 1 (Street address/PO Box/Company name). *)
-    address_line1_check : string option;
-        (** If [address_line1] was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. *)
-    address_line2 : string option;
-        (** Address line 2 (Apartment/Suite/Unit/Building). *)
-    address_state : string option;  (** State/County/Province/Region. *)
-    address_zip : string option;  (** ZIP or postal code. *)
-    address_zip_check : string option;
-        (** If [address_zip] was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. *)
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-        (** This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”. *)
-    available_payout_methods :
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list option;
-        (** A set of available payout methods for this card. Only values from this set should be passed as the [method] when creating a payout. *)
-    brand : string;
-        (** Card brand. Can be [American Express], [Cartes Bancaires], [Diners Club], [Discover], [Eftpos Australia], [Girocard], [JCB], [MasterCard], [UnionPay], [Visa], or [Unknown]. *)
-    country : string option;
-        (** Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected. *)
-    currency : string option;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO code for currency} in lowercase. Must be a {{:https://docs.stripe.com/currencies} supported currency}. Only applicable on accounts (not customers or recipients). The card can be used as a transfer destination for funds in this currency. This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    customer : Card_customer.t option;
-        (** The customer that this card belongs to. This attribute will not be in the card object if the card belongs to an account or recipient instead. *)
-    cvc_check : string option;
-        (** If a CVC was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. A result of unchecked indicates that CVC was provided but hasn't been checked yet. Checks are typically performed when attaching a card to a Customer object, or when creating a charge. For more details, see {{:https://support.stripe.com/questions/check-if-a-card-is-valid-without-a-charge} Check if a card is valid without a charge}. *)
-    default_for_currency : bool option;
-        (** Whether this card is the default external account for its currency. This property is only available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts. *)
-    description : string option;
-        (** A high-level description of the type of cards issued in this range. (For internal use only and not typically available in standard API requests.) *)
-    dynamic_last4 : string option;
-        (** (For tokenized numbers only.) The last four digits of the device account number. *)
-    exp_month : int;
-        (** Two-digit number representing the card's expiration month. *)
-    exp_year : int;
-        (** Four-digit number representing the card's expiration year. *)
-    fingerprint : string option;
-        (** Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
-
-{e As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.} *)
-    funding : string;
-        (** Card funding type. Can be [credit], [debit], [prepaid], or [unknown]. *)
-    iin : string option;
-        (** Issuer identification number of the card. (For internal use only and not typically available in standard API requests.) *)
-    issuer : string option;
-        (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
-    last4 : string;  (** The last four digits of the card. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    name : string option;  (** Cardholder name. *)
-    networks : Schemas_20d14b1e_2.Token_card_networks.t option;
-    regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
-        (** Status of a card based on the card issuer. *)
-    status : string option;
-        (** For external accounts that are cards, possible values are [new] and [errored]. If a payout fails, the status is set to [errored] and {{:https://stripe.com/docs/payouts#payout-schedule} scheduled payouts} are stopped until account details are updated. *)
-    tokenization_method : string option;
-        (** If the card number is tokenized, this is the method that was used. Can be [android_pay] (includes Google Pay), [apple_pay], [masterpass], [visa_checkout], or null. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:Card_account.t ->
-    ?address_city:string ->
-    ?address_country:string ->
-    ?address_line1:string ->
-    ?address_line1_check:string ->
-    ?address_line2:string ->
-    ?address_state:string ->
-    ?address_zip:string ->
-    ?address_zip_check:string ->
-    ?allow_redisplay:Schemas_81db516f.Card_allow_redisplay.t ->
-    ?available_payout_methods:
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list ->
-    brand:string ->
-    ?country:string ->
-    ?currency:string ->
-    ?customer:Card_customer.t ->
-    ?cvc_check:string ->
-    ?default_for_currency:bool ->
-    ?description:string ->
-    ?dynamic_last4:string ->
-    exp_month:int ->
-    exp_year:int ->
-    ?fingerprint:string ->
-    funding:string ->
-    ?iin:string ->
-    ?issuer:string ->
-    last4:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    ?name:string ->
-    ?networks:Schemas_20d14b1e_2.Token_card_networks.t ->
-    ?regulated_status:Schemas_20d14b1e_2.Card_regulated_status.t ->
-    ?status:string ->
-    ?tokenization_method:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [source] member of {!Stripe_api.Charge.t}.
 
 @canonical Stripe_api.Payment_source *)
 and Payment_source : sig
-  type case =
-    | Account of Account_2.t
-    | Bank_account of Bank_account_3.t
-    | Card of Card_2.t
-    | Source of Schemas_20d14b1e_7.Source_2.t
+  type t =
+    | Account of Account.t  (** [object = "account"] *)
+    | Bank_account of Bank_account.t  (** [object = "bank_account"] *)
+    | Card of Card.t  (** [object = "card"] *)
+    | Source of Schemas_81db516f.Source.t  (** [object = "source"] *)
     | Other of Jsont.json
-        (** A [object] that was not known when these bindings were generated: the
-            object's members other than the common ones, [object] included. *)
-
-  type t = {
-    id : string;  (** Unique identifier for the object. *)
-    object_ : case;  (** The member [object] selects the case. *)
-  }
+        (** An object whose [object] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> object_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Unique identifier for the object. *)
 end
 
 (** The transfer ID which created this charge. Only present if the charge came from another Stripe account. {{:https://docs.stripe.com/connect/destination-charges} See the Connect documentation} for details.
@@ -5678,7 +5361,7 @@ and Payment_method_details_payment_record_sofort : sig
         (** The mandate for the SEPA Direct Debit PaymentMethod which was generated by this Charge. *)
     iban_last4 : string option;  (** Last four characters of the IBAN. *)
     preferred_language :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payment_method_details_payment_record_sofort_preferred_language
       .t
       option;
@@ -5700,7 +5383,7 @@ and Payment_method_details_payment_record_sofort : sig
       Payment_method_details_ideal_generated_sepa_debit_mandate.t ->
     ?iban_last4:string ->
     ?preferred_language:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payment_method_details_payment_record_sofort_preferred_language
       .t ->
     ?verified_name:string ->
@@ -5715,13 +5398,13 @@ end
 and Payment_method_details_payment_record_us_bank_account : sig
   type t = {
     account_holder_type :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payment_method_details_payment_record_us_bank_account_account_holder_type
       .t
       option;
         (** The type of entity that holds the account. This can be either 'individual' or 'company'. *)
     account_type :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payment_method_details_payment_record_us_bank_account_account_type
       .t
       option;
@@ -5746,11 +5429,11 @@ and Payment_method_details_payment_record_us_bank_account : sig
 
   val make :
     ?account_holder_type:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payment_method_details_payment_record_us_bank_account_account_holder_type
       .t ->
     ?account_type:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payment_method_details_payment_record_us_bank_account_account_type
       .t ->
     ?bank_name:string ->
@@ -5811,7 +5494,7 @@ and Payments_primitives_payment_records_resource_payment_method_details : sig
     boleto :
       Schemas_20d14b1e_9.Payment_method_details_payment_record_boleto.t option;
     card :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_payment_method_card_details
       .t
       option;
@@ -5819,114 +5502,107 @@ and Payments_primitives_payment_records_resource_payment_method_details : sig
     card_present :
       Schemas_20d14b1e_2.Payment_method_details_card_present.t option;
     cashapp :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_cashapp.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_cashapp.t option;
     crypto : Schemas_20d14b1e_6.Payment_method_details_crypto.t option;
     custom :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_payment_method_custom_details
       .t
       option;
         (** Custom Payment Methods represent Payment Method types not modeled directly in the Stripe API. This resource consists of details about the custom payment method used for this payment attempt. *)
     customer_balance :
       Schemas_20d14b1e_6.Payment_method_details_customer_balance.t option;
-    eps :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_eps.t option;
+    eps : Schemas_20d14b1e_9.Payment_method_details_payment_record_eps.t option;
     fpx : Schemas_20d14b1e_6.Payment_method_details_fpx.t option;
     giropay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_giropay.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_giropay.t option;
     grabpay : Schemas_20d14b1e_6.Payment_method_details_grabpay.t option;
     ideal : Payment_method_details_payment_record_ideal.t option;
     interac_present :
       Schemas_20d14b1e_6.Payment_method_details_interac_present.t option;
     kakao_pay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_kakao_pay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_kakao_pay.t
       option;
     klarna :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_klarna.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_klarna.t option;
     konbini :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_konbini.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_konbini.t option;
     kr_card : Schemas_20d14b1e_6.Payment_method_details_kr_card.t option;
     link :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_link.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_link.t option;
     mb_way :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_mb_way.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_mb_way.t option;
     mobilepay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_mobilepay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_mobilepay.t
       option;
     momo :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_momo.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_momo.t option;
     multibanco :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_multibanco.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_multibanco.t
       option;
     naver_pay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_naver_pay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_naver_pay.t
       option;
     nz_bank_account :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_nz_bank_account
-      .t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_nz_bank_account.t
       option;
     oxxo :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_oxxo.t option;
-    p24 :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_p24.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_oxxo.t option;
+    p24 : Schemas_20d14b1e_9.Payment_method_details_payment_record_p24.t option;
     pay_by_bank :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_pay_by_bank.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_pay_by_bank.t
       option;
     payco :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_payco.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_payco.t option;
     payment_method : string option;
         (** ID of the Stripe PaymentMethod used to make this payment. *)
     paynow :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_paynow.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_paynow.t option;
     paypal : Schemas_20d14b1e_6.Payment_method_details_paypal.t option;
     paypay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_paypay.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_paypay.t option;
     payto :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_payto.t option;
-    pix :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_pix.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_payto.t option;
+    pix : Schemas_20d14b1e_9.Payment_method_details_payment_record_pix.t option;
     promptpay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_promptpay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_promptpay.t
       option;
     revolut_pay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_revolut_pay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_revolut_pay.t
       option;
     samsung_pay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_samsung_pay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_samsung_pay.t
       option;
     satispay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_satispay.t
-      option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_satispay.t option;
     scalapay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_scalapay.t
-      option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_scalapay.t option;
     sepa_credit_transfer :
       Schemas_20d14b1e_7.Payment_method_details_sepa_credit_transfer.t option;
     sepa_debit :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_sepa_debit.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_sepa_debit.t
       option;
     sequra :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_sequra.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_sequra.t option;
     sofort : Payment_method_details_payment_record_sofort.t option;
     stripe_account :
       Schemas_20d14b1e_7.Payment_method_details_stripe_account.t option;
     sunbit :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_sunbit.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_sunbit.t option;
     swish :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_swish.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_swish.t option;
     twint :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_twint.t option;
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_twint.t option;
     type_ : string;
         (** The type of transaction-specific details of the payment method used in the payment. See {{:https://docs.stripe.com/api/payment_methods/object#payment_method_object-type} PaymentMethod.type} for the full list of possible types. An additional hash is included on [payment_method_details] with a name matching this value. It contains information specific to the payment method. *)
-    upi :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_upi.t option;
+    upi : Schemas_20d14b1e_9.Payment_method_details_payment_record_upi.t option;
     us_bank_account :
       Payment_method_details_payment_record_us_bank_account.t option;
     wechat : Schemas_20d14b1e_7.Payment_method_details_wechat.t option;
     wechat_pay :
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay.t
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_wechat_pay.t
       option;
-    zip : Schemas_20d14b1e_10.Payment_method_details_payment_record_zip.t option;
+    zip : Schemas_20d14b1e_9.Payment_method_details_payment_record_zip.t option;
   }
 
   val jsont : t Jsont.t
@@ -5960,79 +5636,78 @@ and Payments_primitives_payment_records_resource_payment_method_details : sig
     ?blik:Schemas_20d14b1e_9.Payment_method_details_payment_record_blik.t ->
     ?boleto:Schemas_20d14b1e_9.Payment_method_details_payment_record_boleto.t ->
     ?card:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_payment_method_card_details
       .t ->
     ?card_present:Schemas_20d14b1e_2.Payment_method_details_card_present.t ->
-    ?cashapp:Schemas_20d14b1e_10.Payment_method_details_payment_record_cashapp.t ->
+    ?cashapp:Schemas_20d14b1e_9.Payment_method_details_payment_record_cashapp.t ->
     ?crypto:Schemas_20d14b1e_6.Payment_method_details_crypto.t ->
     ?custom:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_payment_method_custom_details
       .t ->
     ?customer_balance:
       Schemas_20d14b1e_6.Payment_method_details_customer_balance.t ->
-    ?eps:Schemas_20d14b1e_10.Payment_method_details_payment_record_eps.t ->
+    ?eps:Schemas_20d14b1e_9.Payment_method_details_payment_record_eps.t ->
     ?fpx:Schemas_20d14b1e_6.Payment_method_details_fpx.t ->
-    ?giropay:Schemas_20d14b1e_10.Payment_method_details_payment_record_giropay.t ->
+    ?giropay:Schemas_20d14b1e_9.Payment_method_details_payment_record_giropay.t ->
     ?grabpay:Schemas_20d14b1e_6.Payment_method_details_grabpay.t ->
     ?ideal:Payment_method_details_payment_record_ideal.t ->
     ?interac_present:Schemas_20d14b1e_6.Payment_method_details_interac_present.t ->
     ?kakao_pay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_kakao_pay.t ->
-    ?klarna:Schemas_20d14b1e_10.Payment_method_details_payment_record_klarna.t ->
-    ?konbini:Schemas_20d14b1e_10.Payment_method_details_payment_record_konbini.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_kakao_pay.t ->
+    ?klarna:Schemas_20d14b1e_9.Payment_method_details_payment_record_klarna.t ->
+    ?konbini:Schemas_20d14b1e_9.Payment_method_details_payment_record_konbini.t ->
     ?kr_card:Schemas_20d14b1e_6.Payment_method_details_kr_card.t ->
-    ?link:Schemas_20d14b1e_10.Payment_method_details_payment_record_link.t ->
-    ?mb_way:Schemas_20d14b1e_10.Payment_method_details_payment_record_mb_way.t ->
+    ?link:Schemas_20d14b1e_9.Payment_method_details_payment_record_link.t ->
+    ?mb_way:Schemas_20d14b1e_9.Payment_method_details_payment_record_mb_way.t ->
     ?mobilepay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_mobilepay.t ->
-    ?momo:Schemas_20d14b1e_10.Payment_method_details_payment_record_momo.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_mobilepay.t ->
+    ?momo:Schemas_20d14b1e_9.Payment_method_details_payment_record_momo.t ->
     ?multibanco:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_multibanco.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_multibanco.t ->
     ?naver_pay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_naver_pay.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_naver_pay.t ->
     ?nz_bank_account:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_nz_bank_account
-      .t ->
-    ?oxxo:Schemas_20d14b1e_10.Payment_method_details_payment_record_oxxo.t ->
-    ?p24:Schemas_20d14b1e_10.Payment_method_details_payment_record_p24.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_nz_bank_account.t ->
+    ?oxxo:Schemas_20d14b1e_9.Payment_method_details_payment_record_oxxo.t ->
+    ?p24:Schemas_20d14b1e_9.Payment_method_details_payment_record_p24.t ->
     ?pay_by_bank:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_pay_by_bank.t ->
-    ?payco:Schemas_20d14b1e_10.Payment_method_details_payment_record_payco.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_pay_by_bank.t ->
+    ?payco:Schemas_20d14b1e_9.Payment_method_details_payment_record_payco.t ->
     ?payment_method:string ->
-    ?paynow:Schemas_20d14b1e_10.Payment_method_details_payment_record_paynow.t ->
+    ?paynow:Schemas_20d14b1e_9.Payment_method_details_payment_record_paynow.t ->
     ?paypal:Schemas_20d14b1e_6.Payment_method_details_paypal.t ->
-    ?paypay:Schemas_20d14b1e_10.Payment_method_details_payment_record_paypay.t ->
-    ?payto:Schemas_20d14b1e_10.Payment_method_details_payment_record_payto.t ->
-    ?pix:Schemas_20d14b1e_10.Payment_method_details_payment_record_pix.t ->
+    ?paypay:Schemas_20d14b1e_9.Payment_method_details_payment_record_paypay.t ->
+    ?payto:Schemas_20d14b1e_9.Payment_method_details_payment_record_payto.t ->
+    ?pix:Schemas_20d14b1e_9.Payment_method_details_payment_record_pix.t ->
     ?promptpay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_promptpay.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_promptpay.t ->
     ?revolut_pay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_revolut_pay.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_revolut_pay.t ->
     ?samsung_pay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_samsung_pay.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_samsung_pay.t ->
     ?satispay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_satispay.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_satispay.t ->
     ?scalapay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_scalapay.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_scalapay.t ->
     ?sepa_credit_transfer:
       Schemas_20d14b1e_7.Payment_method_details_sepa_credit_transfer.t ->
     ?sepa_debit:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_sepa_debit.t ->
-    ?sequra:Schemas_20d14b1e_10.Payment_method_details_payment_record_sequra.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_sepa_debit.t ->
+    ?sequra:Schemas_20d14b1e_9.Payment_method_details_payment_record_sequra.t ->
     ?sofort:Payment_method_details_payment_record_sofort.t ->
     ?stripe_account:Schemas_20d14b1e_7.Payment_method_details_stripe_account.t ->
-    ?sunbit:Schemas_20d14b1e_10.Payment_method_details_payment_record_sunbit.t ->
-    ?swish:Schemas_20d14b1e_10.Payment_method_details_payment_record_swish.t ->
-    ?twint:Schemas_20d14b1e_10.Payment_method_details_payment_record_twint.t ->
+    ?sunbit:Schemas_20d14b1e_9.Payment_method_details_payment_record_sunbit.t ->
+    ?swish:Schemas_20d14b1e_9.Payment_method_details_payment_record_swish.t ->
+    ?twint:Schemas_20d14b1e_9.Payment_method_details_payment_record_twint.t ->
     type_:string ->
-    ?upi:Schemas_20d14b1e_10.Payment_method_details_payment_record_upi.t ->
+    ?upi:Schemas_20d14b1e_9.Payment_method_details_payment_record_upi.t ->
     ?us_bank_account:Payment_method_details_payment_record_us_bank_account.t ->
     ?wechat:Schemas_20d14b1e_7.Payment_method_details_wechat.t ->
     ?wechat_pay:
-      Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay.t ->
-    ?zip:Schemas_20d14b1e_10.Payment_method_details_payment_record_zip.t ->
+      Schemas_20d14b1e_9.Payment_method_details_payment_record_wechat_pay.t ->
+    ?zip:Schemas_20d14b1e_9.Payment_method_details_payment_record_zip.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -6095,14 +5770,14 @@ Always ["payment_record"]: [make] sets it. *)
       option;
         (** Information about the Payment Method debited for this payment. *)
     processor_details :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_processor_details
       .t;
         (** Processor information associated with this payment. *)
-    reported_by : Schemas_20d14b1e_10.Payment_record_reported_by.t;
+    reported_by : Schemas_20d14b1e_9.Payment_record_reported_by.t;
         (** Indicates who reported the payment. *)
     shipping_details :
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_shipping_details
       .t
       option;
@@ -6142,12 +5817,12 @@ Always ["payment_record"]: [make] sets it. *)
     ?payment_method_details:
       Payments_primitives_payment_records_resource_payment_method_details.t ->
     processor_details:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_processor_details
       .t ->
-    reported_by:Schemas_20d14b1e_10.Payment_record_reported_by.t ->
+    reported_by:Schemas_20d14b1e_9.Payment_record_reported_by.t ->
     ?shipping_details:
-      Schemas_20d14b1e_10
+      Schemas_20d14b1e_9
       .Payments_primitives_payment_records_resource_shipping_details
       .t ->
     unit ->
@@ -6199,7 +5874,7 @@ This is an object representing a Stripe account. You can retrieve it to see prop
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
-    | Bank_account_2 of Bank_account_2.t
+    | Bank_account of Bank_account.t
         (** These bank accounts are payment methods on [Customer] objects.
 
 On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
@@ -6355,7 +6030,7 @@ If {{:https://docs.stripe.com/api#payment_intent_object-setup_future_usage} setu
         (** Settings for Managed Payments. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Learn more about {{:https://docs.stripe.com/payments/payment-intents/creating-payment-intents#storing-information-in-metadata} storing information in metadata}. *)
-    next_action : Schemas_20d14b1e_8.Payment_intent_next_action.t option;
+    next_action : Schemas_20d14b1e_7.Payment_intent_next_action.t option;
         (** If present, this property tells you what actions you need to take in order for your customer to fulfill a payment using the provided source. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
@@ -6363,11 +6038,11 @@ If {{:https://docs.stripe.com/api#payment_intent_object-setup_future_usage} setu
 Always ["payment_intent"]: [make] sets it. *)
     on_behalf_of : Payment_intent_on_behalf_of.t option;
         (** You can specify the settlement merchant as the connected account using the [on_behalf_of] attribute on the charge. See the PaymentIntents {{:https://docs.stripe.com/payments/connected-accounts} use case for connected accounts} for details. *)
-    payment_details : Schemas_20d14b1e_8.Payment_flows_payment_details.t option;
+    payment_details : Schemas_20d14b1e_7.Payment_flows_payment_details.t option;
     payment_method : Payment_intent_payment_method.t option;
         (** ID of the payment method used in this PaymentIntent. *)
     payment_method_configuration_details :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t
       option;
@@ -6449,12 +6124,12 @@ Setting this value for a card charge returns an error. For card charges, set the
     livemode:bool ->
     ?managed_payments:Schemas_20d14b1e_7.Smor_resource_managed_payments.t ->
     metadata:string Openapi_runtime.String_map.t ->
-    ?next_action:Schemas_20d14b1e_8.Payment_intent_next_action.t ->
+    ?next_action:Schemas_20d14b1e_7.Payment_intent_next_action.t ->
     ?on_behalf_of:Payment_intent_on_behalf_of.t ->
-    ?payment_details:Schemas_20d14b1e_8.Payment_flows_payment_details.t ->
+    ?payment_details:Schemas_20d14b1e_7.Payment_flows_payment_details.t ->
     ?payment_method:Payment_intent_payment_method.t ->
     ?payment_method_configuration_details:
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t ->
     ?payment_method_options:
@@ -6653,7 +6328,7 @@ Always ["setup_intent"]: [make] sets it. *)
     payment_method : Setup_intent_payment_method.t option;
         (** ID of the payment method used with this SetupIntent. If the payment method is [card_present] and isn't a digital wallet, then the {{:https://docs.stripe.com/api/setup_attempts/object#setup_attempt_object-payment_method_details-card_present-generated_card} generated_card} associated with the [latest_attempt] is attached to the Customer instead. *)
     payment_method_configuration_details :
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t
       option;
@@ -6703,7 +6378,7 @@ Use [on_session] if you intend to only reuse the payment method when the custome
     ?on_behalf_of:Setup_intent_on_behalf_of.t ->
     ?payment_method:Setup_intent_payment_method.t ->
     ?payment_method_configuration_details:
-      Schemas_20d14b1e_8
+      Schemas_20d14b1e_7
       .Payment_method_config_biz_payment_method_configuration_details
       .t ->
     ?payment_method_options:
@@ -6962,7 +6637,7 @@ and Payment_method_card : sig
         (** Status of a card based on the card issuer. *)
     three_d_secure_usage : Schemas_20d14b1e_10.Three_d_secure_usage.t option;
         (** Contains details on how this Card may be used for 3D Secure authentication. *)
-    wallet : Schemas_20d14b1e_11.Payment_method_card_wallet.t option;
+    wallet : Schemas_20d14b1e_10.Payment_method_card_wallet.t option;
         (** If this Card is part of a card wallet, this contains the details of the card wallet. *)
   }
 
@@ -6986,7 +6661,7 @@ and Payment_method_card : sig
     ?networks:Schemas_20d14b1e_10.Networks.t ->
     ?regulated_status:Schemas_20d14b1e_2.Card_regulated_status.t ->
     ?three_d_secure_usage:Schemas_20d14b1e_10.Three_d_secure_usage.t ->
-    ?wallet:Schemas_20d14b1e_11.Payment_method_card_wallet.t ->
+    ?wallet:Schemas_20d14b1e_10.Payment_method_card_wallet.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -7102,69 +6777,69 @@ and Payment_method : sig
     blik : Schemas_20d14b1e_2.Payment_method_blik.t option;
     boleto : Schemas_20d14b1e_2.Payment_method_boleto.t option;
     card : Payment_method_card.t option;
-    card_present : Schemas_20d14b1e_11.Payment_method_card_present.t option;
-    cashapp : Schemas_20d14b1e_11.Payment_method_cashapp.t option;
+    card_present : Schemas_20d14b1e_10.Payment_method_card_present.t option;
+    cashapp : Schemas_20d14b1e_10.Payment_method_cashapp.t option;
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    crypto : Schemas_20d14b1e_11.Payment_method_crypto.t option;
-    custom : Schemas_20d14b1e_11.Payment_method_custom.t option;
+    crypto : Schemas_20d14b1e_10.Payment_method_crypto.t option;
+    custom : Schemas_20d14b1e_10.Payment_method_custom.t option;
     customer : Payment_method_customer.t option;
         (** The ID of the Customer to which this PaymentMethod is saved. This will not be set when the PaymentMethod has not been saved to a Customer. *)
     customer_account : string option;
     customer_balance :
-      Schemas_20d14b1e_11.Payment_method_customer_balance.t option;
-    eps : Schemas_20d14b1e_11.Payment_method_eps.t option;
-    fpx : Schemas_20d14b1e_11.Payment_method_fpx.t option;
-    giropay : Schemas_20d14b1e_11.Payment_method_giropay.t option;
-    grabpay : Schemas_20d14b1e_11.Payment_method_grabpay.t option;
+      Schemas_20d14b1e_10.Payment_method_customer_balance.t option;
+    eps : Schemas_20d14b1e_10.Payment_method_eps.t option;
+    fpx : Schemas_20d14b1e_10.Payment_method_fpx.t option;
+    giropay : Schemas_20d14b1e_10.Payment_method_giropay.t option;
+    grabpay : Schemas_20d14b1e_10.Payment_method_grabpay.t option;
     id : string;  (** Unique identifier for the object. *)
-    ideal : Schemas_20d14b1e_11.Payment_method_ideal.t option;
+    ideal : Schemas_20d14b1e_10.Payment_method_ideal.t option;
     interac_present :
-      Schemas_20d14b1e_11.Payment_method_interac_present.t option;
-    kakao_pay : Schemas_20d14b1e_11.Payment_method_kakao_pay.t option;
-    klarna : Schemas_20d14b1e_11.Payment_method_klarna.t option;
-    konbini : Schemas_20d14b1e_11.Payment_method_konbini.t option;
-    kr_card : Schemas_20d14b1e_11.Payment_method_kr_card.t option;
-    link : Schemas_20d14b1e_11.Payment_method_link.t option;
+      Schemas_20d14b1e_10.Payment_method_interac_present.t option;
+    kakao_pay : Schemas_20d14b1e_10.Payment_method_kakao_pay.t option;
+    klarna : Schemas_20d14b1e_10.Payment_method_klarna.t option;
+    konbini : Schemas_20d14b1e_10.Payment_method_konbini.t option;
+    kr_card : Schemas_20d14b1e_10.Payment_method_kr_card.t option;
+    link : Schemas_20d14b1e_10.Payment_method_link.t option;
     livemode : bool;
         (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
-    mb_way : Schemas_20d14b1e_11.Payment_method_mb_way.t option;
+    mb_way : Schemas_20d14b1e_10.Payment_method_mb_way.t option;
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    mobilepay : Schemas_20d14b1e_11.Payment_method_mobilepay.t option;
-    multibanco : Schemas_20d14b1e_11.Payment_method_multibanco.t option;
-    naver_pay : Schemas_20d14b1e_11.Payment_method_naver_pay.t option;
+    mobilepay : Schemas_20d14b1e_10.Payment_method_mobilepay.t option;
+    multibanco : Schemas_20d14b1e_10.Payment_method_multibanco.t option;
+    naver_pay : Schemas_20d14b1e_10.Payment_method_naver_pay.t option;
     nz_bank_account :
-      Schemas_20d14b1e_11.Payment_method_nz_bank_account.t option;
+      Schemas_20d14b1e_10.Payment_method_nz_bank_account.t option;
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
 Always ["payment_method"]: [make] sets it. *)
-    oxxo : Schemas_20d14b1e_11.Payment_method_oxxo.t option;
-    p24 : Schemas_20d14b1e_11.Payment_method_p24.t option;
-    pay_by_bank : Schemas_20d14b1e_11.Payment_method_pay_by_bank.t option;
-    payco : Schemas_20d14b1e_11.Payment_method_payco.t option;
-    paynow : Schemas_20d14b1e_11.Payment_method_paynow.t option;
-    paypal : Schemas_20d14b1e_11.Payment_method_paypal.t option;
-    paypay : Schemas_20d14b1e_11.Payment_method_paypay.t option;
-    payto : Schemas_20d14b1e_11.Payment_method_payto.t option;
-    pix : Schemas_20d14b1e_11.Payment_method_pix.t option;
-    promptpay : Schemas_20d14b1e_11.Payment_method_promptpay.t option;
+    oxxo : Schemas_20d14b1e_10.Payment_method_oxxo.t option;
+    p24 : Schemas_20d14b1e_10.Payment_method_p24.t option;
+    pay_by_bank : Schemas_20d14b1e_10.Payment_method_pay_by_bank.t option;
+    payco : Schemas_20d14b1e_10.Payment_method_payco.t option;
+    paynow : Schemas_20d14b1e_10.Payment_method_paynow.t option;
+    paypal : Schemas_20d14b1e_10.Payment_method_paypal.t option;
+    paypay : Schemas_20d14b1e_10.Payment_method_paypay.t option;
+    payto : Schemas_20d14b1e_10.Payment_method_payto.t option;
+    pix : Schemas_20d14b1e_10.Payment_method_pix.t option;
+    promptpay : Schemas_20d14b1e_10.Payment_method_promptpay.t option;
     radar_options : Schemas_20d14b1e_7.Radar_radar_options.t option;
         (** Options to configure Radar. See {{:https://docs.stripe.com/radar/radar-session} Radar Session} for more information. *)
-    revolut_pay : Schemas_20d14b1e_11.Payment_method_revolut_pay.t option;
-    samsung_pay : Schemas_20d14b1e_11.Payment_method_samsung_pay.t option;
-    satispay : Schemas_20d14b1e_11.Payment_method_satispay.t option;
-    scalapay : Schemas_20d14b1e_11.Payment_method_scalapay.t option;
+    revolut_pay : Schemas_20d14b1e_10.Payment_method_revolut_pay.t option;
+    samsung_pay : Schemas_20d14b1e_10.Payment_method_samsung_pay.t option;
+    satispay : Schemas_20d14b1e_10.Payment_method_satispay.t option;
+    scalapay : Schemas_20d14b1e_10.Payment_method_scalapay.t option;
     sepa_debit : Payment_method_sepa_debit.t option;
-    sequra : Schemas_20d14b1e_11.Payment_method_sequra.t option;
-    sofort : Schemas_20d14b1e_11.Payment_method_sofort.t option;
-    sunbit : Schemas_20d14b1e_11.Payment_method_sunbit.t option;
-    swish : Schemas_20d14b1e_11.Payment_method_swish.t option;
-    twint : Schemas_20d14b1e_11.Payment_method_twint.t option;
-    type_ : Schemas_20d14b1e_11.Payment_method_type.t;
+    sequra : Schemas_20d14b1e_10.Payment_method_sequra.t option;
+    sofort : Schemas_20d14b1e_10.Payment_method_sofort.t option;
+    sunbit : Schemas_20d14b1e_10.Payment_method_sunbit.t option;
+    swish : Schemas_20d14b1e_10.Payment_method_swish.t option;
+    twint : Schemas_20d14b1e_10.Payment_method_twint.t option;
+    type_ : Schemas_20d14b1e_10.Payment_method_type.t;
         (** The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type. *)
-    upi : Schemas_20d14b1e_11.Payment_method_upi.t option;
+    upi : Schemas_20d14b1e_10.Payment_method_upi.t option;
     us_bank_account :
       Schemas_20d14b1e_11.Payment_method_us_bank_account.t option;
     wechat_pay : Schemas_20d14b1e_11.Payment_method_wechat_pay.t option;
@@ -7191,56 +6866,56 @@ Always ["payment_method"]: [make] sets it. *)
     ?blik:Schemas_20d14b1e_2.Payment_method_blik.t ->
     ?boleto:Schemas_20d14b1e_2.Payment_method_boleto.t ->
     ?card:Payment_method_card.t ->
-    ?card_present:Schemas_20d14b1e_11.Payment_method_card_present.t ->
-    ?cashapp:Schemas_20d14b1e_11.Payment_method_cashapp.t ->
+    ?card_present:Schemas_20d14b1e_10.Payment_method_card_present.t ->
+    ?cashapp:Schemas_20d14b1e_10.Payment_method_cashapp.t ->
     ?created:Ptime.t ->
-    ?crypto:Schemas_20d14b1e_11.Payment_method_crypto.t ->
-    ?custom:Schemas_20d14b1e_11.Payment_method_custom.t ->
+    ?crypto:Schemas_20d14b1e_10.Payment_method_crypto.t ->
+    ?custom:Schemas_20d14b1e_10.Payment_method_custom.t ->
     ?customer:Payment_method_customer.t ->
     ?customer_account:string ->
-    ?customer_balance:Schemas_20d14b1e_11.Payment_method_customer_balance.t ->
-    ?eps:Schemas_20d14b1e_11.Payment_method_eps.t ->
-    ?fpx:Schemas_20d14b1e_11.Payment_method_fpx.t ->
-    ?giropay:Schemas_20d14b1e_11.Payment_method_giropay.t ->
-    ?grabpay:Schemas_20d14b1e_11.Payment_method_grabpay.t ->
+    ?customer_balance:Schemas_20d14b1e_10.Payment_method_customer_balance.t ->
+    ?eps:Schemas_20d14b1e_10.Payment_method_eps.t ->
+    ?fpx:Schemas_20d14b1e_10.Payment_method_fpx.t ->
+    ?giropay:Schemas_20d14b1e_10.Payment_method_giropay.t ->
+    ?grabpay:Schemas_20d14b1e_10.Payment_method_grabpay.t ->
     id:string ->
-    ?ideal:Schemas_20d14b1e_11.Payment_method_ideal.t ->
-    ?interac_present:Schemas_20d14b1e_11.Payment_method_interac_present.t ->
-    ?kakao_pay:Schemas_20d14b1e_11.Payment_method_kakao_pay.t ->
-    ?klarna:Schemas_20d14b1e_11.Payment_method_klarna.t ->
-    ?konbini:Schemas_20d14b1e_11.Payment_method_konbini.t ->
-    ?kr_card:Schemas_20d14b1e_11.Payment_method_kr_card.t ->
-    ?link:Schemas_20d14b1e_11.Payment_method_link.t ->
+    ?ideal:Schemas_20d14b1e_10.Payment_method_ideal.t ->
+    ?interac_present:Schemas_20d14b1e_10.Payment_method_interac_present.t ->
+    ?kakao_pay:Schemas_20d14b1e_10.Payment_method_kakao_pay.t ->
+    ?klarna:Schemas_20d14b1e_10.Payment_method_klarna.t ->
+    ?konbini:Schemas_20d14b1e_10.Payment_method_konbini.t ->
+    ?kr_card:Schemas_20d14b1e_10.Payment_method_kr_card.t ->
+    ?link:Schemas_20d14b1e_10.Payment_method_link.t ->
     livemode:bool ->
-    ?mb_way:Schemas_20d14b1e_11.Payment_method_mb_way.t ->
+    ?mb_way:Schemas_20d14b1e_10.Payment_method_mb_way.t ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?mobilepay:Schemas_20d14b1e_11.Payment_method_mobilepay.t ->
-    ?multibanco:Schemas_20d14b1e_11.Payment_method_multibanco.t ->
-    ?naver_pay:Schemas_20d14b1e_11.Payment_method_naver_pay.t ->
-    ?nz_bank_account:Schemas_20d14b1e_11.Payment_method_nz_bank_account.t ->
-    ?oxxo:Schemas_20d14b1e_11.Payment_method_oxxo.t ->
-    ?p24:Schemas_20d14b1e_11.Payment_method_p24.t ->
-    ?pay_by_bank:Schemas_20d14b1e_11.Payment_method_pay_by_bank.t ->
-    ?payco:Schemas_20d14b1e_11.Payment_method_payco.t ->
-    ?paynow:Schemas_20d14b1e_11.Payment_method_paynow.t ->
-    ?paypal:Schemas_20d14b1e_11.Payment_method_paypal.t ->
-    ?paypay:Schemas_20d14b1e_11.Payment_method_paypay.t ->
-    ?payto:Schemas_20d14b1e_11.Payment_method_payto.t ->
-    ?pix:Schemas_20d14b1e_11.Payment_method_pix.t ->
-    ?promptpay:Schemas_20d14b1e_11.Payment_method_promptpay.t ->
+    ?mobilepay:Schemas_20d14b1e_10.Payment_method_mobilepay.t ->
+    ?multibanco:Schemas_20d14b1e_10.Payment_method_multibanco.t ->
+    ?naver_pay:Schemas_20d14b1e_10.Payment_method_naver_pay.t ->
+    ?nz_bank_account:Schemas_20d14b1e_10.Payment_method_nz_bank_account.t ->
+    ?oxxo:Schemas_20d14b1e_10.Payment_method_oxxo.t ->
+    ?p24:Schemas_20d14b1e_10.Payment_method_p24.t ->
+    ?pay_by_bank:Schemas_20d14b1e_10.Payment_method_pay_by_bank.t ->
+    ?payco:Schemas_20d14b1e_10.Payment_method_payco.t ->
+    ?paynow:Schemas_20d14b1e_10.Payment_method_paynow.t ->
+    ?paypal:Schemas_20d14b1e_10.Payment_method_paypal.t ->
+    ?paypay:Schemas_20d14b1e_10.Payment_method_paypay.t ->
+    ?payto:Schemas_20d14b1e_10.Payment_method_payto.t ->
+    ?pix:Schemas_20d14b1e_10.Payment_method_pix.t ->
+    ?promptpay:Schemas_20d14b1e_10.Payment_method_promptpay.t ->
     ?radar_options:Schemas_20d14b1e_7.Radar_radar_options.t ->
-    ?revolut_pay:Schemas_20d14b1e_11.Payment_method_revolut_pay.t ->
-    ?samsung_pay:Schemas_20d14b1e_11.Payment_method_samsung_pay.t ->
-    ?satispay:Schemas_20d14b1e_11.Payment_method_satispay.t ->
-    ?scalapay:Schemas_20d14b1e_11.Payment_method_scalapay.t ->
+    ?revolut_pay:Schemas_20d14b1e_10.Payment_method_revolut_pay.t ->
+    ?samsung_pay:Schemas_20d14b1e_10.Payment_method_samsung_pay.t ->
+    ?satispay:Schemas_20d14b1e_10.Payment_method_satispay.t ->
+    ?scalapay:Schemas_20d14b1e_10.Payment_method_scalapay.t ->
     ?sepa_debit:Payment_method_sepa_debit.t ->
-    ?sequra:Schemas_20d14b1e_11.Payment_method_sequra.t ->
-    ?sofort:Schemas_20d14b1e_11.Payment_method_sofort.t ->
-    ?sunbit:Schemas_20d14b1e_11.Payment_method_sunbit.t ->
-    ?swish:Schemas_20d14b1e_11.Payment_method_swish.t ->
-    ?twint:Schemas_20d14b1e_11.Payment_method_twint.t ->
-    type_:Schemas_20d14b1e_11.Payment_method_type.t ->
-    ?upi:Schemas_20d14b1e_11.Payment_method_upi.t ->
+    ?sequra:Schemas_20d14b1e_10.Payment_method_sequra.t ->
+    ?sofort:Schemas_20d14b1e_10.Payment_method_sofort.t ->
+    ?sunbit:Schemas_20d14b1e_10.Payment_method_sunbit.t ->
+    ?swish:Schemas_20d14b1e_10.Payment_method_swish.t ->
+    ?twint:Schemas_20d14b1e_10.Payment_method_twint.t ->
+    type_:Schemas_20d14b1e_10.Payment_method_type.t ->
+    ?upi:Schemas_20d14b1e_10.Payment_method_upi.t ->
     ?us_bank_account:Schemas_20d14b1e_11.Payment_method_us_bank_account.t ->
     ?wechat_pay:Schemas_20d14b1e_11.Payment_method_wechat_pay.t ->
     ?zip:Schemas_20d14b1e_11.Payment_method_zip.t ->
@@ -7435,7 +7110,7 @@ This is an object representing a Stripe account. You can retrieve it to see prop
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
-    | Bank_account_2 of Bank_account_2.t
+    | Bank_account of Bank_account.t
         (** These bank accounts are payment methods on [Customer] objects.
 
 On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
@@ -7473,6 +7148,134 @@ Related guide: {{:https://docs.stripe.com/billing/subscriptions/discounts} Apply
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** ID of the customer.
+
+@canonical Stripe_api.Tax_id_customer *)
+and Tax_id_customer : sig
+  type t =
+    | String of string
+    | Customer of Customer.t
+        (** This object represents a customer of your business. Use it to {{:https://docs.stripe.com/invoicing/customer} create recurring charges}, {{:https://docs.stripe.com/payments/save-during-payment} save payment} and contact information, and track payments that belong to the same customer. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The account being referenced when [type] is [account].
+
+@canonical Stripe_api.Tax_i_ds_owner_account *)
+and Tax_i_ds_owner_account : sig
+  type t =
+    | String of string
+    | Account of Account.t
+        (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
+
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+
+For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
+
+For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The customer being referenced when [type] is [customer].
+
+@canonical Stripe_api.Tax_i_ds_owner_customer *)
+and Tax_i_ds_owner_customer : sig
+  type t =
+    | String of string
+    | Customer of Customer.t
+        (** This object represents a customer of your business. Use it to {{:https://docs.stripe.com/invoicing/customer} create recurring charges}, {{:https://docs.stripe.com/payments/save-during-payment} save payment} and contact information, and track payments that belong to the same customer. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [owner] member of {!Stripe_api.Tax_id.t}.
+
+@canonical Stripe_api.Tax_i_ds_owner *)
+and Tax_i_ds_owner : sig
+  type t = {
+    account : Tax_i_ds_owner_account.t option;
+        (** The account being referenced when [type] is [account]. *)
+    application : Schemas_20d14b1e_11.Tax_i_ds_owner_application.t option;
+        (** The Connect Application being referenced when [type] is [application]. *)
+    customer : Tax_i_ds_owner_customer.t option;
+        (** The customer being referenced when [type] is [customer]. *)
+    customer_account : string option;
+        (** The Account representing the customer being referenced when [type] is [customer]. *)
+    type_ : Schemas_20d14b1e_11.Tax_i_ds_owner_type.t;
+        (** Type of owner referenced. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?account:Tax_i_ds_owner_account.t ->
+    ?application:Schemas_20d14b1e_11.Tax_i_ds_owner_application.t ->
+    ?customer:Tax_i_ds_owner_customer.t ->
+    ?customer_account:string ->
+    type_:Schemas_20d14b1e_11.Tax_i_ds_owner_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** You can add one or multiple tax IDs to a {{:https://docs.stripe.com/api/customers} customer} or account. Customer and account tax IDs get displayed on related invoices and credit notes.
+
+Related guides: {{:https://docs.stripe.com/billing/taxes/tax-ids} Customer tax identification numbers}, {{:https://docs.stripe.com/invoicing/connect#account-tax-ids} Account tax IDs}
+
+@canonical Stripe_api.Tax_id *)
+and Tax_id : sig
+  type t = {
+    country : string option;
+        (** Two-letter ISO code representing the country of the tax ID. *)
+    created : Ptime.t option;
+        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
+    customer : Tax_id_customer.t option;  (** ID of the customer. *)
+    customer_account : string option;
+        (** ID of the Account representing the customer. *)
+    id : string;  (** Unique identifier for the object. *)
+    livemode : bool;
+        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["tax_id"]: [make] sets it. *)
+    owner : Tax_i_ds_owner.t option;
+        (** The account or customer the tax ID belongs to. *)
+    type_ : Schemas_20d14b1e_11.Tax_id_type.t;
+        (** Type of the tax ID, one of [ad_nrt], [ae_trn], [al_tin], [am_tin], [ao_tin], [ar_cuit], [au_abn], [au_acn], [au_arn], [au_wpn], [aw_tin], [az_tin], [ba_tin], [bb_tin], [bd_bin], [bf_ifu], [bg_uic], [bh_vat], [bj_ifu], [bo_tin], [br_cnpj], [br_cpf], [bs_tin], [bw_vat], [by_tin], [ca_bn], [ca_gst_hst], [ca_pst_bc], [ca_pst_mb], [ca_pst_sk], [ca_qst], [cd_nif], [ch_uid], [ch_vat], [ci_vat], [cl_tin], [cm_niu], [cn_tin], [co_nit], [cr_tin], [cv_nif], [cz_dic], [de_stn], [do_rcn], [ec_ruc], [eg_tin], [es_cif], [et_tin], [eu_oss_vat], [eu_vat], [fo_vat], [fr_siren], [fr_siret], [fr_spi], [gb_vat], [ge_vat], [gh_tin], [gi_tin], [gn_nif], [hk_br], [hr_oib], [hu_tin], [ic_nif], [id_npwp], [il_vat], [in_gst], [is_kt], [is_vat], [it_cf], [jp_cn], [jp_rn], [jp_trn], [ke_pin], [kg_tin], [kh_tin], [kr_brn], [kz_bin], [la_tin], [li_uid], [li_vat], [lk_vat], [ma_vat], [md_cf], [md_vat], [me_pib], [mk_vat], [mr_nif], [mu_vat], [mx_rfc], [my_frp], [my_itn], [my_sst], [mz_nuit], [ng_tin], [no_vat], [no_voec], [np_pan], [nz_bn], [nz_gst], [om_vat], [pe_ruc], [ph_tin], [pl_nip], [pt_nif], [py_ruc], [ro_tin], [rs_pib], [ru_inn], [ru_kpp], [sa_vat], [sg_gst], [sg_uen], [si_tin], [sm_coe], [sn_ninea], [sr_fin], [sv_nit], [th_vat], [tj_tin], [tr_tin], [tt_bir], [tt_vat], [tw_vat], [tz_vat], [ua_vat], [ug_tin], [us_ein], [uy_ruc], [uz_tin], [uz_vat], [ve_rif], [vn_tin], [za_vat], [zm_tin], or [zw_tin]. Note that some legacy tax IDs have type [unknown] *)
+    value : string;  (** Value of the tax ID. *)
+    verification : Schemas_20d14b1e_11.Tax_id_verification.t option;
+        (** Tax ID verification information. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?country:string ->
+    ?created:Ptime.t ->
+    ?customer:Tax_id_customer.t ->
+    ?customer_account:string ->
+    id:string ->
+    livemode:bool ->
+    ?owner:Tax_i_ds_owner.t ->
+    type_:Schemas_20d14b1e_11.Tax_id_type.t ->
+    value:string ->
+    ?verification:Schemas_20d14b1e_11.Tax_id_verification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_tax_ids] member of {!Stripe_api.Subscriptions_resource_subscription_invoice_settings.t}.
@@ -7696,7 +7499,7 @@ This is an object representing a Stripe account. You can retrieve it to see prop
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [stripe], which includes Standard and Express accounts, some properties are only returned until you create an {{:https://docs.stripe.com/api/account_links} Account Link} or {{:https://docs.stripe.com/api/account_sessions} Account Session} to start Connect Onboarding. Learn about the {{:https://docs.stripe.com/connect/accounts} differences between accounts}. *)
-    | Bank_account_2 of Bank_account_2.t
+    | Bank_account of Bank_account.t
         (** These bank accounts are payment methods on [Customer] objects.
 
 On the other hand {{:https://docs.stripe.com/api#external_accounts} External Accounts} are transfer destinations on [Account] objects for connected accounts. They can be bank accounts or debit cards as well, and are documented in the links above.
@@ -7961,14 +7764,14 @@ end
 @canonical Stripe_api.Billing_credit_grants_resource_balance_credit *)
 and Billing_credit_grants_resource_balance_credit : sig
   type t = {
-    amount : Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
+    amount : Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
     credits_application_invoice_voided :
       Billing_credit_grants_resource_balance_credits_application_invoice_voided
       .t
       option;
         (** Details of the invoice to which the reinstated credits were originally applied. Only present if [type] is [credits_application_invoice_voided]. *)
     type_ :
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_balance_credit_type.t;
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_balance_credit_type.t;
         (** The type of credit transaction. *)
   }
 
@@ -7976,12 +7779,12 @@ and Billing_credit_grants_resource_balance_credit : sig
   (** JSON codec. *)
 
   val make :
-    amount:Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t ->
+    amount:Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t ->
     ?credits_application_invoice_voided:
       Billing_credit_grants_resource_balance_credits_application_invoice_voided
       .t ->
     type_:
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_balance_credit_type.t ->
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_balance_credit_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -8009,10 +7812,10 @@ Related guide: {{:https://docs.stripe.com/billing/subscriptions/usage-based/bill
 @canonical Stripe_api.Billing_credit_grant *)
 and Billing_credit_grant : sig
   type t = {
-    amount : Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
+    amount : Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
     applicability_config :
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_applicability_config.t;
-    category : Schemas_20d14b1e_12.Billing_credit_grant_category.t;
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_applicability_config.t;
+    category : Schemas_20d14b1e_11.Billing_credit_grant_category.t;
         (** The category of this credit grant. This is for tracking purposes and isn't displayed to the customer. *)
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
@@ -8036,7 +7839,7 @@ and Billing_credit_grant : sig
 Always ["billing.credit_grant"]: [make] sets it. *)
     priority : int option;
         (** The priority for applying this credit grant. The highest priority is 0 and the lowest is 100. *)
-    test_clock : Schemas_20d14b1e_12.Billing_credit_grant_test_clock.t option;
+    test_clock : Schemas_20d14b1e_11.Billing_credit_grant_test_clock.t option;
         (** ID of the test clock this credit grant belongs to. *)
     updated : Ptime.t option;
         (** Time at which the object was last updated. Measured in seconds since the Unix epoch. *)
@@ -8048,10 +7851,10 @@ Always ["billing.credit_grant"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
-    amount:Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t ->
+    amount:Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t ->
     applicability_config:
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_applicability_config.t ->
-    category:Schemas_20d14b1e_12.Billing_credit_grant_category.t ->
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_applicability_config.t ->
+    category:Schemas_20d14b1e_11.Billing_credit_grant_category.t ->
     ?created:Ptime.t ->
     customer:Billing_credit_grant_customer.t ->
     ?customer_account:string ->
@@ -8062,7 +7865,7 @@ Always ["billing.credit_grant"]: [make] sets it. *)
     metadata:string Openapi_runtime.String_map.t ->
     ?name:string ->
     ?priority:int ->
-    ?test_clock:Schemas_20d14b1e_12.Billing_credit_grant_test_clock.t ->
+    ?test_clock:Schemas_20d14b1e_11.Billing_credit_grant_test_clock.t ->
     ?updated:Ptime.t ->
     ?voided_at:Ptime.t ->
     unit ->
@@ -8139,12 +7942,12 @@ end
 @canonical Stripe_api.Billing_credit_grants_resource_balance_debit *)
 and Billing_credit_grants_resource_balance_debit : sig
   type t = {
-    amount : Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
+    amount : Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
     credits_applied :
       Billing_credit_grants_resource_balance_credits_applied.t option;
         (** Details of how the billing credits were applied to an invoice. Only present if [type] is [credits_applied]. *)
     type_ :
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_balance_debit_type.t;
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_balance_debit_type.t;
         (** The type of debit transaction. *)
   }
 
@@ -8152,10 +7955,10 @@ and Billing_credit_grants_resource_balance_debit : sig
   (** JSON codec. *)
 
   val make :
-    amount:Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t ->
+    amount:Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t ->
     ?credits_applied:Billing_credit_grants_resource_balance_credits_applied.t ->
     type_:
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_balance_debit_type.t ->
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_balance_debit_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -8184,9 +7987,9 @@ and Billing_credit_balance_transaction : sig
 
 Always ["billing.credit_balance_transaction"]: [make] sets it. *)
     test_clock :
-      Schemas_20d14b1e_12.Billing_credit_balance_transaction_test_clock.t option;
+      Schemas_20d14b1e_11.Billing_credit_balance_transaction_test_clock.t option;
         (** ID of the test clock this credit balance transaction belongs to. *)
-    type_ : Schemas_20d14b1e_12.Billing_credit_balance_transaction_type.t option;
+    type_ : Schemas_20d14b1e_11.Billing_credit_balance_transaction_type.t option;
         (** The type of credit balance transaction (credit or debit). *)
   }
 
@@ -8202,8 +8005,8 @@ Always ["billing.credit_balance_transaction"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?test_clock:
-      Schemas_20d14b1e_12.Billing_credit_balance_transaction_test_clock.t ->
-    ?type_:Schemas_20d14b1e_12.Billing_credit_balance_transaction_type.t ->
+      Schemas_20d14b1e_11.Billing_credit_balance_transaction_test_clock.t ->
+    ?type_:Schemas_20d14b1e_11.Billing_credit_balance_transaction_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -8252,7 +8055,7 @@ and Invoices_resource_pretax_credit_amount : sig
         (** The credit balance transaction that was applied to get this pretax credit amount. *)
     discount : Credit_notes_pretax_credit_amount_discount.t option;
         (** The discount that was applied to get this pretax credit amount. *)
-    type_ : Schemas_20d14b1e_12.Invoices_resource_pretax_credit_amount_type.t;
+    type_ : Schemas_20d14b1e_11.Invoices_resource_pretax_credit_amount_type.t;
         (** Type of the pretax credit amount referenced. *)
   }
 
@@ -8264,7 +8067,7 @@ and Invoices_resource_pretax_credit_amount : sig
     ?credit_balance_transaction:
       Invoices_resource_pretax_credit_amount_credit_balance_transaction.t ->
     ?discount:Credit_notes_pretax_credit_amount_discount.t ->
-    type_:Schemas_20d14b1e_12.Invoices_resource_pretax_credit_amount_type.t ->
+    type_:Schemas_20d14b1e_11.Invoices_resource_pretax_credit_amount_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -8316,17 +8119,17 @@ and Line_item : sig
 
 Always ["line_item"]: [make] sets it. *)
     parent :
-      Schemas_20d14b1e_12
+      Schemas_20d14b1e_11
       .Billing_bill_resource_invoicing_lines_parents_invoice_line_item_parent
       .t
       option;
         (** The parent that generated this line item. *)
-    period : Schemas_20d14b1e_12.Invoice_line_item_period.t;
+    period : Schemas_20d14b1e_11.Invoice_line_item_period.t;
     pretax_credit_amounts :
       Invoices_resource_pretax_credit_amount.t list option;
         (** Contains pretax credit amounts (ex: discount, credit grants, etc) that apply to this line item. *)
     pricing :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_pricing_pricing.t
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_pricing_pricing.t
       option;
         (** The pricing information of the line item. *)
     quantity : int option;
@@ -8337,7 +8140,7 @@ Always ["line_item"]: [make] sets it. *)
     subtotal : int64;
         (** The subtotal of the line item, in cents (or local equivalent), before any discounts or taxes. *)
     taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
         (** The tax information of the line item. *)
   }
@@ -8357,18 +8160,18 @@ Always ["line_item"]: [make] sets it. *)
     livemode:bool ->
     metadata:string Openapi_runtime.String_map.t ->
     ?parent:
-      Schemas_20d14b1e_12
+      Schemas_20d14b1e_11
       .Billing_bill_resource_invoicing_lines_parents_invoice_line_item_parent
       .t ->
-    period:Schemas_20d14b1e_12.Invoice_line_item_period.t ->
+    period:Schemas_20d14b1e_11.Invoice_line_item_period.t ->
     ?pretax_credit_amounts:Invoices_resource_pretax_credit_amount.t list ->
     ?pricing:
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_pricing_pricing.t ->
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_pricing_pricing.t ->
     ?quantity:int ->
     ?quantity_decimal:string ->
     ?subscription:Invoice_subscription.t ->
     subtotal:int64 ->
-    ?taxes:Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list ->
+    ?taxes:Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -8468,7 +8271,7 @@ end
 and Billing_bill_resource_invoicing_parents_invoice_parent : sig
   type t = {
     quote_details :
-      Schemas_20d14b1e_12
+      Schemas_20d14b1e_11
       .Billing_bill_resource_invoicing_parents_invoice_quote_parent
       .t
       option;
@@ -8478,7 +8281,7 @@ and Billing_bill_resource_invoicing_parents_invoice_parent : sig
       option;
         (** Details about the subscription that generated this invoice *)
     type_ :
-      Schemas_20d14b1e_12
+      Schemas_20d14b1e_11
       .Billing_bill_resource_invoicing_parents_invoice_parent_type
       .t;
         (** The type of parent that generated this invoice *)
@@ -8489,13 +8292,13 @@ and Billing_bill_resource_invoicing_parents_invoice_parent : sig
 
   val make :
     ?quote_details:
-      Schemas_20d14b1e_12
+      Schemas_20d14b1e_11
       .Billing_bill_resource_invoicing_parents_invoice_quote_parent
       .t ->
     ?subscription_details:
       Billing_bill_resource_invoicing_parents_invoice_subscription_parent.t ->
     type_:
-      Schemas_20d14b1e_12
+      Schemas_20d14b1e_11
       .Billing_bill_resource_invoicing_parents_invoice_parent_type
       .t ->
     unit ->
@@ -8882,7 +8685,7 @@ Always ["invoice"]: [make] sets it. *)
       Invoices_resource_pretax_credit_amount.t list option;
         (** Contains pretax credit amounts (ex: discount, credit grants, etc) that apply to this invoice. This is a combined list of total_pretax_credit_amounts across all invoice line items. *)
     total_taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
         (** The aggregate tax information of all line items. *)
     webhooks_delivered_at : Ptime.t option;
@@ -8974,7 +8777,7 @@ Always ["invoice"]: [make] sets it. *)
     ?total_excluding_tax:int64 ->
     ?total_pretax_credit_amounts:Invoices_resource_pretax_credit_amount.t list ->
     ?total_taxes:
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list ->
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list ->
     ?webhooks_delivered_at:Ptime.t ->
     unit ->
     t
@@ -9255,13 +9058,18 @@ and Subscription_schedules_resource_default_settings : sig
     automatic_tax :
       Subscription_schedules_resource_default_settings_automatic_tax.t option;
     billing_cycle_anchor :
-      Subscription_schedules_resource_default_settings_billing_cycle_anchor.t;
+      Schemas_20d14b1e_12
+      .Subscription_schedules_resource_default_settings_billing_cycle_anchor
+      .t;
         (** Possible values are [phase_start] or [automatic]. If [phase_start] then billing cycle anchor of the subscription is set to the start of the phase when entering the phase. If [automatic] then the billing cycle anchor is automatically modified as needed when entering the phase. For more information, see the billing cycle {{:https://docs.stripe.com/billing/subscriptions/billing-cycle} documentation}. *)
     billing_thresholds :
       Schemas_20d14b1e_11.Subscription_billing_thresholds.t option;
         (** Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period *)
     collection_method :
-      Subscription_schedule_phase_configuration_collection_method.t option;
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_collection_method
+      .t
+      option;
         (** Either [charge_automatically], or [send_invoice]. When charging automatically, Stripe will attempt to pay the underlying subscription at the end of each billing cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as [active]. *)
     default_payment_method :
       Subscription_schedules_resource_default_settings_default_payment_method.t
@@ -9285,10 +9093,14 @@ and Subscription_schedules_resource_default_settings : sig
     ?automatic_tax:
       Subscription_schedules_resource_default_settings_automatic_tax.t ->
     billing_cycle_anchor:
-      Subscription_schedules_resource_default_settings_billing_cycle_anchor.t ->
+      Schemas_20d14b1e_12
+      .Subscription_schedules_resource_default_settings_billing_cycle_anchor
+      .t ->
     ?billing_thresholds:Schemas_20d14b1e_11.Subscription_billing_thresholds.t ->
     ?collection_method:
-      Subscription_schedule_phase_configuration_collection_method.t ->
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_collection_method
+      .t ->
     ?default_payment_method:
       Subscription_schedules_resource_default_settings_default_payment_method.t ->
     ?description:string ->
@@ -9337,7 +9149,9 @@ end
 @canonical Stripe_api.Discounts_resource_stackable_discount_with_discount_end *)
 and Discounts_resource_stackable_discount_with_discount_end : sig
   type t = {
-    coupon : Stackable_discount_with_discount_settings_coupon.t option;
+    coupon :
+      Schemas_20d14b1e_12.Stackable_discount_with_discount_settings_coupon.t
+      option;
         (** ID of the coupon to create a new discount for. *)
     discount : Stackable_discount_with_discount_settings_discount.t option;
         (** ID of an existing discount on the object (or one of its ancestors) to reuse. *)
@@ -9350,7 +9164,8 @@ and Discounts_resource_stackable_discount_with_discount_end : sig
   (** JSON codec. *)
 
   val make :
-    ?coupon:Stackable_discount_with_discount_settings_coupon.t ->
+    ?coupon:
+      Schemas_20d14b1e_12.Stackable_discount_with_discount_settings_coupon.t ->
     ?discount:Stackable_discount_with_discount_settings_discount.t ->
     ?promotion_code:Stackable_discount_with_discount_settings_promotion_code.t ->
     unit ->
@@ -9369,8 +9184,9 @@ and Subscription_schedule_add_invoice_item : sig
         (** The stackable discounts that will be applied to the item. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    period : Subscription_schedule_add_invoice_item_period.t;
-    price : Subscription_schedule_add_invoice_item_price.t;
+    period :
+      Schemas_20d14b1e_12.Subscription_schedule_add_invoice_item_period.t;
+    price : Schemas_20d14b1e_12.Subscription_schedule_add_invoice_item_price.t;
         (** ID of the price used to generate the invoice item. *)
     quantity : int option;  (** The quantity of the invoice item. *)
     tax_rates : Schemas_a6ac4c1d.Tax_rate.t list option;
@@ -9384,8 +9200,8 @@ and Subscription_schedule_add_invoice_item : sig
     ?discountable:bool ->
     discounts:Discounts_resource_stackable_discount_with_discount_end.t list ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    period:Subscription_schedule_add_invoice_item_period.t ->
-    price:Subscription_schedule_add_invoice_item_price.t ->
+    period:Schemas_20d14b1e_12.Subscription_schedule_add_invoice_item_period.t ->
+    price:Schemas_20d14b1e_12.Subscription_schedule_add_invoice_item_price.t ->
     ?quantity:int ->
     ?tax_rates:Schemas_a6ac4c1d.Tax_rate.t list ->
     unit ->
@@ -9441,7 +9257,9 @@ end
 @canonical Stripe_api.Stackable_discount_with_discount_settings_and_discount_end *)
 and Stackable_discount_with_discount_settings_and_discount_end : sig
   type t = {
-    coupon : Stackable_discount_with_discount_settings_coupon.t option;
+    coupon :
+      Schemas_20d14b1e_12.Stackable_discount_with_discount_settings_coupon.t
+      option;
         (** ID of the coupon to create a new discount for. *)
     discount : Stackable_discount_with_discount_settings_discount.t option;
         (** ID of an existing discount on the object (or one of its ancestors) to reuse. *)
@@ -9454,7 +9272,8 @@ and Stackable_discount_with_discount_settings_and_discount_end : sig
   (** JSON codec. *)
 
   val make :
-    ?coupon:Stackable_discount_with_discount_settings_coupon.t ->
+    ?coupon:
+      Schemas_20d14b1e_12.Stackable_discount_with_discount_settings_coupon.t ->
     ?discount:Stackable_discount_with_discount_settings_discount.t ->
     ?promotion_code:Stackable_discount_with_discount_settings_promotion_code.t ->
     unit ->
@@ -9501,7 +9320,9 @@ end
 @canonical Stripe_api.Stackable_discount_with_discount_settings *)
 and Stackable_discount_with_discount_settings : sig
   type t = {
-    coupon : Stackable_discount_with_discount_settings_coupon.t option;
+    coupon :
+      Schemas_20d14b1e_12.Stackable_discount_with_discount_settings_coupon.t
+      option;
         (** ID of the coupon to create a new discount for. *)
     discount : Stackable_discount_with_discount_settings_discount.t option;
         (** ID of an existing discount on the object (or one of its ancestors) to reuse. *)
@@ -9514,7 +9335,8 @@ and Stackable_discount_with_discount_settings : sig
   (** JSON codec. *)
 
   val make :
-    ?coupon:Stackable_discount_with_discount_settings_coupon.t ->
+    ?coupon:
+      Schemas_20d14b1e_12.Stackable_discount_with_discount_settings_coupon.t ->
     ?discount:Stackable_discount_with_discount_settings_discount.t ->
     ?promotion_code:Stackable_discount_with_discount_settings_promotion_code.t ->
     unit ->
@@ -9534,9 +9356,10 @@ and Subscription_schedule_configuration_item : sig
         (** The discounts applied to the subscription item. Subscription item discounts are applied before subscription discounts. Use [expand[]=discounts] to expand each discount. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an item. Metadata on this item will update the underlying subscription item's [metadata] when the phase is entered. *)
-    plan : Subscription_schedule_configuration_item_plan.t;
+    plan : Schemas_20d14b1e_12.Subscription_schedule_configuration_item_plan.t;
         (** ID of the plan to which the customer should be subscribed. *)
-    price : Subscription_schedule_configuration_item_price.t;
+    price :
+      Schemas_20d14b1e_12.Subscription_schedule_configuration_item_price.t;
         (** ID of the price to which the customer should be subscribed. *)
     quantity : int option;
         (** Quantity of the plan to which the customer should be subscribed. *)
@@ -9552,8 +9375,8 @@ and Subscription_schedule_configuration_item : sig
       Schemas_20d14b1e_11.Subscription_item_billing_thresholds.t ->
     discounts:Stackable_discount_with_discount_settings.t list ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    plan:Subscription_schedule_configuration_item_plan.t ->
-    price:Subscription_schedule_configuration_item_price.t ->
+    plan:Schemas_20d14b1e_12.Subscription_schedule_configuration_item_plan.t ->
+    price:Schemas_20d14b1e_12.Subscription_schedule_configuration_item_price.t ->
     ?quantity:int ->
     ?tax_rates:Schemas_a6ac4c1d.Tax_rate.t list ->
     unit ->
@@ -9572,13 +9395,19 @@ and Subscription_schedule_phase_configuration : sig
         (** A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account during this phase of the schedule. *)
     automatic_tax : Schedules_phase_automatic_tax.t option;
     billing_cycle_anchor :
-      Subscription_schedule_phase_configuration_billing_cycle_anchor.t option;
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_billing_cycle_anchor
+      .t
+      option;
         (** Possible values are [phase_start] or [automatic]. If [phase_start] then billing cycle anchor of the subscription is set to the start of the phase when entering the phase. If [automatic] then the billing cycle anchor is automatically modified as needed when entering the phase. For more information, see the billing cycle {{:https://docs.stripe.com/billing/subscriptions/billing-cycle} documentation}. *)
     billing_thresholds :
       Schemas_20d14b1e_11.Subscription_billing_thresholds.t option;
         (** Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period *)
     collection_method :
-      Subscription_schedule_phase_configuration_collection_method.t option;
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_collection_method
+      .t
+      option;
         (** Either [charge_automatically], or [send_invoice]. When charging automatically, Stripe will attempt to pay the underlying subscription at the end of each billing cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as [active]. *)
     currency : string;
         (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
@@ -9605,7 +9434,9 @@ and Subscription_schedule_phase_configuration : sig
       Subscription_schedule_phase_configuration_on_behalf_of.t option;
         (** The account (if any) the charge was made on behalf of for charges associated with the schedule's subscription. See the Connect documentation for details. *)
     proration_behavior :
-      Subscription_schedule_phase_configuration_proration_behavior.t;
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_proration_behavior
+      .t;
         (** When transitioning phases, controls how prorations are handled (if any). Possible values are [create_prorations], [none], and [always_invoice]. *)
     start_date : Ptime.t option;
         (** The start of this phase of the subscription schedule. *)
@@ -9624,10 +9455,14 @@ and Subscription_schedule_phase_configuration : sig
     ?application_fee_percent:float ->
     ?automatic_tax:Schedules_phase_automatic_tax.t ->
     ?billing_cycle_anchor:
-      Subscription_schedule_phase_configuration_billing_cycle_anchor.t ->
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_billing_cycle_anchor
+      .t ->
     ?billing_thresholds:Schemas_20d14b1e_11.Subscription_billing_thresholds.t ->
     ?collection_method:
-      Subscription_schedule_phase_configuration_collection_method.t ->
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_collection_method
+      .t ->
     currency:string ->
     ?default_payment_method:
       Subscription_schedule_phase_configuration_default_payment_method.t ->
@@ -9640,7 +9475,9 @@ and Subscription_schedule_phase_configuration : sig
     ?metadata:string Openapi_runtime.String_map.t ->
     ?on_behalf_of:Subscription_schedule_phase_configuration_on_behalf_of.t ->
     proration_behavior:
-      Subscription_schedule_phase_configuration_proration_behavior.t ->
+      Schemas_20d14b1e_12
+      .Subscription_schedule_phase_configuration_proration_behavior
+      .t ->
     ?start_date:Ptime.t ->
     ?transfer_data:Subscription_transfer_data.t ->
     ?trial:bool ->
@@ -9684,14 +9521,15 @@ and Subscription_schedule_2 : sig
         (** Time at which the subscription schedule was completed. Measured in seconds since the Unix epoch. *)
     created : Ptime.t option;
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    current_phase : Subscription_schedule_current_phase.t option;
+    current_phase :
+      Schemas_20d14b1e_12.Subscription_schedule_current_phase.t option;
         (** Object representing the start and end dates for the current phase of the subscription schedule, if it is [active]. *)
     customer : Subscription_schedule_2_customer.t;
         (** ID of the customer who owns the subscription schedule. *)
     customer_account : string option;
         (** ID of the account who owns the subscription schedule. *)
     default_settings : Subscription_schedules_resource_default_settings.t;
-    end_behavior : Subscription_schedule_2_end_behavior.t;
+    end_behavior : Schemas_20d14b1e_12.Subscription_schedule_2_end_behavior.t;
         (** Behavior of the subscription schedule and underlying subscription when it ends. Possible values are [release] or [cancel] with the default being [release]. [release] will end the subscription schedule and keep the underlying subscription running. [cancel] will end the subscription schedule and cancel the underlying subscription. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
@@ -9702,7 +9540,8 @@ and Subscription_schedule_2 : sig
         (** String representing the object's type. Objects of the same type share the same value.
 
 Always ["subscription_schedule"]: [make] sets it. *)
-    pause_schedules : Subscription_schedules_resource_pause_schedule.t list;
+    pause_schedules :
+      Schemas_20d14b1e_12.Subscription_schedules_resource_pause_schedule.t list;
         (** The pause schedules for this subscription schedule. *)
     phases : Subscription_schedule_phase_configuration.t list;
         (** Configuration for the subscription schedule's phases. *)
@@ -9710,11 +9549,11 @@ Always ["subscription_schedule"]: [make] sets it. *)
         (** Time at which the subscription schedule was released. Measured in seconds since the Unix epoch. *)
     released_subscription : string option;
         (** ID of the subscription once managed by the subscription schedule (if it is released). *)
-    status : Subscription_schedule_2_status.t;
+    status : Schemas_20d14b1e_12.Subscription_schedule_2_status.t;
         (** The present status of the subscription schedule. Possible values are [not_started], [active], [completed], [released], and [canceled]. You can read more about the different states in our {{:https://docs.stripe.com/billing/subscriptions/subscription-schedules} behavior guide}. *)
     subscription : Subscription_schedule_2_subscription.t option;
         (** ID of the subscription managed by the subscription schedule. *)
-    test_clock : Subscription_schedule_2_test_clock.t option;
+    test_clock : Schemas_20d14b1e_12.Subscription_schedule_2_test_clock.t option;
         (** ID of the test clock this subscription schedule belongs to. *)
   }
 
@@ -9727,21 +9566,22 @@ Always ["subscription_schedule"]: [make] sets it. *)
     ?canceled_at:Ptime.t ->
     ?completed_at:Ptime.t ->
     ?created:Ptime.t ->
-    ?current_phase:Subscription_schedule_current_phase.t ->
+    ?current_phase:Schemas_20d14b1e_12.Subscription_schedule_current_phase.t ->
     customer:Subscription_schedule_2_customer.t ->
     ?customer_account:string ->
     default_settings:Subscription_schedules_resource_default_settings.t ->
-    end_behavior:Subscription_schedule_2_end_behavior.t ->
+    end_behavior:Schemas_20d14b1e_12.Subscription_schedule_2_end_behavior.t ->
     id:string ->
     livemode:bool ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    pause_schedules:Subscription_schedules_resource_pause_schedule.t list ->
+    pause_schedules:
+      Schemas_20d14b1e_12.Subscription_schedules_resource_pause_schedule.t list ->
     phases:Subscription_schedule_phase_configuration.t list ->
     ?released_at:Ptime.t ->
     ?released_subscription:string ->
-    status:Subscription_schedule_2_status.t ->
+    status:Schemas_20d14b1e_12.Subscription_schedule_2_status.t ->
     ?subscription:Subscription_schedule_2_subscription.t ->
-    ?test_clock:Subscription_schedule_2_test_clock.t ->
+    ?test_clock:Schemas_20d14b1e_12.Subscription_schedule_2_test_clock.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -9864,7 +9704,7 @@ Always ["subscription"]: [make] sets it. *)
         (** The schedule attached to the subscription *)
     start_date : Ptime.t option;
         (** Date when the subscription was first created. The date might differ from the [created] date due to backdating. *)
-    status : Subscription_status.t;
+    status : Schemas_20d14b1e_12.Subscription_status.t;
         (** Possible values are [incomplete], [incomplete_expired], [trialing], [active], [past_due], [canceled], [unpaid], or [paused].
 
 For [collection_method=charge_automatically] a subscription moves into [incomplete] if the initial payment attempt fails. A subscription in this status can only have metadata and default_source updated. Once the first invoice is paid, the subscription moves into an [active] status. If the first invoice is not paid within 23 hours, the subscription transitions to [incomplete_expired]. This is a terminal status, the open invoice will be voided and no further invoices will be generated.
@@ -9876,16 +9716,18 @@ A subscription can enter a [paused] status in several ways, including {{:https:/
 If subscription [collection_method=charge_automatically], it becomes [past_due] when payment is required but cannot be paid (due to failed payment or awaiting additional user actions). Once Stripe has exhausted all payment retry attempts, the subscription will become [canceled] or [unpaid] (depending on your subscriptions settings).
 
 If subscription [collection_method=send_invoice] it becomes [past_due] when its invoice is not paid by the due date, and [canceled] or [unpaid] if it is still not paid by an additional deadline after that. Note that when a subscription has a status of [unpaid], no subsequent invoices will be attempted (invoices will be created, but then immediately automatically closed). After receiving updated payment information from a customer, you may choose to reopen and pay their closed invoices. *)
-    status_details : Subscriptions_resource_status_details_public.t option;
+    status_details :
+      Schemas_20d14b1e_12.Subscriptions_resource_status_details_public.t option;
         (** Describes changes to the subscription's status. *)
-    test_clock : Subscription_test_clock.t option;
+    test_clock : Schemas_20d14b1e_12.Subscription_test_clock.t option;
         (** ID of the test clock this subscription belongs to. *)
     transfer_data : Subscription_transfer_data.t option;
         (** The account (if any) the subscription's payments will be attributed to for tax reporting, and where funds from each payment will be transferred to for each of the subscription's invoices. *)
     trial_end : Ptime.t option;
         (** If the subscription has a trial, the end of that trial. *)
     trial_settings :
-      Subscriptions_resource_trial_settings_trial_settings.t option;
+      Schemas_20d14b1e_12.Subscriptions_resource_trial_settings_trial_settings.t
+      option;
         (** Settings related to subscription trials. *)
     trial_start : Ptime.t option;
         (** If the subscription has a trial, the beginning of that trial. *)
@@ -9944,12 +9786,14 @@ If subscription [collection_method=send_invoice] it becomes [past_due] when its 
       .t ->
     ?schedule:Subscription_schedule.t ->
     ?start_date:Ptime.t ->
-    status:Subscription_status.t ->
-    ?status_details:Subscriptions_resource_status_details_public.t ->
-    ?test_clock:Subscription_test_clock.t ->
+    status:Schemas_20d14b1e_12.Subscription_status.t ->
+    ?status_details:
+      Schemas_20d14b1e_12.Subscriptions_resource_status_details_public.t ->
+    ?test_clock:Schemas_20d14b1e_12.Subscription_test_clock.t ->
     ?transfer_data:Subscription_transfer_data.t ->
     ?trial_end:Ptime.t ->
-    ?trial_settings:Subscriptions_resource_trial_settings_trial_settings.t ->
+    ?trial_settings:
+      Schemas_20d14b1e_12.Subscriptions_resource_trial_settings_trial_settings.t ->
     ?trial_start:Ptime.t ->
     unit ->
     t
@@ -10061,8 +9905,8 @@ Always ["customer"]: [make] sets it. *)
         (** The customer's payment sources, if any. *)
     subscriptions : Customer_subscriptions.t option;
         (** The customer's current subscriptions, if any. *)
-    tax : Customer_tax.t option;
-    tax_exempt : Customer_tax_exempt.t option;
+    tax : Schemas_20d14b1e_12.Customer_tax.t option;
+    tax_exempt : Schemas_20d14b1e_12.Customer_tax_exempt.t option;
         (** Describes the customer's tax exemption status, which is [none], [exempt], or [reverse]. When set to [reverse], invoice and receipt PDFs include the following text: {b "Reverse charge"}. *)
     tax_ids : Customer_tax_ids.t option;  (** The customer's tax IDs. *)
     test_clock : Customer_test_clock.t option;
@@ -10099,8 +9943,8 @@ Always ["customer"]: [make] sets it. *)
     ?shipping:Schemas_81db516f.Shipping.t ->
     ?sources:Customer_sources.t ->
     ?subscriptions:Customer_subscriptions.t ->
-    ?tax:Customer_tax.t ->
-    ?tax_exempt:Customer_tax_exempt.t ->
+    ?tax:Schemas_20d14b1e_12.Customer_tax.t ->
+    ?tax_exempt:Schemas_20d14b1e_12.Customer_tax_exempt.t ->
     ?tax_ids:Customer_tax_ids.t ->
     ?test_clock:Customer_test_clock.t ->
     unit ->
@@ -10155,11 +9999,17 @@ and Bank_account : sig
         (** Whether this bank account is the default external account for its currency. *)
     fingerprint : string option;
         (** Uniquely identifies this particular bank account. You can use this attribute to check whether two bank accounts are the same. *)
-    future_requirements :
-      Schemas_20d14b1e_2.External_account_requirements.t option;
+    future_requirements : External_account_requirements.t option;
         (** Information about the {{:https://docs.stripe.com/connect/custom-accounts/future-requirements} upcoming new requirements for the bank account}, including what information needs to be collected, and by when. *)
+    id : string;  (** Unique identifier for the object. *)
     last4 : string;  (** The last four digits of the bank account number. *)
-    requirements : Schemas_20d14b1e_2.External_account_requirements.t option;
+    metadata : string Openapi_runtime.String_map.t option;
+        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value.
+
+Always ["bank_account"]: [make] sets it. *)
+    requirements : External_account_requirements.t option;
         (** Information about the requirements for the bank account, including what information needs to be collected. *)
     routing_number : string option;
         (** The routing transit number for the bank account. *)
@@ -10185,122 +10035,13 @@ For external accounts, possible values are [new], [errored], [verification_faile
     ?customer:Bank_account_customer.t ->
     ?default_for_currency:bool ->
     ?fingerprint:string ->
-    ?future_requirements:Schemas_20d14b1e_2.External_account_requirements.t ->
+    ?future_requirements:External_account_requirements.t ->
+    id:string ->
     last4:string ->
-    ?requirements:Schemas_20d14b1e_2.External_account_requirements.t ->
+    ?metadata:string Openapi_runtime.String_map.t ->
+    ?requirements:External_account_requirements.t ->
     ?routing_number:string ->
     status:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** You can store multiple cards on a customer in order to charge the customer later. You can also store multiple debit cards on a recipient in order to transfer to those cards later.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guide: {{:https://docs.stripe.com/sources/cards} Card payments with Sources}
-
-@canonical Stripe_api.Card_3 *)
-and Card_3 : sig
-  type t = {
-    account : Card_account.t option;
-        (** The account this card belongs to. Only applicable on Accounts (not customers or recipients) This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    address_city : string option;  (** City/District/Suburb/Town/Village. *)
-    address_country : string option;
-        (** Billing address country, if provided when creating card. *)
-    address_line1 : string option;
-        (** Address line 1 (Street address/PO Box/Company name). *)
-    address_line1_check : string option;
-        (** If [address_line1] was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. *)
-    address_line2 : string option;
-        (** Address line 2 (Apartment/Suite/Unit/Building). *)
-    address_state : string option;  (** State/County/Province/Region. *)
-    address_zip : string option;  (** ZIP or postal code. *)
-    address_zip_check : string option;
-        (** If [address_zip] was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. *)
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-        (** This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”. *)
-    available_payout_methods :
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list option;
-        (** A set of available payout methods for this card. Only values from this set should be passed as the [method] when creating a payout. *)
-    brand : string;
-        (** Card brand. Can be [American Express], [Cartes Bancaires], [Diners Club], [Discover], [Eftpos Australia], [Girocard], [JCB], [MasterCard], [UnionPay], [Visa], or [Unknown]. *)
-    country : string option;
-        (** Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected. *)
-    currency : string option;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO code for currency} in lowercase. Must be a {{:https://docs.stripe.com/currencies} supported currency}. Only applicable on accounts (not customers or recipients). The card can be used as a transfer destination for funds in this currency. This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    customer : Card_customer.t option;
-        (** The customer that this card belongs to. This attribute will not be in the card object if the card belongs to an account or recipient instead. *)
-    cvc_check : string option;
-        (** If a CVC was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. A result of unchecked indicates that CVC was provided but hasn't been checked yet. Checks are typically performed when attaching a card to a Customer object, or when creating a charge. For more details, see {{:https://support.stripe.com/questions/check-if-a-card-is-valid-without-a-charge} Check if a card is valid without a charge}. *)
-    default_for_currency : bool option;
-        (** Whether this card is the default external account for its currency. This property is only available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts. *)
-    description : string option;
-        (** A high-level description of the type of cards issued in this range. (For internal use only and not typically available in standard API requests.) *)
-    dynamic_last4 : string option;
-        (** (For tokenized numbers only.) The last four digits of the device account number. *)
-    exp_month : int;
-        (** Two-digit number representing the card's expiration month. *)
-    exp_year : int;
-        (** Four-digit number representing the card's expiration year. *)
-    fingerprint : string option;
-        (** Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
-
-{e As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.} *)
-    funding : string;
-        (** Card funding type. Can be [credit], [debit], [prepaid], or [unknown]. *)
-    iin : string option;
-        (** Issuer identification number of the card. (For internal use only and not typically available in standard API requests.) *)
-    issuer : string option;
-        (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
-    last4 : string;  (** The last four digits of the card. *)
-    name : string option;  (** Cardholder name. *)
-    networks : Schemas_20d14b1e_2.Token_card_networks.t option;
-    regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
-        (** Status of a card based on the card issuer. *)
-    status : string option;
-        (** For external accounts that are cards, possible values are [new] and [errored]. If a payout fails, the status is set to [errored] and {{:https://stripe.com/docs/payouts#payout-schedule} scheduled payouts} are stopped until account details are updated. *)
-    tokenization_method : string option;
-        (** If the card number is tokenized, this is the method that was used. Can be [android_pay] (includes Google Pay), [apple_pay], [masterpass], [visa_checkout], or null. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:Card_account.t ->
-    ?address_city:string ->
-    ?address_country:string ->
-    ?address_line1:string ->
-    ?address_line1_check:string ->
-    ?address_line2:string ->
-    ?address_state:string ->
-    ?address_zip:string ->
-    ?address_zip_check:string ->
-    ?allow_redisplay:Schemas_81db516f.Card_allow_redisplay.t ->
-    ?available_payout_methods:
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list ->
-    brand:string ->
-    ?country:string ->
-    ?currency:string ->
-    ?customer:Card_customer.t ->
-    ?cvc_check:string ->
-    ?default_for_currency:bool ->
-    ?description:string ->
-    ?dynamic_last4:string ->
-    exp_month:int ->
-    exp_year:int ->
-    ?fingerprint:string ->
-    funding:string ->
-    ?iin:string ->
-    ?issuer:string ->
-    last4:string ->
-    ?name:string ->
-    ?networks:Schemas_20d14b1e_2.Token_card_networks.t ->
-    ?regulated_status:Schemas_20d14b1e_2.Card_regulated_status.t ->
-    ?status:string ->
-    ?tokenization_method:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -10310,30 +10051,20 @@ end
 
 @canonical Stripe_api.External_account *)
 and External_account : sig
-  type case =
-    | Bank_account of Bank_account.t
-    | Card of Card_3.t
+  type t =
+    | Bank_account of Bank_account.t  (** [object = "bank_account"] *)
+    | Card of Card.t  (** [object = "card"] *)
     | Other of Jsont.json
-        (** A [object] that was not known when these bindings were generated: the
-            object's members other than the common ones, [object] included. *)
-
-  type t = {
-    id : string;  (** Unique identifier for the object. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    object_ : case;  (** The member [object] selects the case. *)
-  }
+        (** An object whose [object] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    id:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    object_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Unique identifier for the object. *)
 end
 
 (** External accounts (bank accounts and debit cards) currently attached to this account. External accounts are only returned for requests where [controller[is_controller]] is true.
@@ -10357,6 +10088,86 @@ Always ["list"]: [make] sets it. *)
 
   val make :
     data:External_account.t list -> has_more:bool -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [default_account_tax_ids] member of {!Stripe_api.Account_invoices_settings.t}.
+
+@canonical Stripe_api.Account_invoices_settings_default_account_tax_ids_item *)
+and Account_invoices_settings_default_account_tax_ids_item : sig
+  type t =
+    | String of string
+    | Tax_id of Tax_id.t
+        (** You can add one or multiple tax IDs to a {{:https://docs.stripe.com/api/customers} customer} or account. Customer and account tax IDs get displayed on related invoices and credit notes.
+
+Related guides: {{:https://docs.stripe.com/billing/taxes/tax-ids} Customer tax identification numbers}, {{:https://docs.stripe.com/invoicing/connect#account-tax-ids} Account tax IDs} *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [invoices] member of {!Stripe_api.Account_settings.t}.
+
+@canonical Stripe_api.Account_invoices_settings *)
+and Account_invoices_settings : sig
+  type t = {
+    default_account_tax_ids :
+      Account_invoices_settings_default_account_tax_ids_item.t list option;
+        (** The list of default Account Tax IDs to automatically include on invoices. Account Tax IDs get added when an invoice is finalized. *)
+    hosted_payment_method_save :
+      Account_invoices_settings_hosted_payment_method_save.t option;
+        (** Whether to save the payment method after a payment is completed for a one-time invoice or a subscription invoice when the customer already has a default payment method on the hosted invoice page. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?default_account_tax_ids:
+      Account_invoices_settings_default_account_tax_ids_item.t list ->
+    ?hosted_payment_method_save:
+      Account_invoices_settings_hosted_payment_method_save.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [settings] member of {!Stripe_api.Account_schema.t}.
+
+@canonical Stripe_api.Account_settings *)
+and Account_settings : sig
+  type t = {
+    bacs_debit_payments : Account_bacs_debit_payments_settings.t option;
+    branding : Account_branding_settings.t;
+    card_issuing : Account_card_issuing_settings.t option;
+    card_payments : Account_card_payments_settings.t;
+    dashboard : Account_dashboard_settings.t;
+    invoices : Account_invoices_settings.t option;
+    payments : Account_payments_settings.t;
+    payouts : Account_payout_settings.t option;
+    paypay_payments : Account_paypay_payments_settings.t option;
+    sepa_debit_payments : Account_sepa_debit_payments_settings.t option;
+    treasury : Account_treasury_settings.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?bacs_debit_payments:Account_bacs_debit_payments_settings.t ->
+    branding:Account_branding_settings.t ->
+    ?card_issuing:Account_card_issuing_settings.t ->
+    card_payments:Account_card_payments_settings.t ->
+    dashboard:Account_dashboard_settings.t ->
+    ?invoices:Account_invoices_settings.t ->
+    payments:Account_payments_settings.t ->
+    ?payouts:Account_payout_settings.t ->
+    ?paypay_payments:Account_paypay_payments_settings.t ->
+    ?sepa_debit_payments:Account_sepa_debit_payments_settings.t ->
+    ?treasury:Account_treasury_settings.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -10392,12 +10203,11 @@ and Account : sig
         (** An email address associated with the account. It's not used for authentication and Stripe doesn't market to this field without explicit approval from the platform. *)
     external_accounts : Account_external_accounts.t option;
         (** External accounts (bank accounts and debit cards) currently attached to this account. External accounts are only returned for requests where [controller[is_controller]] is true. *)
-    future_requirements :
-      Schemas_20d14b1e_7.Account_future_requirements.t option;
-    groups : Schemas_20d14b1e_7.Account_group_membership.t option;
+    future_requirements : Account_future_requirements.t option;
+    groups : Account_group_membership.t option;
         (** The groups associated with the account. *)
     id : string;  (** Unique identifier for the object. *)
-    individual : Schemas_20d14b1e_7.Person.t option;
+    individual : Person.t option;
         (** This is an object representing a person associated with a Stripe account.
 
 A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
@@ -10411,11 +10221,11 @@ See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboardin
 Always ["account"]: [make] sets it. *)
     payouts_enabled : bool option;
         (** Whether the funds in this account can be paid out. *)
-    requirements : Schemas_20d14b1e_7.Account_requirements.t option;
+    requirements : Account_requirements.t option;
     settings : Account_settings.t option;
         (** Options for customizing how the account functions within Stripe. *)
-    tos_acceptance : Schemas_20d14b1e_7.Account_tos_acceptance.t option;
-    type_ : Schemas_20d14b1e_7.Account_type.t option;
+    tos_acceptance : Account_tos_acceptance.t option;
+    type_ : Account_type.t option;
         (** The Stripe account type. Can be [standard], [express], [custom], or [none]. *)
   }
 
@@ -10435,16 +10245,16 @@ Always ["account"]: [make] sets it. *)
     ?details_submitted:bool ->
     ?email:string ->
     ?external_accounts:Account_external_accounts.t ->
-    ?future_requirements:Schemas_20d14b1e_7.Account_future_requirements.t ->
-    ?groups:Schemas_20d14b1e_7.Account_group_membership.t ->
+    ?future_requirements:Account_future_requirements.t ->
+    ?groups:Account_group_membership.t ->
     id:string ->
-    ?individual:Schemas_20d14b1e_7.Person.t ->
+    ?individual:Person.t ->
     ?metadata:string Openapi_runtime.String_map.t ->
     ?payouts_enabled:bool ->
-    ?requirements:Schemas_20d14b1e_7.Account_requirements.t ->
+    ?requirements:Account_requirements.t ->
     ?settings:Account_settings.t ->
-    ?tos_acceptance:Schemas_20d14b1e_7.Account_tos_acceptance.t ->
-    ?type_:Schemas_20d14b1e_7.Account_type.t ->
+    ?tos_acceptance:Account_tos_acceptance.t ->
+    ?type_:Account_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

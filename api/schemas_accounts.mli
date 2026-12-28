@@ -22,27 +22,26 @@ end
 
 (** @canonical Stripe_api.Deleted_external_account *)
 module Deleted_external_account : sig
-  type case =
-    | Bank_account
-    | Card
+  type t =
+    | Bank_account of Schemas_20d14b1e_5.Deleted_bank_account.t
+        (** [object = "bank_account"] *)
+    | Card of Schemas_20d14b1e_5.Deleted_card.t  (** [object = "card"] *)
     | Other of Jsont.json
-        (** A [object] that was not known when these bindings were generated: the
-            object's members other than the common ones, [object] included. *)
-
-  type t = {
-    currency : string option;
-        (** Three-letter {{:https://stripe.com/docs/payouts} ISO code for the currency} paid out to the bank account. *)
-    deleted : bool;  (** Always true for a deleted object *)
-    id : string;  (** Unique identifier for the object. *)
-    object_ : case;  (** The member [object] selects the case. *)
-  }
+        (** An object whose [object] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?currency:string -> deleted:bool -> id:string -> object_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val currency : t -> string option
+  (** The member [currency], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Three-letter {{:https://stripe.com/docs/payouts} ISO code for the currency} paid out to the bank account. *)
+
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Unique identifier for the object. *)
 end
 
 (** @canonical Stripe_api.Deleted_person *)

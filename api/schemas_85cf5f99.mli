@@ -1296,7 +1296,7 @@ module Checkout_acss_debit_mandate_options : sig
     interval_description : string option;
         (** Description of the interval. Only required if the 'payment_schedule' parameter is 'interval' or 'combined'. *)
     payment_schedule :
-      Schemas_20d14b1e_8.Checkout_acss_debit_mandate_options_payment_schedule.t
+      Schemas_20d14b1e_7.Checkout_acss_debit_mandate_options_payment_schedule.t
       option;
         (** Payment schedule for the mandate. *)
     transaction_type :
@@ -1312,7 +1312,7 @@ module Checkout_acss_debit_mandate_options : sig
     ?default_for:Schemas_20d14b1e_2.Mandate_acss_debit_default_for_item.t list ->
     ?interval_description:string ->
     ?payment_schedule:
-      Schemas_20d14b1e_8.Checkout_acss_debit_mandate_options_payment_schedule.t ->
+      Schemas_20d14b1e_7.Checkout_acss_debit_mandate_options_payment_schedule.t ->
     ?transaction_type:Checkout_acss_debit_mandate_options_transaction_type.t ->
     unit ->
     t
@@ -1901,11 +1901,11 @@ end
 module Checkout_customer_balance_bank_transfer_payment_method_options : sig
   type t = {
     eu_bank_transfer :
-      Schemas_20d14b1e_9.Payment_method_options_customer_balance_eu_bank_account
+      Schemas_20d14b1e_8.Payment_method_options_customer_balance_eu_bank_account
       .t
       option;
     requested_address_types :
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Payment_method_options_customer_balance_bank_transfer_requested_address_types_item
       .t
       list
@@ -1914,7 +1914,7 @@ module Checkout_customer_balance_bank_transfer_payment_method_options : sig
 
 Permitted values include: [sort_code], [zengin], [iban], or [spei]. *)
     type_ :
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Payment_method_options_customer_balance_bank_transfer_type
       .t
       option;
@@ -1926,15 +1926,15 @@ Permitted values include: [sort_code], [zengin], [iban], or [spei]. *)
 
   val make :
     ?eu_bank_transfer:
-      Schemas_20d14b1e_9.Payment_method_options_customer_balance_eu_bank_account
+      Schemas_20d14b1e_8.Payment_method_options_customer_balance_eu_bank_account
       .t ->
     ?requested_address_types:
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Payment_method_options_customer_balance_bank_transfer_requested_address_types_item
       .t
       list ->
     ?type_:
-      Schemas_20d14b1e_9
+      Schemas_20d14b1e_8
       .Payment_method_options_customer_balance_bank_transfer_type
       .t ->
     unit ->
@@ -2442,12 +2442,12 @@ module Mandate_options_payto : sig
   type t = {
     amount : int64 option;
         (** Amount that will be collected. It is required when [amount_type] is [fixed]. *)
-    amount_type : Schemas_20d14b1e_9.Mandate_options_payto_amount_type.t option;
+    amount_type : Schemas_20d14b1e_8.Mandate_options_payto_amount_type.t option;
         (** The type of amount that will be collected. The amount charged must be exact or up to the value of [amount] param for [fixed] or [maximum] type respectively. Defaults to [maximum]. *)
     end_date : string option;
         (** Date, in YYYY-MM-DD format, after which payments will not be collected. Defaults to no end date. *)
     payment_schedule :
-      Schemas_20d14b1e_9.Mandate_options_payto_payment_schedule.t option;
+      Schemas_20d14b1e_8.Mandate_options_payto_payment_schedule.t option;
         (** The periodicity at which payments will be collected. Defaults to [adhoc]. *)
     payments_per_period : int option;
         (** The number of payments that will be made during a payment period. Defaults to 1 except for when [payment_schedule] is [adhoc]. In that case, it defaults to no limit. *)
@@ -2462,10 +2462,10 @@ module Mandate_options_payto : sig
 
   val make :
     ?amount:int64 ->
-    ?amount_type:Schemas_20d14b1e_9.Mandate_options_payto_amount_type.t ->
+    ?amount_type:Schemas_20d14b1e_8.Mandate_options_payto_amount_type.t ->
     ?end_date:string ->
     ?payment_schedule:
-      Schemas_20d14b1e_9.Mandate_options_payto_payment_schedule.t ->
+      Schemas_20d14b1e_8.Mandate_options_payto_payment_schedule.t ->
     ?payments_per_period:int ->
     ?purpose:Schemas_20d14b1e_2.Mandate_payto_purpose.t ->
     ?start_date:string ->

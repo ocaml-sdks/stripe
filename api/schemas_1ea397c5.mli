@@ -156,20 +156,20 @@ module Confirmation_token_payment_method_preview_card_wallet : sig
       Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t
       option;
     apple_pay :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_apple_pay.t option;
     dynamic_last4 : string option;
         (** (For tokenized numbers only.) The last four digits of the device account number. *)
     google_pay :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_google_pay.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_google_pay.t option;
     link : Confirmation_token_payment_method_preview_card_wallet_link.t option;
     masterpass :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_masterpass.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_masterpass.t option;
     samsung_pay :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_samsung_pay.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_samsung_pay.t option;
     type_ : Schemas_20d14b1e_6.Payment_method_card_wallet_type.t;
         (** The type of the card wallet, one of [amex_express_checkout], [apple_pay], [google_pay], [masterpass], [samsung_pay], [visa_checkout], or [link]. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type. *)
     visa_checkout :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_visa_checkout.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_visa_checkout.t option;
   }
 
   val jsont : t Jsont.t
@@ -178,15 +178,15 @@ module Confirmation_token_payment_method_preview_card_wallet : sig
   val make :
     ?amex_express_checkout:
       Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t ->
-    ?apple_pay:Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.t ->
+    ?apple_pay:Schemas_20d14b1e_10.Payment_method_card_wallet_apple_pay.t ->
     ?dynamic_last4:string ->
-    ?google_pay:Schemas_20d14b1e_11.Payment_method_card_wallet_google_pay.t ->
+    ?google_pay:Schemas_20d14b1e_10.Payment_method_card_wallet_google_pay.t ->
     ?link:Confirmation_token_payment_method_preview_card_wallet_link.t ->
-    ?masterpass:Schemas_20d14b1e_11.Payment_method_card_wallet_masterpass.t ->
-    ?samsung_pay:Schemas_20d14b1e_11.Payment_method_card_wallet_samsung_pay.t ->
+    ?masterpass:Schemas_20d14b1e_10.Payment_method_card_wallet_masterpass.t ->
+    ?samsung_pay:Schemas_20d14b1e_10.Payment_method_card_wallet_samsung_pay.t ->
     type_:Schemas_20d14b1e_6.Payment_method_card_wallet_type.t ->
     ?visa_checkout:
-      Schemas_20d14b1e_11.Payment_method_card_wallet_visa_checkout.t ->
+      Schemas_20d14b1e_10.Payment_method_card_wallet_visa_checkout.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -303,55 +303,55 @@ module Confirmation_tokens_resource_payment_method_preview : sig
     blik : Schemas_20d14b1e_2.Payment_method_blik.t option;
     boleto : Schemas_20d14b1e_2.Payment_method_boleto.t option;
     card : Confirmation_token_payment_method_preview_card.t option;
-    card_present : Schemas_20d14b1e_11.Payment_method_card_present.t option;
-    cashapp : Schemas_20d14b1e_11.Payment_method_cashapp.t option;
-    crypto : Schemas_20d14b1e_11.Payment_method_crypto.t option;
+    card_present : Schemas_20d14b1e_10.Payment_method_card_present.t option;
+    cashapp : Schemas_20d14b1e_10.Payment_method_cashapp.t option;
+    crypto : Schemas_20d14b1e_10.Payment_method_crypto.t option;
     customer : Schemas_20d14b1e_13.Payment_method_customer.t option;
         (** The ID of the Customer to which this PaymentMethod is saved. This will not be set when the PaymentMethod has not been saved to a Customer. *)
     customer_account : string option;
     customer_balance :
-      Schemas_20d14b1e_11.Payment_method_customer_balance.t option;
-    eps : Schemas_20d14b1e_11.Payment_method_eps.t option;
-    fpx : Schemas_20d14b1e_11.Payment_method_fpx.t option;
-    giropay : Schemas_20d14b1e_11.Payment_method_giropay.t option;
-    grabpay : Schemas_20d14b1e_11.Payment_method_grabpay.t option;
-    ideal : Schemas_20d14b1e_11.Payment_method_ideal.t option;
+      Schemas_20d14b1e_10.Payment_method_customer_balance.t option;
+    eps : Schemas_20d14b1e_10.Payment_method_eps.t option;
+    fpx : Schemas_20d14b1e_10.Payment_method_fpx.t option;
+    giropay : Schemas_20d14b1e_10.Payment_method_giropay.t option;
+    grabpay : Schemas_20d14b1e_10.Payment_method_grabpay.t option;
+    ideal : Schemas_20d14b1e_10.Payment_method_ideal.t option;
     interac_present :
-      Schemas_20d14b1e_11.Payment_method_interac_present.t option;
-    kakao_pay : Schemas_20d14b1e_11.Payment_method_kakao_pay.t option;
-    klarna : Schemas_20d14b1e_11.Payment_method_klarna.t option;
-    konbini : Schemas_20d14b1e_11.Payment_method_konbini.t option;
-    kr_card : Schemas_20d14b1e_11.Payment_method_kr_card.t option;
+      Schemas_20d14b1e_10.Payment_method_interac_present.t option;
+    kakao_pay : Schemas_20d14b1e_10.Payment_method_kakao_pay.t option;
+    klarna : Schemas_20d14b1e_10.Payment_method_klarna.t option;
+    konbini : Schemas_20d14b1e_10.Payment_method_konbini.t option;
+    kr_card : Schemas_20d14b1e_10.Payment_method_kr_card.t option;
     link : Confirmation_token_payment_method_preview_link.t option;
-    mb_way : Schemas_20d14b1e_11.Payment_method_mb_way.t option;
-    mobilepay : Schemas_20d14b1e_11.Payment_method_mobilepay.t option;
-    multibanco : Schemas_20d14b1e_11.Payment_method_multibanco.t option;
-    naver_pay : Schemas_20d14b1e_11.Payment_method_naver_pay.t option;
+    mb_way : Schemas_20d14b1e_10.Payment_method_mb_way.t option;
+    mobilepay : Schemas_20d14b1e_10.Payment_method_mobilepay.t option;
+    multibanco : Schemas_20d14b1e_10.Payment_method_multibanco.t option;
+    naver_pay : Schemas_20d14b1e_10.Payment_method_naver_pay.t option;
     nz_bank_account :
-      Schemas_20d14b1e_11.Payment_method_nz_bank_account.t option;
-    oxxo : Schemas_20d14b1e_11.Payment_method_oxxo.t option;
-    p24 : Schemas_20d14b1e_11.Payment_method_p24.t option;
-    pay_by_bank : Schemas_20d14b1e_11.Payment_method_pay_by_bank.t option;
-    payco : Schemas_20d14b1e_11.Payment_method_payco.t option;
-    paynow : Schemas_20d14b1e_11.Payment_method_paynow.t option;
-    paypal : Schemas_20d14b1e_11.Payment_method_paypal.t option;
-    paypay : Schemas_20d14b1e_11.Payment_method_paypay.t option;
-    payto : Schemas_20d14b1e_11.Payment_method_payto.t option;
-    pix : Schemas_20d14b1e_11.Payment_method_pix.t option;
-    promptpay : Schemas_20d14b1e_11.Payment_method_promptpay.t option;
-    revolut_pay : Schemas_20d14b1e_11.Payment_method_revolut_pay.t option;
-    samsung_pay : Schemas_20d14b1e_11.Payment_method_samsung_pay.t option;
-    satispay : Schemas_20d14b1e_11.Payment_method_satispay.t option;
-    scalapay : Schemas_20d14b1e_11.Payment_method_scalapay.t option;
+      Schemas_20d14b1e_10.Payment_method_nz_bank_account.t option;
+    oxxo : Schemas_20d14b1e_10.Payment_method_oxxo.t option;
+    p24 : Schemas_20d14b1e_10.Payment_method_p24.t option;
+    pay_by_bank : Schemas_20d14b1e_10.Payment_method_pay_by_bank.t option;
+    payco : Schemas_20d14b1e_10.Payment_method_payco.t option;
+    paynow : Schemas_20d14b1e_10.Payment_method_paynow.t option;
+    paypal : Schemas_20d14b1e_10.Payment_method_paypal.t option;
+    paypay : Schemas_20d14b1e_10.Payment_method_paypay.t option;
+    payto : Schemas_20d14b1e_10.Payment_method_payto.t option;
+    pix : Schemas_20d14b1e_10.Payment_method_pix.t option;
+    promptpay : Schemas_20d14b1e_10.Payment_method_promptpay.t option;
+    revolut_pay : Schemas_20d14b1e_10.Payment_method_revolut_pay.t option;
+    samsung_pay : Schemas_20d14b1e_10.Payment_method_samsung_pay.t option;
+    satispay : Schemas_20d14b1e_10.Payment_method_satispay.t option;
+    scalapay : Schemas_20d14b1e_10.Payment_method_scalapay.t option;
     sepa_debit : Schemas_20d14b1e_13.Payment_method_sepa_debit.t option;
-    sequra : Schemas_20d14b1e_11.Payment_method_sequra.t option;
-    sofort : Schemas_20d14b1e_11.Payment_method_sofort.t option;
-    sunbit : Schemas_20d14b1e_11.Payment_method_sunbit.t option;
-    swish : Schemas_20d14b1e_11.Payment_method_swish.t option;
-    twint : Schemas_20d14b1e_11.Payment_method_twint.t option;
-    type_ : Schemas_20d14b1e_11.Payment_method_type.t;
+    sequra : Schemas_20d14b1e_10.Payment_method_sequra.t option;
+    sofort : Schemas_20d14b1e_10.Payment_method_sofort.t option;
+    sunbit : Schemas_20d14b1e_10.Payment_method_sunbit.t option;
+    swish : Schemas_20d14b1e_10.Payment_method_swish.t option;
+    twint : Schemas_20d14b1e_10.Payment_method_twint.t option;
+    type_ : Schemas_20d14b1e_10.Payment_method_type.t;
         (** The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type. *)
-    upi : Schemas_20d14b1e_11.Payment_method_upi.t option;
+    upi : Schemas_20d14b1e_10.Payment_method_upi.t option;
     us_bank_account :
       Schemas_20d14b1e_11.Payment_method_us_bank_account.t option;
     wechat_pay : Schemas_20d14b1e_11.Payment_method_wechat_pay.t option;
@@ -378,50 +378,50 @@ module Confirmation_tokens_resource_payment_method_preview : sig
     ?blik:Schemas_20d14b1e_2.Payment_method_blik.t ->
     ?boleto:Schemas_20d14b1e_2.Payment_method_boleto.t ->
     ?card:Confirmation_token_payment_method_preview_card.t ->
-    ?card_present:Schemas_20d14b1e_11.Payment_method_card_present.t ->
-    ?cashapp:Schemas_20d14b1e_11.Payment_method_cashapp.t ->
-    ?crypto:Schemas_20d14b1e_11.Payment_method_crypto.t ->
+    ?card_present:Schemas_20d14b1e_10.Payment_method_card_present.t ->
+    ?cashapp:Schemas_20d14b1e_10.Payment_method_cashapp.t ->
+    ?crypto:Schemas_20d14b1e_10.Payment_method_crypto.t ->
     ?customer:Schemas_20d14b1e_13.Payment_method_customer.t ->
     ?customer_account:string ->
-    ?customer_balance:Schemas_20d14b1e_11.Payment_method_customer_balance.t ->
-    ?eps:Schemas_20d14b1e_11.Payment_method_eps.t ->
-    ?fpx:Schemas_20d14b1e_11.Payment_method_fpx.t ->
-    ?giropay:Schemas_20d14b1e_11.Payment_method_giropay.t ->
-    ?grabpay:Schemas_20d14b1e_11.Payment_method_grabpay.t ->
-    ?ideal:Schemas_20d14b1e_11.Payment_method_ideal.t ->
-    ?interac_present:Schemas_20d14b1e_11.Payment_method_interac_present.t ->
-    ?kakao_pay:Schemas_20d14b1e_11.Payment_method_kakao_pay.t ->
-    ?klarna:Schemas_20d14b1e_11.Payment_method_klarna.t ->
-    ?konbini:Schemas_20d14b1e_11.Payment_method_konbini.t ->
-    ?kr_card:Schemas_20d14b1e_11.Payment_method_kr_card.t ->
+    ?customer_balance:Schemas_20d14b1e_10.Payment_method_customer_balance.t ->
+    ?eps:Schemas_20d14b1e_10.Payment_method_eps.t ->
+    ?fpx:Schemas_20d14b1e_10.Payment_method_fpx.t ->
+    ?giropay:Schemas_20d14b1e_10.Payment_method_giropay.t ->
+    ?grabpay:Schemas_20d14b1e_10.Payment_method_grabpay.t ->
+    ?ideal:Schemas_20d14b1e_10.Payment_method_ideal.t ->
+    ?interac_present:Schemas_20d14b1e_10.Payment_method_interac_present.t ->
+    ?kakao_pay:Schemas_20d14b1e_10.Payment_method_kakao_pay.t ->
+    ?klarna:Schemas_20d14b1e_10.Payment_method_klarna.t ->
+    ?konbini:Schemas_20d14b1e_10.Payment_method_konbini.t ->
+    ?kr_card:Schemas_20d14b1e_10.Payment_method_kr_card.t ->
     ?link:Confirmation_token_payment_method_preview_link.t ->
-    ?mb_way:Schemas_20d14b1e_11.Payment_method_mb_way.t ->
-    ?mobilepay:Schemas_20d14b1e_11.Payment_method_mobilepay.t ->
-    ?multibanco:Schemas_20d14b1e_11.Payment_method_multibanco.t ->
-    ?naver_pay:Schemas_20d14b1e_11.Payment_method_naver_pay.t ->
-    ?nz_bank_account:Schemas_20d14b1e_11.Payment_method_nz_bank_account.t ->
-    ?oxxo:Schemas_20d14b1e_11.Payment_method_oxxo.t ->
-    ?p24:Schemas_20d14b1e_11.Payment_method_p24.t ->
-    ?pay_by_bank:Schemas_20d14b1e_11.Payment_method_pay_by_bank.t ->
-    ?payco:Schemas_20d14b1e_11.Payment_method_payco.t ->
-    ?paynow:Schemas_20d14b1e_11.Payment_method_paynow.t ->
-    ?paypal:Schemas_20d14b1e_11.Payment_method_paypal.t ->
-    ?paypay:Schemas_20d14b1e_11.Payment_method_paypay.t ->
-    ?payto:Schemas_20d14b1e_11.Payment_method_payto.t ->
-    ?pix:Schemas_20d14b1e_11.Payment_method_pix.t ->
-    ?promptpay:Schemas_20d14b1e_11.Payment_method_promptpay.t ->
-    ?revolut_pay:Schemas_20d14b1e_11.Payment_method_revolut_pay.t ->
-    ?samsung_pay:Schemas_20d14b1e_11.Payment_method_samsung_pay.t ->
-    ?satispay:Schemas_20d14b1e_11.Payment_method_satispay.t ->
-    ?scalapay:Schemas_20d14b1e_11.Payment_method_scalapay.t ->
+    ?mb_way:Schemas_20d14b1e_10.Payment_method_mb_way.t ->
+    ?mobilepay:Schemas_20d14b1e_10.Payment_method_mobilepay.t ->
+    ?multibanco:Schemas_20d14b1e_10.Payment_method_multibanco.t ->
+    ?naver_pay:Schemas_20d14b1e_10.Payment_method_naver_pay.t ->
+    ?nz_bank_account:Schemas_20d14b1e_10.Payment_method_nz_bank_account.t ->
+    ?oxxo:Schemas_20d14b1e_10.Payment_method_oxxo.t ->
+    ?p24:Schemas_20d14b1e_10.Payment_method_p24.t ->
+    ?pay_by_bank:Schemas_20d14b1e_10.Payment_method_pay_by_bank.t ->
+    ?payco:Schemas_20d14b1e_10.Payment_method_payco.t ->
+    ?paynow:Schemas_20d14b1e_10.Payment_method_paynow.t ->
+    ?paypal:Schemas_20d14b1e_10.Payment_method_paypal.t ->
+    ?paypay:Schemas_20d14b1e_10.Payment_method_paypay.t ->
+    ?payto:Schemas_20d14b1e_10.Payment_method_payto.t ->
+    ?pix:Schemas_20d14b1e_10.Payment_method_pix.t ->
+    ?promptpay:Schemas_20d14b1e_10.Payment_method_promptpay.t ->
+    ?revolut_pay:Schemas_20d14b1e_10.Payment_method_revolut_pay.t ->
+    ?samsung_pay:Schemas_20d14b1e_10.Payment_method_samsung_pay.t ->
+    ?satispay:Schemas_20d14b1e_10.Payment_method_satispay.t ->
+    ?scalapay:Schemas_20d14b1e_10.Payment_method_scalapay.t ->
     ?sepa_debit:Schemas_20d14b1e_13.Payment_method_sepa_debit.t ->
-    ?sequra:Schemas_20d14b1e_11.Payment_method_sequra.t ->
-    ?sofort:Schemas_20d14b1e_11.Payment_method_sofort.t ->
-    ?sunbit:Schemas_20d14b1e_11.Payment_method_sunbit.t ->
-    ?swish:Schemas_20d14b1e_11.Payment_method_swish.t ->
-    ?twint:Schemas_20d14b1e_11.Payment_method_twint.t ->
-    type_:Schemas_20d14b1e_11.Payment_method_type.t ->
-    ?upi:Schemas_20d14b1e_11.Payment_method_upi.t ->
+    ?sequra:Schemas_20d14b1e_10.Payment_method_sequra.t ->
+    ?sofort:Schemas_20d14b1e_10.Payment_method_sofort.t ->
+    ?sunbit:Schemas_20d14b1e_10.Payment_method_sunbit.t ->
+    ?swish:Schemas_20d14b1e_10.Payment_method_swish.t ->
+    ?twint:Schemas_20d14b1e_10.Payment_method_twint.t ->
+    type_:Schemas_20d14b1e_10.Payment_method_type.t ->
+    ?upi:Schemas_20d14b1e_10.Payment_method_upi.t ->
     ?us_bank_account:Schemas_20d14b1e_11.Payment_method_us_bank_account.t ->
     ?wechat_pay:Schemas_20d14b1e_11.Payment_method_wechat_pay.t ->
     ?zip:Schemas_20d14b1e_11.Payment_method_zip.t ->

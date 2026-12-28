@@ -161,18 +161,18 @@ module Confirmation_token_payment_method_preview_card_wallet = struct
       Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout.t
       option;
     apple_pay :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_apple_pay.t option;
     dynamic_last4 : string option;
     google_pay :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_google_pay.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_google_pay.t option;
     link : Confirmation_token_payment_method_preview_card_wallet_link.t option;
     masterpass :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_masterpass.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_masterpass.t option;
     samsung_pay :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_samsung_pay.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_samsung_pay.t option;
     type_ : Schemas_20d14b1e_6.Payment_method_card_wallet_type.t;
     visa_checkout :
-      Schemas_20d14b1e_11.Payment_method_card_wallet_visa_checkout.t option;
+      Schemas_20d14b1e_10.Payment_method_card_wallet_visa_checkout.t option;
   }
 
   let jsont =
@@ -211,7 +211,7 @@ module Confirmation_token_payment_method_preview_card_wallet = struct
              ~enc:(fun (r : t) -> r.amex_express_checkout)
         |> Jsont.Object.mem "apple_pay"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay.jsont)
+                Schemas_20d14b1e_10.Payment_method_card_wallet_apple_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.apple_pay)
         |> Jsont.Object.mem "dynamic_last4" (Jsont.option Jsont.string)
@@ -219,7 +219,7 @@ module Confirmation_token_payment_method_preview_card_wallet = struct
                r.dynamic_last4)
         |> Jsont.Object.mem "google_pay"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_card_wallet_google_pay.jsont)
+                Schemas_20d14b1e_10.Payment_method_card_wallet_google_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.google_pay)
         |> Jsont.Object.mem "link"
@@ -229,12 +229,12 @@ module Confirmation_token_payment_method_preview_card_wallet = struct
              ~enc:(fun (r : t) -> r.link)
         |> Jsont.Object.mem "masterpass"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_card_wallet_masterpass.jsont)
+                Schemas_20d14b1e_10.Payment_method_card_wallet_masterpass.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.masterpass)
         |> Jsont.Object.mem "samsung_pay"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_card_wallet_samsung_pay.jsont)
+                Schemas_20d14b1e_10.Payment_method_card_wallet_samsung_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.samsung_pay)
         |> Jsont.Object.mem "type"
@@ -242,7 +242,7 @@ module Confirmation_token_payment_method_preview_card_wallet = struct
              ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "visa_checkout"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_card_wallet_visa_checkout
+                Schemas_20d14b1e_10.Payment_method_card_wallet_visa_checkout
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.visa_checkout)
@@ -442,53 +442,53 @@ module Confirmation_tokens_resource_payment_method_preview = struct
     blik : Schemas_20d14b1e_2.Payment_method_blik.t option;
     boleto : Schemas_20d14b1e_2.Payment_method_boleto.t option;
     card : Confirmation_token_payment_method_preview_card.t option;
-    card_present : Schemas_20d14b1e_11.Payment_method_card_present.t option;
-    cashapp : Schemas_20d14b1e_11.Payment_method_cashapp.t option;
-    crypto : Schemas_20d14b1e_11.Payment_method_crypto.t option;
+    card_present : Schemas_20d14b1e_10.Payment_method_card_present.t option;
+    cashapp : Schemas_20d14b1e_10.Payment_method_cashapp.t option;
+    crypto : Schemas_20d14b1e_10.Payment_method_crypto.t option;
     customer : Schemas_20d14b1e_13.Payment_method_customer.t option;
     customer_account : string option;
     customer_balance :
-      Schemas_20d14b1e_11.Payment_method_customer_balance.t option;
-    eps : Schemas_20d14b1e_11.Payment_method_eps.t option;
-    fpx : Schemas_20d14b1e_11.Payment_method_fpx.t option;
-    giropay : Schemas_20d14b1e_11.Payment_method_giropay.t option;
-    grabpay : Schemas_20d14b1e_11.Payment_method_grabpay.t option;
-    ideal : Schemas_20d14b1e_11.Payment_method_ideal.t option;
+      Schemas_20d14b1e_10.Payment_method_customer_balance.t option;
+    eps : Schemas_20d14b1e_10.Payment_method_eps.t option;
+    fpx : Schemas_20d14b1e_10.Payment_method_fpx.t option;
+    giropay : Schemas_20d14b1e_10.Payment_method_giropay.t option;
+    grabpay : Schemas_20d14b1e_10.Payment_method_grabpay.t option;
+    ideal : Schemas_20d14b1e_10.Payment_method_ideal.t option;
     interac_present :
-      Schemas_20d14b1e_11.Payment_method_interac_present.t option;
-    kakao_pay : Schemas_20d14b1e_11.Payment_method_kakao_pay.t option;
-    klarna : Schemas_20d14b1e_11.Payment_method_klarna.t option;
-    konbini : Schemas_20d14b1e_11.Payment_method_konbini.t option;
-    kr_card : Schemas_20d14b1e_11.Payment_method_kr_card.t option;
+      Schemas_20d14b1e_10.Payment_method_interac_present.t option;
+    kakao_pay : Schemas_20d14b1e_10.Payment_method_kakao_pay.t option;
+    klarna : Schemas_20d14b1e_10.Payment_method_klarna.t option;
+    konbini : Schemas_20d14b1e_10.Payment_method_konbini.t option;
+    kr_card : Schemas_20d14b1e_10.Payment_method_kr_card.t option;
     link : Confirmation_token_payment_method_preview_link.t option;
-    mb_way : Schemas_20d14b1e_11.Payment_method_mb_way.t option;
-    mobilepay : Schemas_20d14b1e_11.Payment_method_mobilepay.t option;
-    multibanco : Schemas_20d14b1e_11.Payment_method_multibanco.t option;
-    naver_pay : Schemas_20d14b1e_11.Payment_method_naver_pay.t option;
+    mb_way : Schemas_20d14b1e_10.Payment_method_mb_way.t option;
+    mobilepay : Schemas_20d14b1e_10.Payment_method_mobilepay.t option;
+    multibanco : Schemas_20d14b1e_10.Payment_method_multibanco.t option;
+    naver_pay : Schemas_20d14b1e_10.Payment_method_naver_pay.t option;
     nz_bank_account :
-      Schemas_20d14b1e_11.Payment_method_nz_bank_account.t option;
-    oxxo : Schemas_20d14b1e_11.Payment_method_oxxo.t option;
-    p24 : Schemas_20d14b1e_11.Payment_method_p24.t option;
-    pay_by_bank : Schemas_20d14b1e_11.Payment_method_pay_by_bank.t option;
-    payco : Schemas_20d14b1e_11.Payment_method_payco.t option;
-    paynow : Schemas_20d14b1e_11.Payment_method_paynow.t option;
-    paypal : Schemas_20d14b1e_11.Payment_method_paypal.t option;
-    paypay : Schemas_20d14b1e_11.Payment_method_paypay.t option;
-    payto : Schemas_20d14b1e_11.Payment_method_payto.t option;
-    pix : Schemas_20d14b1e_11.Payment_method_pix.t option;
-    promptpay : Schemas_20d14b1e_11.Payment_method_promptpay.t option;
-    revolut_pay : Schemas_20d14b1e_11.Payment_method_revolut_pay.t option;
-    samsung_pay : Schemas_20d14b1e_11.Payment_method_samsung_pay.t option;
-    satispay : Schemas_20d14b1e_11.Payment_method_satispay.t option;
-    scalapay : Schemas_20d14b1e_11.Payment_method_scalapay.t option;
+      Schemas_20d14b1e_10.Payment_method_nz_bank_account.t option;
+    oxxo : Schemas_20d14b1e_10.Payment_method_oxxo.t option;
+    p24 : Schemas_20d14b1e_10.Payment_method_p24.t option;
+    pay_by_bank : Schemas_20d14b1e_10.Payment_method_pay_by_bank.t option;
+    payco : Schemas_20d14b1e_10.Payment_method_payco.t option;
+    paynow : Schemas_20d14b1e_10.Payment_method_paynow.t option;
+    paypal : Schemas_20d14b1e_10.Payment_method_paypal.t option;
+    paypay : Schemas_20d14b1e_10.Payment_method_paypay.t option;
+    payto : Schemas_20d14b1e_10.Payment_method_payto.t option;
+    pix : Schemas_20d14b1e_10.Payment_method_pix.t option;
+    promptpay : Schemas_20d14b1e_10.Payment_method_promptpay.t option;
+    revolut_pay : Schemas_20d14b1e_10.Payment_method_revolut_pay.t option;
+    samsung_pay : Schemas_20d14b1e_10.Payment_method_samsung_pay.t option;
+    satispay : Schemas_20d14b1e_10.Payment_method_satispay.t option;
+    scalapay : Schemas_20d14b1e_10.Payment_method_scalapay.t option;
     sepa_debit : Schemas_20d14b1e_13.Payment_method_sepa_debit.t option;
-    sequra : Schemas_20d14b1e_11.Payment_method_sequra.t option;
-    sofort : Schemas_20d14b1e_11.Payment_method_sofort.t option;
-    sunbit : Schemas_20d14b1e_11.Payment_method_sunbit.t option;
-    swish : Schemas_20d14b1e_11.Payment_method_swish.t option;
-    twint : Schemas_20d14b1e_11.Payment_method_twint.t option;
-    type_ : Schemas_20d14b1e_11.Payment_method_type.t;
-    upi : Schemas_20d14b1e_11.Payment_method_upi.t option;
+    sequra : Schemas_20d14b1e_10.Payment_method_sequra.t option;
+    sofort : Schemas_20d14b1e_10.Payment_method_sofort.t option;
+    sunbit : Schemas_20d14b1e_10.Payment_method_sunbit.t option;
+    swish : Schemas_20d14b1e_10.Payment_method_swish.t option;
+    twint : Schemas_20d14b1e_10.Payment_method_twint.t option;
+    type_ : Schemas_20d14b1e_10.Payment_method_type.t;
+    upi : Schemas_20d14b1e_10.Payment_method_upi.t option;
     us_bank_account :
       Schemas_20d14b1e_11.Payment_method_us_bank_account.t option;
     wechat_pay : Schemas_20d14b1e_11.Payment_method_wechat_pay.t option;
@@ -698,15 +698,15 @@ module Confirmation_tokens_resource_payment_method_preview = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.card)
         |> Jsont.Object.mem "card_present"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_card_present.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_card_present.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.card_present)
         |> Jsont.Object.mem "cashapp"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_cashapp.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_cashapp.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.cashapp)
         |> Jsont.Object.mem "crypto"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_crypto.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_crypto.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.crypto)
         |> Jsont.Object.mem "customer"
@@ -717,48 +717,48 @@ module Confirmation_tokens_resource_payment_method_preview = struct
                r.customer_account)
         |> Jsont.Object.mem "customer_balance"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_customer_balance.jsont)
+                Schemas_20d14b1e_10.Payment_method_customer_balance.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.customer_balance)
         |> Jsont.Object.mem "eps"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_eps.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_eps.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.eps)
         |> Jsont.Object.mem "fpx"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_fpx.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_fpx.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.fpx)
         |> Jsont.Object.mem "giropay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_giropay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_giropay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.giropay)
         |> Jsont.Object.mem "grabpay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_grabpay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_grabpay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.grabpay)
         |> Jsont.Object.mem "ideal"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_ideal.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_ideal.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.ideal)
         |> Jsont.Object.mem "interac_present"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_interac_present.jsont)
+                Schemas_20d14b1e_10.Payment_method_interac_present.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.interac_present)
         |> Jsont.Object.mem "kakao_pay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_kakao_pay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_kakao_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.kakao_pay)
         |> Jsont.Object.mem "klarna"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_klarna.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_klarna.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.klarna)
         |> Jsont.Object.mem "konbini"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_konbini.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_konbini.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.konbini)
         |> Jsont.Object.mem "kr_card"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_kr_card.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_kr_card.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.kr_card)
         |> Jsont.Object.mem "link"
@@ -766,80 +766,80 @@ module Confirmation_tokens_resource_payment_method_preview = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.link)
         |> Jsont.Object.mem "mb_way"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_mb_way.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_mb_way.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.mb_way)
         |> Jsont.Object.mem "mobilepay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_mobilepay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_mobilepay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.mobilepay)
         |> Jsont.Object.mem "multibanco"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_multibanco.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_multibanco.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.multibanco)
         |> Jsont.Object.mem "naver_pay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_naver_pay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_naver_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.naver_pay)
         |> Jsont.Object.mem "nz_bank_account"
              (Jsont.option
-                Schemas_20d14b1e_11.Payment_method_nz_bank_account.jsont)
+                Schemas_20d14b1e_10.Payment_method_nz_bank_account.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.nz_bank_account)
         |> Jsont.Object.mem "oxxo"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_oxxo.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_oxxo.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.oxxo)
         |> Jsont.Object.mem "p24"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_p24.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_p24.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.p24)
         |> Jsont.Object.mem "pay_by_bank"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_pay_by_bank.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_pay_by_bank.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.pay_by_bank)
         |> Jsont.Object.mem "payco"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_payco.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_payco.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.payco)
         |> Jsont.Object.mem "paynow"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_paynow.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_paynow.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.paynow)
         |> Jsont.Object.mem "paypal"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_paypal.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_paypal.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.paypal)
         |> Jsont.Object.mem "paypay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_paypay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_paypay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.paypay)
         |> Jsont.Object.mem "payto"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_payto.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_payto.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.payto)
         |> Jsont.Object.mem "pix"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_pix.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_pix.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.pix)
         |> Jsont.Object.mem "promptpay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_promptpay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_promptpay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.promptpay)
         |> Jsont.Object.mem "revolut_pay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_revolut_pay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_revolut_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.revolut_pay)
         |> Jsont.Object.mem "samsung_pay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_samsung_pay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_samsung_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.samsung_pay)
         |> Jsont.Object.mem "satispay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_satispay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_satispay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.satispay)
         |> Jsont.Object.mem "scalapay"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_scalapay.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_scalapay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.scalapay)
         |> Jsont.Object.mem "sepa_debit"
@@ -847,29 +847,29 @@ module Confirmation_tokens_resource_payment_method_preview = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.sepa_debit)
         |> Jsont.Object.mem "sequra"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_sequra.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_sequra.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.sequra)
         |> Jsont.Object.mem "sofort"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_sofort.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_sofort.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.sofort)
         |> Jsont.Object.mem "sunbit"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_sunbit.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_sunbit.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.sunbit)
         |> Jsont.Object.mem "swish"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_swish.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_swish.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.swish)
         |> Jsont.Object.mem "twint"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_twint.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_twint.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.twint)
-        |> Jsont.Object.mem "type" Schemas_20d14b1e_11.Payment_method_type.jsont
+        |> Jsont.Object.mem "type" Schemas_20d14b1e_10.Payment_method_type.jsont
              ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "upi"
-             (Jsont.option Schemas_20d14b1e_11.Payment_method_upi.jsont)
+             (Jsont.option Schemas_20d14b1e_10.Payment_method_upi.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.upi)
         |> Jsont.Object.mem "us_bank_account"

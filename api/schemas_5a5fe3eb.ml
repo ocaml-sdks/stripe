@@ -904,7 +904,7 @@ module Credit_note_line_item = struct
     quantity : int option;
     tax_rates : Schemas_a6ac4c1d.Tax_rate.t list;
     taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
     type_ : Credit_note_line_item_type.t;
     unit_amount : int64 option;
@@ -994,7 +994,7 @@ module Credit_note_line_item = struct
         |> Jsont.Object.mem "taxes"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax
+                   Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax
                    .jsont))
              ~dec_absent:Stdlib.Option.None
              ~enc:(fun (r : t) -> r.taxes)
@@ -1614,7 +1614,7 @@ and Credit_note_rec : sig
     total : int64;
     total_excluding_tax : int64 option;
     total_taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
     type_ : Credit_note_type.t;
     voided_at : Ptime.t option;
@@ -1658,7 +1658,7 @@ end = struct
     total : int64;
     total_excluding_tax : int64 option;
     total_taxes :
-      Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax.t list
+      Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax.t list
       option;
     type_ : Credit_note_type.t;
     voided_at : Ptime.t option;
@@ -1835,7 +1835,7 @@ end = struct
       |> Jsont.Object.mem "total_taxes"
            (Jsont.option
               (Jsont.list
-                 Schemas_20d14b1e_12.Billing_bill_resource_invoicing_taxes_tax
+                 Schemas_20d14b1e_11.Billing_bill_resource_invoicing_taxes_tax
                  .jsont))
            ~dec_absent:Stdlib.Option.None
            ~enc:(fun (r : t) -> r.total_taxes)

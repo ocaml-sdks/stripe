@@ -2,62 +2,6 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Occurs when a Financial Connections account is about to become [inactive].
-
-@canonical Stripe_api.Financial_connections_account_upcoming_deactivation *)
-module Financial_connections_account_upcoming_deactivation : sig
-  type t = {
-    object_ : Schemas_9f5524bb.Financial_connections_account.t;
-        (** A Financial Connections Account represents an account that exists outside of Stripe, to which you have been granted some degree of access. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    object_:Schemas_9f5524bb.Financial_connections_account.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The status of the connection to the Authorization.
-
-@canonical Stripe_api.Financial_connections_authorization_status *)
-module Financial_connections_authorization_status : sig
-  type t =
-    | Active
-    | Inactive
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The action (if any) to proactively relink the Authorization.
-
-@canonical Stripe_api.Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action *)
-module
-  Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action : sig
-  type t =
-    | None
-    | Relink_required
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [active] member of {!Stripe_api.Bank_connections_resource_authorization_status_details.t}.
 
 @canonical Stripe_api.Bank_connections_resource_authorization_status_details_api_resource_active_status_details *)
@@ -65,7 +9,8 @@ module
   Bank_connections_resource_authorization_status_details_api_resource_active_status_details : sig
   type t = {
     action :
-      Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
+      Schemas_events
+      .Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
       .t;
         (** The action (if any) to proactively relink the Authorization. *)
     expected_deactivation_date : Ptime.t option;
@@ -77,7 +22,8 @@ module
 
   val make :
     action:
-      Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
+      Schemas_events
+      .Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action
       .t ->
     ?expected_deactivation_date:Ptime.t ->
     unit ->
@@ -173,7 +119,7 @@ module Financial_connections_authorization : sig
         (** String representing the object's type. Objects of the same type share the same value.
 
 Always ["financial_connections.authorization"]: [make] sets it. *)
-    status : Financial_connections_authorization_status.t;
+    status : Schemas_events.Financial_connections_authorization_status.t;
         (** The status of the connection to the Authorization. *)
     status_details : Bank_connections_resource_authorization_status_details.t;
   }
@@ -185,7 +131,7 @@ Always ["financial_connections.authorization"]: [make] sets it. *)
     id:string ->
     institution_name:string ->
     livemode:bool ->
-    status:Financial_connections_authorization_status.t ->
+    status:Schemas_events.Financial_connections_authorization_status.t ->
     status_details:Bank_connections_resource_authorization_status_details.t ->
     unit ->
     t
@@ -1673,7 +1619,7 @@ end
 @canonical Stripe_api.Person_created *)
 module Person_created : sig
   type t = {
-    object_ : Schemas_20d14b1e_7.Person.t;
+    object_ : Schemas_20d14b1e_13.Person.t;
         (** This is an object representing a person associated with a Stripe account.
 
 A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
@@ -1684,7 +1630,7 @@ See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboardin
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : object_:Schemas_20d14b1e_7.Person.t -> unit -> t
+  val make : object_:Schemas_20d14b1e_13.Person.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1693,7 +1639,7 @@ end
 @canonical Stripe_api.Person_deleted *)
 module Person_deleted : sig
   type t = {
-    object_ : Schemas_20d14b1e_7.Person.t;
+    object_ : Schemas_20d14b1e_13.Person.t;
         (** This is an object representing a person associated with a Stripe account.
 
 A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
@@ -1704,7 +1650,7 @@ See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboardin
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : object_:Schemas_20d14b1e_7.Person.t -> unit -> t
+  val make : object_:Schemas_20d14b1e_13.Person.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1713,7 +1659,7 @@ end
 @canonical Stripe_api.Person_updated *)
 module Person_updated : sig
   type t = {
-    object_ : Schemas_20d14b1e_7.Person.t;
+    object_ : Schemas_20d14b1e_13.Person.t;
         (** This is an object representing a person associated with a Stripe account.
 
 A platform can only access a subset of data in a person for an account where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} account.controller.requirement_collection} is [stripe], which includes Standard and Express accounts, after creating an Account Link or Account Session to start Connect onboarding.
@@ -1724,7 +1670,7 @@ See the {{:https://docs.stripe.com/connect/standard-accounts} Standard onboardin
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : object_:Schemas_20d14b1e_7.Person.t -> unit -> t
+  val make : object_:Schemas_20d14b1e_13.Person.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2059,5 +2005,59 @@ Related guide: {{:https://docs.stripe.com/refunds} Refunds} *)
   (** JSON codec. *)
 
   val make : object_:Schemas_20d14b1e_13.Refund.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a refund has failed.
+
+@canonical Stripe_api.Refund_failed *)
+module Refund_failed : sig
+  type t = {
+    object_ : Schemas_20d14b1e_13.Refund.t;
+        (** Refund objects allow you to refund a previously created charge that isn't refunded yet. Funds are refunded to the credit or debit card that's initially charged.
+
+Related guide: {{:https://docs.stripe.com/refunds} Refunds} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : object_:Schemas_20d14b1e_13.Refund.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a refund is updated.
+
+@canonical Stripe_api.Refund_updated *)
+module Refund_updated : sig
+  type t = {
+    object_ : Schemas_20d14b1e_13.Refund.t;
+        (** Refund objects allow you to refund a previously created charge that isn't refunded yet. Funds are refunded to the credit or debit card that's initially charged.
+
+Related guide: {{:https://docs.stripe.com/refunds} Refunds} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : object_:Schemas_20d14b1e_13.Refund.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a requested [ReportRun] failed to complete.
+
+@canonical Stripe_api.Reporting_report_run_failed *)
+module Reporting_report_run_failed : sig
+  type t = {
+    object_ : Schemas_13292edd.Reporting_report_run.t;
+        (** The Report Run object represents an instance of a report type generated with specific run parameters. Once the object is created, Stripe begins processing the report. When the report has finished running, it will give you a reference to a file where you can retrieve your results. For an overview, see {{:https://docs.stripe.com/reporting/statements/api} API Access to Reports}.
+
+Note that certain report types can only be run based on your live-mode data (not test-mode data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : object_:Schemas_13292edd.Reporting_report_run.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

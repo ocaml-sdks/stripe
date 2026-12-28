@@ -1065,7 +1065,7 @@ end
 module Quote_test_clock = struct
   type t =
     | String of string
-    | Test_helpers_test_clock of Schemas_20d14b1e_12.Test_helpers_test_clock.t
+    | Test_helpers_test_clock of Schemas_20d14b1e_11.Test_helpers_test_clock.t
     | Other of Jsont.json
 
   let jsont =
@@ -1101,7 +1101,7 @@ module Quote_test_clock = struct
                         "status";
                         "status_details";
                       ] ))
-                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+                 Schemas_20d14b1e_11.Test_helpers_test_clock.jsont
                  (fun x -> Test_helpers_test_clock x);
              ]
          in
@@ -1109,7 +1109,7 @@ module Quote_test_clock = struct
            | String x -> Openapi_runtime.Untagged.encode Jsont.string x
            | Test_helpers_test_clock x ->
                Openapi_runtime.Untagged.encode
-                 Schemas_20d14b1e_12.Test_helpers_test_clock.jsont x
+                 Schemas_20d14b1e_11.Test_helpers_test_clock.jsont x
            | Other j -> j
          in
          Jsont.map ~kind:"Quote_test_clock" ~dec ~enc Jsont.json))

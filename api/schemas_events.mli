@@ -28,142 +28,26 @@ module Account_application_deauthorized : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** [Source] objects allow you to accept a variety of payment methods. They represent a customer's payment instrument, and can be used with the Stripe API just like a [Card] object: once chargeable, they can be charged, or can be attached to customers.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guides: {{:https://docs.stripe.com/sources} Sources API} and {{:https://docs.stripe.com/sources/customers} Sources & Customers}.
-
-@canonical Stripe_api.Source_3 *)
-module Source_3 : sig
-  type t = {
-    ach_credit_transfer :
-      Schemas_81db516f.Source_type_ach_credit_transfer.t option;
-    ach_debit : Schemas_81db516f.Source_type_ach_debit.t option;
-    acss_debit : Schemas_81db516f.Source_type_acss_debit.t option;
-    alipay : Schemas_81db516f.Source_type_alipay.t option;
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-        (** This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”. *)
-    amount : int64 option;
-        (** A positive integer in the smallest currency unit (that is, 100 cents for $1.00, or 1 for ¥1, Japanese Yen being a zero-decimal currency) representing the total amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for [single_use] sources. *)
-    au_becs_debit : Schemas_81db516f.Source_type_au_becs_debit.t option;
-    bancontact : Schemas_81db516f.Source_type_bancontact.t option;
-    card : Schemas_81db516f.Source_type_card.t option;
-    card_present : Schemas_81db516f.Source_type_card_present.t option;
-    client_secret : string;
-        (** The client secret of the source. Used for client-side retrieval using a publishable key. *)
-    code_verification : Schemas_81db516f.Source_code_verification_flow.t option;
-    created : Ptime.t option;
-        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    currency : string option;
-        (** Three-letter {{:https://stripe.com/docs/currencies} ISO code for the currency} associated with the source. This is the currency for which the source will be chargeable once ready. Required for [single_use] sources. *)
-    customer : string option;
-        (** The ID of the customer to which this source is attached. This will not be present when the source has not been attached to a customer. *)
-    eps : Schemas_81db516f.Source_type_eps.t option;
-    flow : string;
-        (** The authentication [flow] of the source. [flow] is one of [redirect], [receiver], [code_verification], [none]. *)
-    giropay : Schemas_81db516f.Source_type_giropay.t option;
-    ideal : Schemas_81db516f.Source_type_ideal.t option;
-    klarna : Schemas_81db516f.Source_type_klarna.t option;
-    livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
-    multibanco : Schemas_81db516f.Source_type_multibanco.t option;
-    owner : Schemas_81db516f.Source_owner.t option;
-        (** Information about the owner of the payment instrument that may be used or required by particular source types. *)
-    p24 : Schemas_81db516f.Source_type_p24.t option;
-    receiver : Schemas_81db516f.Source_receiver_flow.t option;
-    redirect : Schemas_81db516f.Source_redirect_flow.t option;
-    sepa_credit_transfer :
-      Schemas_81db516f.Source_type_sepa_credit_transfer.t option;
-    sepa_debit : Schemas_81db516f.Source_type_sepa_debit.t option;
-    sofort : Schemas_81db516f.Source_type_sofort.t option;
-    source_order : Schemas_81db516f.Source_order.t option;
-    statement_descriptor : string option;
-        (** Extra information about a source. This will appear on your customer's statement every time you charge the source. *)
-    status : string;
-        (** The status of the source, one of [canceled], [chargeable], [consumed], [failed], or [pending]. Only [chargeable] sources can be used to create a charge. *)
-    three_d_secure : Schemas_81db516f.Source_type_three_d_secure.t option;
-    type_ : Schemas_81db516f.Source_type.t;
-        (** The [type] of the source. The [type] is a payment method, one of [ach_credit_transfer], [ach_debit], [alipay], [bancontact], [card], [card_present], [eps], [giropay], [ideal], [multibanco], [klarna], [p24], [sepa_debit], [sofort], [three_d_secure], or [wechat]. An additional hash is included on the source with a name matching this value. It contains additional information specific to the {{:https://docs.stripe.com/sources} payment method} used. *)
-    usage : string option;
-        (** Either [reusable] or [single_use]. Whether this source should be reusable or not. Some source types may or may not be reusable by construction, while others may leave the option at creation. If an incompatible value is passed, an error will be returned. *)
-    wechat : Schemas_81db516f.Source_type_wechat.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ach_credit_transfer:Schemas_81db516f.Source_type_ach_credit_transfer.t ->
-    ?ach_debit:Schemas_81db516f.Source_type_ach_debit.t ->
-    ?acss_debit:Schemas_81db516f.Source_type_acss_debit.t ->
-    ?alipay:Schemas_81db516f.Source_type_alipay.t ->
-    ?allow_redisplay:Schemas_81db516f.Card_allow_redisplay.t ->
-    ?amount:int64 ->
-    ?au_becs_debit:Schemas_81db516f.Source_type_au_becs_debit.t ->
-    ?bancontact:Schemas_81db516f.Source_type_bancontact.t ->
-    ?card:Schemas_81db516f.Source_type_card.t ->
-    ?card_present:Schemas_81db516f.Source_type_card_present.t ->
-    client_secret:string ->
-    ?code_verification:Schemas_81db516f.Source_code_verification_flow.t ->
-    ?created:Ptime.t ->
-    ?currency:string ->
-    ?customer:string ->
-    ?eps:Schemas_81db516f.Source_type_eps.t ->
-    flow:string ->
-    ?giropay:Schemas_81db516f.Source_type_giropay.t ->
-    ?ideal:Schemas_81db516f.Source_type_ideal.t ->
-    ?klarna:Schemas_81db516f.Source_type_klarna.t ->
-    livemode:bool ->
-    ?multibanco:Schemas_81db516f.Source_type_multibanco.t ->
-    ?owner:Schemas_81db516f.Source_owner.t ->
-    ?p24:Schemas_81db516f.Source_type_p24.t ->
-    ?receiver:Schemas_81db516f.Source_receiver_flow.t ->
-    ?redirect:Schemas_81db516f.Source_redirect_flow.t ->
-    ?sepa_credit_transfer:Schemas_81db516f.Source_type_sepa_credit_transfer.t ->
-    ?sepa_debit:Schemas_81db516f.Source_type_sepa_debit.t ->
-    ?sofort:Schemas_81db516f.Source_type_sofort.t ->
-    ?source_order:Schemas_81db516f.Source_order.t ->
-    ?statement_descriptor:string ->
-    status:string ->
-    ?three_d_secure:Schemas_81db516f.Source_type_three_d_secure.t ->
-    type_:Schemas_81db516f.Source_type.t ->
-    ?usage:string ->
-    ?wechat:Schemas_81db516f.Source_type_wechat.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [object] member of {!Stripe_api.Account_external_account_created.t}.
 
 @canonical Stripe_api.Customer_source_created_object *)
 module Customer_source_created_object : sig
-  type case =
+  type t =
     | Bank_account of Schemas_20d14b1e_13.Bank_account.t
-    | Card of Schemas_20d14b1e_13.Card_3.t
-    | Source of Source_3.t
+        (** [object = "bank_account"] *)
+    | Card of Schemas_20d14b1e_13.Card.t  (** [object = "card"] *)
+    | Source of Schemas_81db516f.Source.t  (** [object = "source"] *)
     | Other of Jsont.json
-        (** A [object] that was not known when these bindings were generated: the
-            object's members other than the common ones, [object] included. *)
-
-  type t = {
-    id : string;  (** Unique identifier for the object. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    object_ : case;  (** The member [object] selects the case. *)
-  }
+        (** An object whose [object] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    id:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    object_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Unique identifier for the object. *)
 end
 
 (** Occurs whenever an external account is created.
@@ -1262,249 +1146,29 @@ module Customer_source_deleted : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** You can store multiple cards on a customer in order to charge the customer later. You can also store multiple debit cards on a recipient in order to transfer to those cards later.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guide: {{:https://docs.stripe.com/sources/cards} Card payments with Sources}
-
-@canonical Stripe_api.Card_4 *)
-module Card_4 : sig
-  type t = {
-    account : Schemas_20d14b1e_13.Card_account.t option;
-        (** The account this card belongs to. Only applicable on Accounts (not customers or recipients) This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    address_city : string option;  (** City/District/Suburb/Town/Village. *)
-    address_country : string option;
-        (** Billing address country, if provided when creating card. *)
-    address_line1 : string option;
-        (** Address line 1 (Street address/PO Box/Company name). *)
-    address_line1_check : string option;
-        (** If [address_line1] was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. *)
-    address_line2 : string option;
-        (** Address line 2 (Apartment/Suite/Unit/Building). *)
-    address_state : string option;  (** State/County/Province/Region. *)
-    address_zip : string option;  (** ZIP or postal code. *)
-    address_zip_check : string option;
-        (** If [address_zip] was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. *)
-    available_payout_methods :
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list option;
-        (** A set of available payout methods for this card. Only values from this set should be passed as the [method] when creating a payout. *)
-    brand : string;
-        (** Card brand. Can be [American Express], [Cartes Bancaires], [Diners Club], [Discover], [Eftpos Australia], [Girocard], [JCB], [MasterCard], [UnionPay], [Visa], or [Unknown]. *)
-    country : string option;
-        (** Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected. *)
-    currency : string option;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO code for currency} in lowercase. Must be a {{:https://docs.stripe.com/currencies} supported currency}. Only applicable on accounts (not customers or recipients). The card can be used as a transfer destination for funds in this currency. This property is only available when returned as an {{:https://docs.stripe.com/api/external_account_cards/object} External Account} where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-is_controller} controller.is_controller} is [true]. *)
-    customer : Schemas_20d14b1e_13.Card_customer.t option;
-        (** The customer that this card belongs to. This attribute will not be in the card object if the card belongs to an account or recipient instead. *)
-    cvc_check : string option;
-        (** If a CVC was provided, results of the check: [pass], [fail], [unavailable], or [unchecked]. A result of unchecked indicates that CVC was provided but hasn't been checked yet. Checks are typically performed when attaching a card to a Customer object, or when creating a charge. For more details, see {{:https://support.stripe.com/questions/check-if-a-card-is-valid-without-a-charge} Check if a card is valid without a charge}. *)
-    default_for_currency : bool option;
-        (** Whether this card is the default external account for its currency. This property is only available for accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts. *)
-    description : string option;
-        (** A high-level description of the type of cards issued in this range. (For internal use only and not typically available in standard API requests.) *)
-    dynamic_last4 : string option;
-        (** (For tokenized numbers only.) The last four digits of the device account number. *)
-    exp_month : int;
-        (** Two-digit number representing the card's expiration month. *)
-    exp_year : int;
-        (** Four-digit number representing the card's expiration year. *)
-    fingerprint : string option;
-        (** Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
-
-{e As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.} *)
-    funding : string;
-        (** Card funding type. Can be [credit], [debit], [prepaid], or [unknown]. *)
-    iin : string option;
-        (** Issuer identification number of the card. (For internal use only and not typically available in standard API requests.) *)
-    issuer : string option;
-        (** The name of the card's issuing bank. (For internal use only and not typically available in standard API requests.) *)
-    last4 : string;  (** The last four digits of the card. *)
-    name : string option;  (** Cardholder name. *)
-    networks : Schemas_20d14b1e_2.Token_card_networks.t option;
-    regulated_status : Schemas_20d14b1e_2.Card_regulated_status.t option;
-        (** Status of a card based on the card issuer. *)
-    status : string option;
-        (** For external accounts that are cards, possible values are [new] and [errored]. If a payout fails, the status is set to [errored] and {{:https://stripe.com/docs/payouts#payout-schedule} scheduled payouts} are stopped until account details are updated. *)
-    tokenization_method : string option;
-        (** If the card number is tokenized, this is the method that was used. Can be [android_pay] (includes Google Pay), [apple_pay], [masterpass], [visa_checkout], or null. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account:Schemas_20d14b1e_13.Card_account.t ->
-    ?address_city:string ->
-    ?address_country:string ->
-    ?address_line1:string ->
-    ?address_line1_check:string ->
-    ?address_line2:string ->
-    ?address_state:string ->
-    ?address_zip:string ->
-    ?address_zip_check:string ->
-    ?available_payout_methods:
-      Schemas_20d14b1e.Card_available_payout_methods_item.t list ->
-    brand:string ->
-    ?country:string ->
-    ?currency:string ->
-    ?customer:Schemas_20d14b1e_13.Card_customer.t ->
-    ?cvc_check:string ->
-    ?default_for_currency:bool ->
-    ?description:string ->
-    ?dynamic_last4:string ->
-    exp_month:int ->
-    exp_year:int ->
-    ?fingerprint:string ->
-    funding:string ->
-    ?iin:string ->
-    ?issuer:string ->
-    last4:string ->
-    ?name:string ->
-    ?networks:Schemas_20d14b1e_2.Token_card_networks.t ->
-    ?regulated_status:Schemas_20d14b1e_2.Card_regulated_status.t ->
-    ?status:string ->
-    ?tokenization_method:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** [Source] objects allow you to accept a variety of payment methods. They represent a customer's payment instrument, and can be used with the Stripe API just like a [Card] object: once chargeable, they can be charged, or can be attached to customers.
-
-This API is deprecated. Use the {{:https://docs.stripe.com/api/payment_methods} PaymentMethods API} instead.
-
-Related guides: {{:https://docs.stripe.com/sources} Sources API} and {{:https://docs.stripe.com/sources/customers} Sources & Customers}.
-
-@canonical Stripe_api.Source_4 *)
-module Source_4 : sig
-  type t = {
-    ach_credit_transfer :
-      Schemas_81db516f.Source_type_ach_credit_transfer.t option;
-    ach_debit : Schemas_81db516f.Source_type_ach_debit.t option;
-    acss_debit : Schemas_81db516f.Source_type_acss_debit.t option;
-    alipay : Schemas_81db516f.Source_type_alipay.t option;
-    amount : int64 option;
-        (** A positive integer in the smallest currency unit (that is, 100 cents for $1.00, or 1 for ¥1, Japanese Yen being a zero-decimal currency) representing the total amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for [single_use] sources. *)
-    au_becs_debit : Schemas_81db516f.Source_type_au_becs_debit.t option;
-    bancontact : Schemas_81db516f.Source_type_bancontact.t option;
-    card : Schemas_81db516f.Source_type_card.t option;
-    card_present : Schemas_81db516f.Source_type_card_present.t option;
-    client_secret : string;
-        (** The client secret of the source. Used for client-side retrieval using a publishable key. *)
-    code_verification : Schemas_81db516f.Source_code_verification_flow.t option;
-    created : Ptime.t option;
-        (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
-    currency : string option;
-        (** Three-letter {{:https://stripe.com/docs/currencies} ISO code for the currency} associated with the source. This is the currency for which the source will be chargeable once ready. Required for [single_use] sources. *)
-    customer : string option;
-        (** The ID of the customer to which this source is attached. This will not be present when the source has not been attached to a customer. *)
-    eps : Schemas_81db516f.Source_type_eps.t option;
-    flow : string;
-        (** The authentication [flow] of the source. [flow] is one of [redirect], [receiver], [code_verification], [none]. *)
-    giropay : Schemas_81db516f.Source_type_giropay.t option;
-    ideal : Schemas_81db516f.Source_type_ideal.t option;
-    klarna : Schemas_81db516f.Source_type_klarna.t option;
-    livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
-    multibanco : Schemas_81db516f.Source_type_multibanco.t option;
-    owner : Schemas_81db516f.Source_owner.t option;
-        (** Information about the owner of the payment instrument that may be used or required by particular source types. *)
-    p24 : Schemas_81db516f.Source_type_p24.t option;
-    receiver : Schemas_81db516f.Source_receiver_flow.t option;
-    redirect : Schemas_81db516f.Source_redirect_flow.t option;
-    sepa_credit_transfer :
-      Schemas_81db516f.Source_type_sepa_credit_transfer.t option;
-    sepa_debit : Schemas_81db516f.Source_type_sepa_debit.t option;
-    sofort : Schemas_81db516f.Source_type_sofort.t option;
-    source_order : Schemas_81db516f.Source_order.t option;
-    statement_descriptor : string option;
-        (** Extra information about a source. This will appear on your customer's statement every time you charge the source. *)
-    status : string;
-        (** The status of the source, one of [canceled], [chargeable], [consumed], [failed], or [pending]. Only [chargeable] sources can be used to create a charge. *)
-    three_d_secure : Schemas_81db516f.Source_type_three_d_secure.t option;
-    type_ : Schemas_81db516f.Source_type.t;
-        (** The [type] of the source. The [type] is a payment method, one of [ach_credit_transfer], [ach_debit], [alipay], [bancontact], [card], [card_present], [eps], [giropay], [ideal], [multibanco], [klarna], [p24], [sepa_debit], [sofort], [three_d_secure], or [wechat]. An additional hash is included on the source with a name matching this value. It contains additional information specific to the {{:https://docs.stripe.com/sources} payment method} used. *)
-    usage : string option;
-        (** Either [reusable] or [single_use]. Whether this source should be reusable or not. Some source types may or may not be reusable by construction, while others may leave the option at creation. If an incompatible value is passed, an error will be returned. *)
-    wechat : Schemas_81db516f.Source_type_wechat.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ach_credit_transfer:Schemas_81db516f.Source_type_ach_credit_transfer.t ->
-    ?ach_debit:Schemas_81db516f.Source_type_ach_debit.t ->
-    ?acss_debit:Schemas_81db516f.Source_type_acss_debit.t ->
-    ?alipay:Schemas_81db516f.Source_type_alipay.t ->
-    ?amount:int64 ->
-    ?au_becs_debit:Schemas_81db516f.Source_type_au_becs_debit.t ->
-    ?bancontact:Schemas_81db516f.Source_type_bancontact.t ->
-    ?card:Schemas_81db516f.Source_type_card.t ->
-    ?card_present:Schemas_81db516f.Source_type_card_present.t ->
-    client_secret:string ->
-    ?code_verification:Schemas_81db516f.Source_code_verification_flow.t ->
-    ?created:Ptime.t ->
-    ?currency:string ->
-    ?customer:string ->
-    ?eps:Schemas_81db516f.Source_type_eps.t ->
-    flow:string ->
-    ?giropay:Schemas_81db516f.Source_type_giropay.t ->
-    ?ideal:Schemas_81db516f.Source_type_ideal.t ->
-    ?klarna:Schemas_81db516f.Source_type_klarna.t ->
-    livemode:bool ->
-    ?multibanco:Schemas_81db516f.Source_type_multibanco.t ->
-    ?owner:Schemas_81db516f.Source_owner.t ->
-    ?p24:Schemas_81db516f.Source_type_p24.t ->
-    ?receiver:Schemas_81db516f.Source_receiver_flow.t ->
-    ?redirect:Schemas_81db516f.Source_redirect_flow.t ->
-    ?sepa_credit_transfer:Schemas_81db516f.Source_type_sepa_credit_transfer.t ->
-    ?sepa_debit:Schemas_81db516f.Source_type_sepa_debit.t ->
-    ?sofort:Schemas_81db516f.Source_type_sofort.t ->
-    ?source_order:Schemas_81db516f.Source_order.t ->
-    ?statement_descriptor:string ->
-    status:string ->
-    ?three_d_secure:Schemas_81db516f.Source_type_three_d_secure.t ->
-    type_:Schemas_81db516f.Source_type.t ->
-    ?usage:string ->
-    ?wechat:Schemas_81db516f.Source_type_wechat.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [object] member of {!Stripe_api.Customer_source_expiring.t}.
 
 @canonical Stripe_api.Customer_source_expiring_object *)
 module Customer_source_expiring_object : sig
-  type case =
-    | Card of Card_4.t
-    | Source of Source_4.t
+  type t =
+    | Card of Schemas_20d14b1e_13.Card.t  (** [object = "card"] *)
+    | Source of Schemas_81db516f.Source.t  (** [object = "source"] *)
     | Other of Jsont.json
-        (** A [object] that was not known when these bindings were generated: the
-            object's members other than the common ones, [object] included. *)
-
-  type t = {
-    allow_redisplay : Schemas_81db516f.Card_allow_redisplay.t option;
-        (** This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”. *)
-    id : string;  (** Unique identifier for the object. *)
-    metadata : string Openapi_runtime.String_map.t option;
-        (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
-    object_ : case;  (** The member [object] selects the case. *)
-  }
+        (** An object whose [object] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?allow_redisplay:Schemas_81db516f.Card_allow_redisplay.t ->
-    id:string ->
-    ?metadata:string Openapi_runtime.String_map.t ->
-    object_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Unique identifier for the object. *)
+
+  val metadata : t -> string Openapi_runtime.String_map.t option
+  (** The member [metadata], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
 end
 
 (** Occurs whenever a card or source will expire at the end of the month. This event only works with legacy integrations using Card or Source objects. If you use the PaymentMethod API, this event won't occur.
@@ -2038,4 +1702,60 @@ module Financial_connections_account_upcoming_account_number_expiry : sig
   val make :
     object_:Schemas_9f5524bb.Financial_connections_account.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs when a Financial Connections account is about to become [inactive].
+
+@canonical Stripe_api.Financial_connections_account_upcoming_deactivation *)
+module Financial_connections_account_upcoming_deactivation : sig
+  type t = {
+    object_ : Schemas_9f5524bb.Financial_connections_account.t;
+        (** A Financial Connections Account represents an account that exists outside of Stripe, to which you have been granted some degree of access. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    object_:Schemas_9f5524bb.Financial_connections_account.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The status of the connection to the Authorization.
+
+@canonical Stripe_api.Financial_connections_authorization_status *)
+module Financial_connections_authorization_status : sig
+  type t =
+    | Active
+    | Inactive
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The action (if any) to proactively relink the Authorization.
+
+@canonical Stripe_api.Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action *)
+module
+  Bank_connections_resource_authorization_status_details_api_resource_active_status_details_action : sig
+  type t =
+    | None
+    | Relink_required
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end

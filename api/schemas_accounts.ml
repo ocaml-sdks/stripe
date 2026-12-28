@@ -22,67 +22,61 @@ module Deleted_account = struct
 end
 
 module Deleted_external_account = struct
-  type case = Bank_account | Card | Other of Jsont.json
-
-  type t = {
-    currency : string option;
-    deleted : bool;
-    id : string;
-    object_ : case;
-  }
+  type t =
+    | Bank_account of Schemas_20d14b1e_5.Deleted_bank_account.t
+    | Card of Schemas_20d14b1e_5.Deleted_card.t
+    | Other of Jsont.json
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"object" in
-         let known = [ "bank_account"; "card" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let case_Bank_account =
-           Jsont.Object.Case.map (Stdlib.Option.Some "bank_account")
-             (Jsont.Object.map ~kind:"bank_account" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Bank_account)
-         in
-         let case_Card =
-           Jsont.Object.Case.map (Stdlib.Option.Some "card")
-             (Jsont.Object.map ~kind:"card" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Card)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Deleted_external_account"
-           (fun currency deleted id object_ ->
-             { currency; deleted; id; object_ })
-         |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.currency)
-         |> Jsont.Object.mem "deleted"
-              (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-              ~enc:(fun (r : t) -> r.deleted)
-         |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.case_mem "object"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.object_)
-              ~enc_case:(function
-                | Bank_account -> Jsont.Object.Case.value case_Bank_account ()
-                | Card -> Jsont.Object.Case.value case_Card ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Bank_account; make case_Card; make case_other ]
-         |> Jsont.Object.finish))
+        (Openapi_runtime.Tagged.union ~kind:"Deleted_external_account"
+           ~tag:"object"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "bank_account" ->
+                 Bank_account
+                   (Openapi_runtime.Tagged.case
+                      Schemas_20d14b1e_5.Deleted_bank_account.jsont j)
+             | Stdlib.Option.Some "card" ->
+                 Card
+                   (Openapi_runtime.Tagged.case
+                      Schemas_20d14b1e_5.Deleted_card.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Bank_account x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "bank_account"
+                   Schemas_20d14b1e_5.Deleted_bank_account.jsont x
+             | Card x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"object" "card"
+                   Schemas_20d14b1e_5.Deleted_card.jsont x
+             | Other j -> j)))
 
-  let make ?currency ~deleted ~id ~object_ () =
-    { currency; deleted; id; object_ }
+  module Shared__ = struct
+    type t = { currency : string option; id : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Deleted_external_account" (fun currency id ->
+               { currency; id })
+          |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.currency)
+          |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let currency = function
+    | Bank_account x -> x.currency
+    | Card x -> x.currency
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).currency
+
+  let id = function
+    | Bank_account x -> x.id
+    | Card x -> x.id
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).id
 end
 
 module Deleted_person = struct

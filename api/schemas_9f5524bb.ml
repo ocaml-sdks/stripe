@@ -885,7 +885,7 @@ module Financial_connections_account = struct
     ownership : Financial_connections_account_ownership.t option;
     ownership_refresh : Bank_connections_resource_ownership_refresh.t option;
     permissions :
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list
       option;
     status : Financial_connections_account_status.t;
     status_details : Bank_connections_resource_account_status_details.t option;
@@ -994,7 +994,7 @@ module Financial_connections_account = struct
         |> Jsont.Object.mem "permissions"
              (Jsont.option
                 (Jsont.list
-                   Schemas_20d14b1e_9
+                   Schemas_20d14b1e_8
                    .Financial_connections_account_permissions_item
                    .jsont))
              ~dec_absent:Stdlib.Option.None

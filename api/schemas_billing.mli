@@ -8,8 +8,8 @@
 module Credit_balance : sig
   type t = {
     available_balance :
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
-    ledger_balance : Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t;
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
+    ledger_balance : Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t;
   }
 
   val jsont : t Jsont.t
@@ -17,8 +17,8 @@ module Credit_balance : sig
 
   val make :
     available_balance:
-      Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t ->
-    ledger_balance:Schemas_20d14b1e_12.Billing_credit_grants_resource_amount.t ->
+      Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t ->
+    ledger_balance:Schemas_20d14b1e_11.Billing_credit_grants_resource_amount.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

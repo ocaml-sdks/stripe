@@ -195,10 +195,10 @@ You can't store or use tokens more than once. To store card or bank account info
 
 Always ["financial_connections.session"]: [make] sets it. *)
     permissions :
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list;
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list;
         (** Permissions requested for accounts collected during this session. *)
     prefetch :
-      Schemas_20d14b1e_9.Financial_connections_session_prefetch_item.t list
+      Schemas_20d14b1e_8.Financial_connections_session_prefetch_item.t list
       option;
         (** Data features requested to be retrieved upon account creation. *)
     return_url : string option;
@@ -219,9 +219,9 @@ Always ["financial_connections.session"]: [make] sets it. *)
     livemode:bool ->
     ?manual_entry:Bank_connections_resource_link_account_session_manual_entry.t ->
     permissions:
-      Schemas_20d14b1e_9.Financial_connections_account_permissions_item.t list ->
+      Schemas_20d14b1e_8.Financial_connections_account_permissions_item.t list ->
     ?prefetch:
-      Schemas_20d14b1e_9.Financial_connections_session_prefetch_item.t list ->
+      Schemas_20d14b1e_8.Financial_connections_session_prefetch_item.t list ->
     ?return_url:string ->
     unit ->
     t

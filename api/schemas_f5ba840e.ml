@@ -4,7 +4,7 @@
 
 module Token = struct
   type t = {
-    bank_account : Schemas_20d14b1e_13.Bank_account_2.t option;
+    bank_account : Schemas_20d14b1e_13.Bank_account.t option;
     card : Schemas_20d14b1e_13.Card.t option;
     client_ip : string option;
     created : Ptime.t option;
@@ -42,7 +42,7 @@ module Token = struct
                used;
              })
         |> Jsont.Object.mem "bank_account"
-             (Jsont.option Schemas_20d14b1e_13.Bank_account_2.jsont)
+             (Jsont.option Schemas_20d14b1e_13.Bank_account.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.bank_account)
         |> Jsont.Object.mem "card" (Jsont.option Schemas_20d14b1e_13.Card.jsont)

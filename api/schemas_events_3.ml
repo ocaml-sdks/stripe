@@ -2,49 +2,6 @@
 
 [@@@warning "-30"]
 
-module Refund_failed = struct
-  type t = { object_ : Schemas_20d14b1e_13.Refund.t }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Refund_failed" (fun object_ -> { object_ })
-        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Refund.jsont
-             ~enc:(fun (r : t) -> r.object_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~object_ () = { object_ }
-end
-
-module Refund_updated = struct
-  type t = { object_ : Schemas_20d14b1e_13.Refund.t }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Refund_updated" (fun object_ -> { object_ })
-        |> Jsont.Object.mem "object" Schemas_20d14b1e_13.Refund.jsont
-             ~enc:(fun (r : t) -> r.object_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~object_ () = { object_ }
-end
-
-module Reporting_report_run_failed = struct
-  type t = { object_ : Schemas_13292edd.Reporting_report_run.t }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Reporting_report_run_failed" (fun object_ ->
-             { object_ })
-        |> Jsont.Object.mem "object" Schemas_13292edd.Reporting_report_run.jsont
-             ~enc:(fun (r : t) -> r.object_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~object_ () = { object_ }
-end
-
 module Reporting_report_run_succeeded = struct
   type t = { object_ : Schemas_13292edd.Reporting_report_run.t }
 
@@ -1990,7 +1947,7 @@ module Terminal_reader_action_updated = struct
 end
 
 module Test_helpers_test_clock_advancing = struct
-  type t = { object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t }
+  type t = { object_ : Schemas_20d14b1e_11.Test_helpers_test_clock.t }
 
   let jsont =
     Jsont.rec'
@@ -1998,7 +1955,7 @@ module Test_helpers_test_clock_advancing = struct
         (Jsont.Object.map ~kind:"Test_helpers_test_clock_advancing"
            (fun object_ -> { object_ })
         |> Jsont.Object.mem "object"
-             Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+             Schemas_20d14b1e_11.Test_helpers_test_clock.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -2006,7 +1963,7 @@ module Test_helpers_test_clock_advancing = struct
 end
 
 module Test_helpers_test_clock_created = struct
-  type t = { object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t }
+  type t = { object_ : Schemas_20d14b1e_11.Test_helpers_test_clock.t }
 
   let jsont =
     Jsont.rec'
@@ -2014,7 +1971,7 @@ module Test_helpers_test_clock_created = struct
         (Jsont.Object.map ~kind:"Test_helpers_test_clock_created"
            (fun object_ -> { object_ })
         |> Jsont.Object.mem "object"
-             Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+             Schemas_20d14b1e_11.Test_helpers_test_clock.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -2022,7 +1979,7 @@ module Test_helpers_test_clock_created = struct
 end
 
 module Test_helpers_test_clock_deleted = struct
-  type t = { object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t }
+  type t = { object_ : Schemas_20d14b1e_11.Test_helpers_test_clock.t }
 
   let jsont =
     Jsont.rec'
@@ -2030,7 +1987,7 @@ module Test_helpers_test_clock_deleted = struct
         (Jsont.Object.map ~kind:"Test_helpers_test_clock_deleted"
            (fun object_ -> { object_ })
         |> Jsont.Object.mem "object"
-             Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+             Schemas_20d14b1e_11.Test_helpers_test_clock.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -2038,7 +1995,7 @@ module Test_helpers_test_clock_deleted = struct
 end
 
 module Test_helpers_test_clock_internal_failure = struct
-  type t = { object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t }
+  type t = { object_ : Schemas_20d14b1e_11.Test_helpers_test_clock.t }
 
   let jsont =
     Jsont.rec'
@@ -2046,7 +2003,7 @@ module Test_helpers_test_clock_internal_failure = struct
         (Jsont.Object.map ~kind:"Test_helpers_test_clock_internal_failure"
            (fun object_ -> { object_ })
         |> Jsont.Object.mem "object"
-             Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+             Schemas_20d14b1e_11.Test_helpers_test_clock.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -2054,7 +2011,7 @@ module Test_helpers_test_clock_internal_failure = struct
 end
 
 module Test_helpers_test_clock_ready = struct
-  type t = { object_ : Schemas_20d14b1e_12.Test_helpers_test_clock.t }
+  type t = { object_ : Schemas_20d14b1e_11.Test_helpers_test_clock.t }
 
   let jsont =
     Jsont.rec'
@@ -2062,7 +2019,7 @@ module Test_helpers_test_clock_ready = struct
         (Jsont.Object.map ~kind:"Test_helpers_test_clock_ready" (fun object_ ->
              { object_ })
         |> Jsont.Object.mem "object"
-             Schemas_20d14b1e_12.Test_helpers_test_clock.jsont
+             Schemas_20d14b1e_11.Test_helpers_test_clock.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
@@ -2451,6 +2408,54 @@ module Treasury_inbound_transfer_created = struct
            (fun object_ -> { object_ })
         |> Jsont.Object.mem "object"
              Schemas_f5e5f9ab.Treasury_inbound_transfer.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Treasury_inbound_transfer_failed = struct
+  type t = { object_ : Schemas_f5e5f9ab.Treasury_inbound_transfer.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treasury_inbound_transfer_failed"
+           (fun object_ -> { object_ })
+        |> Jsont.Object.mem "object"
+             Schemas_f5e5f9ab.Treasury_inbound_transfer.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Treasury_inbound_transfer_succeeded = struct
+  type t = { object_ : Schemas_f5e5f9ab.Treasury_inbound_transfer.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treasury_inbound_transfer_succeeded"
+           (fun object_ -> { object_ })
+        |> Jsont.Object.mem "object"
+             Schemas_f5e5f9ab.Treasury_inbound_transfer.jsont
+             ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~object_ () = { object_ }
+end
+
+module Treasury_outbound_payment_canceled = struct
+  type t = { object_ : Schemas_f5e5f9ab.Treasury_outbound_payment.t }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treasury_outbound_payment_canceled"
+           (fun object_ -> { object_ })
+        |> Jsont.Object.mem "object"
+             Schemas_f5e5f9ab.Treasury_outbound_payment.jsont
              ~enc:(fun (r : t) -> r.object_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
