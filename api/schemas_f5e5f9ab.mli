@@ -138,7 +138,7 @@ end
 module Treasury_received_debits_resource_status_transitions : sig
   type t = {
     completed_at : Ptime.t option;
-        (** Timestamp describing when the DebitReversal changed status to [completed]. *)
+        (** Timestamp describing when the DebitReversal reached its final status. *)
   }
 
   val jsont : t Jsont.t
@@ -986,7 +986,7 @@ module Received_payment_method_details_financial_account : sig
   type t = {
     id : string;  (** The FinancialAccount ID. *)
     network : string;
-        (** The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over [stripe].
+        (** The rails used to move the funds. A FinancialAccount can only move funds over [stripe].
 
 Always ["stripe"]: [make] sets it. *)
   }
@@ -1227,7 +1227,7 @@ module Treasury_received_debits_resource_linked_flows : sig
     issuing_authorization : string option;
         (** Set if the ReceivedDebit was created due to an {{:https://docs.stripe.com/api#issuing_authorizations} Issuing Authorization} object. *)
     issuing_transaction : string option;
-        (** Set if the ReceivedDebit is also viewable as an {{:https://docs.stripe.com/api#issuing_disputes} Issuing Dispute} object. *)
+        (** Set if the ReceivedDebit is also viewable as an {{:https://docs.stripe.com/api#issuing_transactions} Issuing Transaction} object. *)
     payout : string option;
         (** Set if the ReceivedDebit was created due to a {{:https://docs.stripe.com/api#payouts} Payout} object. *)
     topup : string option;
@@ -1510,7 +1510,7 @@ module rec Treasury_debit_reversal : sig
       Treasury_received_debits_resource_debit_reversal_linked_flows.t option;
         (** Other flows linked to a DebitReversal. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     network : Treasury_debit_reversal_network.t;
@@ -1581,7 +1581,7 @@ and Treasury_inbound_transfer : sig
       Treasury_inbound_transfers_resource_inbound_transfer_resource_linked_flows
       .t;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -1683,7 +1683,7 @@ end
 
 Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments} OutboundPayments} to send funds to another party's external bank account or {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount}. To send money to an account belonging to the same user, use an {{:https://docs.stripe.com/api#outbound_transfers} OutboundTransfer}.
 
-Simulate OutboundPayment state changes with the [/v1/test_helpers/treasury/outbound_payments] endpoints. These methods can only be called on test mode objects.
+Simulate OutboundPayment state changes with the [/v1/test_helpers/treasury/outbound_payments] endpoints. These methods can only be called on objects in a sandbox.
 
 Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments} Moving money with Treasury using OutboundPayment objects}
 
@@ -1719,7 +1719,7 @@ and Treasury_outbound_payment : sig
         (** A {{:https://docs.stripe.com/treasury/moving-money/regulatory-receipts} hosted transaction receipt} URL that is provided when money movement is considered regulated under Stripe's money transmission licenses. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -1812,7 +1812,7 @@ end
 
 Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers} OutboundTransfers} to transfer funds from a {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount} to a PaymentMethod belonging to the same entity. To send funds to a different party, use {{:https://docs.stripe.com/api#outbound_payments} OutboundPayments} instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
 
-Simulate OutboundTransfer state changes with the [/v1/test_helpers/treasury/outbound_transfers] endpoints. These methods can only be called on test mode objects.
+Simulate OutboundTransfer state changes with the [/v1/test_helpers/treasury/outbound_transfers] endpoints. These methods can only be called on objects in a sandbox.
 
 Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers} Moving money with Treasury using OutboundTransfer objects}
 
@@ -1840,7 +1840,7 @@ and Treasury_outbound_transfer : sig
         (** A {{:https://docs.stripe.com/treasury/moving-money/regulatory-receipts} hosted transaction receipt} URL that is provided when money movement is considered regulated under Stripe's money transmission licenses. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -1910,7 +1910,7 @@ You can reverse some {{:https://docs.stripe.com/api#received_credits} ReceivedCr
 
 Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments} OutboundPayments} to send funds to another party's external bank account or {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount}. To send money to an account belonging to the same user, use an {{:https://docs.stripe.com/api#outbound_transfers} OutboundTransfer}.
 
-Simulate OutboundPayment state changes with the [/v1/test_helpers/treasury/outbound_payments] endpoints. These methods can only be called on test mode objects.
+Simulate OutboundPayment state changes with the [/v1/test_helpers/treasury/outbound_payments] endpoints. These methods can only be called on objects in a sandbox.
 
 Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments} Moving money with Treasury using OutboundPayment objects} *)
     outbound_transfer : Treasury_outbound_transfer.t option;
@@ -1918,7 +1918,7 @@ Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-a
 
 Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers} OutboundTransfers} to transfer funds from a {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount} to a PaymentMethod belonging to the same entity. To send funds to a different party, use {{:https://docs.stripe.com/api#outbound_payments} OutboundPayments} instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
 
-Simulate OutboundTransfer state changes with the [/v1/test_helpers/treasury/outbound_transfers] endpoints. These methods can only be called on test mode objects.
+Simulate OutboundTransfer state changes with the [/v1/test_helpers/treasury/outbound_transfers] endpoints. These methods can only be called on objects in a sandbox.
 
 Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers} Moving money with Treasury using OutboundTransfer objects} *)
     payout : Schemas_20d14b1e_13.Payout.t option;
@@ -2005,7 +2005,7 @@ and Treasury_received_credit : sig
       .t;
     linked_flows : Treasury_received_credits_resource_linked_flows.t;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     network : Treasury_received_credit_network.t;
         (** The rails used to send the funds. *)
     object_ : string;
@@ -2074,7 +2074,7 @@ and Treasury_received_debit : sig
       option;
     linked_flows : Treasury_received_debits_resource_linked_flows.t;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     network : Treasury_received_debit_network.t;
         (** The network used for the ReceivedDebit. *)
     object_ : string;
@@ -2144,7 +2144,7 @@ Related guide: {{:https://docs.stripe.com/issuing/purchases/authorizations} Issu
 
 Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments} OutboundPayments} to send funds to another party's external bank account or {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount}. To send money to an account belonging to the same user, use an {{:https://docs.stripe.com/api#outbound_transfers} OutboundTransfer}.
 
-Simulate OutboundPayment state changes with the [/v1/test_helpers/treasury/outbound_payments] endpoints. These methods can only be called on test mode objects.
+Simulate OutboundPayment state changes with the [/v1/test_helpers/treasury/outbound_payments] endpoints. These methods can only be called on objects in a sandbox.
 
 Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments} Moving money with Treasury using OutboundPayment objects} *)
     outbound_transfer : Treasury_outbound_transfer.t option;
@@ -2152,7 +2152,7 @@ Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-a
 
 Use {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers} OutboundTransfers} to transfer funds from a {{:https://docs.stripe.com/api#financial_accounts} FinancialAccount} to a PaymentMethod belonging to the same entity. To send funds to a different party, use {{:https://docs.stripe.com/api#outbound_payments} OutboundPayments} instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
 
-Simulate OutboundTransfer state changes with the [/v1/test_helpers/treasury/outbound_transfers] endpoints. These methods can only be called on test mode objects.
+Simulate OutboundTransfer state changes with the [/v1/test_helpers/treasury/outbound_transfers] endpoints. These methods can only be called on objects in a sandbox.
 
 Related guide: {{:https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers} Moving money with Treasury using OutboundTransfer objects} *)
     received_credit : Treasury_received_credit.t option;
@@ -2210,7 +2210,7 @@ and Treasury_transaction_entry : sig
         (** Type of the flow associated with the TransactionEntry. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -2296,7 +2296,7 @@ and Treasury_transaction : sig
         (** Type of the flow that created the Transaction. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -2366,7 +2366,7 @@ and Treasury_credit_reversal : sig
         (** A {{:https://docs.stripe.com/treasury/moving-money/regulatory-receipts} hosted transaction receipt} URL that is provided when money movement is considered regulated under Stripe's money transmission licenses. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     network : Treasury_credit_reversal_network.t;

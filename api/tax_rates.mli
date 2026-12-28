@@ -10,7 +10,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 
 (** An alternative of {!List_created.t}. *)

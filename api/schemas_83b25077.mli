@@ -704,7 +704,7 @@ module Identity_verification_report : sig
     id_number : Gelato_id_number_report.t option;
         (** Result from an id_number check *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -1205,7 +1205,7 @@ module Identity_verification_session : sig
       Identity_verification_session_last_verification_report.t option;
         (** ID of the most recent VerificationReport. {{:https://docs.stripe.com/identity/verification-sessions#results} Learn more about accessing detailed verification results.} *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;

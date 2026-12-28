@@ -998,6 +998,7 @@ end
 @canonical Stripe_api.Checkout_session_locale *)
 module Checkout_session_locale : sig
   type t =
+    | Ar
     | Auto
     | Bg
     | Cs
@@ -1013,6 +1014,7 @@ module Checkout_session_locale : sig
     | Fil
     | Fr
     | Fr_ca
+    | He
     | Hi_in
     | Hr
     | Hu
@@ -1050,6 +1052,22 @@ module Checkout_session_locale : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** Type of the [managed_payments] member of {!Stripe_api.Checkout_session.t}.
+
+@canonical Stripe_api.Payment_pages_checkout_session_managed_payments *)
+module Payment_pages_checkout_session_managed_payments : sig
+  type t = {
+    enabled : bool;
+        (** Set to [true] to enable {{:https://docs.stripe.com/payments/managed-payments} Managed Payments}, Stripe's merchant of record solution, for this session. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The mode of the Checkout Session.
@@ -2469,35 +2487,6 @@ module Mandate_options_payto : sig
     ?payments_per_period:int ->
     ?purpose:Schemas_20d14b1e_2.Mandate_payto_purpose.t ->
     ?start_date:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [payto] member of {!Stripe_api.Checkout_session_payment_method_options.t}.
-
-@canonical Stripe_api.Checkout_payto_payment_method_options *)
-module Checkout_payto_payment_method_options : sig
-  type t = {
-    mandate_options : Mandate_options_payto.t option;
-    setup_future_usage :
-      Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t option;
-        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
-
-If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
-
-If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
-
-When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?mandate_options:Mandate_options_payto.t ->
-    ?setup_future_usage:
-      Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

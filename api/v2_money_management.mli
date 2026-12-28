@@ -723,7 +723,9 @@ end
 module Create_financial_address_body_bank_account : sig
   type t = {
     country : string option;
-        (** The country where Stripe provisions the bank account. Each currency supports the country listed in its description. If omitted, Stripe selects that country. *)
+        (** The country where Stripe provisions the bank account. Each currency supports the country listed in its description. If omitted, Stripe selects that country.
+
+Example: [US]. *)
     currency : Create_financial_address_body_bank_account_currency.t;
         (** The currency of the bank account to provision. Some currencies require preview or rollout access, as configured for your account. *)
   }
@@ -788,9 +790,11 @@ end
 module Create_inbound_transfer_body_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -840,6 +844,8 @@ module Create_inbound_transfer_body : sig
         (** An optional, freeform description field intended to store metadata. *)
     from : Create_inbound_transfer_body_from.t;
         (** The verified bank account credential to debit for this InboundTransfer. *)
+    metadata : string Openapi_runtime.String_map.t option;
+        (** Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     to_ : Create_inbound_transfer_body_to.t;
         (** The FinancialAccount and currency to credit with the transferred funds. *)
   }
@@ -851,6 +857,7 @@ module Create_inbound_transfer_body : sig
     amount:Create_inbound_transfer_body_amount.t ->
     ?description:string ->
     from:Create_inbound_transfer_body_from.t ->
+    ?metadata:string Openapi_runtime.String_map.t ->
     to_:Create_inbound_transfer_body_to.t ->
     unit ->
     t
@@ -881,9 +888,11 @@ end
 module Create_outbound_payment_body_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1019,6 +1028,7 @@ module
     | Fps
     | Rtp
     | Sepa
+    | Sepa_instant
     | Swift
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -1088,12 +1098,12 @@ end
 module Create_outbound_payment_body_to : sig
   type t = {
     currency : string option;
-        (** Describes the currency to send to the recipient. If included, this currency must match a currency supported by the destination. Can be omitted in the following cases:
+        (** Describes the currency to send to the recipient. If included, this currency must match a currency supported by the payout method. Can be omitted in the following cases:
 
 {ul
-{- destination only supports one currency}
-{- destination supports multiple currencies and one matches [from.currency]}
-{- destination supports multiple currencies and one matches [amount.currency] When both [from.currency] and [amount.currency] are supported, Stripe selects [from.currency] to minimize currency conversion.}} *)
+{- payout method only supports one currency}
+{- payout method supports multiple currencies and one matches [from.currency]}
+{- payout method supports multiple currencies and one matches [amount.currency] When both [from.currency] and [amount.currency] are supported, Stripe selects [from.currency] to minimize currency conversion.}} *)
     payout_method : string option;
         (** The payout method which the OutboundPayment uses to send payout. *)
     payout_method_options :
@@ -1133,7 +1143,7 @@ module Create_outbound_payment_body : sig
     recipient_verification : string option;
         (** The ID of the RecipientVerification for this OutboundPayment. Required where recipient-name verification is mandated before creating an OutboundPayment. *)
     statement_descriptor : string option;
-        (** The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity. *)
+        (** The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity. *)
     to_ : Create_outbound_payment_body_to.t;
         (** To which payout method to send the OutboundPayment. *)
   }
@@ -1156,7 +1166,7 @@ module Create_outbound_payment_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Closed Enum. The type of the bank account (checking or savings). *)
+(** Closed Enum. The type of the bank account. [futsu] and [toza] are Japan-specific types. *)
 module
   Create_outbound_setup_intent_body_payout_method_data_bank_account_bank_account_type : sig
   type t =
@@ -1185,7 +1195,7 @@ module Create_outbound_setup_intent_body_payout_method_data_bank_account : sig
       Create_outbound_setup_intent_body_payout_method_data_bank_account_bank_account_type
       .t
       option;
-        (** Closed Enum. The type of the bank account (checking or savings). *)
+        (** Closed Enum. The type of the bank account. [futsu] and [toza] are Japan-specific types. *)
     branch_number : string option;
         (** The branch number of the bank account, if present. *)
     country : string;  (** The country code of the bank account. *)
@@ -1214,6 +1224,28 @@ module Create_outbound_setup_intent_body_payout_method_data_bank_account : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type specific details of the card payout method. *)
+module Create_outbound_setup_intent_body_payout_method_data_card : sig
+  type t = {
+    currency : string;  (** The currency of the card. *)
+    exp_month : string;  (** The expiration month of the card. *)
+    exp_year : string;  (** The expiration year of the card. *)
+    number : string;  (** The card number. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    currency:string ->
+    exp_month:string ->
+    exp_year:string ->
+    number:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Open Enum. The type of payout method to be created. *)
 module Create_outbound_setup_intent_body_payout_method_data_type : sig
   type t =
@@ -1237,6 +1269,8 @@ module Create_outbound_setup_intent_body_payout_method_data : sig
     bank_account :
       Create_outbound_setup_intent_body_payout_method_data_bank_account.t option;
         (** The type specific details of the bank account payout method. *)
+    card : Create_outbound_setup_intent_body_payout_method_data_card.t option;
+        (** The type specific details of the card payout method. *)
     type_ : Create_outbound_setup_intent_body_payout_method_data_type.t;
         (** Open Enum. The type of payout method to be created. *)
   }
@@ -1247,6 +1281,7 @@ module Create_outbound_setup_intent_body_payout_method_data : sig
   val make :
     ?bank_account:
       Create_outbound_setup_intent_body_payout_method_data_bank_account.t ->
+    ?card:Create_outbound_setup_intent_body_payout_method_data_card.t ->
     type_:Create_outbound_setup_intent_body_payout_method_data_type.t ->
     unit ->
     t
@@ -1294,6 +1329,29 @@ module Create_outbound_setup_intent_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type specific details of the card payout method. *)
+module Update_outbound_setup_intent_body_payout_method_data_card : sig
+  type t = {
+    currency : string option;  (** The currency of the card. *)
+    exp_month : string option;  (** The expiration month of the card. *)
+    exp_year : string option;  (** The expiration year of the card. *)
+    number : string option;
+        (** The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?currency:string ->
+    ?exp_month:string ->
+    ?exp_year:string ->
+    ?number:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Open Enum. The type of payout method to be created/updated. *)
 module Update_outbound_setup_intent_body_payout_method_data_type : sig
   type t =
@@ -1317,6 +1375,8 @@ module Update_outbound_setup_intent_body_payout_method_data : sig
     bank_account :
       Create_outbound_setup_intent_body_payout_method_data_bank_account.t option;
         (** The type specific details of the bank account payout method. *)
+    card : Update_outbound_setup_intent_body_payout_method_data_card.t option;
+        (** The type specific details of the card payout method. *)
     type_ : Update_outbound_setup_intent_body_payout_method_data_type.t;
         (** Open Enum. The type of payout method to be created/updated. *)
   }
@@ -1327,6 +1387,7 @@ module Update_outbound_setup_intent_body_payout_method_data : sig
   val make :
     ?bank_account:
       Create_outbound_setup_intent_body_payout_method_data_bank_account.t ->
+    ?card:Update_outbound_setup_intent_body_payout_method_data_card.t ->
     type_:Update_outbound_setup_intent_body_payout_method_data_type.t ->
     unit ->
     t
@@ -1358,9 +1419,11 @@ end
 module Create_payout_intent_body_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1644,9 +1707,11 @@ end
 module Credit_body_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t

@@ -232,6 +232,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -361,7 +364,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -400,11 +403,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -664,7 +667,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -882,6 +885,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -941,7 +947,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -1014,7 +1020,7 @@ module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1200,7 +1206,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1827,7 +1833,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2269,7 +2275,7 @@ module Payment_intent_next_action_konbini_lawson =
   Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2472,7 +2478,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2610,7 +2616,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2898,6 +2904,9 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
 
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
+
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
 
@@ -2972,6 +2981,9 @@ module Payment_method_details_wechat =
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3075,7 +3087,7 @@ module Payment_method_options_cashapp =
   Schemas_20d14b1e_8.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3203,6 +3215,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3260,6 +3275,7 @@ module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3270,6 +3286,21 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3376,12 +3407,12 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3842,7 +3873,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3927,7 +3958,7 @@ module Setup_intent_payment_method_options_us_bank_account =
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -4016,7 +4047,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4029,7 +4060,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4078,10 +4109,10 @@ module Subscription_payment_method_options_upi =
   Schemas_20d14b1e_12.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4090,7 +4121,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4308,6 +4339,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4325,17 +4365,20 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4344,7 +4387,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4357,7 +4400,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4395,7 +4438,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Test_helpers_test_clock = Schemas_20d14b1e_12.Test_helpers_test_clock
 
@@ -4425,7 +4468,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -5712,6 +5755,20 @@ module Create_body_capabilities_us_bank_transfer_payments : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The vipps_payments capability. *)
+module Create_body_capabilities_vipps_payments : sig
+  type t = {
+    requested : bool option;
+        (** Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the [requirements] arrays. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?requested:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The wero_payments capability. *)
 module Create_body_capabilities_wero_payments : sig
   type t = {
@@ -5899,6 +5956,8 @@ module Create_body_capabilities : sig
     us_bank_transfer_payments :
       Create_body_capabilities_us_bank_transfer_payments.t option;
         (** The us_bank_transfer_payments capability. *)
+    vipps_payments : Create_body_capabilities_vipps_payments.t option;
+        (** The vipps_payments capability. *)
     wero_payments : Create_body_capabilities_wero_payments.t option;
         (** The wero_payments capability. *)
     zip_payments : Create_body_capabilities_zip_payments.t option;
@@ -5988,6 +6047,7 @@ module Create_body_capabilities : sig
       Create_body_capabilities_us_bank_account_ach_payments.t ->
     ?us_bank_transfer_payments:
       Create_body_capabilities_us_bank_transfer_payments.t ->
+    ?vipps_payments:Create_body_capabilities_vipps_payments.t ->
     ?wero_payments:Create_body_capabilities_wero_payments.t ->
     ?zip_payments:Create_body_capabilities_zip_payments.t ->
     unit ->
@@ -6502,7 +6562,7 @@ module Create_body_controller_losses : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to [stripe]. *)
+(** Who collects updated information when the account's requirements are due or change. Defaults to [stripe]. Setting this to [application] can require you to acknowledge responsibility for collecting requirements in your {{:https://dashboard.stripe.com/settings/connect/platform-profile} Platform profile} before you create the account. *)
 module Create_body_controller_requirement_collection : sig
   type t =
     | Application
@@ -6560,7 +6620,7 @@ module Create_body_controller : sig
         (** A hash of configuration for products that have negative balance liability, and whether Stripe or a Connect application is responsible for them. *)
     requirement_collection :
       Create_body_controller_requirement_collection.t option;
-        (** A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to [stripe]. *)
+        (** Who collects updated information when the account's requirements are due or change. Defaults to [stripe]. Setting this to [application] can require you to acknowledge responsibility for collecting requirements in your {{:https://dashboard.stripe.com/settings/connect/platform-profile} Platform profile} before you create the account. *)
     stripe_dashboard : Create_body_controller_stripe_dashboard.t option;
         (** A hash of configuration for Stripe-hosted dashboards. *)
   }
@@ -6691,7 +6751,7 @@ module Create_body_documents_proof_of_business_presence : sig
 end
 
 (** Information regarding the person signing the document if applicable. *)
-module Update_body_documents_proof_of_registration_signer : sig
+module Create_body_documents_proof_of_registration_signer : sig
   type t = {
     person : string option;
         (** The token of the person signing the document, if applicable. *)
@@ -6704,12 +6764,12 @@ module Update_body_documents_proof_of_registration_signer : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** One or more documents that demonstrate proof of ultimate beneficial ownership. *)
-module Create_body_documents_proof_of_ultimate_beneficial_ownership : sig
+(** One or more documents showing the company’s proof of registration with the national business registry. *)
+module Create_body_documents_proof_of_registration : sig
   type t = {
     files : string list option;
         (** One or more document ids returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [account_requirement]. *)
-    signer : Update_body_documents_proof_of_registration_signer.t option;
+    signer : Create_body_documents_proof_of_registration_signer.t option;
         (** Information regarding the person signing the document if applicable. *)
   }
 
@@ -6718,7 +6778,27 @@ module Create_body_documents_proof_of_ultimate_beneficial_ownership : sig
 
   val make :
     ?files:string list ->
-    ?signer:Update_body_documents_proof_of_registration_signer.t ->
+    ?signer:Create_body_documents_proof_of_registration_signer.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** One or more documents that demonstrate proof of ultimate beneficial ownership. *)
+module Create_body_documents_proof_of_ultimate_beneficial_ownership : sig
+  type t = {
+    files : string list option;
+        (** One or more document ids returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [account_requirement]. *)
+    signer : Create_body_documents_proof_of_registration_signer.t option;
+        (** Information regarding the person signing the document if applicable. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?files:string list ->
+    ?signer:Create_body_documents_proof_of_registration_signer.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -6749,6 +6829,9 @@ module Create_body_documents : sig
     proof_of_business_presence :
       Create_body_documents_proof_of_business_presence.t option;
         (** One or more documents that demonstrate proof of business presence. *)
+    proof_of_registration :
+      Create_body_documents_proof_of_registration.t option;
+        (** One or more documents showing the company’s proof of registration with the national business registry. *)
     proof_of_ultimate_beneficial_ownership :
       Create_body_documents_proof_of_ultimate_beneficial_ownership.t option;
         (** One or more documents that demonstrate proof of ultimate beneficial ownership. *)
@@ -6772,6 +6855,7 @@ module Create_body_documents : sig
     ?proof_of_address:Create_body_documents_proof_of_address.t ->
     ?proof_of_business_presence:
       Create_body_documents_proof_of_business_presence.t ->
+    ?proof_of_registration:Create_body_documents_proof_of_registration.t ->
     ?proof_of_ultimate_beneficial_ownership:
       Create_body_documents_proof_of_ultimate_beneficial_ownership.t ->
     unit ->
@@ -7355,7 +7439,7 @@ module Create_body_settings_payouts_schedule_interval : sig
   (** JSON codec. *)
 end
 
-(** The day of the week when available funds are paid out, specified as [monday], [tuesday], etc. Required and applicable only if [interval] is [weekly]. *)
+(** The day of the week when available funds are paid out, specified as [monday], [tuesday], etc. Required and applicable only if [interval] is [weekly] and [weekly_payout_days] is not set. *)
 module Create_body_settings_payouts_schedule_weekly_anchor : sig
   type t =
     | Friday
@@ -7397,7 +7481,7 @@ module Create_body_settings_payouts_schedule_weekly_payout_days_item : sig
   (** JSON codec. *)
 end
 
-(** Details on when funds from charges are available, and when they are paid out to an external account. For details, see our {{:https://docs.stripe.com/connect/bank-transfers#payout-information} Setting Bank and Debit Card Payouts} documentation. *)
+(** Details on when funds from charges are available, and when they are paid out to an external account. For details, see {{:https://docs.stripe.com/connect/manage-payout-schedule} Manage payout schedule}. *)
 module Create_body_settings_payouts_schedule : sig
   type t = {
     delay_days : Create_body_settings_payouts_schedule_delay_days.t option;
@@ -7405,16 +7489,16 @@ module Create_body_settings_payouts_schedule : sig
     interval : Create_body_settings_payouts_schedule_interval.t option;
         (** How frequently available funds are paid out. One of: [daily], [manual], [weekly], or [monthly]. Default is [daily]. *)
     monthly_anchor : int option;
-        (** The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if [interval] is [monthly]. *)
+        (** The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if [interval] is [monthly] and [monthly_payout_days] is not set. *)
     monthly_payout_days : int64 list option;
         (** The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if [interval] is [monthly] and [monthly_anchor] is not set. *)
     weekly_anchor :
       Create_body_settings_payouts_schedule_weekly_anchor.t option;
-        (** The day of the week when available funds are paid out, specified as [monday], [tuesday], etc. Required and applicable only if [interval] is [weekly]. *)
+        (** The day of the week when available funds are paid out, specified as [monday], [tuesday], etc. Required and applicable only if [interval] is [weekly] and [weekly_payout_days] is not set. *)
     weekly_payout_days :
       Create_body_settings_payouts_schedule_weekly_payout_days_item.t list
       option;
-        (** The days of the week when available funds are paid out, specified as an array, e.g., \[[monday], [tuesday]\]. Required and applicable only if [interval] is [weekly]. *)
+        (** The days of the week when available funds are paid out, specified as an array, e.g., \[[monday], [tuesday]\]. Required and applicable only if [interval] is [weekly] and [weekly_anchor] is not set. *)
   }
 
   val jsont : t Jsont.t
@@ -7439,7 +7523,7 @@ module Create_body_settings_payouts : sig
     debit_negative_balances : bool option;
         (** A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see {{:https://docs.stripe.com/connect/account-balances} Understanding Connect Account Balances}. *)
     schedule : Create_body_settings_payouts_schedule.t option;
-        (** Details on when funds from charges are available, and when they are paid out to an external account. For details, see our {{:https://docs.stripe.com/connect/bank-transfers#payout-information} Setting Bank and Debit Card Payouts} documentation. *)
+        (** Details on when funds from charges are available, and when they are paid out to an external account. For details, see {{:https://docs.stripe.com/connect/manage-payout-schedule} Manage payout schedule}. *)
     statement_descriptor : string option;
         (** The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard. *)
   }
@@ -7993,26 +8077,6 @@ Changing this value requires that the account re-accept the {{:https://docs.stri
   (** A {!type-t}, from its fields. *)
 end
 
-(** One or more documents showing the company’s proof of registration with the national business registry. *)
-module Update_body_documents_proof_of_registration : sig
-  type t = {
-    files : string list option;
-        (** One or more document ids returned by a {{:https://docs.stripe.com/api#create_file} file upload} with a [purpose] value of [account_requirement]. *)
-    signer : Update_body_documents_proof_of_registration_signer.t option;
-        (** Information regarding the person signing the document if applicable. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?files:string list ->
-    ?signer:Update_body_documents_proof_of_registration_signer.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Documents that may be submitted to satisfy various informational requests. *)
 module Update_body_documents : sig
   type t = {
@@ -8039,7 +8103,7 @@ module Update_body_documents : sig
       Create_body_documents_proof_of_business_presence.t option;
         (** One or more documents that demonstrate proof of business presence. *)
     proof_of_registration :
-      Update_body_documents_proof_of_registration.t option;
+      Create_body_documents_proof_of_registration.t option;
         (** One or more documents showing the company’s proof of registration with the national business registry. *)
     proof_of_ultimate_beneficial_ownership :
       Create_body_documents_proof_of_ultimate_beneficial_ownership.t option;
@@ -8064,7 +8128,7 @@ module Update_body_documents : sig
     ?proof_of_address:Create_body_documents_proof_of_address.t ->
     ?proof_of_business_presence:
       Create_body_documents_proof_of_business_presence.t ->
-    ?proof_of_registration:Update_body_documents_proof_of_registration.t ->
+    ?proof_of_registration:Create_body_documents_proof_of_registration.t ->
     ?proof_of_ultimate_beneficial_ownership:
       Create_body_documents_proof_of_ultimate_beneficial_ownership.t ->
     unit ->
@@ -9321,7 +9385,7 @@ val delete : account:string -> unit -> Deleted_account.t Openapi_runtime.op
 
 With {{:https://docs.stripe.com/connect} Connect}, you can delete accounts you manage.
 
-Test-mode accounts can be deleted at any time.
+Sandbox accounts can be deleted at any time.
 
 Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all {{:https://docs.stripe.com/api/balance/balance_object} balances} are zero.
 
@@ -9358,6 +9422,8 @@ Retrieves information about the specified Account Capability.
 
 {b Request:} [GET /v1/accounts/{account}/capabilities/{capability}]
 
+@param account Unique identifier for the object.
+
 @param capability Unique identifier for the object.
 
 @param expand Specifies which fields in the response should be expanded. *)
@@ -9373,6 +9439,8 @@ val update_capabilitie :
 Updates an existing Account Capability. Request or remove a capability by updating its [requested] parameter.
 
 {b Request:} [POST /v1/accounts/{account}/capabilities/{capability}]
+
+@param account Unique identifier for the object.
 
 @param capability Unique identifier for the object. *)
 
@@ -9524,6 +9592,8 @@ Retrieves an existing person.
 
 {b Request:} [GET /v1/accounts/{account}/persons/{person}]
 
+@param account The ID of the {{:https://docs.stripe.com/api/accounts} account} the person is associated with.
+
 @param person Unique identifier for the object.
 
 @param expand Specifies which fields in the response should be expanded. *)
@@ -9551,6 +9621,8 @@ val delete_person :
 Deletes an existing person’s relationship to the account’s legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the [representative]. If your integration is using the [executive] parameter, you cannot delete the only verified [executive] on file.
 
 {b Request:} [DELETE /v1/accounts/{account}/persons/{person}]
+
+@param account The ID of the {{:https://docs.stripe.com/api/accounts} account} the person is associated with.
 
 @param person Unique identifier for the object. *)
 

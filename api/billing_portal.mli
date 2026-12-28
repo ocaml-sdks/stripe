@@ -34,6 +34,7 @@ module Portal_after_expiration = Schemas_e0984418.Portal_after_expiration
 module Portal_after_expiration_customer_login =
   Schemas_e0984418.Portal_after_expiration_customer_login
 
+module Portal_browser_binding = Schemas_e0984418.Portal_browser_binding
 module Portal_business_profile = Schemas_e0984418.Portal_business_profile
 module Portal_customer_update = Schemas_e0984418.Portal_customer_update
 
@@ -167,6 +168,17 @@ module Create_configuration_body_business_profile : sig
     ?terms_of_service_url:string ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Information about binding new portal sessions to their first browser. *)
+module Create_configuration_body_features_browser_binding : sig
+  type t = { enabled : bool  (** Whether the feature is enabled. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -587,7 +599,7 @@ module
   Create_configuration_body_features_subscription_update_products_1_item_adjustable_quantity : sig
   type t = {
     enabled : bool;
-        (** Set to true if the quantity can be adjusted to any non-negative integer. *)
+        (** Set to true if the quantity can be adjusted within the [minimum] and [maximum] bounds. *)
     maximum : int64 option;
         (** The maximum quantity that can be set for the product. *)
     minimum : int64 option;
@@ -805,6 +817,9 @@ end
 (** Information about the features available in the portal. *)
 module Create_configuration_body_features : sig
   type t = {
+    browser_binding :
+      Create_configuration_body_features_browser_binding.t option;
+        (** Information about binding new portal sessions to their first browser. *)
     customer_update :
       Create_configuration_body_features_customer_update.t option;
         (** Information about updating the customer details in the portal. *)
@@ -829,6 +844,7 @@ module Create_configuration_body_features : sig
   (** JSON codec. *)
 
   val make :
+    ?browser_binding:Create_configuration_body_features_browser_binding.t ->
     ?customer_update:Create_configuration_body_features_customer_update.t ->
     ?invoice_history:Create_configuration_body_features_invoice_history.t ->
     ?payment_method_update:
@@ -843,7 +859,7 @@ module Create_configuration_body_features : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The hosted login page for this configuration. Learn more about the portal login page in our {{:https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share} integration docs}. *)
+(** The hosted login page for this configuration. Learn more about the portal login page in our {{:https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share} integration docs}. *)
 module Create_configuration_body_login_page : sig
   type t = {
     enabled : bool;
@@ -881,7 +897,7 @@ Information about the features available in the portal. *)
     login_page : Create_configuration_body_login_page.t option;
         (** Fields [login_page][...], in the deepObject style.
 
-The hosted login page for this configuration. Learn more about the portal login page in our {{:https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share} integration docs}. *)
+The hosted login page for this configuration. Learn more about the portal login page in our {{:https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share} integration docs}. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Fields [metadata][...], in the deepObject style.
 
@@ -1139,6 +1155,9 @@ end
 (** Information about the features available in the portal. *)
 module Update_configuration_body_features : sig
   type t = {
+    browser_binding :
+      Create_configuration_body_features_browser_binding.t option;
+        (** Information about binding new portal sessions to their first browser. *)
     customer_update :
       Update_configuration_body_features_customer_update.t option;
         (** Information about updating the customer details in the portal. *)
@@ -1163,6 +1182,7 @@ module Update_configuration_body_features : sig
   (** JSON codec. *)
 
   val make :
+    ?browser_binding:Create_configuration_body_features_browser_binding.t ->
     ?customer_update:Update_configuration_body_features_customer_update.t ->
     ?invoice_history:Create_configuration_body_features_invoice_history.t ->
     ?payment_method_update:
@@ -1177,7 +1197,7 @@ module Update_configuration_body_features : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The hosted login page for this configuration. Learn more about the portal login page in our {{:https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share} integration docs}. *)
+(** The hosted login page for this configuration. Learn more about the portal login page in our {{:https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share} integration docs}. *)
 module Update_configuration_body_login_page : sig
   type t = {
     enabled : bool;
@@ -1232,7 +1252,7 @@ Information about the features available in the portal. *)
     login_page : Update_configuration_body_login_page.t option;
         (** Fields [login_page][...], in the deepObject style.
 
-The hosted login page for this configuration. Learn more about the portal login page in our {{:https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share} integration docs}. *)
+The hosted login page for this configuration. Learn more about the portal login page in our {{:https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share} integration docs}. *)
     metadata : Update_configuration_body_metadata.t option;
         (** Fields [metadata][...], in the deepObject style.
 

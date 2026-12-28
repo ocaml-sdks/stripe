@@ -2,6 +2,22 @@
 
 [@@@warning "-30"]
 
+module Payment_method_options_crypto = struct
+  type t = { setup_future_usage : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_options_crypto"
+           (fun setup_future_usage -> { setup_future_usage })
+        |> Jsont.Object.mem "setup_future_usage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.setup_future_usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?setup_future_usage () = { setup_future_usage }
+end
+
 module Payment_method_options_customer_balance_eu_bank_account_country = struct
   type t = BE | DE | ES | FR | IE | NL | Other of string
 
@@ -1723,6 +1739,22 @@ module Payment_method_options_wechat_pay = struct
     { app_id; client; setup_future_usage }
 end
 
+module Payment_method_options_wero = struct
+  type t = { setup_future_usage : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payment_method_options_wero"
+           (fun setup_future_usage -> { setup_future_usage })
+        |> Jsont.Object.mem "setup_future_usage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.setup_future_usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?setup_future_usage () = { setup_future_usage }
+end
+
 module Payment_method_options_zip = struct
   type t = { setup_future_usage : string option }
 
@@ -1767,7 +1799,7 @@ module Payment_intent_payment_method_options = struct
     card_present :
       Schemas_20d14b1e_8.Payment_method_options_card_present.t option;
     cashapp : Schemas_20d14b1e_8.Payment_method_options_cashapp.t option;
-    crypto : Schemas_20d14b1e_8.Payment_method_options_crypto.t option;
+    crypto : Payment_method_options_crypto.t option;
     customer_balance : Payment_method_options_customer_balance.t option;
     eps : Payment_intent_payment_method_options_eps.t option;
     fpx : Payment_method_options_fpx.t option;
@@ -1818,6 +1850,7 @@ module Payment_intent_payment_method_options = struct
     us_bank_account :
       Payment_intent_payment_method_options_us_bank_account.t option;
     wechat_pay : Payment_method_options_wechat_pay.t option;
+    wero : Payment_method_options_wero.t option;
     zip : Payment_method_options_zip.t option;
   }
 
@@ -1883,6 +1916,7 @@ module Payment_intent_payment_method_options = struct
              upi
              us_bank_account
              wechat_pay
+             wero
              zip
            ->
              {
@@ -1943,6 +1977,7 @@ module Payment_intent_payment_method_options = struct
                upi;
                us_bank_account;
                wechat_pay;
+               wero;
                zip;
              })
         |> Jsont.Object.mem "acss_debit"
@@ -2033,8 +2068,7 @@ module Payment_intent_payment_method_options = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.cashapp)
         |> Jsont.Object.mem "crypto"
-             (Jsont.option
-                Schemas_20d14b1e_8.Payment_method_options_crypto.jsont)
+             (Jsont.option Payment_method_options_crypto.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.crypto)
         |> Jsont.Object.mem "customer_balance"
@@ -2208,6 +2242,10 @@ module Payment_intent_payment_method_options = struct
              (Jsont.option Payment_method_options_wechat_pay.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.wechat_pay)
+        |> Jsont.Object.mem "wero"
+             (Jsont.option Payment_method_options_wero.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wero)
         |> Jsont.Object.mem "zip"
              (Jsont.option Payment_method_options_zip.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2221,7 +2259,7 @@ module Payment_intent_payment_method_options = struct
       ?link ?mb_way ?mobilepay ?multibanco ?naver_pay ?nz_bank_account ?oxxo
       ?p24 ?pay_by_bank ?payco ?paynow ?paypal ?paypay ?payto ?pix ?promptpay
       ?revolut_pay ?samsung_pay ?satispay ?scalapay ?sepa_debit ?sequra ?sofort
-      ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay ?zip () =
+      ?sunbit ?swish ?twint ?upi ?us_bank_account ?wechat_pay ?wero ?zip () =
     {
       acss_debit;
       affirm;
@@ -2280,6 +2318,7 @@ module Payment_intent_payment_method_options = struct
       upi;
       us_bank_account;
       wechat_pay;
+      wero;
       zip;
     }
 end
@@ -3312,71 +3351,5 @@ struct
         (Jsont.map
            ~kind:
              "Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_electronic_commerce_indicator"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-struct
-  type t = Low_risk | None | Other of string
-
-  let of_string = function
-    | "low_risk" -> Low_risk
-    | "none" -> None
-    | s -> Other s
-
-  let to_string = function
-    | Low_risk -> "low_risk"
-    | None -> "none"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator"
-           ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module
-  Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-struct
-  type t =
-    | Abandoned
-    | Bypassed
-    | Canceled
-    | Card_not_enrolled
-    | Network_not_supported
-    | Protocol_error
-    | Rejected
-    | Other of string
-
-  let of_string = function
-    | "abandoned" -> Abandoned
-    | "bypassed" -> Bypassed
-    | "canceled" -> Canceled
-    | "card_not_enrolled" -> Card_not_enrolled
-    | "network_not_supported" -> Network_not_supported
-    | "protocol_error" -> Protocol_error
-    | "rejected" -> Rejected
-    | s -> Other s
-
-  let to_string = function
-    | Abandoned -> "abandoned"
-    | Bypassed -> "bypassed"
-    | Canceled -> "canceled"
-    | Card_not_enrolled -> "card_not_enrolled"
-    | Network_not_supported -> "network_not_supported"
-    | Protocol_error -> "protocol_error"
-    | Rejected -> "rejected"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map
-           ~kind:
-             "Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason"
            ~dec:of_string ~enc:to_string Jsont.string))
 end

@@ -971,6 +971,21 @@ module Create_body_wechat_pay : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the {{:https://docs.stripe.com/payments/wero} Wero} payment method. *)
+module Create_body_wero : sig
+  type t = {
+    display_preference : Create_body_eps_display_preference.t option;
+        (** Whether or not the payment method should be displayed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?display_preference:Create_body_eps_display_preference.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Zip gives your customers a way to split purchases over a series of payments. Check this {{:https://docs.stripe.com/payments/zip} page} for more details like country availability. *)
 module Create_body_zip : sig
   type t = {
@@ -1246,6 +1261,10 @@ Stripe users in the United States can accept ACH direct debit payments from cust
         (** Fields [wechat_pay][...], in the deepObject style.
 
 WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this {{:https://docs.stripe.com/payments/wechat-pay} page} for more details. *)
+    wero : Create_body_wero.t option;
+        (** Fields [wero][...], in the deepObject style.
+
+Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the {{:https://docs.stripe.com/payments/wero} Wero} payment method. *)
     zip : Create_body_zip.t option;
         (** Fields [zip][...], in the deepObject style.
 
@@ -1320,6 +1339,7 @@ Zip gives your customers a way to split purchases over a series of payments. Che
     ?upi:Create_body_upi.t ->
     ?us_bank_account:Create_body_us_bank_account.t ->
     ?wechat_pay:Create_body_wechat_pay.t ->
+    ?wero:Create_body_wero.t ->
     ?zip:Create_body_zip.t ->
     unit ->
     t
@@ -1586,6 +1606,10 @@ Stripe users in the United States can accept ACH direct debit payments from cust
         (** Fields [wechat_pay][...], in the deepObject style.
 
 WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this {{:https://docs.stripe.com/payments/wechat-pay} page} for more details. *)
+    wero : Create_body_wero.t option;
+        (** Fields [wero][...], in the deepObject style.
+
+Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the {{:https://docs.stripe.com/payments/wero} Wero} payment method. *)
     zip : Create_body_zip.t option;
         (** Fields [zip][...], in the deepObject style.
 
@@ -1660,6 +1684,7 @@ Zip gives your customers a way to split purchases over a series of payments. Che
     ?upi:Create_body_upi.t ->
     ?us_bank_account:Create_body_us_bank_account.t ->
     ?wechat_pay:Create_body_wechat_pay.t ->
+    ?wero:Create_body_wero.t ->
     ?zip:Create_body_zip.t ->
     unit ->
     t

@@ -1321,7 +1321,7 @@ module Payment_method_details_card_wallet : sig
     dynamic_last4 : string option;
         (** (For tokenized numbers only.) The last four digits of the device account number. *)
     google_pay :
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t option;
+      Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay.t option;
     link : Payment_method_details_card_wallet_link.t option;
     masterpass : Payment_method_details_card_wallet_masterpass.t option;
     samsung_pay : Payment_method_details_card_wallet_samsung_pay.t option;
@@ -1339,7 +1339,7 @@ module Payment_method_details_card_wallet : sig
     ?apple_pay:Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay.t ->
     ?dynamic_last4:string ->
     ?google_pay:
-      Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay.t ->
+      Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay.t ->
     ?link:Payment_method_details_card_wallet_link.t ->
     ?masterpass:Payment_method_details_card_wallet_masterpass.t ->
     ?samsung_pay:Payment_method_details_card_wallet_samsung_pay.t ->

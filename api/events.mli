@@ -4,10 +4,10 @@
 
 (** {1 Types} *)
 
-module Event = Schemas_events_9.Event
-module Event_type = Schemas_events_9.Event_type
-module Notification_event_data = Schemas_events_9.Notification_event_data
-module Notification_event_request = Schemas_events_9.Notification_event_request
+module Event = Schemas_events_11.Event
+module Event_type = Schemas_events_11.Event_type
+module Notification_event_data = Schemas_events_11.Notification_event_data
+module Notification_event_request = Schemas_events_11.Notification_event_request
 
 (** An alternative of {!List_created.t}. *)
 module List_created_range_query_specs : sig

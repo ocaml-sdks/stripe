@@ -50,7 +50,7 @@ module Billing_credit_balance_summary : sig
         (** The customer the balance is for. *)
     customer_account : string option;  (** The account the balance is for. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -81,7 +81,7 @@ module Billing_meter_event : sig
         (** The name of the meter event. Corresponds with the [event_name] field on a meter. *)
     identifier : string;  (** A unique identifier for the event. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -152,7 +152,7 @@ module Billing_meter_event_adjustment : sig
     event_name : string;
         (** The name of the meter event. Corresponds with the [event_name] field on a meter. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -186,12 +186,12 @@ Note: Meters events are aggregated asynchronously so the meter event summaries p
 module Billing_meter_event_summary : sig
   type t = {
     aggregated_value : float;
-        (** Aggregated value of all the events within [start_time] (inclusive) and [end_time] (inclusive). The aggregation strategy is defined on meter via [default_aggregation]. *)
+        (** Aggregated value of all the events within [start_time] (inclusive) and [end_time] (exclusive). The aggregation strategy is defined on meter via [default_aggregation]. *)
     end_time : Ptime.t option;
         (** End timestamp for this event summary (exclusive). Must be aligned with minute boundaries. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     meter : string;  (** The meter associated with this event summary. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.

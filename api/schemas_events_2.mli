@@ -168,7 +168,7 @@ module Financial_connections_authorization : sig
     institution_name : string;
         (** The name of the institution that this authorization belongs to. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -835,7 +835,7 @@ module Invoice_payment_paid : sig
         (** Invoice Payments represent payments made against invoices. Invoice Payments can be accessed in two ways:
 
 {ol
-{- By expanding the [payments] field on the {{:https://docs.stripe.com/api#invoice} Invoice} resource.}
+{- By expanding the [payments] field on the {{:https://docs.stripe.com/api/invoices/object#invoice_object-payments} Invoice} resource.}
 {- By using the Invoice Payment retrieve and list endpoints.}}
 
 Invoice Payments include the mapping between payment objects, such as Payment Intent, and Invoices. This resource and its endpoints allows you to easily track if a payment is associated with a specific invoice and monitor the allocation details of the payments. *)

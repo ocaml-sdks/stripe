@@ -67,7 +67,7 @@ module Update_feature_body : sig
     active : bool option;
         (** Field [active].
 
-Inactive features cannot be attached to new products and will not be returned from the features list endpoint. *)
+Inactive features cannot be attached to new products. The features list endpoint returns them unless you set [archived] to [false]. *)
     expand : string list option;
         (** Fields [expand][...], in the deepObject style.
 

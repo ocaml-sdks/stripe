@@ -2,6 +2,84 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** The customer's tax exempt status. Until the invoice is finalized, this field will equal [customer.tax_exempt]. Once the invoice is finalized, this field will no longer be updated.
+
+@canonical Stripe_api.Invoice_customer_tax_exempt *)
+module Invoice_customer_tax_exempt : sig
+  type t =
+    | Exempt
+    | None
+    | Reverse
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [customer_tax_ids] member of {!Stripe_api.Invoice.t}.
+
+@canonical Stripe_api.Invoices_resource_invoice_tax_id *)
+module Invoices_resource_invoice_tax_id : sig
+  type t = {
+    type_ : Schemas_b702fac3.Invoices_resource_invoice_tax_id_type.t;
+        (** The type of the tax ID, one of [ad_nrt], [ar_cuit], [eu_vat], [bo_tin], [br_cnpj], [br_cpf], [cn_tin], [co_nit], [cr_tin], [do_rcn], [ec_ruc], [eu_oss_vat], [hr_oib], [pe_ruc], [ro_tin], [rs_pib], [sv_nit], [uy_ruc], [ve_rif], [vn_tin], [gb_vat], [nz_gst], [au_abn], [au_arn], [in_gst], [no_vat], [no_voec], [za_vat], [ch_vat], [mx_rfc], [sg_uen], [ru_inn], [ru_kpp], [ca_bn], [hk_br], [es_cif], [pl_nip], [it_cf], [fo_vat], [gi_tin], [py_ruc], [tw_vat], [th_vat], [jp_cn], [jp_rn], [jp_trn], [li_uid], [li_vat], [lk_vat], [my_itn], [us_ein], [kr_brn], [ca_qst], [ca_gst_hst], [ca_pst_bc], [ca_pst_mb], [ca_pst_sk], [my_sst], [sg_gst], [ae_trn], [cl_tin], [sa_vat], [id_npwp], [my_frp], [il_vat], [ge_vat], [ua_vat], [is_vat], [bg_uic], [hu_tin], [si_tin], [ke_pin], [tr_tin], [eg_tin], [ph_tin], [al_tin], [bh_vat], [kz_bin], [ng_tin], [om_vat], [de_stn], [ch_uid], [tz_vat], [uz_vat], [uz_tin], [md_vat], [ma_vat], [by_tin], [ao_tin], [bs_tin], [bb_tin], [cd_nif], [mr_nif], [me_pib], [zw_tin], [ba_tin], [gn_nif], [mk_vat], [sr_fin], [sn_ninea], [am_tin], [np_pan], [tj_tin], [ug_tin], [zm_tin], [kh_tin], [aw_tin], [az_tin], [bd_bin], [au_acn], [nz_bn], [pt_nif], [cz_dic], [fr_siret], [fr_siren], [fr_spi], [sm_coe], [tt_vat], [tt_bir], [mu_vat], [mz_nuit], [au_wpn], [md_cf], [is_kt], [bj_ifu], [et_tin], [kg_tin], [la_tin], [cm_niu], [cv_nif], [bf_ifu], [ic_nif], [gh_tin], [bw_vat], [ci_vat], or [unknown] *)
+    value : string option;  (** The value of the tax ID. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:Schemas_b702fac3.Invoices_resource_invoice_tax_id_type.t ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [credited_items] member of {!Stripe_api.Billing_bill_resource_invoicing_lines_common_proration_details.t}.
+
+@canonical Stripe_api.Billing_bill_resource_invoicing_lines_common_credited_items *)
+module Billing_bill_resource_invoicing_lines_common_credited_items : sig
+  type t = {
+    invoice : string;  (** Invoice containing the credited invoice line items *)
+    invoice_line_items : string list;  (** Credited invoice line items *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : invoice:string -> invoice_line_items:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [proration_details] member of {!Stripe_api.Billing_bill_resource_invoicing_lines_parents_invoice_line_item_invoice_item_parent.t}.
+
+@canonical Stripe_api.Billing_bill_resource_invoicing_lines_common_proration_details *)
+module Billing_bill_resource_invoicing_lines_common_proration_details : sig
+  type t = {
+    credited_items :
+      Billing_bill_resource_invoicing_lines_common_credited_items.t option;
+        (** For a credit proration [line_item], the original debit line_items to which the credit proration applies. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?credited_items:
+      Billing_bill_resource_invoicing_lines_common_credited_items.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [invoice_item_details] member of {!Stripe_api.Billing_bill_resource_invoicing_lines_parents_invoice_line_item_parent.t}.
 
 @canonical Stripe_api.Billing_bill_resource_invoicing_lines_parents_invoice_line_item_invoice_item_parent *)
@@ -12,10 +90,7 @@ module
         (** The invoice item that generated this line item *)
     proration : bool;  (** Whether this is a proration *)
     proration_details :
-      Schemas_20d14b1e_11
-      .Billing_bill_resource_invoicing_lines_common_proration_details
-      .t
-      option;
+      Billing_bill_resource_invoicing_lines_common_proration_details.t option;
         (** Additional details for proration line items *)
     subscription : string option;
         (** The subscription that the invoice item belongs to *)
@@ -28,9 +103,7 @@ module
     invoice_item:string ->
     proration:bool ->
     ?proration_details:
-      Schemas_20d14b1e_11
-      .Billing_bill_resource_invoicing_lines_common_proration_details
-      .t ->
+      Billing_bill_resource_invoicing_lines_common_proration_details.t ->
     ?subscription:string ->
     unit ->
     t
@@ -47,10 +120,7 @@ module
         (** The invoice item that generated this line item *)
     proration : bool;  (** Whether this is a proration *)
     proration_details :
-      Schemas_20d14b1e_11
-      .Billing_bill_resource_invoicing_lines_common_proration_details
-      .t
-      option;
+      Billing_bill_resource_invoicing_lines_common_proration_details.t option;
         (** Additional details for proration line items *)
     subscription : string option;
         (** The subscription that the subscription item belongs to *)
@@ -65,9 +135,7 @@ module
     ?invoice_item:string ->
     proration:bool ->
     ?proration_details:
-      Schemas_20d14b1e_11
-      .Billing_bill_resource_invoicing_lines_common_proration_details
-      .t ->
+      Billing_bill_resource_invoicing_lines_common_proration_details.t ->
     ?subscription:string ->
     subscription_item:string ->
     unit ->
@@ -159,7 +227,7 @@ module Billing_credit_grants_resource_monetary_amount : sig
   type t = {
     currency : string;
         (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
-    value : int64;  (** A positive integer representing the amount. *)
+    value : int64;  (** A non-negative integer representing the amount. *)
   }
 
   val jsont : t Jsont.t
@@ -331,7 +399,7 @@ module Billing_clocks_resource_status_details_status_details : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
+(** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
 
 @canonical Stripe_api.Test_helpers_test_clock *)
 module Test_helpers_test_clock : sig
@@ -344,7 +412,7 @@ module Test_helpers_test_clock : sig
         (** Time at which all objects belonging to this clock are frozen. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     name : string option;  (** The custom name supplied at creation. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
@@ -379,7 +447,7 @@ module Billing_credit_grant_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -413,7 +481,7 @@ module Billing_credit_balance_transaction_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1656,7 +1724,7 @@ module Invoices_resource_shipping_cost : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The status of the invoice, one of [draft], [open], [paid], [uncollectible], or [void]. {{:https://docs.stripe.com/billing/invoices/workflow#workflow-overview} Learn more}
+(** The status of the invoice, one of [draft], [open], [paid], [uncollectible], or [void]. {{:https://docs.stripe.com/invoicing/overview#invoice-statuses} Learn more}
 
 @canonical Stripe_api.Invoice_status *)
 module Invoice_status : sig
@@ -1766,7 +1834,7 @@ module Invoice_test_clock : sig
   type t =
     | String of string
     | Test_helpers_test_clock of Test_helpers_test_clock.t
-        (** A test clock enables deterministic control over objects in testmode. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
+        (** A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances, you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1810,6 +1878,60 @@ module Invoice_threshold_reason : sig
     item_reasons:Invoice_item_threshold_reason.t list ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Either [charge_automatically], or [send_invoice]. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as [active].
+
+@canonical Stripe_api.Subscription_collection_method *)
+module Subscription_collection_method : sig
+  type t =
+    | Charge_automatically
+    | Send_invoice
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [billing_thresholds] member of {!Stripe_api.Subscription_item.t}.
+
+@canonical Stripe_api.Subscription_item_billing_thresholds *)
+module Subscription_item_billing_thresholds : sig
+  type t = {
+    usage_gte : int64 option;
+        (** Usage threshold that triggers the subscription to create an invoice *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?usage_gte:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The current trial attached to the subscription item.
+
+@canonical Stripe_api.Subscriptions_trials_resource_current_trial *)
+module Subscriptions_trials_resource_current_trial : sig
+  type t = {
+    end_date : Ptime.t option;  (** The time the current trial ends. *)
+    start_date : Ptime.t option;  (** The time the current trial started. *)
+    trial_offer : string;
+        (** The Trial Offer ID applied to the subscription item. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?end_date:Ptime.t -> ?start_date:Ptime.t -> trial_offer:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2162,178 +2284,4 @@ module Subscription_payment_method_options_upi : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [payment_method_options] member of {!Stripe_api.Subscriptions_resource_payment_settings.t}.
-
-@canonical Stripe_api.Subscriptions_resource_payment_method_options *)
-module Subscriptions_resource_payment_method_options : sig
-  type t = {
-    acss_debit : Invoice_payment_method_options_acss_debit.t option;
-        (** This sub-hash contains details about the Canadian pre-authorized debit payment method options to pass to invoices created by the subscription. *)
-    bancontact : Invoice_payment_method_options_bancontact.t option;
-        (** This sub-hash contains details about the Bancontact payment method options to pass to invoices created by the subscription. *)
-    billie : Subscription_payment_method_options_billie.t option;
-        (** This sub-hash contains details about the Billie payment method options to pass to invoices created by the subscription. *)
-    blik : Subscription_payment_method_options_blik.t option;
-        (** This sub-hash contains details about the Blik payment method options to pass to invoices created by the subscription. *)
-    card : Subscription_payment_method_options_card.t option;
-        (** This sub-hash contains details about the Card payment method options to pass to invoices created by the subscription. *)
-    customer_balance : Invoice_payment_method_options_customer_balance.t option;
-        (** This sub-hash contains details about the Bank transfer payment method options to pass to invoices created by the subscription. *)
-    konbini : Invoice_payment_method_options_konbini.t option;
-        (** This sub-hash contains details about the Konbini payment method options to pass to invoices created by the subscription. *)
-    payto : Invoice_payment_method_options_payto.t option;
-        (** This sub-hash contains details about the PayTo payment method options to pass to invoices created by the subscription. *)
-    pix : Subscription_payment_method_options_pix.t option;
-        (** This sub-hash contains details about the Pix payment method options to pass to invoices created by the subscription. *)
-    sepa_debit : Subscription_payment_method_options_sepa_debit.t option;
-        (** This sub-hash contains details about the SEPA Direct Debit payment method options to pass to invoices created by the subscription. *)
-    upi : Subscription_payment_method_options_upi.t option;
-        (** This sub-hash contains details about the UPI payment method options to pass to invoices created by the subscription. *)
-    us_bank_account : Invoice_payment_method_options_us_bank_account.t option;
-        (** This sub-hash contains details about the ACH direct debit payment method options to pass to invoices created by the subscription. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?acss_debit:Invoice_payment_method_options_acss_debit.t ->
-    ?bancontact:Invoice_payment_method_options_bancontact.t ->
-    ?billie:Subscription_payment_method_options_billie.t ->
-    ?blik:Subscription_payment_method_options_blik.t ->
-    ?card:Subscription_payment_method_options_card.t ->
-    ?customer_balance:Invoice_payment_method_options_customer_balance.t ->
-    ?konbini:Invoice_payment_method_options_konbini.t ->
-    ?payto:Invoice_payment_method_options_payto.t ->
-    ?pix:Subscription_payment_method_options_pix.t ->
-    ?sepa_debit:Subscription_payment_method_options_sepa_debit.t ->
-    ?upi:Subscription_payment_method_options_upi.t ->
-    ?us_bank_account:Invoice_payment_method_options_us_bank_account.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Configure whether Stripe updates [subscription.default_payment_method] when payment succeeds. Defaults to [off].
-
-@canonical Stripe_api.Subscriptions_resource_payment_settings_save_default_payment_method *)
-module Subscriptions_resource_payment_settings_save_default_payment_method : sig
-  type t =
-    | Off
-    | On_subscription
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [payment_settings] member of {!Stripe_api.Subscription.t}.
-
-@canonical Stripe_api.Subscriptions_resource_payment_settings *)
-module Subscriptions_resource_payment_settings : sig
-  type t = {
-    payment_method_options :
-      Subscriptions_resource_payment_method_options.t option;
-        (** Payment-method-specific configuration to provide to invoices created by the subscription. *)
-    payment_method_types :
-      Invoices_payment_settings_payment_method_types_item.t list option;
-        (** The list of payment method types to provide to every invoice created by the subscription. If not set, Stripe attempts to automatically determine the types to use by looking at the invoice’s default payment method, the subscription’s default payment method, the customer’s default payment method, and your {{:https://dashboard.stripe.com/settings/billing/invoice} invoice template settings}. *)
-    save_default_payment_method :
-      Subscriptions_resource_payment_settings_save_default_payment_method.t
-      option;
-        (** Configure whether Stripe updates [subscription.default_payment_method] when payment succeeds. Defaults to [off]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?payment_method_options:Subscriptions_resource_payment_method_options.t ->
-    ?payment_method_types:
-      Invoices_payment_settings_payment_method_types_item.t list ->
-    ?save_default_payment_method:
-      Subscriptions_resource_payment_settings_save_default_payment_method.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Specifies invoicing frequency. Either [day], [week], [month] or [year].
-
-@canonical Stripe_api.Subscription_pending_invoice_item_interval_interval *)
-module Subscription_pending_invoice_item_interval_interval : sig
-  type t =
-    | Day
-    | Month
-    | Week
-    | Year
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [pending_invoice_item_interval] member of {!Stripe_api.Subscription.t}.
-
-@canonical Stripe_api.Subscription_pending_invoice_item_interval *)
-module Subscription_pending_invoice_item_interval : sig
-  type t = {
-    interval : Subscription_pending_invoice_item_interval_interval.t;
-        (** Specifies invoicing frequency. Either [day], [week], [month] or [year]. *)
-    interval_count : int;
-        (** The number of intervals between invoices. For example, [interval=month] and [interval_count=3] bills every 3 months. Maximum of one year interval allowed (1 year, 12 months, or 52 weeks). *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    interval:Subscription_pending_invoice_item_interval_interval.t ->
-    interval_count:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [presentment_details] member of {!Stripe_api.Subscription.t}.
-
-@canonical Stripe_api.Subscriptions_resource_subscription_presentment_details *)
-module Subscriptions_resource_subscription_presentment_details : sig
-  type t = {
-    presentment_currency : string;  (** Currency used for customer payments. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : presentment_currency:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ID of the Connect Application that created the schedule.
-
-@canonical Stripe_api.Subscription_schedule_2_application *)
-module Subscription_schedule_2_application : sig
-  type t =
-    | String of string
-    | Application of Schemas_d504134a.Application.t
-    | Deleted_application of Schemas_d504134a.Deleted_application.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

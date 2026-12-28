@@ -8,7 +8,10 @@
 module Funding_instructions_bank_transfer_type : sig
   type t =
     | Eu_bank_transfer
+    | Gb_bank_transfer
     | Jp_bank_transfer
+    | Mx_bank_transfer
+    | Us_bank_transfer
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -62,7 +65,7 @@ module Funding_instructions : sig
 
 Always ["bank_transfer"]: [make] sets it. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 

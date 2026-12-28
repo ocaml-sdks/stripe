@@ -25,6 +25,25 @@ module Tax_rate_jurisdiction_level : sig
   (** JSON codec. *)
 end
 
+(** Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe Tax, this value can be [null] when no tax applies to the location. For all other tax rates, the value is always [percentage].
+
+@canonical Stripe_api.Tax_rate_rate_type *)
+module Tax_rate_rate_type : sig
+  type t =
+    | Flat_amount
+    | Percentage
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The high-level tax type, such as [vat] or [sales_tax].
 
 @canonical Stripe_api.Tax_rate_tax_type *)
@@ -99,7 +118,7 @@ module Tax_rate : sig
     jurisdiction_level : Tax_rate_jurisdiction_level.t option;
         (** The level of the jurisdiction that imposes this tax rate. Will be [null] for manually defined tax rates. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -108,8 +127,8 @@ module Tax_rate : sig
 Always ["tax_rate"]: [make] sets it. *)
     percentage : float;
         (** Tax rate percentage out of 100. For tax calculations with automatic_tax\[enabled\]=true, this percentage includes the statutory tax rate of non-taxable jurisdictions. *)
-    rate_type : Schemas_62558ef1.Tax_rate_rate_type.t option;
-        (** Indicates the type of tax rate applied to the taxable amount. This value can be [null] when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax. *)
+    rate_type : Tax_rate_rate_type.t option;
+        (** Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe Tax, this value can be [null] when no tax applies to the location. For all other tax rates, the value is always [percentage]. *)
     state : string option;
         (** {{:https://en.wikipedia.org/wiki/ISO_3166-2} ISO 3166-2 subdivision code}, without country prefix. For example, "NY" for New York, United States. *)
     tax_type : Tax_rate_tax_type.t option;
@@ -134,7 +153,7 @@ Always ["tax_rate"]: [make] sets it. *)
     livemode:bool ->
     ?metadata:string Openapi_runtime.String_map.t ->
     percentage:float ->
-    ?rate_type:Schemas_62558ef1.Tax_rate_rate_type.t ->
+    ?rate_type:Tax_rate_rate_type.t ->
     ?state:string ->
     ?tax_type:Tax_rate_tax_type.t ->
     unit ->

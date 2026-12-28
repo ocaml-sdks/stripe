@@ -232,6 +232,9 @@ module Account_capabilities_us_bank_account_ach_payments =
 module Account_capabilities_us_bank_transfer_payments =
   Schemas_20d14b1e.Account_capabilities_us_bank_transfer_payments
 
+module Account_capabilities_vipps_payments =
+  Schemas_20d14b1e.Account_capabilities_vipps_payments
+
 module Account_capabilities_wero_payments =
   Schemas_20d14b1e.Account_capabilities_wero_payments
 
@@ -352,7 +355,7 @@ module Amazon_pay_underlying_payment_method_funding_details =
 
 module Api_errors = Schemas_20d14b1e_13.Api_errors
 module Api_errors_code = Schemas_20d14b1e_3.Api_errors_code
-module Api_errors_type = Schemas_20d14b1e_10.Api_errors_type
+module Api_errors_type = Schemas_20d14b1e_11.Api_errors_type
 module Application = Schemas_d504134a.Application
 module Application_fee = Schemas_20d14b1e_13.Application_fee
 module Application_fee_account = Schemas_20d14b1e_13.Application_fee_account
@@ -391,11 +394,11 @@ module Bank_account_account = Schemas_20d14b1e_13.Bank_account_account
 module Bank_account_customer = Schemas_20d14b1e_13.Bank_account_customer
 
 module Billing_bill_resource_invoicing_lines_common_credited_items =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_credited_items
 
 module Billing_bill_resource_invoicing_lines_common_proration_details =
-  Schemas_20d14b1e_11
+  Schemas_20d14b1e_12
   .Billing_bill_resource_invoicing_lines_common_proration_details
 
 module
@@ -652,7 +655,7 @@ module Customer_acceptance = Schemas_20d14b1e_2.Customer_acceptance
 module Customer_acceptance_type = Schemas_20d14b1e_2.Customer_acceptance_type
 
 module Customer_balance_customer_balance_settings =
-  Schemas_20d14b1e.Customer_balance_customer_balance_settings
+  Schemas_20d14b1e_2.Customer_balance_customer_balance_settings
 
 module Customer_balance_customer_balance_settings_reconciliation_mode =
   Schemas_20d14b1e
@@ -793,8 +796,11 @@ module Deleted_tax_id = Schemas_20d14b1e_11.Deleted_tax_id
 module Deleted_terminal_configuration =
   Schemas_terminal.Deleted_terminal_configuration
 
+module Deleted_terminal_device_deploy_group =
+  Schemas_terminal.Deleted_terminal_device_deploy_group
+
 module Deleted_terminal_location = Schemas_terminal.Deleted_terminal_location
-module Deleted_terminal_reader = Schemas_terminal.Deleted_terminal_reader
+module Deleted_terminal_reader = Schemas_e3c2d5c4.Deleted_terminal_reader
 
 module Destination_details_unimplemented =
   Schemas_20d14b1e_3.Destination_details_unimplemented
@@ -873,6 +879,9 @@ module Dispute_evidence_customer_signature =
 
 module Dispute_evidence_details = Schemas_20d14b1e_4.Dispute_evidence_details
 
+module Dispute_evidence_details_appeal_method =
+  Schemas_20d14b1e_4.Dispute_evidence_details_appeal_method
+
 module Dispute_evidence_details_submission_method =
   Schemas_20d14b1e_4.Dispute_evidence_details_submission_method
 
@@ -932,7 +941,7 @@ module Dispute_visa_compelling_evidence3_disputed_transaction =
 
 module
   Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services =
-  Schemas_20d14b1e_3
+  Schemas_20d14b1e_4
   .Dispute_visa_compelling_evidence3_disputed_transaction_merchandise_or_services
 
 module Dispute_visa_compelling_evidence3_prior_undisputed_transaction =
@@ -1005,7 +1014,7 @@ module Invoice_collection_method = Schemas_20d14b1e_11.Invoice_collection_method
 module Invoice_customer = Schemas_20d14b1e_13.Invoice_customer
 
 module Invoice_customer_tax_exempt =
-  Schemas_20d14b1e_11.Invoice_customer_tax_exempt
+  Schemas_20d14b1e_12.Invoice_customer_tax_exempt
 
 module Invoice_default_payment_method =
   Schemas_20d14b1e_13.Invoice_default_payment_method
@@ -1191,7 +1200,7 @@ module Invoices_resource_invoice_rendering =
   Schemas_20d14b1e_12.Invoices_resource_invoice_rendering
 
 module Invoices_resource_invoice_tax_id =
-  Schemas_20d14b1e_11.Invoices_resource_invoice_tax_id
+  Schemas_20d14b1e_12.Invoices_resource_invoice_tax_id
 
 module Invoices_resource_invoice_tax_id_type =
   Schemas_b702fac3.Invoices_resource_invoice_tax_id_type
@@ -1817,7 +1826,7 @@ module Mandate_type = Schemas_20d14b1e_2.Mandate_type
 module Mandate_upi = Schemas_20d14b1e_2.Mandate_upi
 module Mandate_upi_amount_type = Schemas_20d14b1e_2.Mandate_upi_amount_type
 module Mandate_us_bank_account = Schemas_20d14b1e_2.Mandate_us_bank_account
-module Networks = Schemas_20d14b1e_10.Networks
+module Networks = Schemas_20d14b1e_11.Networks
 module Offline_acceptance = Schemas_20d14b1e_2.Offline_acceptance
 module Online_acceptance = Schemas_20d14b1e_2.Online_acceptance
 module Package_dimensions = Schemas_dfb9ec2a.Package_dimensions
@@ -2259,7 +2268,7 @@ module Payment_intent_next_action_konbini_lawson =
   Schemas_20d14b1e_7.Payment_intent_next_action_konbini_lawson
 
 module Payment_intent_next_action_konbini_ministop =
-  Schemas_20d14b1e_7.Payment_intent_next_action_konbini_ministop
+  Schemas_20d14b1e_8.Payment_intent_next_action_konbini_ministop
 
 module Payment_intent_next_action_konbini_seicomart =
   Schemas_20d14b1e_8.Payment_intent_next_action_konbini_seicomart
@@ -2462,7 +2471,7 @@ module Payment_method_card_wallet =
   Schemas_20d14b1e_11.Payment_method_card_wallet
 
 module Payment_method_card_wallet_amex_express_checkout =
-  Schemas_20d14b1e_10.Payment_method_card_wallet_amex_express_checkout
+  Schemas_20d14b1e_11.Payment_method_card_wallet_amex_express_checkout
 
 module Payment_method_card_wallet_apple_pay =
   Schemas_20d14b1e_11.Payment_method_card_wallet_apple_pay
@@ -2600,7 +2609,7 @@ module Payment_method_details_card_wallet_apple_pay =
   Schemas_20d14b1e_2.Payment_method_details_card_wallet_apple_pay
 
 module Payment_method_details_card_wallet_google_pay =
-  Schemas_20d14b1e_2.Payment_method_details_card_wallet_google_pay
+  Schemas_20d14b1e_3.Payment_method_details_card_wallet_google_pay
 
 module Payment_method_details_card_wallet_link =
   Schemas_20d14b1e_6.Payment_method_details_card_wallet_link
@@ -2888,6 +2897,9 @@ module Payment_method_details_payment_record_us_bank_account_account_type =
 module Payment_method_details_payment_record_wechat_pay =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_wechat_pay
 
+module Payment_method_details_payment_record_wero =
+  Schemas_20d14b1e_10.Payment_method_details_payment_record_wero
+
 module Payment_method_details_payment_record_zip =
   Schemas_20d14b1e_10.Payment_method_details_payment_record_zip
 
@@ -2962,6 +2974,9 @@ module Payment_method_details_wechat =
 
 module Payment_method_details_wechat_pay =
   Schemas_20d14b1e_7.Payment_method_details_wechat_pay
+
+module Payment_method_details_wero =
+  Schemas_20d14b1e_7.Payment_method_details_wero
 
 module Payment_method_details_zip =
   Schemas_20d14b1e_7.Payment_method_details_zip
@@ -3065,7 +3080,7 @@ module Payment_method_options_cashapp =
   Schemas_20d14b1e_8.Payment_method_options_cashapp
 
 module Payment_method_options_crypto =
-  Schemas_20d14b1e_8.Payment_method_options_crypto
+  Schemas_20d14b1e_9.Payment_method_options_crypto
 
 module Payment_method_options_customer_balance =
   Schemas_20d14b1e_9.Payment_method_options_customer_balance
@@ -3193,6 +3208,9 @@ module Payment_method_options_wechat_pay =
 module Payment_method_options_wechat_pay_client =
   Schemas_20d14b1e_9.Payment_method_options_wechat_pay_client
 
+module Payment_method_options_wero =
+  Schemas_20d14b1e_9.Payment_method_options_wero
+
 module Payment_method_options_zip =
   Schemas_20d14b1e_9.Payment_method_options_zip
 
@@ -3250,6 +3268,7 @@ module Payment_method_us_bank_account_status_details =
   Schemas_20d14b1e_11.Payment_method_us_bank_account_status_details
 
 module Payment_method_wechat_pay = Schemas_20d14b1e_11.Payment_method_wechat_pay
+module Payment_method_wero = Schemas_20d14b1e_11.Payment_method_wero
 module Payment_method_zip = Schemas_20d14b1e_11.Payment_method_zip
 module Payment_record = Schemas_20d14b1e_13.Payment_record
 
@@ -3260,6 +3279,21 @@ module Payment_record_reported_by =
   Schemas_20d14b1e_10.Payment_record_reported_by
 
 module Payment_source = Schemas_20d14b1e_13.Payment_source
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card
+
+module
+  Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand =
+  Schemas_20d14b1e_10
+  .Payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card_brand
 
 module Payments_primitives_payment_records_resource_address =
   Schemas_20d14b1e_9.Payments_primitives_payment_records_resource_address
@@ -3366,12 +3400,12 @@ module
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_exemption_indicator
 
 module
   Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason =
-  Schemas_20d14b1e_9
+  Schemas_20d14b1e_10
   .Payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure_result_reason
 
 module
@@ -3832,7 +3866,7 @@ module Setup_intent_payment_method =
   Schemas_20d14b1e_13.Setup_intent_payment_method
 
 module Setup_intent_payment_method_options =
-  Schemas_20d14b1e_10.Setup_intent_payment_method_options
+  Schemas_20d14b1e_11.Setup_intent_payment_method_options
 
 module Setup_intent_payment_method_options_acss_debit =
   Schemas_20d14b1e_10.Setup_intent_payment_method_options_acss_debit
@@ -3917,7 +3951,7 @@ module Setup_intent_payment_method_options_us_bank_account =
 module Setup_intent_single_use_mandate =
   Schemas_20d14b1e_13.Setup_intent_single_use_mandate
 
-module Setup_intent_status = Schemas_20d14b1e_10.Setup_intent_status
+module Setup_intent_status = Schemas_20d14b1e_11.Setup_intent_status
 module Shipping = Schemas_81db516f.Shipping
 module Shipping_rate = Schemas_c863a4d9.Shipping_rate
 
@@ -4006,7 +4040,7 @@ module Subscription_billing_thresholds =
   Schemas_20d14b1e_11.Subscription_billing_thresholds
 
 module Subscription_collection_method =
-  Schemas_20d14b1e_11.Subscription_collection_method
+  Schemas_20d14b1e_12.Subscription_collection_method
 
 module Subscription_customer = Schemas_20d14b1e_13.Subscription_customer
 
@@ -4019,7 +4053,7 @@ module Subscription_default_source =
 module Subscription_item = Schemas_20d14b1e_13.Subscription_item
 
 module Subscription_item_billing_thresholds =
-  Schemas_20d14b1e_11.Subscription_item_billing_thresholds
+  Schemas_20d14b1e_12.Subscription_item_billing_thresholds
 
 module Subscription_items = Schemas_20d14b1e_13.Subscription_items
 
@@ -4068,10 +4102,10 @@ module Subscription_payment_method_options_upi =
   Schemas_20d14b1e_12.Subscription_payment_method_options_upi
 
 module Subscription_pending_invoice_item_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval
 
 module Subscription_pending_invoice_item_interval_interval =
-  Schemas_20d14b1e_12.Subscription_pending_invoice_item_interval_interval
+  Schemas_20d14b1e_13.Subscription_pending_invoice_item_interval_interval
 
 module Subscription_pending_setup_intent =
   Schemas_20d14b1e_13.Subscription_pending_setup_intent
@@ -4080,7 +4114,7 @@ module Subscription_schedule = Schemas_20d14b1e_13.Subscription_schedule
 module Subscription_schedule_2 = Schemas_20d14b1e_13.Subscription_schedule_2
 
 module Subscription_schedule_2_application =
-  Schemas_20d14b1e_12.Subscription_schedule_2_application
+  Schemas_20d14b1e_13.Subscription_schedule_2_application
 
 module Subscription_schedule_2_customer =
   Schemas_20d14b1e_13.Subscription_schedule_2_customer
@@ -4298,6 +4332,15 @@ module Subscriptions_resource_billing_schedules_bill_until_duration_interval =
 module Subscriptions_resource_billing_schedules_bill_until_type =
   Schemas_20d14b1e_11.Subscriptions_resource_billing_schedules_bill_until_type
 
+module Subscriptions_resource_collection_details =
+  Schemas_20d14b1e_13.Subscriptions_resource_collection_details
+
+module Subscriptions_resource_failed_invoice_finalization =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization
+
+module Subscriptions_resource_failed_invoice_finalization_invoice =
+  Schemas_20d14b1e_13.Subscriptions_resource_failed_invoice_finalization_invoice
+
 module Subscriptions_resource_pause_collection =
   Schemas_20d14b1e_12.Subscriptions_resource_pause_collection
 
@@ -4315,17 +4358,20 @@ module Subscriptions_resource_paused_status_details_subscription_type =
   .Subscriptions_resource_paused_status_details_subscription_type
 
 module Subscriptions_resource_payment_method_options =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_method_options
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_method_options
 
 module Subscriptions_resource_payment_settings =
-  Schemas_20d14b1e_12.Subscriptions_resource_payment_settings
+  Schemas_20d14b1e_13.Subscriptions_resource_payment_settings
 
 module Subscriptions_resource_payment_settings_save_default_payment_method =
-  Schemas_20d14b1e_12
+  Schemas_20d14b1e_13
   .Subscriptions_resource_payment_settings_save_default_payment_method
 
 module Subscriptions_resource_pending_update =
   Schemas_20d14b1e_13.Subscriptions_resource_pending_update
+
+module Subscriptions_resource_requires_attention =
+  Schemas_20d14b1e_13.Subscriptions_resource_requires_attention
 
 module Subscriptions_resource_status_details_public =
   Schemas_20d14b1e_13.Subscriptions_resource_status_details_public
@@ -4334,7 +4380,7 @@ module Subscriptions_resource_subscription_invoice_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_subscription_invoice_settings
 
 module Subscriptions_resource_subscription_presentment_details =
-  Schemas_20d14b1e_12.Subscriptions_resource_subscription_presentment_details
+  Schemas_20d14b1e_13.Subscriptions_resource_subscription_presentment_details
 
 module Subscriptions_resource_trial_settings_end_behavior =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_end_behavior
@@ -4347,7 +4393,7 @@ module Subscriptions_resource_trial_settings_trial_settings =
   Schemas_20d14b1e_13.Subscriptions_resource_trial_settings_trial_settings
 
 module Subscriptions_trials_resource_current_trial =
-  Schemas_20d14b1e_11.Subscriptions_trials_resource_current_trial
+  Schemas_20d14b1e_12.Subscriptions_trials_resource_current_trial
 
 module Subscriptions_trials_resource_end_behavior_missing_payment_method =
   Schemas_20d14b1e_13
@@ -4385,7 +4431,7 @@ module Tax_rate_flat_amount = Schemas_62558ef1.Tax_rate_flat_amount
 module Tax_rate_jurisdiction_level =
   Schemas_a6ac4c1d.Tax_rate_jurisdiction_level
 
-module Tax_rate_rate_type = Schemas_62558ef1.Tax_rate_rate_type
+module Tax_rate_rate_type = Schemas_a6ac4c1d.Tax_rate_rate_type
 module Tax_rate_tax_type = Schemas_a6ac4c1d.Tax_rate_tax_type
 module Terminal_configuration = Schemas_terminal.Terminal_configuration
 
@@ -4438,6 +4484,80 @@ module Terminal_configuration_configuration_resource_wifi_config_type =
   .Terminal_configuration_configuration_resource_wifi_config_type
 
 module Terminal_connection_token = Schemas_terminal.Terminal_connection_token
+module Terminal_deploy_plan = Schemas_terminal.Terminal_deploy_plan
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration
+
+module Terminal_deploy_plan_deploy_plan_resource_installation_status =
+  Schemas_terminal.Terminal_deploy_plan_deploy_plan_resource_installation_status
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2 =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2
+
+module
+  Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2_type
+
+module Terminal_deploy_plan_deploy_plan_resource_progress =
+  Schemas_terminal.Terminal_deploy_plan_deploy_plan_resource_progress
+
+module Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info =
+  Schemas_terminal.Terminal_deploy_plan_deploy_plan_resource_rollout_stage_info
+
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_uninstallation_status
+
+module Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress =
+  Schemas_terminal
+  .Terminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress
+
+module Terminal_deploy_plan_status =
+  Schemas_terminal.Terminal_deploy_plan_status
+
+module Terminal_device_asset = Schemas_terminal.Terminal_device_asset
+
+module Terminal_device_asset_device_asset_resource_android_apk =
+  Schemas_terminal.Terminal_device_asset_device_asset_resource_android_apk
+
+module Terminal_device_asset_status =
+  Schemas_terminal.Terminal_device_asset_status
+
+module Terminal_device_asset_version =
+  Schemas_8d56feb3.Terminal_device_asset_version
+
+module Terminal_device_asset_version_device_asset_version_resource_android_apk =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_android_apk
+
+module Terminal_device_asset_version_device_asset_version_resource_app_review =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_app_review
+
+module
+  Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status =
+  Schemas_8d56feb3
+  .Terminal_device_asset_version_device_asset_version_resource_app_review_p2pe_compliance_status
+
+module Terminal_device_asset_version_status =
+  Schemas_8d56feb3.Terminal_device_asset_version_status
+
+module Terminal_device_deploy_group =
+  Schemas_8d56feb3.Terminal_device_deploy_group
+
+module Terminal_device_deploy_group_compatible_device_types_item =
+  Schemas_8d56feb3.Terminal_device_deploy_group_compatible_device_types_item
+
+module Terminal_device_deploy_group_current_device_asset_versions_item =
+  Schemas_8d56feb3
+  .Terminal_device_deploy_group_current_device_asset_versions_item
+
 module Terminal_location = Schemas_8d56feb3.Terminal_location
 module Terminal_onboarding_link = Schemas_terminal.Terminal_onboarding_link
 
@@ -4447,7 +4567,16 @@ module Terminal_onboarding_link_apple_terms_and_conditions =
 module Terminal_onboarding_link_link_options =
   Schemas_terminal.Terminal_onboarding_link_link_options
 
+module Terminal_preferred_device_assets_v2 =
+  Schemas_8d56feb3.Terminal_preferred_device_assets_v2
+
+module Terminal_preferred_device_assets_v2_resource_android_apk =
+  Schemas_8d56feb3.Terminal_preferred_device_assets_v2_resource_android_apk
+
 module Terminal_reader = Schemas_8d56feb3.Terminal_reader
+
+module Terminal_reader_device_deploy_group =
+  Schemas_8d56feb3.Terminal_reader_device_deploy_group
 
 module Terminal_reader_device_type =
   Schemas_8d56feb3.Terminal_reader_device_type
@@ -4485,6 +4614,13 @@ module Terminal_reader_reader_resource_confirm_payment_intent_action =
 
 module Terminal_reader_reader_resource_custom_text =
   Schemas_8d56feb3.Terminal_reader_reader_resource_custom_text
+
+module Terminal_reader_reader_resource_deployment_details =
+  Schemas_8d56feb3.Terminal_reader_reader_resource_deployment_details
+
+module Terminal_reader_reader_resource_deployment_details_completion_status =
+  Schemas_8d56feb3
+  .Terminal_reader_reader_resource_deployment_details_completion_status
 
 module Terminal_reader_reader_resource_email =
   Schemas_8d56feb3.Terminal_reader_reader_resource_email
@@ -4563,6 +4699,9 @@ module Terminal_reader_reader_resource_set_reader_display_action =
 module Terminal_reader_reader_resource_signature =
   Schemas_8d56feb3.Terminal_reader_reader_resource_signature
 
+module Terminal_reader_reader_resource_software =
+  Schemas_8d56feb3.Terminal_reader_reader_resource_software
+
 module Terminal_reader_reader_resource_text =
   Schemas_8d56feb3.Terminal_reader_reader_resource_text
 
@@ -4607,7 +4746,7 @@ module Three_d_secure_details_result_reason =
 module Three_d_secure_details_version =
   Schemas_20d14b1e_2.Three_d_secure_details_version
 
-module Three_d_secure_usage = Schemas_20d14b1e_10.Three_d_secure_usage
+module Three_d_secure_usage = Schemas_20d14b1e_11.Three_d_secure_usage
 module Token_card_networks = Schemas_20d14b1e_2.Token_card_networks
 module Topup = Schemas_20d14b1e_13.Topup
 module Topup_balance_transaction = Schemas_20d14b1e_13.Topup_balance_transaction
@@ -4676,6 +4815,51 @@ end
 module Update_configuration_response = Get_configuration_response
 (** Response of {!val-update_configuration}. *)
 
+(** Type of the [status] parameter of {!val-list_deploy_plans}. *)
+module List_deploy_plans_status_item : sig
+  type t =
+    | Active
+    | Canceled
+    | Completed
+    | Paused
+    | Submitted
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [device_type] parameter of {!val-list_device_deploy_groups}. *)
+module List_device_deploy_groups_device_type : sig
+  type t =
+    | Stripe_s700
+    | Stripe_s700_devkit
+    | Stripe_s710
+    | Stripe_s710_devkit
+    | Stripe_t600
+    | Stripe_t600_devkit
+    | Verifone_ux700
+    | Verifone_ux700_devkit
+    | Verifone_v660p
+    | Verifone_v660p_devkit
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-get_location}. *)
 module Get_location_response : sig
   type t =
@@ -4692,6 +4876,48 @@ end
 
 module Update_location_response = Get_location_response
 (** Response of {!val-update_location}. *)
+
+(** Type of the [completion_statuses] member of {!List_readers_deployment_details.t}. *)
+module List_readers_deployment_details_completion_statuses_item : sig
+  type t =
+    | Deferred_battery_insufficient
+    | Deferred_user
+    | Failed_download
+    | Failed_install
+    | Failed_unknown
+    | Pending
+    | Served
+    | Success
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [deployment_details] parameter of {!val-list_readers}. *)
+module List_readers_deployment_details : sig
+  type t = {
+    completion_statuses :
+      List_readers_deployment_details_completion_statuses_item.t list;
+        (** Filters readers by deployment completion status *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    completion_statuses:
+      List_readers_deployment_details_completion_statuses_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
 
 (** Type of the [device_type] parameter of {!val-list_readers}. *)
 module List_readers_device_type : sig
@@ -4770,6 +4996,27 @@ module Update_reader_response = Get_reader_response
 
 module Cancel_action_reader_response = Get_reader_response
 (** Response of {!val-cancel_action_reader}. *)
+
+module Create_collect_input_response = Get_reader_response
+(** Response of {!val-create_collect_input}. *)
+
+module Collect_payment_method_reader_response = Get_reader_response
+(** Response of {!val-collect_payment_method_reader}. *)
+
+module Confirm_payment_intent_reader_response = Get_reader_response
+(** Response of {!val-confirm_payment_intent_reader}. *)
+
+module Process_payment_intent_reader_response = Get_reader_response
+(** Response of {!val-process_payment_intent_reader}. *)
+
+module Process_setup_intent_reader_response = Get_reader_response
+(** Response of {!val-process_setup_intent_reader}. *)
+
+module Refund_payment_reader_response = Get_reader_response
+(** Response of {!val-refund_payment_reader}. *)
+
+module Set_reader_display_reader_response = Get_reader_response
+(** Response of {!val-set_reader_display_reader}. *)
 
 (** An object containing device type specific settings for BBPOS WisePad 3 readers. *)
 module Create_configuration_body_bbpos_wisepad3 : sig
@@ -5579,7 +5826,7 @@ end
 module Create_configuration_body_wifi_wifi_enterprise_eap_peap : sig
   type t = {
     ca_certificate_file : string option;
-        (** A File ID representing a PEM file containing the server certificate *)
+        (** A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update. *)
     password : string;  (** Password for connecting to the WiFi network *)
     ssid : string;  (** Name of the WiFi network *)
     username : string;  (** Username for connecting to the WiFi network *)
@@ -6222,6 +6469,418 @@ The id of the location that this connection token is scoped to. If specified the
   (** A {!type-t}, from its fields. *)
 end
 
+(** Configuration for updates that become mandatory at a specified future time. *)
+module Create_deploy_plan_body_mandatory_update_configuration_deferred : sig
+  type t = {
+    mandatory_at : Ptime.t option;
+        (** A timestamp (measured in seconds since the Unix epoch) representing when the updates should be enforced. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?mandatory_at:Ptime.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Configuration for updates that become mandatory immediately. *)
+module Create_deploy_plan_body_mandatory_update_configuration_immediate : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configuration for updates that never become mandatory. *)
+module Create_deploy_plan_body_mandatory_update_configuration_never : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The type of mandatory update configuration. *)
+module Create_deploy_plan_body_mandatory_update_configuration_type : sig
+  type t =
+    | Deferred
+    | Immediate
+    | Never
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An object representing when updates should be enforced. Set [type] to [immediate], [deferred], or [never]. *)
+module Create_deploy_plan_body_mandatory_update_configuration : sig
+  type t = {
+    deferred :
+      Create_deploy_plan_body_mandatory_update_configuration_deferred.t option;
+        (** Configuration for updates that become mandatory at a specified future time. *)
+    immediate :
+      Create_deploy_plan_body_mandatory_update_configuration_immediate.t option;
+        (** Configuration for updates that become mandatory immediately. *)
+    never :
+      Create_deploy_plan_body_mandatory_update_configuration_never.t option;
+        (** Configuration for updates that never become mandatory. *)
+    type_ : Create_deploy_plan_body_mandatory_update_configuration_type.t;
+        (** The type of mandatory update configuration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?deferred:Create_deploy_plan_body_mandatory_update_configuration_deferred.t ->
+    ?immediate:
+      Create_deploy_plan_body_mandatory_update_configuration_immediate.t ->
+    ?never:Create_deploy_plan_body_mandatory_update_configuration_never.t ->
+    type_:Create_deploy_plan_body_mandatory_update_configuration_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Preferred Android APK device assets *)
+module Create_deploy_plan_body_preferred_device_assets_android_apk : sig
+  type t = {
+    default_launch_app : string option;
+        (** ID of the DeviceAsset for the app that launches automatically when the device starts *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?default_launch_app:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Preferred device assets to use for the deployment *)
+module Create_deploy_plan_body_preferred_device_assets : sig
+  type t = {
+    android_apk : Create_deploy_plan_body_preferred_device_assets_android_apk.t;
+        (** Preferred Android APK device assets *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    android_apk:Create_deploy_plan_body_preferred_device_assets_android_apk.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create_deploy_plan}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Create_deploy_plan_body : sig
+  type t = {
+    description : string option;
+        (** Field [description].
+
+Detailed explanation about changes introduced in the deploy plan *)
+    device_asset_versions_to_install : string list option;
+        (** Fields [device_asset_versions_to_install][...], in the deepObject style.
+
+A list of IDs of DeviceAssetVersion objects to install. *)
+    device_assets_to_uninstall : string list option;
+        (** Fields [device_assets_to_uninstall][...], in the deepObject style.
+
+A list of IDs of DeviceAsset objects to uninstall. Any version of this asset will be uninstalled. *)
+    device_deploy_group : string;
+        (** Field [device_deploy_group].
+
+The ID of DeviceDeployGroup to deploy asset versions to *)
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+    mandatory_update_configuration :
+      Create_deploy_plan_body_mandatory_update_configuration.t;
+        (** Fields [mandatory_update_configuration][...], in the deepObject style.
+
+An object representing when updates should be enforced. Set [type] to [immediate], [deferred], or [never]. *)
+    name : string option;
+        (** Field [name].
+
+Brief explanation about changes introduced in the deploy plan *)
+    preferred_device_assets :
+      Create_deploy_plan_body_preferred_device_assets.t option;
+        (** Fields [preferred_device_assets][...], in the deepObject style.
+
+Preferred device assets to use for the deployment *)
+    rollout_percentages : int64 list option;
+        (** Fields [rollout_percentages][...], in the deepObject style.
+
+Percentages that deploy plan should go through during rollout *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make :
+    ?description:string ->
+    ?device_asset_versions_to_install:string list ->
+    ?device_assets_to_uninstall:string list ->
+    device_deploy_group:string ->
+    ?expand:string list ->
+    mandatory_update_configuration:
+      Create_deploy_plan_body_mandatory_update_configuration.t ->
+    ?name:string ->
+    ?preferred_device_assets:Create_deploy_plan_body_preferred_device_assets.t ->
+    ?rollout_percentages:int64 list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-activate_deploy_plan}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Activate_deploy_plan_body : sig
+  type t = {
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make : ?expand:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-advance_deploy_plan}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Advance_deploy_plan_body : sig
+  type t = {
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+    target_rollout_percentage : int;
+        (** Field [target_rollout_percentage].
+
+Rollout percentage to which the deploy plan should advance. *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make : ?expand:string list -> target_rollout_percentage:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Field that contains app review related data *)
+module Create_device_asset_version_body_app_review : sig
+  type t = {
+    instructions : string option;
+        (** Optional instructions and test credentials for the app reviewer to complete review *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?instructions:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create_device_asset_version}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Create_device_asset_version_body : sig
+  type t = {
+    app_review : Create_device_asset_version_body_app_review.t option;
+        (** Fields [app_review][...], in the deepObject style.
+
+Field that contains app review related data *)
+    compatible_device_types : List_device_deploy_groups_device_type.t list;
+        (** Fields [compatible_device_types][...], in the deepObject style.
+
+List of compatible device types for this object *)
+    device_asset : string;
+        (** Field [device_asset].
+
+ID of this object's DeviceAsset *)
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+    file : string;
+        (** Field [file].
+
+ID of File object used to create this object *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make :
+    ?app_review:Create_device_asset_version_body_app_review.t ->
+    compatible_device_types:List_device_deploy_groups_device_type.t list ->
+    device_asset:string ->
+    ?expand:string list ->
+    file:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-update_device_asset_version}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Update_device_asset_version_body : sig
+  type t = {
+    app_review : Create_device_asset_version_body_app_review.t option;
+        (** Fields [app_review][...], in the deepObject style.
+
+Field that contains app review related data *)
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make :
+    ?app_review:Create_device_asset_version_body_app_review.t ->
+    ?expand:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Metadata about the DeviceAsset if the type is android_apk *)
+module Create_device_asset_body_android_apk : sig
+  type t = {
+    package_name : string;
+        (** The app's Android application ID. Must contain at least two dot-separated segments, each starting with an ASCII letter and containing only ASCII letters, digits, or underscores. Must be 95 characters or fewer. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : package_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create_device_asset}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Create_device_asset_body : sig
+  type t = {
+    android_apk : Create_device_asset_body_android_apk.t option;
+        (** Fields [android_apk][...], in the deepObject style.
+
+Metadata about the DeviceAsset if the type is android_apk *)
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+    name : string;  (** Field [name].
+
+Name of this DeviceAsset *)
+    type_ : string;
+        (** Field [type].
+
+Type of this DeviceAsset
+
+Always ["android_apk"]: [make] sets it. *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make :
+    ?android_apk:Create_device_asset_body_android_apk.t ->
+    ?expand:string list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create_device_deploy_group}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Create_device_deploy_group_body : sig
+  type t = {
+    compatible_device_types : List_device_deploy_groups_device_type.t list;
+        (** Fields [compatible_device_types][...], in the deepObject style.
+
+List of compatible device types for this device deploy group. *)
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+    is_default : bool option;
+        (** Field [is_default].
+
+Whether or not this is the default device deploy group. *)
+    name : string;  (** Field [name].
+
+Name of the device deploy group. *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make :
+    compatible_device_types:List_device_deploy_groups_device_type.t list ->
+    ?expand:string list ->
+    ?is_default:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-update_device_deploy_group}.
+
+Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
+module Update_device_deploy_group_body : sig
+  type t = {
+    compatible_device_types :
+      List_device_deploy_groups_device_type.t list option;
+        (** Fields [compatible_device_types][...], in the deepObject style.
+
+List of compatible device types for this device deploy group. *)
+    expand : string list option;
+        (** Fields [expand][...], in the deepObject style.
+
+Specifies which fields in the response should be expanded. *)
+    name : string option;  (** Field [name].
+
+Name of the device deploy group. *)
+  }
+
+  val to_form : t -> (string * string) list
+  (** The name/value pairs, in the order of the fields. *)
+
+  val make :
+    ?compatible_device_types:List_device_deploy_groups_device_type.t list ->
+    ?expand:string list ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The full address of the location. *)
 module Create_location_body_address : sig
   type t = {
@@ -6417,6 +7076,17 @@ module Update_location_body_address : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** An array of device deploy groups. *)
+module Update_location_body_device_deploy_groups : sig
+  type t =
+    | List of string list
+    | Empty
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-update_location}.
 
 Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
@@ -6438,6 +7108,10 @@ The Kanji variation of the full address of the location (Japan only). *)
         (** Field [configuration_overrides].
 
 The ID of a configuration that will be used to customize all readers in this location. *)
+    device_deploy_groups : Update_location_body_device_deploy_groups.t option;
+        (** Fields [device_deploy_groups][...], in the deepObject style.
+
+An array of device deploy groups. *)
     display_name : string option;
         (** Field [display_name].
 
@@ -6472,6 +7146,7 @@ The phone number for the location. *)
     ?address_kana:Create_location_body_address_kana.t ->
     ?address_kanji:Create_location_body_address_kanji.t ->
     ?configuration_overrides:string ->
+    ?device_deploy_groups:Update_location_body_device_deploy_groups.t ->
     ?display_name:string ->
     ?display_name_kana:string ->
     ?display_name_kanji:string ->
@@ -6624,24 +7299,6 @@ Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can at
     ?metadata:Create_reader_body_metadata.t ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request body of {!val-cancel_action_reader}.
-
-Sent as [application/x-www-form-urlencoded]: one name/value pair per field; an absent optional field is left out. *)
-module Cancel_action_reader_body : sig
-  type t = {
-    expand : string list option;
-        (** Fields [expand][...], in the deepObject style.
-
-Specifies which fields in the response should be expanded. *)
-  }
-
-  val to_form : t -> (string * string) list
-  (** The name/value pairs, in the order of the fields. *)
-
-  val make : ?expand:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -7329,7 +7986,339 @@ To connect to a reader the Stripe Terminal SDK needs to retrieve a short-lived c
 
 {b Request:} [POST /v1/terminal/connection_tokens] *)
 
+val list_deploy_plans :
+  ?device_deploy_group:string ->
+  ?ending_before:string ->
+  ?expand:string list ->
+  ?limit:int ->
+  ?starting_after:string ->
+  ?status:List_deploy_plans_status_item.t list ->
+  unit ->
+  Terminal_deploy_plan.t Openapi_runtime.page Openapi_runtime.op
+(** List all DeployPlans.
+
+Returns a list of [DeployPlan] objects.
+
+{b Request:} [GET /v1/terminal/deploy_plans]
+
+@param device_deploy_group The ID of DeviceDeployGroup that attaches with DeployPlans
+
+@param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
+
+@param expand Specifies which fields in the response should be expanded.
+
+@param limit A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+
+@param starting_after A cursor for use in pagination. [starting_after] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with [obj_foo], your subsequent call can include [starting_after=obj_foo] in order to fetch the next page of the list.
+
+@param status One or more current statuses of DeployPlans. *)
+
+val create_deploy_plan :
+  body:Create_deploy_plan_body.t ->
+  unit ->
+  Terminal_deploy_plan.t Openapi_runtime.op
+(** Create a DeployPlan.
+
+Creates a new [DeployPlan] object.
+
+{b Request:} [POST /v1/terminal/deploy_plans] *)
+
+val get_deploy_plan :
+  deploy_plan:string ->
+  ?expand:string list ->
+  unit ->
+  Terminal_deploy_plan.t Openapi_runtime.op
+(** Retrieve a DeployPlan.
+
+Retrieve a [DeployPlan] object.
+
+{b Request:} [GET /v1/terminal/deploy_plans/{deploy_plan}]
+
+@param deploy_plan Unique identifier for the object.
+
+@param expand Specifies which fields in the response should be expanded. *)
+
+val activate_deploy_plan :
+  deploy_plan:string ->
+  body:Activate_deploy_plan_body.t ->
+  unit ->
+  Terminal_deploy_plan.t Openapi_runtime.op
+(** Activate progressive DeployPlan.
+
+Moving [DeployPlan] to activated state.
+
+{b Request:} [POST /v1/terminal/deploy_plans/{deploy_plan}/activate]
+
+@param deploy_plan Unique identifier for the object. *)
+
+val advance_deploy_plan :
+  deploy_plan:string ->
+  body:Advance_deploy_plan_body.t ->
+  unit ->
+  Terminal_deploy_plan.t Openapi_runtime.op
+(** Advance progressive DeployPlan.
+
+Advancing progress [DeployPlan] object to next rollout stage.
+
+{b Request:} [POST /v1/terminal/deploy_plans/{deploy_plan}/advance]
+
+@param deploy_plan Unique identifier for the object. *)
+
+val pause_deploy_plan :
+  deploy_plan:string ->
+  body:Activate_deploy_plan_body.t ->
+  unit ->
+  Terminal_deploy_plan.t Openapi_runtime.op
+(** Pause progressive DeployPlan.
+
+Moving [DeployPlan] to paused state.
+
+{b Request:} [POST /v1/terminal/deploy_plans/{deploy_plan}/pause]
+
+@param deploy_plan Unique identifier for the object. *)
+
+val list_device_asset_versions :
+  device_asset:string ->
+  ?ending_before:string ->
+  ?expand:string list ->
+  ?limit:int ->
+  ?starting_after:string ->
+  unit ->
+  Terminal_device_asset_version.t Openapi_runtime.page Openapi_runtime.op
+(** List all DeviceAssetVersions.
+
+Returns a list of [DeviceAssetVersion] objects.
+
+{b Request:} [GET /v1/terminal/device_asset_versions]
+
+@param device_asset ID of this object's DeviceAsset
+
+@param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
+
+@param expand Specifies which fields in the response should be expanded.
+
+@param limit A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+
+@param starting_after A cursor for use in pagination. [starting_after] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with [obj_foo], your subsequent call can include [starting_after=obj_foo] in order to fetch the next page of the list. *)
+
+val create_device_asset_version :
+  body:Create_device_asset_version_body.t ->
+  unit ->
+  Terminal_device_asset_version.t Openapi_runtime.op
+(** Create a DeviceAssetVersion.
+
+Creates a new [DeviceAssetVersion] object.
+
+{b Request:} [POST /v1/terminal/device_asset_versions] *)
+
+val get_device_asset_version :
+  device_asset_version:string ->
+  ?expand:string list ->
+  unit ->
+  Terminal_device_asset_version.t Openapi_runtime.op
+(** Retrieve a DeviceAssetVersion.
+
+Retrieve a [DeviceAssetVersion] object.
+
+{b Request:} [GET /v1/terminal/device_asset_versions/{device_asset_version}]
+
+@param device_asset_version Unique identifier for the object.
+
+@param expand Specifies which fields in the response should be expanded. *)
+
+val update_device_asset_version :
+  device_asset_version:string ->
+  body:Update_device_asset_version_body.t ->
+  unit ->
+  Terminal_device_asset_version.t Openapi_runtime.op
+(** Update a DeviceAssetVersion.
+
+Update a [DeviceAssetVersion] object.
+
+{b Request:} [POST /v1/terminal/device_asset_versions/{device_asset_version}]
+
+@param device_asset_version Unique identifier for the object. *)
+
+val archive_device_asset_version :
+  device_asset_version:string ->
+  body:Activate_deploy_plan_body.t ->
+  unit ->
+  Terminal_device_asset_version.t Openapi_runtime.op
+(** Archive a DeviceAssetVersion.
+
+Archives a [DeviceAssetVersion] object.
+
+{b Request:} [POST /v1/terminal/device_asset_versions/{device_asset_version}/archive]
+
+@param device_asset_version Unique identifier for the object. *)
+
+val unarchive_device_asset_version :
+  device_asset_version:string ->
+  body:Activate_deploy_plan_body.t ->
+  unit ->
+  Terminal_device_asset_version.t Openapi_runtime.op
+(** Unarchive a DeviceAssetVersion.
+
+Unarchives a [DeviceAssetVersion] object.
+
+{b Request:} [POST /v1/terminal/device_asset_versions/{device_asset_version}/unarchive]
+
+@param device_asset_version Unique identifier for the object. *)
+
+val list_device_assets :
+  ?ending_before:string ->
+  ?expand:string list ->
+  ?limit:int ->
+  ?starting_after:string ->
+  ?type_:string ->
+  unit ->
+  Terminal_device_asset.t Openapi_runtime.page Openapi_runtime.op
+(** List all DeviceAssets.
+
+Returns a list of [DeviceAsset] objects.
+
+{b Request:} [GET /v1/terminal/device_assets]
+
+@param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
+
+@param expand Specifies which fields in the response should be expanded.
+
+@param limit A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+
+@param starting_after A cursor for use in pagination. [starting_after] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with [obj_foo], your subsequent call can include [starting_after=obj_foo] in order to fetch the next page of the list.
+
+@param type_ The type of DeviceAssets to list *)
+
+val create_device_asset :
+  body:Create_device_asset_body.t ->
+  unit ->
+  Terminal_device_asset.t Openapi_runtime.op
+(** Create a DeviceAsset.
+
+Creates a new [DeviceAsset] object.
+
+{b Request:} [POST /v1/terminal/device_assets] *)
+
+val get_device_asset :
+  device_asset:string ->
+  ?expand:string list ->
+  unit ->
+  Terminal_device_asset.t Openapi_runtime.op
+(** Retrieve a DeviceAsset.
+
+Retrieve a [DeviceAsset] object.
+
+{b Request:} [GET /v1/terminal/device_assets/{device_asset}]
+
+@param device_asset Unique identifier for the object.
+
+@param expand Specifies which fields in the response should be expanded. *)
+
+val archive_device_asset :
+  device_asset:string ->
+  body:Activate_deploy_plan_body.t ->
+  unit ->
+  Terminal_device_asset.t Openapi_runtime.op
+(** Archive a DeviceAsset.
+
+Archives a [DeviceAsset] object.
+
+{b Request:} [POST /v1/terminal/device_assets/{device_asset}/archive]
+
+@param device_asset Unique identifier for the object. *)
+
+val unarchive_device_asset :
+  device_asset:string ->
+  body:Activate_deploy_plan_body.t ->
+  unit ->
+  Terminal_device_asset.t Openapi_runtime.op
+(** Unarchive a DeviceAsset.
+
+Unarchives a [DeviceAsset] object.
+
+{b Request:} [POST /v1/terminal/device_assets/{device_asset}/unarchive]
+
+@param device_asset Unique identifier for the object. *)
+
+val list_device_deploy_groups :
+  ?device_type:List_device_deploy_groups_device_type.t ->
+  ?ending_before:string ->
+  ?expand:string list ->
+  ?is_default:bool ->
+  ?limit:int ->
+  ?starting_after:string ->
+  unit ->
+  Terminal_device_deploy_group.t Openapi_runtime.page Openapi_runtime.op
+(** List all DeviceDeployGroups.
+
+Returns a list of [DeviceDeployGroup] objects.
+
+{b Request:} [GET /v1/terminal/device_deploy_groups]
+
+@param device_type Device type that maps to a deploy group
+
+@param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
+
+@param expand Specifies which fields in the response should be expanded.
+
+@param is_default Whether or not to return default device deploy groups
+
+@param limit A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+
+@param starting_after A cursor for use in pagination. [starting_after] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with [obj_foo], your subsequent call can include [starting_after=obj_foo] in order to fetch the next page of the list. *)
+
+val create_device_deploy_group :
+  body:Create_device_deploy_group_body.t ->
+  unit ->
+  Terminal_device_deploy_group.t Openapi_runtime.op
+(** Create a DeviceDeployGroup.
+
+Creates a new [DeviceDeployGroup] object.
+
+{b Request:} [POST /v1/terminal/device_deploy_groups] *)
+
+val get_device_deploy_group :
+  device_deploy_group:string ->
+  ?expand:string list ->
+  unit ->
+  Terminal_device_deploy_group.t Openapi_runtime.op
+(** Retrieve a DeviceDeployGroup.
+
+Retrieves a [DeviceDeployGroup] object.
+
+{b Request:} [GET /v1/terminal/device_deploy_groups/{device_deploy_group}]
+
+@param device_deploy_group Unique identifier for the object.
+
+@param expand Specifies which fields in the response should be expanded. *)
+
+val update_device_deploy_group :
+  device_deploy_group:string ->
+  body:Update_device_deploy_group_body.t ->
+  unit ->
+  Terminal_device_deploy_group.t Openapi_runtime.op
+(** Update a DeviceDeployGroup.
+
+Updates a new [DeviceDeployGroup] object.
+
+{b Request:} [POST /v1/terminal/device_deploy_groups/{device_deploy_group}]
+
+@param device_deploy_group Unique identifier for the object. *)
+
+val delete_device_deploy_group :
+  device_deploy_group:string ->
+  unit ->
+  Deleted_terminal_device_deploy_group.t Openapi_runtime.op
+(** Delete a DeviceDeployGroup.
+
+Deletes a [DeviceDeployGroup] object. Remove all location assignments from the deploy group before deleting it.
+
+{b Request:} [DELETE /v1/terminal/device_deploy_groups/{device_deploy_group}]
+
+@param device_deploy_group Unique identifier for the object. *)
+
 val list_locations :
+  ?device_deploy_group:string ->
   ?ending_before:string ->
   ?expand:string list ->
   ?limit:int ->
@@ -7341,6 +8330,8 @@ val list_locations :
 Returns a list of [Location] objects.
 
 {b Request:} [GET /v1/terminal/locations]
+
+@param device_deploy_group If present, filter locations by DeviceDeployGroup ID.
 
 @param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
 
@@ -7402,11 +8393,13 @@ val create_onboarding_link :
   Terminal_onboarding_link.t Openapi_runtime.op
 (** Create an Onboarding Link.
 
-Creates a new [OnboardingLink] object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+Creates a new [OnboardingLink] object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
 
 {b Request:} [POST /v1/terminal/onboarding_links] *)
 
 val list_readers :
+  ?deployment_details:List_readers_deployment_details.t ->
+  ?device_deploy_group:string ->
   ?device_type:List_readers_device_type.t ->
   ?ending_before:string ->
   ?expand:string list ->
@@ -7422,6 +8415,10 @@ val list_readers :
 Returns a list of [Reader] objects.
 
 {b Request:} [GET /v1/terminal/readers]
+
+@param deployment_details Filters readers by deployment details
+
+@param device_deploy_group Filters readers by device deploy group
 
 @param device_type Filters readers by device type
 
@@ -7487,7 +8484,7 @@ Deletes a [Reader] object.
 
 val cancel_action_reader :
   reader:string ->
-  body:Cancel_action_reader_body.t ->
+  body:Activate_deploy_plan_body.t ->
   unit ->
   Cancel_action_reader_response.t Openapi_runtime.op
 (** Cancel the current reader action.
@@ -7502,7 +8499,7 @@ val create_collect_input :
   reader:string ->
   body:Create_collect_input_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Create_collect_input_response.t Openapi_runtime.op
 (** Collect inputs using a Reader.
 
 Initiates an {{:https://docs.stripe.com/docs/terminal/features/collect-inputs} input collection flow} on a Reader to display input forms and collect information from your customers.
@@ -7515,7 +8512,7 @@ val collect_payment_method_reader :
   reader:string ->
   body:Collect_payment_method_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Collect_payment_method_reader_response.t Openapi_runtime.op
 (** Hand off a PaymentIntent to a Reader and collect card details.
 
 Initiates a payment flow on a Reader and updates the PaymentIntent with card details before manual confirmation. See {{:https://docs.stripe.com/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven&process=inspect#collect-a-paymentmethod} Collecting a Payment method} for more details.
@@ -7528,7 +8525,7 @@ val confirm_payment_intent_reader :
   reader:string ->
   body:Confirm_payment_intent_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Confirm_payment_intent_reader_response.t Openapi_runtime.op
 (** Confirm a PaymentIntent on the Reader.
 
 Finalizes a payment on a Reader. See {{:https://docs.stripe.com/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven&process=inspect#confirm-the-paymentintent} Confirming a Payment} for more details.
@@ -7541,7 +8538,7 @@ val process_payment_intent_reader :
   reader:string ->
   body:Process_payment_intent_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Process_payment_intent_reader_response.t Openapi_runtime.op
 (** Hand-off a PaymentIntent to a Reader.
 
 Initiates a payment flow on a Reader. See {{:https://docs.stripe.com/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven&process=immediately#process-payment} process the payment} for more details.
@@ -7554,7 +8551,7 @@ val process_setup_intent_reader :
   reader:string ->
   body:Process_setup_intent_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Process_setup_intent_reader_response.t Openapi_runtime.op
 (** Hand-off a SetupIntent to a Reader.
 
 Initiates a SetupIntent flow on a Reader. See {{:https://docs.stripe.com/docs/terminal/features/saving-payment-details/save-directly} Save directly without charging} for more details.
@@ -7567,7 +8564,7 @@ val refund_payment_reader :
   reader:string ->
   body:Refund_payment_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Refund_payment_reader_response.t Openapi_runtime.op
 (** Refund a Charge or a PaymentIntent in-person.
 
 Initiates an in-person refund on a Reader. See {{:https://docs.stripe.com/docs/terminal/payments/regional?integration-country=CA#refund-an-interac-payment} Refund an Interac Payment} for more details.
@@ -7580,7 +8577,7 @@ val set_reader_display_reader :
   reader:string ->
   body:Set_reader_display_reader_body.t ->
   unit ->
-  Terminal_reader.t Openapi_runtime.op
+  Set_reader_display_reader_response.t Openapi_runtime.op
 (** Set reader display.
 
 Sets the reader display to show {{:https://docs.stripe.com/docs/terminal/features/display} cart details}.

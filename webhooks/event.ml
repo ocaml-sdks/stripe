@@ -256,9 +256,16 @@ type t =
   | `Tax_settings_updated of Stripe_api.Tax_settings.t
   | `Tax_rate_created of Stripe_api.Tax_rate.t
   | `Tax_rate_updated of Stripe_api.Tax_rate.t
+  | `Terminal_device_asset_version_app_review_approved of
+    Stripe_api.Terminal_device_asset_version.t
+  | `Terminal_device_asset_version_app_review_rejected of
+    Stripe_api.Terminal_device_asset_version.t
   | `Terminal_reader_action_failed of Stripe_api.Terminal_reader.t
   | `Terminal_reader_action_succeeded of Stripe_api.Terminal_reader.t
   | `Terminal_reader_action_updated of Stripe_api.Terminal_reader.t
+  | `Terminal_reader_deployment_deferred of Stripe_api.Terminal_reader.t
+  | `Terminal_reader_deployment_failed of Stripe_api.Terminal_reader.t
+  | `Terminal_reader_deployment_succeeded of Stripe_api.Terminal_reader.t
   | `Test_helpers_test_clock_advancing of Stripe_api.Test_helpers_test_clock.t
   | `Test_helpers_test_clock_created of Stripe_api.Test_helpers_test_clock.t
   | `Test_helpers_test_clock_deleted of Stripe_api.Test_helpers_test_clock.t
@@ -336,7 +343,7 @@ type t =
   | `Treasury_received_debit_created of Stripe_api.Treasury_received_debit.t
   | `Other of string * Jsont.json ]
 
-let api_version = "2026-11-18.endive"
+let api_version = "2026-12-16.endive"
 
 type error =
   | Not_json of string
@@ -1279,6 +1286,20 @@ let typed typ body =
   | "tax_rate.updated" ->
       payload (data Stripe_api.Tax_rate_updated.jsont) body
         (fun (d : Stripe_api.Tax_rate_updated.t) -> `Tax_rate_updated d.object_)
+  | "terminal.device_asset_version.app_review_approved" ->
+      payload
+        (data Stripe_api.Terminal_device_asset_version_app_review_approved.jsont)
+        body
+        (fun
+          (d : Stripe_api.Terminal_device_asset_version_app_review_approved.t)
+        -> `Terminal_device_asset_version_app_review_approved d.object_)
+  | "terminal.device_asset_version.app_review_rejected" ->
+      payload
+        (data Stripe_api.Terminal_device_asset_version_app_review_rejected.jsont)
+        body
+        (fun
+          (d : Stripe_api.Terminal_device_asset_version_app_review_rejected.t)
+        -> `Terminal_device_asset_version_app_review_rejected d.object_)
   | "terminal.reader.action_failed" ->
       payload (data Stripe_api.Terminal_reader_action_failed.jsont) body
         (fun (d : Stripe_api.Terminal_reader_action_failed.t) ->
@@ -1291,6 +1312,18 @@ let typed typ body =
       payload (data Stripe_api.Terminal_reader_action_updated.jsont) body
         (fun (d : Stripe_api.Terminal_reader_action_updated.t) ->
           `Terminal_reader_action_updated d.object_)
+  | "terminal.reader.deployment_deferred" ->
+      payload (data Stripe_api.Terminal_reader_deployment_deferred.jsont) body
+        (fun (d : Stripe_api.Terminal_reader_deployment_deferred.t) ->
+          `Terminal_reader_deployment_deferred d.object_)
+  | "terminal.reader.deployment_failed" ->
+      payload (data Stripe_api.Terminal_reader_deployment_failed.jsont) body
+        (fun (d : Stripe_api.Terminal_reader_deployment_failed.t) ->
+          `Terminal_reader_deployment_failed d.object_)
+  | "terminal.reader.deployment_succeeded" ->
+      payload (data Stripe_api.Terminal_reader_deployment_succeeded.jsont) body
+        (fun (d : Stripe_api.Terminal_reader_deployment_succeeded.t) ->
+          `Terminal_reader_deployment_succeeded d.object_)
   | "test_helpers.test_clock.advancing" ->
       payload (data Stripe_api.Test_helpers_test_clock_advancing.jsont) body
         (fun (d : Stripe_api.Test_helpers_test_clock_advancing.t) ->
@@ -1808,9 +1841,18 @@ let type_ = function
   | `Tax_settings_updated _ -> "tax.settings.updated"
   | `Tax_rate_created _ -> "tax_rate.created"
   | `Tax_rate_updated _ -> "tax_rate.updated"
+  | `Terminal_device_asset_version_app_review_approved _ ->
+      "terminal.device_asset_version.app_review_approved"
+  | `Terminal_device_asset_version_app_review_rejected _ ->
+      "terminal.device_asset_version.app_review_rejected"
   | `Terminal_reader_action_failed _ -> "terminal.reader.action_failed"
   | `Terminal_reader_action_succeeded _ -> "terminal.reader.action_succeeded"
   | `Terminal_reader_action_updated _ -> "terminal.reader.action_updated"
+  | `Terminal_reader_deployment_deferred _ ->
+      "terminal.reader.deployment_deferred"
+  | `Terminal_reader_deployment_failed _ -> "terminal.reader.deployment_failed"
+  | `Terminal_reader_deployment_succeeded _ ->
+      "terminal.reader.deployment_succeeded"
   | `Test_helpers_test_clock_advancing _ -> "test_helpers.test_clock.advancing"
   | `Test_helpers_test_clock_created _ -> "test_helpers.test_clock.created"
   | `Test_helpers_test_clock_deleted _ -> "test_helpers.test_clock.deleted"

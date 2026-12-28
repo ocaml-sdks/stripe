@@ -2,7 +2,7 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** The ID of the Stripe account that this account belongs to. Only available when [account_holder.type] is [account].
+(** The ID of the Stripe account that is the account holder. Only available when [account_holder.type] is [account].
 
 @canonical Stripe_api.Bank_connections_resource_accountholder_account *)
 module Bank_connections_resource_accountholder_account : sig
@@ -11,7 +11,7 @@ module Bank_connections_resource_accountholder_account : sig
     | Account of Schemas_20d14b1e_13.Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -22,7 +22,7 @@ For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object
   (** JSON codec. *)
 end
 
-(** The ID for an Account representing a customer that this account belongs to. Only available when [account_holder.type] is [customer].
+(** The ID for an Account representing a customer that is the account holder. Only available when [account_holder.type] is [customer].
 
 @canonical Stripe_api.Bank_connections_resource_accountholder_customer *)
 module Bank_connections_resource_accountholder_customer : sig
@@ -36,7 +36,7 @@ module Bank_connections_resource_accountholder_customer : sig
   (** JSON codec. *)
 end
 
-(** Type of account holder that this account belongs to.
+(** Type of account holder.
 
 @canonical Stripe_api.Bank_connections_resource_accountholder_type *)
 module Bank_connections_resource_accountholder_type : sig
@@ -61,12 +61,12 @@ end
 module Bank_connections_resource_accountholder : sig
   type t = {
     account : Bank_connections_resource_accountholder_account.t option;
-        (** The ID of the Stripe account that this account belongs to. Only available when [account_holder.type] is [account]. *)
+        (** The ID of the Stripe account that is the account holder. Only available when [account_holder.type] is [account]. *)
     customer : Bank_connections_resource_accountholder_customer.t option;
-        (** The ID for an Account representing a customer that this account belongs to. Only available when [account_holder.type] is [customer]. *)
+        (** The ID for an Account representing a customer that is the account holder. Only available when [account_holder.type] is [customer]. *)
     customer_account : string option;
     type_ : Bank_connections_resource_accountholder_type.t;
-        (** Type of account holder that this account belongs to. *)
+        (** Type of account holder. *)
   }
 
   val jsont : t Jsont.t
@@ -670,7 +670,7 @@ module Financial_connections_account : sig
     last4 : string option;
         (** The last 4 digits of the account number. If present, this will be 4 numeric characters. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
