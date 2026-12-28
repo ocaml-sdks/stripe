@@ -32,7 +32,7 @@
 (package
  (name stripe-api-eio)
  (synopsis "Run the operations of Stripe's API with Eio")
- (description "openapi-eio (cohttp-eio, with TLS from tls-eio) with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout.")
+ (description "openapi-eio (httpc) with Stripe's base URL, API version, key, idempotency keys, retry rules and timeout.")
  (tags (stripe eio))
  (depends (ocaml (>= 5.1)) dune (stripe-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-eio (>= 0.1.0)) (eio (>= 1.0))))
 

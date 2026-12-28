@@ -11,6 +11,6 @@
     URL in [STRIPE_BASE_URL], and [STRIPE_LOG=debug] logs every request on
     stderr.
 
-    [openapi-eio] uses cohttp-eio, with TLS from tls-eio. *)
+    [openapi-eio] sends the requests with httpc. *)
 
 include Openapi_eio.S
