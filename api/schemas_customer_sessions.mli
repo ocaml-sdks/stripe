@@ -214,7 +214,7 @@ module
   (** JSON codec. *)
 end
 
-(** Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+(** Allows overriding the value of {{:https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay} [allow_redisplay]} when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 
 If not specified, defaults to [nil] (no override value).
 
@@ -281,7 +281,7 @@ If a customer checks the box, the {{:https://docs.stripe.com/api/payment_methods
       Customer_session_resource_components_resource_mobile_payment_element_resource_features_payment_method_save_allow_redisplay_override
       .t
       option;
-        (** Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+        (** Allows overriding the value of {{:https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay} [allow_redisplay]} when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 
 If not specified, defaults to [nil] (no override value). *)
   }
@@ -615,7 +615,7 @@ The client secret can be used to provide access to [customer] from your frontend
     expires_at : Ptime.t option;
         (** The timestamp at which this Customer Session will expire. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 

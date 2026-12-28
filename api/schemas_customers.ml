@@ -3,16 +3,28 @@
 [@@@warning "-30"]
 
 module Funding_instructions_bank_transfer_type = struct
-  type t = Eu_bank_transfer | Jp_bank_transfer | Other of string
+  type t =
+    | Eu_bank_transfer
+    | Gb_bank_transfer
+    | Jp_bank_transfer
+    | Mx_bank_transfer
+    | Us_bank_transfer
+    | Other of string
 
   let of_string = function
     | "eu_bank_transfer" -> Eu_bank_transfer
+    | "gb_bank_transfer" -> Gb_bank_transfer
     | "jp_bank_transfer" -> Jp_bank_transfer
+    | "mx_bank_transfer" -> Mx_bank_transfer
+    | "us_bank_transfer" -> Us_bank_transfer
     | s -> Other s
 
   let to_string = function
     | Eu_bank_transfer -> "eu_bank_transfer"
+    | Gb_bank_transfer -> "gb_bank_transfer"
     | Jp_bank_transfer -> "jp_bank_transfer"
+    | Mx_bank_transfer -> "mx_bank_transfer"
+    | Us_bank_transfer -> "us_bank_transfer"
     | Other s -> s
 
   let jsont =

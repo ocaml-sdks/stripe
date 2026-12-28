@@ -74,7 +74,7 @@ module Coupon : sig
         (** If [duration] is [repeating], the number of months the coupon applies. Null if coupon [duration] is [forever] or [once]. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     max_redemptions : int option;
         (** Maximum number of times this coupon can be redeemed, in total, across all customers, before it is no longer valid. *)
     metadata : string Openapi_runtime.String_map.t option;

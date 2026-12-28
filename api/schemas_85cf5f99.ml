@@ -1529,6 +1529,7 @@ end
 
 module Checkout_session_locale = struct
   type t =
+    | Ar
     | Auto
     | Bg
     | Cs
@@ -1544,6 +1545,7 @@ module Checkout_session_locale = struct
     | Fil
     | Fr
     | Fr_ca
+    | He
     | Hi_in
     | Hr
     | Hu
@@ -1574,6 +1576,7 @@ module Checkout_session_locale = struct
     | Other of string
 
   let of_string = function
+    | "ar" -> Ar
     | "auto" -> Auto
     | "bg" -> Bg
     | "cs" -> Cs
@@ -1589,6 +1592,7 @@ module Checkout_session_locale = struct
     | "fil" -> Fil
     | "fr" -> Fr
     | "fr-CA" -> Fr_ca
+    | "he" -> He
     | "hi-IN" -> Hi_in
     | "hr" -> Hr
     | "hu" -> Hu
@@ -1619,6 +1623,7 @@ module Checkout_session_locale = struct
     | s -> Other s
 
   let to_string = function
+    | Ar -> "ar"
     | Auto -> "auto"
     | Bg -> "bg"
     | Cs -> "cs"
@@ -1634,6 +1639,7 @@ module Checkout_session_locale = struct
     | Fil -> "fil"
     | Fr -> "fr"
     | Fr_ca -> "fr-CA"
+    | He -> "he"
     | Hi_in -> "hi-IN"
     | Hr -> "hr"
     | Hu -> "hu"
@@ -1668,6 +1674,22 @@ module Checkout_session_locale = struct
       (lazy
         (Jsont.map ~kind:"Checkout_session_locale" ~dec:of_string ~enc:to_string
            Jsont.string))
+end
+
+module Payment_pages_checkout_session_managed_payments = struct
+  type t = { enabled : bool }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Payment_pages_checkout_session_managed_payments"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~enabled () = { enabled }
 end
 
 module Checkout_session_mode = struct
@@ -3401,33 +3423,4 @@ module Mandate_options_payto = struct
       purpose;
       start_date;
     }
-end
-
-module Checkout_payto_payment_method_options = struct
-  type t = {
-    mandate_options : Mandate_options_payto.t option;
-    setup_future_usage :
-      Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Checkout_payto_payment_method_options"
-           (fun mandate_options setup_future_usage ->
-             { mandate_options; setup_future_usage })
-        |> Jsont.Object.mem "mandate_options"
-             (Jsont.option Mandate_options_payto.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.mandate_options)
-        |> Jsont.Object.mem "setup_future_usage"
-             (Jsont.option
-                Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.setup_future_usage)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?mandate_options ?setup_future_usage () =
-    { mandate_options; setup_future_usage }
 end

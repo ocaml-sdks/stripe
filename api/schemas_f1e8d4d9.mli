@@ -429,11 +429,13 @@ module Treasury_financial_accounts_resource_aba_record : sig
   type t = {
     account_holder_name : string;
         (** The name of the person or business that owns the bank account. *)
-    account_number : string option;  (** The account number. *)
+    account_number : string option;
+        (** The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests. *)
     account_number_last4 : string;
         (** The last four characters of the account number. *)
     bank_name : string;  (** Name of the bank. *)
-    routing_number : string;  (** Routing number for the account. *)
+    routing_number : string;
+        (** The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests. *)
   }
 
   val jsont : t Jsont.t
@@ -677,7 +679,7 @@ module Treasury_financial_account : sig
     id : string;  (** Unique identifier for the object. *)
     is_default : bool option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     nickname : string option;  (** The nickname for the FinancialAccount. *)

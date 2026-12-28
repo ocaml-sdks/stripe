@@ -2,6 +2,42 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Enables this Account to receive OutboundPayments to linked bank accounts over FPS rails.
+
+@canonical Stripe_api.V2_core_account_configuration_recipient_capabilities_bank_accounts_fps *)
+module V2_core_account_configuration_recipient_capabilities_bank_accounts_fps : sig
+  type t = {
+    status :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status
+      .t;
+        (** The status of the Capability. *)
+    status_details :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list;
+        (** Additional details about the capability's status. This value is empty when [status] is [active]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    status:
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status
+      .t ->
+    status_details:
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Enables this Account to receive OutboundPayments to linked bank accounts over local networks.
 
 @canonical Stripe_api.V2_core_account_configuration_recipient_capabilities_bank_accounts_local *)
@@ -110,6 +146,43 @@ module V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa :
   (** A {!type-t}, from its fields. *)
 end
 
+(** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+
+@canonical Stripe_api.V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant *)
+module
+  V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant : sig
+  type t = {
+    status :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status
+      .t;
+        (** The status of the Capability. *)
+    status_details :
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list;
+        (** Additional details about the capability's status. This value is empty when [status] is [active]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    status:
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status
+      .t ->
+    status_details:
+      Schemas_v2_core
+      .V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 
 @canonical Stripe_api.V2_core_account_configuration_recipient_capabilities_bank_accounts_swift *)
@@ -164,9 +237,7 @@ module V2_core_account_configuration_recipient_capabilities_bank_accounts : sig
       option;
         (** Enables this Account to receive OutboundPayments to linked bank accounts over Fedwire or CHIPS. *)
     fps :
-      Schemas_v2_core
-      .V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
-      .t
+      V2_core_account_configuration_recipient_capabilities_bank_accounts_fps.t
       option;
         (** Enables this Account to receive OutboundPayments to linked bank accounts over FPS rails. *)
     local :
@@ -181,6 +252,11 @@ module V2_core_account_configuration_recipient_capabilities_bank_accounts : sig
       V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa.t
       option;
         (** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails. *)
+    sepa_instant :
+      V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t
+      option;
+        (** Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails. *)
     swift :
       V2_core_account_configuration_recipient_capabilities_bank_accounts_swift.t
       option;
@@ -200,15 +276,16 @@ module V2_core_account_configuration_recipient_capabilities_bank_accounts : sig
       .V2_core_account_configuration_recipient_capabilities_bank_accounts_fedwire
       .t ->
     ?fps:
-      Schemas_v2_core
-      .V2_core_account_configuration_recipient_capabilities_bank_accounts_fps
-      .t ->
+      V2_core_account_configuration_recipient_capabilities_bank_accounts_fps.t ->
     ?local:
       V2_core_account_configuration_recipient_capabilities_bank_accounts_local.t ->
     ?rtp:
       V2_core_account_configuration_recipient_capabilities_bank_accounts_rtp.t ->
     ?sepa:
       V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa.t ->
+    ?sepa_instant:
+      V2_core_account_configuration_recipient_capabilities_bank_accounts_sepa_instant
+      .t ->
     ?swift:
       V2_core_account_configuration_recipient_capabilities_bank_accounts_swift.t ->
     unit ->
@@ -547,6 +624,25 @@ module V2_core_account_defaults_profile : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The application that controls this account, relative to the caller. Null when no application controls the account.
+
+@canonical Stripe_api.V2_core_account_defaults_responsibilities_application_controller *)
+module V2_core_account_defaults_responsibilities_application_controller : sig
+  type t =
+    | Other_2
+    | Self
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting [losses_collector=application] requires [fees_collector=application]; legacy Custom and Express accounts can also use [application_custom] or [application_express]. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about {{:https://docs.stripe.com/connect/direct-charges-fee-payer-behavior} fee behavior on connected accounts}, including application fees and pricing considerations.
 
 @canonical Stripe_api.V2_core_account_defaults_responsibilities_fees_collector *)
@@ -611,6 +707,9 @@ end
 @canonical Stripe_api.V2_core_account_defaults_responsibilities *)
 module V2_core_account_defaults_responsibilities : sig
   type t = {
+    application_controller :
+      V2_core_account_defaults_responsibilities_application_controller.t option;
+        (** The application that controls this account, relative to the caller. Null when no application controls the account. *)
     fees_collector :
       V2_core_account_defaults_responsibilities_fees_collector.t option;
         (** Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting [losses_collector=application] requires [fees_collector=application]; legacy Custom and Express accounts can also use [application_custom] or [application_express]. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about {{:https://docs.stripe.com/connect/direct-charges-fee-payer-behavior} fee behavior on connected accounts}, including application fees and pricing considerations. *)
@@ -626,6 +725,8 @@ module V2_core_account_defaults_responsibilities : sig
   (** JSON codec. *)
 
   val make :
+    ?application_controller:
+      V2_core_account_defaults_responsibilities_application_controller.t ->
     ?fees_collector:V2_core_account_defaults_responsibilities_fees_collector.t ->
     ?losses_collector:
       V2_core_account_defaults_responsibilities_losses_collector.t ->
@@ -642,7 +743,9 @@ end
 module V2_core_account_defaults : sig
   type t = {
     currency : string option;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     locales : V2_core_account_defaults_locales_item.t list option;
         (** The Account's preferred locales (languages), ordered by preference. *)
     payout_methods : string Openapi_runtime.String_map.t option;
@@ -850,7 +953,7 @@ module V2_core_account_future_requirements_entries_item_reference : sig
     inquiry : string option;
         (** If [inquiry] is the type, the inquiry token. *)
     resource : string option;
-        (** If [resource] is the type, the resource token. *)
+        (** If the type is an API resource, such as [person] or [payment_method], the ID of that resource. *)
     type_ : V2_core_account_future_requirements_entries_item_reference_type.t;
         (** The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field. Otherwise the type is an API resource, the token for which can be found in the "resource" field. *)
   }
@@ -994,6 +1097,7 @@ module
     | Bank_accounts_local
     | Bank_accounts_rtp
     | Bank_accounts_sepa
+    | Bank_accounts_sepa_instant
     | Bank_accounts_swift
     | Bank_accounts_wire
     | Billie_payments
@@ -1040,6 +1144,7 @@ module
     | Swish_payments
     | Twint_payments
     | Us_bank_transfer_payments
+    | Wero_payments
     | Zip_payments
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -1305,7 +1410,7 @@ module V2_core_account_requirements_summary_minimum_deadline_status : sig
   (** JSON codec. *)
 end
 
-(** The soonest date and time a requirement on the Account will become [past due]. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: [2022-09-18T13:22:18.123Z].
+(** The soonest deadline across the Account's requirements: [status] is the strictest current status of all requirements, and [time] is the soonest time a requirement can impact the Account.
 
 @canonical Stripe_api.V2_core_account_requirements_summary_minimum_deadline *)
 module V2_core_account_requirements_summary_minimum_deadline : sig
@@ -1334,7 +1439,7 @@ module V2_core_account_requirements_summary : sig
   type t = {
     minimum_deadline :
       V2_core_account_requirements_summary_minimum_deadline.t option;
-        (** The soonest date and time a requirement on the Account will become [past due]. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: [2022-09-18T13:22:18.123Z]. *)
+        (** The soonest deadline across the Account's requirements: [status] is the strictest current status of all requirements, and [time] is the soonest time a requirement can impact the Account. *)
   }
 
   val jsont : t Jsont.t
@@ -1441,11 +1546,11 @@ end
 module V2_core_account_identity_attestations_persons_provided : sig
   type t = {
     directors : bool option;
-        (** Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the {{:https://docs.stripe.com/api/v2/core/accounts/createperson} Persons API}. *)
+        (** Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the {{:https://docs.stripe.com/api/v2/core/persons/create} Persons API}. *)
     executives : bool option;
-        (** Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the {{:https://docs.stripe.com/api/v2/core/accounts/createperson} Persons API}. *)
+        (** Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the {{:https://docs.stripe.com/api/v2/core/persons/create} Persons API}. *)
     owners : bool option;
-        (** Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the {{:https://docs.stripe.com/api/v2/core/accounts/createperson} Persons API}. *)
+        (** Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the {{:https://docs.stripe.com/api/v2/core/persons/create} Persons API}. *)
     ownership_exemption_reason :
       V2_core_account_identity_attestations_persons_provided_ownership_exemption_reason
       .t
@@ -1594,7 +1699,9 @@ module V2_core_account_identity_business_details_additional_addresses_item : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -1634,7 +1741,9 @@ module V2_core_account_identity_business_details_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -1666,9 +1775,11 @@ end
 module V2_core_account_identity_business_details_annual_revenue_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -2220,9 +2331,11 @@ module
   V2_core_account_identity_business_details_monthly_estimated_revenue_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -2280,7 +2393,9 @@ module V2_core_account_person_script_addresses_kana : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2313,7 +2428,9 @@ module V2_core_account_person_script_addresses_kanji : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2553,7 +2670,9 @@ module V2_core_account_person_additional_addresses_item : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2674,7 +2793,9 @@ module V2_core_account_identity_individual_address : sig
   type t = {
     city : string option;  (** City, district, suburb, town, or village. *)
     country : string option;
-        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}). *)
+        (** Two-letter country code ({{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO 3166-1 alpha-2}).
+
+Example: [US]. *)
     line1 : string option;
         (** Address line 1 (e.g., street, PO Box, or company name). *)
     line2 : string option;
@@ -2936,6 +3057,7 @@ module V2_core_account_person_id_numbers_item_type : sig
     | Pl_pesel
     | Pt_nif
     | Ro_cnp
+    | Rs_jmbg
     | Sa_tin
     | Se_pin
     | Sg_fin
@@ -2975,83 +3097,5 @@ module V2_core_account_person_id_numbers_item : sig
   (** JSON codec. *)
 
   val make : type_:V2_core_account_person_id_numbers_item_type.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The individual's gender (International regulations require either "male" or "female").
-
-@canonical Stripe_api.V2_core_account_identity_individual_legal_gender *)
-module V2_core_account_identity_individual_legal_gender : sig
-  type t =
-    | Female
-    | Male
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Indicates if the individual or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.
-
-@canonical Stripe_api.V2_core_account_identity_individual_political_exposure *)
-module V2_core_account_identity_individual_political_exposure : sig
-  type t =
-    | Existing
-    | None
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The relationship that this individual has with the Account's identity.
-
-@canonical Stripe_api.V2_core_account_identity_individual_relationship *)
-module V2_core_account_identity_individual_relationship : sig
-  type t = {
-    authorizer : bool option;
-        (** Whether the individual is an authorizer of the Account's identity. *)
-    director : bool option;
-        (** Whether the individual is a director of the Account's identity. Directors are typically members of the governing board of the company or are responsible for making sure that the company meets its regulatory obligations. *)
-    executive : bool option;
-        (** Whether the individual has significant responsibility to control, manage, or direct the organization. *)
-    legal_guardian : bool option;
-        (** Whether the individual is the legal guardian of the Account's representative. *)
-    owner : bool option;
-        (** Whether the individual is an owner of the Account's identity. *)
-    percent_ownership : string option;
-        (** The percentage of the Account's identity that the individual owns. *)
-    representative : bool option;
-        (** Whether the individual is authorized as the primary representative of the Account. This is the person nominated by the business to provide information about themselves, and general information about the account. There can only be one representative at any given time. At the time the account is created, this person should be set to the person responsible for opening the account. *)
-    title : string option;
-        (** The individual's title (e.g., CEO, Support Engineer). *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?authorizer:bool ->
-    ?director:bool ->
-    ?executive:bool ->
-    ?legal_guardian:bool ->
-    ?owner:bool ->
-    ?percent_ownership:string ->
-    ?representative:bool ->
-    ?title:string ->
-    unit ->
-    t
   (** A {!type-t}, from its fields. *)
 end

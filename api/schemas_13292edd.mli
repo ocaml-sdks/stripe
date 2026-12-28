@@ -46,7 +46,7 @@ end
 
 (** The Report Run object represents an instance of a report type generated with specific run parameters. Once the object is created, Stripe begins processing the report. When the report has finished running, it will give you a reference to a file where you can retrieve your results. For an overview, see {{:https://docs.stripe.com/reporting/statements/api} API Access to Reports}.
 
-Note that certain report types can only be run based on your live-mode data (not test-mode data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}.
+Certain report types can only be run based on your live-mode data (not sandbox data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}.
 
 @canonical Stripe_api.Reporting_report_run *)
 module Reporting_report_run : sig
@@ -93,7 +93,7 @@ end
 
 (** The Report Type resource corresponds to a particular type of report, such as the "Activity summary" or "Itemized payouts" reports. These objects are identified by an ID belonging to a set of enumerated values. See {{:https://docs.stripe.com/reporting/statements/api} API Access to Reports documentation} for those Report Type IDs, along with required and optional parameters.
 
-Note that certain report types can only be run based on your live-mode data (not test-mode data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}.
+Certain report types can only be run based on your live-mode data (not sandbox data), and will error when queried without a {{:https://docs.stripe.com/keys#test-live-modes} live-mode API key}.
 
 @canonical Stripe_api.Reporting_report_type *)
 module Reporting_report_type : sig
@@ -107,7 +107,7 @@ module Reporting_report_type : sig
     id : string;
         (** The {{:https://docs.stripe.com/reporting/statements/api#available-report-types} ID of the Report Type}, such as [balance.summary.1]. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     name : string;  (** Human-readable name of the Report Type *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.

@@ -142,6 +142,7 @@ module Create_body_api_version : sig
     | M2026_09_30_endive
     | M2026_10_28_endive
     | M2026_11_18_endive
+    | M2026_12_16_endive
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -380,9 +381,14 @@ module Create_body_enabled_events_item : sig
     | Tax_settings_updated
     | Tax_rate_created
     | Tax_rate_updated
+    | Terminal_device_asset_version_app_review_approved
+    | Terminal_device_asset_version_app_review_rejected
     | Terminal_reader_action_failed
     | Terminal_reader_action_succeeded
     | Terminal_reader_action_updated
+    | Terminal_reader_deployment_deferred
+    | Terminal_reader_deployment_failed
+    | Terminal_reader_deployment_succeeded
     | Test_helpers_test_clock_advancing
     | Test_helpers_test_clock_created
     | Test_helpers_test_clock_deleted

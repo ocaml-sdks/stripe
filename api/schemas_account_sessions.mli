@@ -84,7 +84,7 @@ module Connect_embedded_payouts_features : sig
     external_account_collection : bool;
         (** Whether external account collection is enabled. This feature can only be [false] for accounts where you’re responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is [true]. *)
     instant_payouts : bool;
-        (** Whether to allow creation of instant payouts. The default value is [enabled] when Stripe is responsible for negative account balances, and [use_dashboard_rules] otherwise. *)
+        (** Whether to allow creation of instant payouts. Defaults to [true] when [controller.losses.payments] is set to [stripe] for the account, otherwise [false]. *)
     standard_payouts : bool;
         (** Whether to allow creation of standard payouts. Defaults to [true] when [controller.losses.payments] is set to [stripe] for the account, otherwise [false]. *)
   }
@@ -263,7 +263,7 @@ module Connect_embedded_instant_payouts_promotion_features : sig
     external_account_collection : bool;
         (** Whether external account collection is enabled. This feature can only be [false] for accounts where you’re responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is [true]. *)
     instant_payouts : bool;
-        (** Whether to allow creation of instant payouts. The default value is [enabled] when Stripe is responsible for negative account balances, and [use_dashboard_rules] otherwise. *)
+        (** Whether to allow creation of instant payouts. Defaults to [true] when [controller.losses.payments] is set to [stripe] for the account, otherwise [false]. *)
   }
 
   val jsont : t Jsont.t
@@ -679,7 +679,7 @@ Refer to our docs to {{:https://docs.stripe.com/connect/get-started-connect-embe
     expires_at : Ptime.t option;
         (** The timestamp at which this AccountSession will expire. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 

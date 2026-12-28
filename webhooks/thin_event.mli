@@ -13,15 +13,45 @@ type t =
   | `V1_account_application_deauthorized of
     Stripe_api.V1_account_application_deauthorized.t
     (** [v1.account.application.deauthorized]: Occurs whenever a user deauthorizes an application. Sent to the related application only. *)
+  | `V1_account_business_type_changed of
+    Stripe_api.V1_account_business_type_changed.t
+    (** [v1.account.business_type_changed]: Occurs whenever a connected account's business type changes. *)
+  | `V1_account_details_submitted of Stripe_api.V1_account_details_submitted.t
+    (** [v1.account.details_submitted]: Occurs whenever an account submits its account details. *)
   | `V1_account_external_account_created of
     Stripe_api.V1_account_external_account_created.t
     (** [v1.account.external_account.created]: Occurs whenever an external account is created. *)
+  | `V1_account_external_account_default_for_currency_changed of
+    Stripe_api.V1_account_external_account_default_for_currency_changed.t
+    (** [v1.account.external_account.default_for_currency_changed]: Occurs whenever an external account's default_for_currency value changes. *)
   | `V1_account_external_account_deleted of
     Stripe_api.V1_account_external_account_deleted.t
     (** [v1.account.external_account.deleted]: Occurs whenever an external account is deleted. *)
+  | `V1_account_external_account_errored of
+    Stripe_api.V1_account_external_account_errored.t
+    (** [v1.account.external_account.errored]: Occurs whenever an external account is errored. *)
+  | `V1_account_external_account_payout_method_added of
+    Stripe_api.V1_account_external_account_payout_method_added.t
+    (** [v1.account.external_account.payout_method_added]: Occurs whenever an external account is added as a payout method. *)
+  | `V1_account_external_account_payout_method_removed of
+    Stripe_api.V1_account_external_account_payout_method_removed.t
+    (** [v1.account.external_account.payout_method_removed]: Occurs whenever an external account is removed as a payout method. *)
+  | `V1_account_external_account_tokenized_account_number_deactivated of
+    Stripe_api.V1_account_external_account_tokenized_account_number_deactivated
+    .t
+    (** [v1.account.external_account.tokenized_account_number_deactivated]: Occurs whenever an external account's tokenized account number is deactivated. *)
   | `V1_account_external_account_updated of
     Stripe_api.V1_account_external_account_updated.t
     (** [v1.account.external_account.updated]: Occurs whenever an external account is updated. *)
+  | `V1_account_external_account_verification_failed of
+    Stripe_api.V1_account_external_account_verification_failed.t
+    (** [v1.account.external_account.verification_failed]: Occurs whenever an external account's verification fails. *)
+  | `V1_account_requirements_changed of
+    Stripe_api.V1_account_requirements_changed.t
+    (** [v1.account.requirements_changed]: Occurs whenever the requirements or future requirements on a connected account change. *)
+  | `V1_account_tos_acceptance_changed of
+    Stripe_api.V1_account_tos_acceptance_changed.t
+    (** [v1.account.tos_acceptance_changed]: Occurs whenever an account's terms of service acceptance changes. *)
   | `V1_account_updated of Stripe_api.V1_account_updated.t
     (** [v1.account.updated]: Occurs whenever an account status or property has changed. *)
   | `V1_application_fee_created of Stripe_api.V1_application_fee_created.t
@@ -43,9 +73,15 @@ type t =
   | `V1_billing_credit_grant_created of
     Stripe_api.V1_billing_credit_grant_created.t
     (** [v1.billing.credit_grant.created]: Occurs when a credit grant is created. *)
+  | `V1_billing_credit_grant_expires_at_changed of
+    Stripe_api.V1_billing_credit_grant_expires_at_changed.t
+    (** [v1.billing.credit_grant.expires_at_changed]: Occurs whenever a billing credit grant's expiration date changes. *)
   | `V1_billing_credit_grant_updated of
     Stripe_api.V1_billing_credit_grant_updated.t
     (** [v1.billing.credit_grant.updated]: Occurs when a credit grant is updated. *)
+  | `V1_billing_credit_grant_voided of
+    Stripe_api.V1_billing_credit_grant_voided.t
+    (** [v1.billing.credit_grant.voided]: Occurs whenever a billing credit grant is voided. *)
   | `V1_billing_meter_created of Stripe_api.V1_billing_meter_created.t
     (** [v1.billing.meter.created]: Occurs when a meter is created. *)
   | `V1_billing_meter_deactivated of Stripe_api.V1_billing_meter_deactivated.t
@@ -63,37 +99,111 @@ type t =
   | `V1_billing_portal_configuration_created of
     Stripe_api.V1_billing_portal_configuration_created.t
     (** [v1.billing_portal.configuration.created]: Occurs whenever a portal configuration is created. *)
+  | `V1_billing_portal_configuration_deactivated of
+    Stripe_api.V1_billing_portal_configuration_deactivated.t
+    (** [v1.billing_portal.configuration.deactivated]: Occurs whenever a billing portal configuration is deactivated. *)
+  | `V1_billing_portal_configuration_features_changed of
+    Stripe_api.V1_billing_portal_configuration_features_changed.t
+    (** [v1.billing_portal.configuration.features_changed]: Occurs whenever a billing portal configuration's features change. *)
+  | `V1_billing_portal_configuration_reactivated of
+    Stripe_api.V1_billing_portal_configuration_reactivated.t
+    (** [v1.billing_portal.configuration.reactivated]: Occurs whenever a billing portal configuration is activated. *)
   | `V1_billing_portal_configuration_updated of
     Stripe_api.V1_billing_portal_configuration_updated.t
     (** [v1.billing_portal.configuration.updated]: Occurs whenever a portal configuration is updated. *)
   | `V1_billing_portal_session_created of
     Stripe_api.V1_billing_portal_session_created.t
     (** [v1.billing_portal.session.created]: Occurs whenever a portal session is created. *)
+  | `V1_capability_active of Stripe_api.V1_capability_active.t
+    (** [v1.capability.active]: Occurs whenever a capability becomes active. *)
+  | `V1_capability_inactive of Stripe_api.V1_capability_inactive.t
+    (** [v1.capability.inactive]: Occurs whenever a capability becomes inactive. *)
+  | `V1_capability_requirements_changed of
+    Stripe_api.V1_capability_requirements_changed.t
+    (** [v1.capability.requirements_changed]: Occurs whenever a capability's requirements change. *)
+  | `V1_capability_unrequested of Stripe_api.V1_capability_unrequested.t
+    (** [v1.capability.unrequested]: Occurs whenever a capability becomes unrequested. *)
   | `V1_capability_updated of Stripe_api.V1_capability_updated.t
     (** [v1.capability.updated]: Occurs whenever a capability has new requirements or a new status. *)
   | `V1_cash_balance_funds_available of
     Stripe_api.V1_cash_balance_funds_available.t
     (** [v1.cash_balance.funds_available]: Occurs whenever there is a positive remaining cash balance after Stripe automatically reconciles new funds into the cash balance. If you enabled manual reconciliation, this webhook will fire whenever there are new funds into the cash balance. *)
+  | `V1_charge_balance_transaction_created of
+    Stripe_api.V1_charge_balance_transaction_created.t
+    (** [v1.charge.balance_transaction_created]: Occurs whenever a balance transaction is created for a charge. *)
   | `V1_charge_captured of Stripe_api.V1_charge_captured.t
     (** [v1.charge.captured]: Occurs whenever a previously uncaptured charge is captured. *)
+  | `V1_charge_dispute_appeal_needs_response of
+    Stripe_api.V1_charge_dispute_appeal_needs_response.t
+    (** [v1.charge.dispute.appeal_needs_response]: Occurs when a dispute appeal needs a response. *)
+  | `V1_charge_dispute_appeal_under_review of
+    Stripe_api.V1_charge_dispute_appeal_under_review.t
+    (** [v1.charge.dispute.appeal_under_review]: Occurs when a dispute appeal is under review. *)
   | `V1_charge_dispute_closed of Stripe_api.V1_charge_dispute_closed.t
     (** [v1.charge.dispute.closed]: Occurs when a dispute is closed and the dispute status changes to [lost], [warning_closed], or [won]. *)
   | `V1_charge_dispute_created of Stripe_api.V1_charge_dispute_created.t
     (** [v1.charge.dispute.created]: Occurs whenever a customer disputes a charge with their bank. *)
+  | `V1_charge_dispute_enhanced_eligibility_changed of
+    Stripe_api.V1_charge_dispute_enhanced_eligibility_changed.t
+    (** [v1.charge.dispute.enhanced_eligibility_changed]: Occurs when a dispute's enhanced eligibility changes. *)
+  | `V1_charge_dispute_evidence_due_by_changed of
+    Stripe_api.V1_charge_dispute_evidence_due_by_changed.t
+    (** [v1.charge.dispute.evidence_due_by_changed]: Occurs when a dispute's evidence due-by date changes. *)
   | `V1_charge_dispute_funds_reinstated of
     Stripe_api.V1_charge_dispute_funds_reinstated.t
     (** [v1.charge.dispute.funds_reinstated]: Occurs when funds are reinstated to your account after a dispute is closed. This includes {{:https://docs.stripe.com/disputes#disputes-on-partially-refunded-payments} partially refunded payments}. *)
   | `V1_charge_dispute_funds_withdrawn of
     Stripe_api.V1_charge_dispute_funds_withdrawn.t
     (** [v1.charge.dispute.funds_withdrawn]: Occurs when funds are removed from your account due to a dispute. *)
+  | `V1_charge_dispute_lost of Stripe_api.V1_charge_dispute_lost.t
+    (** [v1.charge.dispute.lost]: Occurs when a dispute is lost. *)
+  | `V1_charge_dispute_needs_response of
+    Stripe_api.V1_charge_dispute_needs_response.t
+    (** [v1.charge.dispute.needs_response]: Occurs when a dispute needs a response. *)
+  | `V1_charge_dispute_prevented of Stripe_api.V1_charge_dispute_prevented.t
+    (** [v1.charge.dispute.prevented]: Occurs when a dispute is prevented. *)
+  | `V1_charge_dispute_smart_disputes_available of
+    Stripe_api.V1_charge_dispute_smart_disputes_available.t
+    (** [v1.charge.dispute.smart_disputes_available]: Occurs when Smart Disputes becomes available for a dispute. *)
+  | `V1_charge_dispute_smart_disputes_requires_evidence of
+    Stripe_api.V1_charge_dispute_smart_disputes_requires_evidence.t
+    (** [v1.charge.dispute.smart_disputes_requires_evidence]: Occurs when Smart Disputes requires evidence for a dispute. *)
+  | `V1_charge_dispute_smart_disputes_unavailable of
+    Stripe_api.V1_charge_dispute_smart_disputes_unavailable.t
+    (** [v1.charge.dispute.smart_disputes_unavailable]: Occurs when Smart Disputes is unavailable for a dispute. *)
+  | `V1_charge_dispute_under_review of
+    Stripe_api.V1_charge_dispute_under_review.t
+    (** [v1.charge.dispute.under_review]: Occurs when a dispute is under review. *)
   | `V1_charge_dispute_updated of Stripe_api.V1_charge_dispute_updated.t
     (** [v1.charge.dispute.updated]: Occurs when the dispute is updated (usually with evidence). *)
+  | `V1_charge_dispute_warning_closed of
+    Stripe_api.V1_charge_dispute_warning_closed.t
+    (** [v1.charge.dispute.warning_closed]: Occurs when a dispute warning is closed. *)
+  | `V1_charge_dispute_warning_needs_response of
+    Stripe_api.V1_charge_dispute_warning_needs_response.t
+    (** [v1.charge.dispute.warning_needs_response]: Occurs when a dispute warning needs a response. *)
+  | `V1_charge_dispute_warning_under_review of
+    Stripe_api.V1_charge_dispute_warning_under_review.t
+    (** [v1.charge.dispute.warning_under_review]: Occurs when a dispute warning is under review. *)
+  | `V1_charge_dispute_won of Stripe_api.V1_charge_dispute_won.t
+    (** [v1.charge.dispute.won]: Occurs when a dispute is won. *)
+  | `V1_charge_disputed of Stripe_api.V1_charge_disputed.t
+    (** [v1.charge.disputed]: Occurs whenever a charge is disputed. *)
   | `V1_charge_expired of Stripe_api.V1_charge_expired.t
     (** [v1.charge.expired]: Occurs whenever an uncaptured charge expires. *)
   | `V1_charge_failed of Stripe_api.V1_charge_failed.t
     (** [v1.charge.failed]: Occurs whenever a failed charge attempt occurs. *)
+  | `V1_charge_fraud_details_updated of
+    Stripe_api.V1_charge_fraud_details_updated.t
+    (** [v1.charge.fraud_details_updated]: Occurs whenever a merchant marks a charge as fraudulent or safe. *)
   | `V1_charge_pending of Stripe_api.V1_charge_pending.t
     (** [v1.charge.pending]: Occurs whenever a pending charge is created. *)
+  | `V1_charge_reauthorization_failed of
+    Stripe_api.V1_charge_reauthorization_failed.t
+    (** [v1.charge.reauthorization_failed]: Occurs whenever the issuer declines a charge reauthorization. *)
+  | `V1_charge_reauthorization_succeeded of
+    Stripe_api.V1_charge_reauthorization_succeeded.t
+    (** [v1.charge.reauthorization_succeeded]: Occurs whenever the issuer approves a charge reauthorization. *)
   | `V1_charge_refund_updated of Stripe_api.V1_charge_refund_updated.t
     (** [v1.charge.refund.updated]: Occurs whenever a refund is updated on selected payment methods. For updates on all refunds, listen to [refund.updated] instead. *)
   | `V1_charge_refunded of Stripe_api.V1_charge_refunded.t
@@ -110,6 +220,8 @@ type t =
     (** [v1.checkout.session.async_payment_succeeded]: Occurs when a payment intent using a delayed payment method finally succeeds. *)
   | `V1_checkout_session_completed of Stripe_api.V1_checkout_session_completed.t
     (** [v1.checkout.session.completed]: Occurs when a Checkout Session has been successfully completed. *)
+  | `V1_checkout_session_created of Stripe_api.V1_checkout_session_created.t
+    (** [v1.checkout.session.created]: Occurs whenever a Checkout Session is created and is now open. *)
   | `V1_checkout_session_expired of Stripe_api.V1_checkout_session_expired.t
     (** [v1.checkout.session.expired]: Occurs when a Checkout Session is expired. *)
   | `V1_climate_order_canceled of Stripe_api.V1_climate_order_canceled.t
@@ -140,10 +252,17 @@ type t =
     (** [v1.credit_note.updated]: Occurs whenever a credit note is updated. *)
   | `V1_credit_note_voided of Stripe_api.V1_credit_note_voided.t
     (** [v1.credit_note.voided]: Occurs whenever a credit note is voided. *)
+  | `V1_customer_address_changed of Stripe_api.V1_customer_address_changed.t
+    (** [v1.customer.address_changed]: Occurs when a customer's billing address changes. *)
   | `V1_customer_created of Stripe_api.V1_customer_created.t
     (** [v1.customer.created]: Occurs whenever a new customer is created. *)
+  | `V1_customer_default_source_changed of
+    Stripe_api.V1_customer_default_source_changed.t
+    (** [v1.customer.default_source_changed]: Occurs whenever a customer's default source changes. *)
   | `V1_customer_deleted of Stripe_api.V1_customer_deleted.t
     (** [v1.customer.deleted]: Occurs whenever a customer is deleted. *)
+  | `V1_customer_delinquent of Stripe_api.V1_customer_delinquent.t
+    (** [v1.customer.delinquent]: Occurs whenever a customer becomes delinquent. *)
   | `V1_customer_discount_created of Stripe_api.V1_customer_discount_created.t
     (** [v1.customer.discount.created]: Occurs whenever a coupon is attached to a customer. *)
   | `V1_customer_discount_deleted of Stripe_api.V1_customer_discount_deleted.t
@@ -153,6 +272,30 @@ type t =
     (** [v1.customer.discount.source_changed]: Occurs whenever the source of a customer's discount changes. *)
   | `V1_customer_discount_updated of Stripe_api.V1_customer_discount_updated.t
     (** [v1.customer.discount.updated]: Occurs whenever a customer is switched from one coupon to another. *)
+  | `V1_customer_invoice_settings_changed of
+    Stripe_api.V1_customer_invoice_settings_changed.t
+    (** [v1.customer.invoice_settings_changed]: Occurs whenever a customer's invoice settings change. *)
+  | `V1_customer_no_longer_delinquent of
+    Stripe_api.V1_customer_no_longer_delinquent.t
+    (** [v1.customer.no_longer_delinquent]: Occurs whenever a customer is no longer delinquent. *)
+  | `V1_customer_no_longer_tax_exempt of
+    Stripe_api.V1_customer_no_longer_tax_exempt.t
+    (** [v1.customer.no_longer_tax_exempt]: Occurs whenever a customer is no longer tax exempt. *)
+  | `V1_customer_source_errored of Stripe_api.V1_customer_source_errored.t
+    (** [v1.customer.source.errored]: Occurs whenever a bank account attached to a customer enters an errored state after a failed payout. *)
+  | `V1_customer_source_expiration_changed of
+    Stripe_api.V1_customer_source_expiration_changed.t
+    (** [v1.customer.source.expiration_changed]: Occurs whenever a card attached to a customer has its expiration date updated. *)
+  | `V1_customer_source_tokenized_account_number_deactivated of
+    Stripe_api.V1_customer_source_tokenized_account_number_deactivated.t
+    (** [v1.customer.source.tokenized_account_number_deactivated]: Occurs whenever a bank account's tokenized account number attached to a customer is deactivated. *)
+  | `V1_customer_source_validated of Stripe_api.V1_customer_source_validated.t
+    (** [v1.customer.source.validated]: Occurs whenever a bank account attached to a customer is validated. *)
+  | `V1_customer_source_verification_failed of
+    Stripe_api.V1_customer_source_verification_failed.t
+    (** [v1.customer.source.verification_failed]: Occurs whenever a bank account attached to a customer fails verification. *)
+  | `V1_customer_source_verified of Stripe_api.V1_customer_source_verified.t
+    (** [v1.customer.source.verified]: Occurs whenever a bank account attached to a customer passes full verification. *)
   | `V1_customer_subscription_active of
     Stripe_api.V1_customer_subscription_active.t
     (** [v1.customer.subscription.active]: Occurs whenever a subscription's status becomes active. *)
@@ -204,6 +347,9 @@ type t =
   | `V1_customer_subscription_resumed of
     Stripe_api.V1_customer_subscription_resumed.t
     (** [v1.customer.subscription.resumed]: Occurs whenever a customer's subscription is no longer paused. Only applies when a [status=paused] subscription is {{:https://docs.stripe.com/api/subscriptions/resume} resumed}, not when {{:https://docs.stripe.com/billing/subscriptions/pause} payment collection} is resumed. *)
+  | `V1_customer_subscription_trial_end_changed of
+    Stripe_api.V1_customer_subscription_trial_end_changed.t
+    (** [v1.customer.subscription.trial_end_changed]: Occurs when a subscription's trial end date changes. *)
   | `V1_customer_subscription_trial_will_end of
     Stripe_api.V1_customer_subscription_trial_will_end.t
     (** [v1.customer.subscription.trial_will_end]: Occurs three days before a subscription's trial period is scheduled to end, or immediately when a trial is ended early (for example, with [trial_end=now] or when a Customer Portal plan change ends a trial). If a trial is shortened so that fewer than three days remain, this event can fire immediately, including during the same transaction that collects payment. Before sending payment-reminder communications from this webhook, check the subscription status and latest invoice to determine whether payment has already been collected. *)
@@ -216,12 +362,24 @@ type t =
   | `V1_customer_subscription_updated of
     Stripe_api.V1_customer_subscription_updated.t
     (** [v1.customer.subscription.updated]: Occurs whenever a subscription changes (e.g., switching from one plan to another, or changing the status from trial to active). *)
+  | `V1_customer_tax_exempt of Stripe_api.V1_customer_tax_exempt.t
+    (** [v1.customer.tax_exempt]: Occurs whenever a customer becomes tax exempt. *)
+  | `V1_customer_tax_exempt_reverse of
+    Stripe_api.V1_customer_tax_exempt_reverse.t
+    (** [v1.customer.tax_exempt_reverse]: Occurs whenever a customer's tax exempt status is reversed. *)
   | `V1_customer_tax_id_created of Stripe_api.V1_customer_tax_id_created.t
     (** [v1.customer.tax_id.created]: Occurs whenever a tax ID is created for a customer. *)
   | `V1_customer_tax_id_deleted of Stripe_api.V1_customer_tax_id_deleted.t
     (** [v1.customer.tax_id.deleted]: Occurs whenever a tax ID is deleted from a customer. *)
+  | `V1_customer_tax_id_unavailable of
+    Stripe_api.V1_customer_tax_id_unavailable.t
+    (** [v1.customer.tax_id.unavailable]: Occurs whenever a customer's tax ID verification is unavailable. *)
+  | `V1_customer_tax_id_unverified of Stripe_api.V1_customer_tax_id_unverified.t
+    (** [v1.customer.tax_id.unverified]: Occurs whenever a customer's tax ID becomes unverified. *)
   | `V1_customer_tax_id_updated of Stripe_api.V1_customer_tax_id_updated.t
     (** [v1.customer.tax_id.updated]: Occurs whenever a customer's tax ID is updated. *)
+  | `V1_customer_tax_id_verified of Stripe_api.V1_customer_tax_id_verified.t
+    (** [v1.customer.tax_id.verified]: Occurs whenever a customer's tax ID is verified. *)
   | `V1_customer_updated of Stripe_api.V1_customer_updated.t
     (** [v1.customer.updated]: Occurs whenever any property of a customer changes. *)
   | `V1_customer_cash_balance_transaction_created of
@@ -401,40 +559,108 @@ type t =
   | `V1_invoiceitem_discount_removed of
     Stripe_api.V1_invoiceitem_discount_removed.t
     (** [v1.invoiceitem.discount_removed]: Occurs when a discount is removed from an invoice item. *)
+  | `V1_issuing_authorization_closed of
+    Stripe_api.V1_issuing_authorization_closed.t
+    (** [v1.issuing_authorization.closed]: Occurs whenever an authorization is closed. *)
   | `V1_issuing_authorization_created of
     Stripe_api.V1_issuing_authorization_created.t
     (** [v1.issuing_authorization.created]: Occurs whenever an authorization is created. *)
+  | `V1_issuing_authorization_expired of
+    Stripe_api.V1_issuing_authorization_expired.t
+    (** [v1.issuing_authorization.expired]: Occurs whenever an authorization expires. *)
   | `V1_issuing_authorization_request of
     Stripe_api.V1_issuing_authorization_request.t
     (** [v1.issuing_authorization.request]: Represents a synchronous request for authorization, see {{:https://docs.stripe.com/issuing/purchases/authorizations#authorization-handling} Using your integration to handle authorization requests}. *)
+  | `V1_issuing_authorization_reversed of
+    Stripe_api.V1_issuing_authorization_reversed.t
+    (** [v1.issuing_authorization.reversed]: Occurs whenever an authorization is reversed. *)
   | `V1_issuing_authorization_updated of
     Stripe_api.V1_issuing_authorization_updated.t
     (** [v1.issuing_authorization.updated]: Occurs whenever an authorization is updated. *)
+  | `V1_issuing_card_activated of Stripe_api.V1_issuing_card_activated.t
+    (** [v1.issuing_card.activated]: Occurs whenever a card is activated. *)
+  | `V1_issuing_card_canceled of Stripe_api.V1_issuing_card_canceled.t
+    (** [v1.issuing_card.canceled]: Occurs whenever a card is canceled. *)
+  | `V1_issuing_card_card_delivered of
+    Stripe_api.V1_issuing_card_card_delivered.t
+    (** [v1.issuing_card.card_delivered]: Occurs whenever a card is delivered. *)
+  | `V1_issuing_card_card_delivery_failed of
+    Stripe_api.V1_issuing_card_card_delivery_failed.t
+    (** [v1.issuing_card.card_delivery_failed]: Occurs whenever a card delivery fails. *)
+  | `V1_issuing_card_card_returned of Stripe_api.V1_issuing_card_card_returned.t
+    (** [v1.issuing_card.card_returned]: Occurs whenever a card is returned. *)
+  | `V1_issuing_card_card_shipped of Stripe_api.V1_issuing_card_card_shipped.t
+    (** [v1.issuing_card.card_shipped]: Occurs whenever a card is shipped. *)
   | `V1_issuing_card_created of Stripe_api.V1_issuing_card_created.t
     (** [v1.issuing_card.created]: Occurs whenever a card is created. *)
+  | `V1_issuing_card_deactivated of Stripe_api.V1_issuing_card_deactivated.t
+    (** [v1.issuing_card.deactivated]: Occurs whenever a card is deactivated. *)
+  | `V1_issuing_card_offline_pin_active of
+    Stripe_api.V1_issuing_card_offline_pin_active.t
+    (** [v1.issuing_card.offline_pin_active]: Occurs whenever a card's offline PIN becomes active. *)
+  | `V1_issuing_card_offline_pin_blocked of
+    Stripe_api.V1_issuing_card_offline_pin_blocked.t
+    (** [v1.issuing_card.offline_pin_blocked]: Occurs whenever a card's offline PIN is blocked. *)
+  | `V1_issuing_card_offline_pin_updating of
+    Stripe_api.V1_issuing_card_offline_pin_updating.t
+    (** [v1.issuing_card.offline_pin_updating]: Occurs whenever a card's offline PIN begins updating. *)
+  | `V1_issuing_card_online_pin_active of
+    Stripe_api.V1_issuing_card_online_pin_active.t
+    (** [v1.issuing_card.online_pin_active]: Occurs whenever a card's online PIN becomes active. *)
+  | `V1_issuing_card_online_pin_blocked of
+    Stripe_api.V1_issuing_card_online_pin_blocked.t
+    (** [v1.issuing_card.online_pin_blocked]: Occurs whenever a card's online PIN is blocked. *)
+  | `V1_issuing_card_replaced of Stripe_api.V1_issuing_card_replaced.t
+    (** [v1.issuing_card.replaced]: Occurs whenever a card is replaced. *)
   | `V1_issuing_card_updated of Stripe_api.V1_issuing_card_updated.t
     (** [v1.issuing_card.updated]: Occurs whenever a card is updated. *)
+  | `V1_issuing_cardholder_activated of
+    Stripe_api.V1_issuing_cardholder_activated.t
+    (** [v1.issuing_cardholder.activated]: Occurs whenever a cardholder is activated. *)
+  | `V1_issuing_cardholder_billing_address_changed of
+    Stripe_api.V1_issuing_cardholder_billing_address_changed.t
+    (** [v1.issuing_cardholder.billing_address_changed]: Occurs whenever a cardholder's billing address changes. *)
+  | `V1_issuing_cardholder_blocked of Stripe_api.V1_issuing_cardholder_blocked.t
+    (** [v1.issuing_cardholder.blocked]: Occurs whenever a cardholder is blocked. *)
   | `V1_issuing_cardholder_created of Stripe_api.V1_issuing_cardholder_created.t
     (** [v1.issuing_cardholder.created]: Occurs whenever a cardholder is created. *)
+  | `V1_issuing_cardholder_deactivated of
+    Stripe_api.V1_issuing_cardholder_deactivated.t
+    (** [v1.issuing_cardholder.deactivated]: Occurs whenever a cardholder is deactivated. *)
+  | `V1_issuing_cardholder_requirements_changed of
+    Stripe_api.V1_issuing_cardholder_requirements_changed.t
+    (** [v1.issuing_cardholder.requirements_changed]: Occurs whenever a cardholder's requirements change. *)
+  | `V1_issuing_cardholder_spending_controls_changed of
+    Stripe_api.V1_issuing_cardholder_spending_controls_changed.t
+    (** [v1.issuing_cardholder.spending_controls_changed]: Occurs whenever a cardholder's spending controls change. *)
   | `V1_issuing_cardholder_updated of Stripe_api.V1_issuing_cardholder_updated.t
     (** [v1.issuing_cardholder.updated]: Occurs whenever a cardholder is updated. *)
   | `V1_issuing_dispute_closed of Stripe_api.V1_issuing_dispute_closed.t
     (** [v1.issuing_dispute.closed]: Occurs whenever a dispute is won, lost or expired. *)
   | `V1_issuing_dispute_created of Stripe_api.V1_issuing_dispute_created.t
     (** [v1.issuing_dispute.created]: Occurs whenever a dispute is created. *)
+  | `V1_issuing_dispute_expired of Stripe_api.V1_issuing_dispute_expired.t
+    (** [v1.issuing_dispute.expired]: Occurs whenever a dispute expires. *)
   | `V1_issuing_dispute_funds_reinstated of
     Stripe_api.V1_issuing_dispute_funds_reinstated.t
     (** [v1.issuing_dispute.funds_reinstated]: Occurs whenever funds are reinstated to your account for an Issuing dispute. *)
   | `V1_issuing_dispute_funds_rescinded of
     Stripe_api.V1_issuing_dispute_funds_rescinded.t
     (** [v1.issuing_dispute.funds_rescinded]: Occurs whenever funds are deducted from your account for an Issuing dispute. *)
+  | `V1_issuing_dispute_lost of Stripe_api.V1_issuing_dispute_lost.t
+    (** [v1.issuing_dispute.lost]: Occurs whenever a dispute is lost. *)
   | `V1_issuing_dispute_submitted of Stripe_api.V1_issuing_dispute_submitted.t
     (** [v1.issuing_dispute.submitted]: Occurs whenever a dispute is submitted. *)
   | `V1_issuing_dispute_updated of Stripe_api.V1_issuing_dispute_updated.t
     (** [v1.issuing_dispute.updated]: Occurs whenever a dispute is updated. *)
+  | `V1_issuing_dispute_won of Stripe_api.V1_issuing_dispute_won.t
+    (** [v1.issuing_dispute.won]: Occurs whenever a dispute is won. *)
   | `V1_issuing_personalization_design_activated of
     Stripe_api.V1_issuing_personalization_design_activated.t
     (** [v1.issuing_personalization_design.activated]: Occurs whenever a personalization design is activated following the activation of the physical bundle that belongs to it. *)
+  | `V1_issuing_personalization_design_created of
+    Stripe_api.V1_issuing_personalization_design_created.t
+    (** [v1.issuing_personalization_design.created]: Occurs whenever a personalization design is created. *)
   | `V1_issuing_personalization_design_deactivated of
     Stripe_api.V1_issuing_personalization_design_deactivated.t
     (** [v1.issuing_personalization_design.deactivated]: Occurs whenever a personalization design is deactivated following the deactivation of the physical bundle that belongs to it. *)
@@ -444,21 +670,74 @@ type t =
   | `V1_issuing_personalization_design_updated of
     Stripe_api.V1_issuing_personalization_design_updated.t
     (** [v1.issuing_personalization_design.updated]: Occurs whenever a personalization design is updated. *)
+  | `V1_issuing_token_activated of Stripe_api.V1_issuing_token_activated.t
+    (** [v1.issuing_token.activated]: Occurs whenever a network token is activated. *)
   | `V1_issuing_token_created of Stripe_api.V1_issuing_token_created.t
     (** [v1.issuing_token.created]: Occurs whenever an issuing digital wallet token is created. *)
+  | `V1_issuing_token_deleted of Stripe_api.V1_issuing_token_deleted.t
+    (** [v1.issuing_token.deleted]: Occurs whenever a network token is deleted. *)
+  | `V1_issuing_token_migrated of Stripe_api.V1_issuing_token_migrated.t
+    (** [v1.issuing_token.migrated]: Occurs whenever a network token is migrated. *)
+  | `V1_issuing_token_suspended of Stripe_api.V1_issuing_token_suspended.t
+    (** [v1.issuing_token.suspended]: Occurs whenever a network token is suspended. *)
   | `V1_issuing_token_updated of Stripe_api.V1_issuing_token_updated.t
     (** [v1.issuing_token.updated]: Occurs whenever an issuing digital wallet token is updated. *)
   | `V1_issuing_transaction_created of
     Stripe_api.V1_issuing_transaction_created.t
     (** [v1.issuing_transaction.created]: Occurs whenever an issuing transaction is created. *)
+  | `V1_issuing_transaction_dispute_linked of
+    Stripe_api.V1_issuing_transaction_dispute_linked.t
+    (** [v1.issuing_transaction.dispute_linked]: Occurs whenever a dispute is linked to a transaction. *)
   | `V1_issuing_transaction_purchase_details_receipt_updated of
     Stripe_api.V1_issuing_transaction_purchase_details_receipt_updated.t
     (** [v1.issuing_transaction.purchase_details_receipt_updated]: Occurs whenever an issuing transaction is updated with receipt data. *)
   | `V1_issuing_transaction_updated of
     Stripe_api.V1_issuing_transaction_updated.t
     (** [v1.issuing_transaction.updated]: Occurs whenever an issuing transaction is updated. *)
+  | `V1_mandate_active of Stripe_api.V1_mandate_active.t
+    (** [v1.mandate.active]: Occurs whenever a mandate becomes active. *)
+  | `V1_mandate_inactive of Stripe_api.V1_mandate_inactive.t
+    (** [v1.mandate.inactive]: Occurs whenever a mandate becomes inactive. *)
+  | `V1_mandate_pending of Stripe_api.V1_mandate_pending.t
+    (** [v1.mandate.pending]: Occurs whenever a mandate becomes pending. *)
   | `V1_mandate_updated of Stripe_api.V1_mandate_updated.t
     (** [v1.mandate.updated]: Occurs whenever a Mandate is updated. *)
+  | `V1_payment_attempt_record_entry_anomalous_guaranteed of
+    Stripe_api.V1_payment_attempt_record_entry_anomalous_guaranteed.t
+    (** [v1.payment_attempt_record_entry.anomalous_guaranteed]: Occurs whenever a payment attempt is marked anomalously guaranteed. *)
+  | `V1_payment_attempt_record_entry_authenticated of
+    Stripe_api.V1_payment_attempt_record_entry_authenticated.t
+    (** [v1.payment_attempt_record_entry.authenticated]: Occurs whenever a payment attempt is authenticated. *)
+  | `V1_payment_attempt_record_entry_authorized of
+    Stripe_api.V1_payment_attempt_record_entry_authorized.t
+    (** [v1.payment_attempt_record_entry.authorized]: Occurs whenever a payment attempt is authorized. *)
+  | `V1_payment_attempt_record_entry_canceled of
+    Stripe_api.V1_payment_attempt_record_entry_canceled.t
+    (** [v1.payment_attempt_record_entry.canceled]: Occurs whenever a payment attempt is canceled. *)
+  | `V1_payment_attempt_record_entry_capture_initiated of
+    Stripe_api.V1_payment_attempt_record_entry_capture_initiated.t
+    (** [v1.payment_attempt_record_entry.capture_initiated]: Occurs whenever capture of a payment attempt is initiated. *)
+  | `V1_payment_attempt_record_entry_capture_settled of
+    Stripe_api.V1_payment_attempt_record_entry_capture_settled.t
+    (** [v1.payment_attempt_record_entry.capture_settled]: Occurs whenever a payment attempt's capture settles. *)
+  | `V1_payment_attempt_record_entry_failed of
+    Stripe_api.V1_payment_attempt_record_entry_failed.t
+    (** [v1.payment_attempt_record_entry.failed]: Occurs whenever a payment attempt fails. *)
+  | `V1_payment_attempt_record_entry_guaranteed of
+    Stripe_api.V1_payment_attempt_record_entry_guaranteed.t
+    (** [v1.payment_attempt_record_entry.guaranteed]: Occurs whenever a payment attempt reaches guaranteed status. *)
+  | `V1_payment_attempt_record_entry_initiated of
+    Stripe_api.V1_payment_attempt_record_entry_initiated.t
+    (** [v1.payment_attempt_record_entry.initiated]: Occurs whenever a payment attempt is initiated. *)
+  | `V1_payment_attempt_record_entry_refund_failed of
+    Stripe_api.V1_payment_attempt_record_entry_refund_failed.t
+    (** [v1.payment_attempt_record_entry.refund_failed]: Occurs whenever a refund against a payment attempt fails. *)
+  | `V1_payment_attempt_record_entry_refund_initiated of
+    Stripe_api.V1_payment_attempt_record_entry_refund_initiated.t
+    (** [v1.payment_attempt_record_entry.refund_initiated]: Occurs whenever a refund for a payment attempt is initiated. *)
+  | `V1_payment_attempt_record_entry_refunded of
+    Stripe_api.V1_payment_attempt_record_entry_refunded.t
+    (** [v1.payment_attempt_record_entry.refunded]: Occurs whenever a payment attempt is refunded. *)
   | `V1_payment_intent_amount_capturable_updated of
     Stripe_api.V1_payment_intent_amount_capturable_updated.t
     (** [v1.payment_intent.amount_capturable_updated]: Occurs when a PaymentIntent has funds to be captured. Check the [amount_capturable] property on the PaymentIntent to determine the amount that can be captured. You may capture the PaymentIntent with an [amount_to_capture] value up to the specified amount. {{:https://docs.stripe.com/api/payment_intents/capture} Learn more about capturing PaymentIntents.}. *)
@@ -477,17 +756,32 @@ type t =
   | `V1_payment_intent_requires_action of
     Stripe_api.V1_payment_intent_requires_action.t
     (** [v1.payment_intent.requires_action]: Occurs when a PaymentIntent transitions to requires_action state. *)
+  | `V1_payment_intent_requires_capture of
+    Stripe_api.V1_payment_intent_requires_capture.t
+    (** [v1.payment_intent.requires_capture]: Occurs whenever a PaymentIntent has an authorization ready to capture. *)
+  | `V1_payment_intent_requires_reauthorization of
+    Stripe_api.V1_payment_intent_requires_reauthorization.t
+    (** [v1.payment_intent.requires_reauthorization]: Occurs whenever a PaymentIntent needs its authorization renewed before it can be captured. *)
   | `V1_payment_intent_succeeded of Stripe_api.V1_payment_intent_succeeded.t
     (** [v1.payment_intent.succeeded]: Occurs when a PaymentIntent has successfully completed payment. *)
+  | `V1_payment_link_activated of Stripe_api.V1_payment_link_activated.t
+    (** [v1.payment_link.activated]: Occurs whenever a Payment Link is activated. *)
   | `V1_payment_link_created of Stripe_api.V1_payment_link_created.t
     (** [v1.payment_link.created]: Occurs when a payment link is created. *)
+  | `V1_payment_link_deactivated of Stripe_api.V1_payment_link_deactivated.t
+    (** [v1.payment_link.deactivated]: Occurs whenever a Payment Link is deactivated. *)
   | `V1_payment_link_updated of Stripe_api.V1_payment_link_updated.t
     (** [v1.payment_link.updated]: Occurs when a payment link is updated. *)
+  | `V1_payment_method_allow_redisplay_changed of
+    Stripe_api.V1_payment_method_allow_redisplay_changed.t
+    (** [v1.payment_method.allow_redisplay_changed]: Occurs whenever a payment method's allow_redisplay value changes. *)
   | `V1_payment_method_attached of Stripe_api.V1_payment_method_attached.t
     (** [v1.payment_method.attached]: Occurs whenever a new payment method is attached to a customer. *)
   | `V1_payment_method_automatically_updated of
     Stripe_api.V1_payment_method_automatically_updated.t
     (** [v1.payment_method.automatically_updated]: Occurs whenever a payment method's details are automatically updated by the network. *)
+  | `V1_payment_method_created of Stripe_api.V1_payment_method_created.t
+    (** [v1.payment_method.created]: Occurs whenever a payment method is created. *)
   | `V1_payment_method_detached of Stripe_api.V1_payment_method_detached.t
     (** [v1.payment_method.detached]: Occurs whenever a payment method is detached from a customer. *)
   | `V1_payment_method_updated of Stripe_api.V1_payment_method_updated.t
@@ -498,6 +792,8 @@ type t =
     (** [v1.payout.created]: Occurs whenever a payout is created. *)
   | `V1_payout_failed of Stripe_api.V1_payout_failed.t
     (** [v1.payout.failed]: Occurs whenever a payout attempt fails. *)
+  | `V1_payout_in_transit of Stripe_api.V1_payout_in_transit.t
+    (** [v1.payout.in_transit]: Occurs when a payout is submitted to the bank and is in transit. *)
   | `V1_payout_paid of Stripe_api.V1_payout_paid.t
     (** [v1.payout.paid]: Occurs whenever a payout is {e expected} to be available in the destination account. If the payout fails, a [payout.failed] notification is also sent, at a later time. *)
   | `V1_payout_reconciliation_completed of
@@ -505,10 +801,20 @@ type t =
     (** [v1.payout.reconciliation_completed]: Occurs whenever balance transactions paid out in an automatic payout can be queried. *)
   | `V1_payout_updated of Stripe_api.V1_payout_updated.t
     (** [v1.payout.updated]: Occurs whenever a payout is updated. *)
+  | `V1_person_address_changed of Stripe_api.V1_person_address_changed.t
+    (** [v1.person.address_changed]: Occurs whenever a person's address changes. *)
   | `V1_person_created of Stripe_api.V1_person_created.t
     (** [v1.person.created]: Occurs whenever a person associated with an account is created. *)
   | `V1_person_deleted of Stripe_api.V1_person_deleted.t
     (** [v1.person.deleted]: Occurs whenever a person associated with an account is deleted. *)
+  | `V1_person_id_number_changed of Stripe_api.V1_person_id_number_changed.t
+    (** [v1.person.id_number_changed]: Occurs whenever the ID number for an account's person changes. *)
+  | `V1_person_relationship_changed of
+    Stripe_api.V1_person_relationship_changed.t
+    (** [v1.person.relationship_changed]: Occurs whenever a person's relationship to the account changes. *)
+  | `V1_person_requirements_changed of
+    Stripe_api.V1_person_requirements_changed.t
+    (** [v1.person.requirements_changed]: Occurs whenever a person's requirements change. *)
   | `V1_person_updated of Stripe_api.V1_person_updated.t
     (** [v1.person.updated]: Occurs whenever a person associated with an account is updated. *)
   | `V1_plan_created of Stripe_api.V1_plan_created.t
@@ -561,18 +867,40 @@ type t =
     (** [v1.quote.created]: Occurs whenever a quote is created. *)
   | `V1_quote_finalized of Stripe_api.V1_quote_finalized.t
     (** [v1.quote.finalized]: Occurs whenever a quote is finalized. *)
+  | `V1_radar_early_fraud_warning_actionable_changed of
+    Stripe_api.V1_radar_early_fraud_warning_actionable_changed.t
+    (** [v1.radar.early_fraud_warning.actionable_changed]: Occurs whenever an early fraud warning's actionable flag changes. *)
   | `V1_radar_early_fraud_warning_created of
     Stripe_api.V1_radar_early_fraud_warning_created.t
     (** [v1.radar.early_fraud_warning.created]: Occurs whenever an early fraud warning is created. *)
   | `V1_radar_early_fraud_warning_updated of
     Stripe_api.V1_radar_early_fraud_warning_updated.t
     (** [v1.radar.early_fraud_warning.updated]: Occurs whenever an early fraud warning is updated. *)
+  | `V1_refund_canceled of Stripe_api.V1_refund_canceled.t
+    (** [v1.refund.canceled]: Occurs whenever a refund is canceled. *)
   | `V1_refund_created of Stripe_api.V1_refund_created.t
     (** [v1.refund.created]: Occurs whenever a refund is created. *)
   | `V1_refund_failed of Stripe_api.V1_refund_failed.t
     (** [v1.refund.failed]: Occurs whenever a refund has failed. *)
+  | `V1_refund_pending of Stripe_api.V1_refund_pending.t
+    (** [v1.refund.pending]: Occurs whenever a refund enters the pending state. *)
+  | `V1_refund_requires_action of Stripe_api.V1_refund_requires_action.t
+    (** [v1.refund.requires_action]: Occurs whenever a refund requires additional action to complete. *)
+  | `V1_refund_succeeded of Stripe_api.V1_refund_succeeded.t
+    (** [v1.refund.succeeded]: Occurs whenever a refund succeeds. *)
   | `V1_refund_updated of Stripe_api.V1_refund_updated.t
     (** [v1.refund.updated]: Occurs whenever a refund is updated. *)
+  | `V1_reporting_report_type_data_available of
+    Stripe_api.V1_reporting_report_type_data_available.t
+    (** [v1.reporting.report_type.data_available]: Occurs whenever new data becomes available for a report type. *)
+  | `V1_reserve_hold_release_schedule_changed of
+    Stripe_api.V1_reserve_hold_release_schedule_changed.t
+    (** [v1.reserve.hold.release_schedule_changed]: Occurs when the release schedule for a reserve hold changes. *)
+  | `V1_reserve_plan_percent_changed of
+    Stripe_api.V1_reserve_plan_percent_changed.t
+    (** [v1.reserve.plan.percent_changed]: Occurs when the reserve percentage per charge on a reserve plan changes. *)
+  | `V1_review_approved of Stripe_api.V1_review_approved.t
+    (** [v1.review.approved]: Occurs whenever a review is approved. *)
   | `V1_review_closed of Stripe_api.V1_review_closed.t
     (** [v1.review.closed]: Occurs whenever a review is closed. The review's [reason] field indicates why: [approved], [disputed], [refunded], [refunded_as_fraud], or [canceled]. *)
   | `V1_review_opened of Stripe_api.V1_review_opened.t
@@ -581,9 +909,17 @@ type t =
     (** [v1.setup_intent.canceled]: Occurs when a SetupIntent is canceled. *)
   | `V1_setup_intent_created of Stripe_api.V1_setup_intent_created.t
     (** [v1.setup_intent.created]: Occurs when a new SetupIntent is created. *)
+  | `V1_setup_intent_processing of Stripe_api.V1_setup_intent_processing.t
+    (** [v1.setup_intent.processing]: Occurs whenever a setup intent enters the processing state. *)
   | `V1_setup_intent_requires_action of
     Stripe_api.V1_setup_intent_requires_action.t
     (** [v1.setup_intent.requires_action]: Occurs when a SetupIntent is in requires_action state. *)
+  | `V1_setup_intent_requires_confirmation of
+    Stripe_api.V1_setup_intent_requires_confirmation.t
+    (** [v1.setup_intent.requires_confirmation]: Occurs whenever a SetupIntent has a payment method attached and awaits confirmation. *)
+  | `V1_setup_intent_requires_payment_method of
+    Stripe_api.V1_setup_intent_requires_payment_method.t
+    (** [v1.setup_intent.requires_payment_method]: Occurs whenever a SetupIntent needs a payment method to proceed. *)
   | `V1_setup_intent_setup_failed of Stripe_api.V1_setup_intent_setup_failed.t
     (** [v1.setup_intent.setup_failed]: Occurs when a SetupIntent has failed the attempt to setup a payment method. *)
   | `V1_setup_intent_succeeded of Stripe_api.V1_setup_intent_succeeded.t
@@ -595,11 +931,30 @@ type t =
     (** [v1.source.canceled]: Occurs whenever a source is canceled. *)
   | `V1_source_chargeable of Stripe_api.V1_source_chargeable.t
     (** [v1.source.chargeable]: Occurs whenever a source transitions to chargeable. *)
+  | `V1_source_consumed of Stripe_api.V1_source_consumed.t
+    (** [v1.source.consumed]: Occurs whenever a single-use source is consumed. *)
   | `V1_source_failed of Stripe_api.V1_source_failed.t
     (** [v1.source.failed]: Occurs whenever a source fails. *)
+  | `V1_source_mandate_notification_pending of
+    Stripe_api.V1_source_mandate_notification_pending.t
+    (** [v1.source.mandate_notification.pending]: Occurs whenever a source mandate notification is created in pending state. *)
+  | `V1_source_mandate_notification_submitted of
+    Stripe_api.V1_source_mandate_notification_submitted.t
+    (** [v1.source.mandate_notification.submitted]: Occurs whenever a mandate notification is successfully submitted. *)
+  | `V1_source_mandate_revoked of Stripe_api.V1_source_mandate_revoked.t
+    (** [v1.source.mandate_revoked]: Occurs whenever a source's mandate is revoked by the payer. *)
+  | `V1_source_pending of Stripe_api.V1_source_pending.t
+    (** [v1.source.pending]: Occurs whenever a source is created in pending state. *)
   | `V1_source_refund_attributes_required of
     Stripe_api.V1_source_refund_attributes_required.t
     (** [v1.source.refund_attributes_required]: Occurs whenever the refund attributes are required on a receiver source to process a refund or a mispayment. *)
+  | `V1_source_transaction_failed of Stripe_api.V1_source_transaction_failed.t
+    (** [v1.source.transaction.failed]: Occurs whenever a source transaction fails. *)
+  | `V1_source_transaction_pending of Stripe_api.V1_source_transaction_pending.t
+    (** [v1.source.transaction.pending]: Occurs whenever a source transaction is received in pending state. *)
+  | `V1_source_transaction_succeeded of
+    Stripe_api.V1_source_transaction_succeeded.t
+    (** [v1.source.transaction.succeeded]: Occurs whenever a source transaction is confirmed. *)
   | `V1_subscription_schedule_aborted of
     Stripe_api.V1_subscription_schedule_aborted.t
     (** [v1.subscription_schedule.aborted]: Occurs whenever a subscription schedule is canceled due to the underlying subscription being canceled because of delinquency. *)
@@ -627,6 +982,9 @@ type t =
   | `V1_subscription_schedule_phase_removed of
     Stripe_api.V1_subscription_schedule_phase_removed.t
     (** [v1.subscription_schedule.phase_removed]: Occurs whenever a phase is removed from a subscription schedule. *)
+  | `V1_subscription_schedule_phase_started of
+    Stripe_api.V1_subscription_schedule_phase_started.t
+    (** [v1.subscription_schedule.phase_started]: Occurs when a subscription schedule enters a different current phase. *)
   | `V1_subscription_schedule_phase_trial_end_changed of
     Stripe_api.V1_subscription_schedule_phase_trial_end_changed.t
     (** [v1.subscription_schedule.phase_trial_end_changed]: Occurs whenever a subscription schedule phase's trial end changes. *)
@@ -636,10 +994,18 @@ type t =
   | `V1_subscription_schedule_updated of
     Stripe_api.V1_subscription_schedule_updated.t
     (** [v1.subscription_schedule.updated]: Occurs whenever a subscription schedule is updated. *)
+  | `V1_tax_settings_active of Stripe_api.V1_tax_settings_active.t
+    (** [v1.tax.settings.active]: Occurs whenever tax settings become active. *)
+  | `V1_tax_settings_pending of Stripe_api.V1_tax_settings_pending.t
+    (** [v1.tax.settings.pending]: Occurs whenever tax settings become pending. *)
   | `V1_tax_settings_updated of Stripe_api.V1_tax_settings_updated.t
     (** [v1.tax.settings.updated]: Occurs whenever tax settings is updated. *)
+  | `V1_tax_rate_activated of Stripe_api.V1_tax_rate_activated.t
+    (** [v1.tax_rate.activated]: Occurs whenever a tax rate is activated. *)
   | `V1_tax_rate_created of Stripe_api.V1_tax_rate_created.t
     (** [v1.tax_rate.created]: Occurs whenever a new tax rate is created. *)
+  | `V1_tax_rate_deactivated of Stripe_api.V1_tax_rate_deactivated.t
+    (** [v1.tax_rate.deactivated]: Occurs whenever a tax rate is deactivated. *)
   | `V1_tax_rate_updated of Stripe_api.V1_tax_rate_updated.t
     (** [v1.tax_rate.updated]: Occurs whenever a tax rate is updated. *)
   | `V1_terminal_reader_action_failed of
@@ -682,6 +1048,12 @@ type t =
     (** [v1.transfer.reversed]: Occurs whenever a transfer is reversed, including partial reversals. *)
   | `V1_transfer_updated of Stripe_api.V1_transfer_updated.t
     (** [v1.transfer.updated]: Occurs whenever a transfer's description or metadata is updated. *)
+  | `V1_treasury_received_debit_failed of
+    Stripe_api.V1_treasury_received_debit_failed.t
+    (** [v1.treasury.received_debit.failed]: Occurs whenever a received_debit transitions to failed state. *)
+  | `V1_treasury_received_debit_succeeded of
+    Stripe_api.V1_treasury_received_debit_succeeded.t
+    (** [v1.treasury.received_debit.succeeded]: Occurs whenever a received_debit transitions to succeeded state. *)
   | `V2_commerce_product_catalog_imports_failed of
     Stripe_api.V2_commerce_product_catalog_imports_failed.t
     (** [v2.commerce.product_catalog.imports.failed]: Occurs when a product catalog import cannot be processed or if processing fails unexpectedly. *)
@@ -696,8 +1068,12 @@ type t =
     (** [v2.commerce.product_catalog.imports.succeeded_with_errors]: Occurs when a product catalog file has been successfully processed but some rows failed validation. *)
   | `V2_core_account_closed of Stripe_api.V2_core_account_closed.t
     (** [v2.core.account.closed]: Occurs when an Account is closed. *)
+  | `V2_core_account_connected of Stripe_api.V2_core_account_connected.t
+    (** [v2.core.account.connected]: Occurs when an existing Account connects to your platform or app. *)
   | `V2_core_account_created of Stripe_api.V2_core_account_created.t
     (** [v2.core.account.created]: Occurs when an Account is created. *)
+  | `V2_core_account_disconnected of Stripe_api.V2_core_account_disconnected.t
+    (** [v2.core.account.disconnected]: Occurs when an Account disconnects from your platform or app. *)
   | `V2_core_account_updated of Stripe_api.V2_core_account_updated.t
     (** [v2.core.account.updated]: Occurs when an Account is updated. *)
   | `V2_core_account_configuration_customer_capability_status_updated of
@@ -867,6 +1243,15 @@ type t =
   | `V2_money_management_transaction_updated of
     Stripe_api.V2_money_management_transaction_updated.t
     (** [v2.money_management.transaction.updated]: Occurs when a Transaction is updated. *)
+  | `V2_signals_account_evaluation_complete of
+    Stripe_api.V2_signals_account_evaluation_complete.t
+    (** [v2.signals.account_evaluation.complete]: Occurs when all requested signals for an account evaluation are complete. *)
+  | `V2_signals_account_signal_fraudulent_merchant_ready of
+    Stripe_api.V2_signals_account_signal_fraudulent_merchant_ready.t
+    (** [v2.signals.account_signal.fraudulent_merchant_ready]: Occurs when a fraudulent merchant signal is ready for an account. *)
+  | `V2_signals_account_signal_fraudulent_website_ready of
+    Stripe_api.V2_signals_account_signal_fraudulent_website_ready.t
+    (** [v2.signals.account_signal.fraudulent_website_ready]: Occurs when a fraudulent website signal is ready for an account. *)
   | `Other of string * Jsont.json
     (** An event that these bindings do not know: its type and the
           whole event. *)

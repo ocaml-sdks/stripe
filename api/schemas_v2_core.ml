@@ -2493,6 +2493,39 @@ struct
   let make ~status ~status_details () = { status; status_details }
 end
 
+module V2_core_account_configuration_merchant_capabilities_wero_payments =
+struct
+  type t = {
+    status :
+      V2_core_account_configuration_recipient_capabilities_cards_status.t;
+    status_details :
+      V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+      .t
+      list;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "V2_core_account_configuration_merchant_capabilities_wero_payments"
+           (fun status status_details -> { status; status_details })
+        |> Jsont.Object.mem "status"
+             V2_core_account_configuration_recipient_capabilities_cards_status
+             .jsont ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_details"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   V2_core_account_configuration_recipient_capabilities_cards_status_details_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.status_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~status ~status_details () = { status; status_details }
+end
+
 module V2_core_account_configuration_merchant_capabilities_zip_payments = struct
   type t = {
     status :
@@ -2686,6 +2719,8 @@ module V2_core_account_configuration_merchant_capabilities = struct
       V2_core_account_configuration_merchant_capabilities_us_bank_transfer_payments
       .t
       option;
+    wero_payments :
+      V2_core_account_configuration_merchant_capabilities_wero_payments.t option;
     zip_payments :
       V2_core_account_configuration_merchant_capabilities_zip_payments.t option;
   }
@@ -2749,6 +2784,7 @@ module V2_core_account_configuration_merchant_capabilities = struct
              swish_payments
              twint_payments
              us_bank_transfer_payments
+             wero_payments
              zip_payments
            ->
              {
@@ -2805,6 +2841,7 @@ module V2_core_account_configuration_merchant_capabilities = struct
                swish_payments;
                twint_payments;
                us_bank_transfer_payments;
+               wero_payments;
                zip_payments;
              })
         |> Jsont.Object.mem "ach_debit_payments"
@@ -3125,6 +3162,12 @@ module V2_core_account_configuration_merchant_capabilities = struct
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.us_bank_transfer_payments)
+        |> Jsont.Object.mem "wero_payments"
+             (Jsont.option
+                V2_core_account_configuration_merchant_capabilities_wero_payments
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wero_payments)
         |> Jsont.Object.mem "zip_payments"
              (Jsont.option
                 V2_core_account_configuration_merchant_capabilities_zip_payments
@@ -3148,8 +3191,8 @@ module V2_core_account_configuration_merchant_capabilities = struct
       ?pix_payments ?promptpay_payments ?revolut_pay_payments
       ?samsung_pay_payments ?satispay_payments ?sepa_bank_transfer_payments
       ?sepa_debit_payments ?sequra_payments ?stripe_balance ?sunbit_payments
-      ?swish_payments ?twint_payments ?us_bank_transfer_payments ?zip_payments
-      () =
+      ?swish_payments ?twint_payments ?us_bank_transfer_payments ?wero_payments
+      ?zip_payments () =
     {
       ach_debit_payments;
       acss_debit_payments;
@@ -3204,6 +3247,7 @@ module V2_core_account_configuration_merchant_capabilities = struct
       swish_payments;
       twint_payments;
       us_bank_transfer_payments;
+      wero_payments;
       zip_payments;
     }
 end
@@ -3917,39 +3961,6 @@ struct
         (Jsont.Object.map
            ~kind:
              "V2_core_account_configuration_recipient_capabilities_bank_accounts_fedwire"
-           (fun status status_details -> { status; status_details })
-        |> Jsont.Object.mem "status"
-             V2_core_account_configuration_recipient_capabilities_cards_status
-             .jsont ~enc:(fun (r : t) -> r.status)
-        |> Jsont.Object.mem "status_details"
-             (Openapi_runtime.lenient []
-                (Jsont.list
-                   V2_core_account_configuration_recipient_capabilities_cards_status_details_item
-                   .jsont))
-             ~dec_absent:[]
-             ~enc:(fun (r : t) -> r.status_details)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~status ~status_details () = { status; status_details }
-end
-
-module V2_core_account_configuration_recipient_capabilities_bank_accounts_fps =
-struct
-  type t = {
-    status :
-      V2_core_account_configuration_recipient_capabilities_cards_status.t;
-    status_details :
-      V2_core_account_configuration_recipient_capabilities_cards_status_details_item
-      .t
-      list;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "V2_core_account_configuration_recipient_capabilities_bank_accounts_fps"
            (fun status status_details -> { status; status_details })
         |> Jsont.Object.mem "status"
              V2_core_account_configuration_recipient_capabilities_cards_status

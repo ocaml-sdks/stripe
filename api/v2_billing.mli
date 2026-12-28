@@ -64,7 +64,7 @@ module Create_stream_body_events_item : sig
     identifier : string option;
         (** A unique identifier for the event. If not provided, one will be generated. We recommend using a globally unique identifier for this. We'll enforce uniqueness within a rolling 24 hour period. *)
     payload : string Openapi_runtime.String_map.t;
-        (** The payload of the event. This must contain the fields corresponding to a meter's [customer_mapping.event_payload_key] (default is [stripe_customer_id]) and [value_settings.event_payload_key] (default is [value]). Read more about the {{:https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides} payload}. *)
+        (** The payload of the event. This must contain the fields corresponding to a meter's [customer_mapping.event_payload_key] (default is [stripe_customer_id]) and [value_settings.event_payload_key] (default is [value]). Read more about the {{:https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes} payload}. *)
     timestamp : Ptime.t option;
         (** The time of the event. Must be within the past 35 calendar days or up to 5 minutes in the future. Defaults to current timestamp if not specified. *)
   }

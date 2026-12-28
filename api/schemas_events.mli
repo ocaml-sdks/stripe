@@ -6,7 +6,10 @@
 
 @canonical Stripe_api.Account_application_authorized *)
 module Account_application_authorized : sig
-  type t = { object_ : Schemas_d504134a.Application.t }
+  type t = {
+    object_ : Schemas_d504134a.Application.t;
+        (** A Connect platform application. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,7 +22,10 @@ end
 
 @canonical Stripe_api.Account_application_deauthorized *)
 module Account_application_deauthorized : sig
-  type t = { object_ : Schemas_d504134a.Application.t }
+  type t = {
+    object_ : Schemas_d504134a.Application.t;
+        (** A Connect platform application. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -66,7 +72,7 @@ module Source_3 : sig
     ideal : Schemas_81db516f.Source_type_ideal.t option;
     klarna : Schemas_81db516f.Source_type_klarna.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     multibanco : Schemas_81db516f.Source_type_multibanco.t option;
     owner : Schemas_81db516f.Source_owner.t option;
         (** Information about the owner of the payment instrument that may be used or required by particular source types. *)
@@ -213,7 +219,7 @@ module Account_updated : sig
     object_ : Schemas_20d14b1e_13.Account.t;
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 
@@ -376,7 +382,7 @@ module Billing_alert_triggered_2 : sig
         (** Time at which the object was created. Measured in seconds since the Unix epoch. *)
     customer : string;  (** ID of customer for which the alert triggered *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 
@@ -436,7 +442,7 @@ end
 module Billing_credit_grant_created : sig
   type t = {
     object_ : Schemas_20d14b1e_13.Billing_credit_grant.t;
-        (** A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+        (** A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
 
 Related guide: {{:https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits} Billing credits} *)
   }
@@ -454,7 +460,7 @@ end
 module Billing_credit_grant_updated : sig
   type t = {
     object_ : Schemas_20d14b1e_13.Billing_credit_grant.t;
-        (** A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+        (** A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
 
 Related guide: {{:https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits} Billing credits} *)
   }
@@ -1406,7 +1412,7 @@ module Source_4 : sig
     ideal : Schemas_81db516f.Source_type_ideal.t option;
     klarna : Schemas_81db516f.Source_type_klarna.t option;
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     multibanco : Schemas_81db516f.Source_type_multibanco.t option;
     owner : Schemas_81db516f.Source_owner.t option;
         (** Information about the owner of the payment instrument that may be used or required by particular source types. *)
@@ -1800,7 +1806,7 @@ module Entitlements_active_entitlement_summary : sig
     entitlements : Entitlements_active_entitlement_summary_entitlements.t;
         (** The list of entitlements this customer has. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.
 

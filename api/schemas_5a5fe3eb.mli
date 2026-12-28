@@ -233,7 +233,7 @@ module Credit_note_line_item : sig
     invoice_line_item : string option;
         (** ID of the invoice line item being credited *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -493,7 +493,7 @@ and Customer_balance_transaction : sig
     invoice : Customer_balance_transaction_invoice.t option;
         (** The ID of the invoice (if any) related to the transaction. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
@@ -575,7 +575,7 @@ and Credit_note : sig
     invoice : Credit_note_invoice.t;  (** ID of the invoice. *)
     lines : Credit_note_lines.t;  (** Line items that make up the credit note *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     memo : string option;
         (** Customer-facing text that appears on the credit note PDF. *)
     metadata : string Openapi_runtime.String_map.t option;

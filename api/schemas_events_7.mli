@@ -2,10 +2,10 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
-(** Occurs whenever an early fraud warning is created.
+(** Occurs whenever a cardholder is blocked.
 
-@canonical Stripe_api.V1_radar_early_fraud_warning_created *)
-module V1_radar_early_fraud_warning_created : sig
+@canonical Stripe_api.V1_issuing_cardholder_blocked *)
+module V1_issuing_cardholder_blocked : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -24,14 +24,14 @@ Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
     related_object :
-      Schemas_events_6.V1_radar_early_fraud_warning_created_related_object.t;
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.radar.early_fraud_warning.created"]: [make] sets it. *)
+Always ["v1.issuing_cardholder.blocked"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -46,17 +46,221 @@ Always ["v1.radar.early_fraud_warning.created"]: [make] sets it. *)
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
     related_object:
-      Schemas_events_6.V1_radar_early_fraud_warning_created_related_object.t ->
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever an early fraud warning is updated.
+(** Occurs whenever a cardholder is created.
 
-@canonical Stripe_api.V1_radar_early_fraud_warning_updated *)
-module V1_radar_early_fraud_warning_updated : sig
+@canonical Stripe_api.V1_issuing_cardholder_created *)
+module V1_issuing_cardholder_created : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object :
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_cardholder.created"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a cardholder is deactivated.
+
+@canonical Stripe_api.V1_issuing_cardholder_deactivated *)
+module V1_issuing_cardholder_deactivated : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object :
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_cardholder.deactivated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a cardholder's requirements change.
+
+@canonical Stripe_api.V1_issuing_cardholder_requirements_changed *)
+module V1_issuing_cardholder_requirements_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object :
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_cardholder.requirements_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a cardholder's spending controls change.
+
+@canonical Stripe_api.V1_issuing_cardholder_spending_controls_changed *)
+module V1_issuing_cardholder_spending_controls_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object :
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_cardholder.spending_controls_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a cardholder is updated.
+
+@canonical Stripe_api.V1_issuing_cardholder_updated *)
+module V1_issuing_cardholder_updated : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -75,14 +279,14 @@ Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
     related_object :
-      Schemas_events_6.V1_radar_early_fraud_warning_created_related_object.t;
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.radar.early_fraud_warning.updated"]: [make] sets it. *)
+Always ["v1.issuing_cardholder.updated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -97,154 +301,7 @@ Always ["v1.radar.early_fraud_warning.updated"]: [make] sets it. *)
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
     related_object:
-      Schemas_events_6.V1_radar_early_fraud_warning_created_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a refund is created.
-
-@canonical Stripe_api.V1_refund_created *)
-module V1_refund_created : sig
-  type t = {
-    changes : Jsont.json option;
-        (** Always [null] because this event type doesn't track related object changes. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : Schemas_events_4.V1_refund_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.refund.created"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Jsont.json ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:Schemas_events_4.V1_refund_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a refund has failed.
-
-@canonical Stripe_api.V1_refund_failed *)
-module V1_refund_failed : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : Schemas_events_4.V1_refund_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.refund.failed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:Schemas_events_4.V1_refund_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a refund is updated.
-
-@canonical Stripe_api.V1_refund_updated *)
-module V1_refund_updated : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : Schemas_events_4.V1_refund_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.refund.updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:Schemas_events_4.V1_refund_failed_related_object.t ->
+      Schemas_events_6.V1_issuing_cardholder_blocked_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -253,14 +310,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_review_closed_related_object *)
-module V1_review_closed_related_object : sig
+@canonical Stripe_api.V1_issuing_dispute_won_related_object *)
+module V1_issuing_dispute_won_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["review"]: [make] sets it. *)
+Always ["issuing.dispute"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -271,10 +328,10 @@ Always ["review"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a review is closed. The review's [reason] field indicates why: [approved], [disputed], [refunded], [refunded_as_fraud], or [canceled].
+(** Occurs whenever a dispute is won, lost or expired.
 
-@canonical Stripe_api.V1_review_closed *)
-module V1_review_closed : sig
+@canonical Stripe_api.V1_issuing_dispute_closed *)
+module V1_issuing_dispute_closed : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -292,14 +349,14 @@ module V1_review_closed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_review_closed_related_object.t;
+    related_object : V1_issuing_dispute_won_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.review.closed"]: [make] sets it. *)
+Always ["v1.issuing_dispute.closed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -313,17 +370,17 @@ Always ["v1.review.closed"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_review_closed_related_object.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a review is opened.
+(** Occurs whenever a dispute is created.
 
-@canonical Stripe_api.V1_review_opened *)
-module V1_review_opened : sig
+@canonical Stripe_api.V1_issuing_dispute_created *)
+module V1_issuing_dispute_created : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -341,14 +398,14 @@ module V1_review_opened : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_review_closed_related_object.t;
+    related_object : V1_issuing_dispute_won_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.review.opened"]: [make] sets it. *)
+Always ["v1.issuing_dispute.created"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -362,7 +419,350 @@ Always ["v1.review.opened"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_review_closed_related_object.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a dispute expires.
+
+@canonical Stripe_api.V1_issuing_dispute_expired *)
+module V1_issuing_dispute_expired : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.expired"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever funds are reinstated to your account for an Issuing dispute.
+
+@canonical Stripe_api.V1_issuing_dispute_funds_reinstated *)
+module V1_issuing_dispute_funds_reinstated : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.funds_reinstated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever funds are deducted from your account for an Issuing dispute.
+
+@canonical Stripe_api.V1_issuing_dispute_funds_rescinded *)
+module V1_issuing_dispute_funds_rescinded : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.funds_rescinded"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a dispute is lost.
+
+@canonical Stripe_api.V1_issuing_dispute_lost *)
+module V1_issuing_dispute_lost : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.lost"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a dispute is submitted.
+
+@canonical Stripe_api.V1_issuing_dispute_submitted *)
+module V1_issuing_dispute_submitted : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.submitted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a dispute is updated.
+
+@canonical Stripe_api.V1_issuing_dispute_updated *)
+module V1_issuing_dispute_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a dispute is won.
+
+@canonical Stripe_api.V1_issuing_dispute_won *)
+module V1_issuing_dispute_won : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_dispute_won_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_dispute.won"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_dispute_won_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -371,14 +771,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_setup_intent_created_related_object *)
-module V1_setup_intent_created_related_object : sig
+@canonical Stripe_api.V1_issuing_personalization_design_created_related_object *)
+module V1_issuing_personalization_design_created_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["setup_intent"]: [make] sets it. *)
+Always ["issuing.personalization_design"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -389,10 +789,10 @@ Always ["setup_intent"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a SetupIntent is canceled.
+(** Occurs whenever a personalization design is activated following the activation of the physical bundle that belongs to it.
 
-@canonical Stripe_api.V1_setup_intent_canceled *)
-module V1_setup_intent_canceled : sig
+@canonical Stripe_api.V1_issuing_personalization_design_activated *)
+module V1_issuing_personalization_design_activated : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -410,14 +810,14 @@ module V1_setup_intent_canceled : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_setup_intent_created_related_object.t;
+    related_object : V1_issuing_personalization_design_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.setup_intent.canceled"]: [make] sets it. *)
+Always ["v1.issuing_personalization_design.activated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -431,17 +831,17 @@ Always ["v1.setup_intent.canceled"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_setup_intent_created_related_object.t ->
+    related_object:V1_issuing_personalization_design_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a new SetupIntent is created.
+(** Occurs whenever a personalization design is created.
 
-@canonical Stripe_api.V1_setup_intent_created *)
-module V1_setup_intent_created : sig
+@canonical Stripe_api.V1_issuing_personalization_design_created *)
+module V1_issuing_personalization_design_created : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -459,14 +859,14 @@ module V1_setup_intent_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_setup_intent_created_related_object.t;
+    related_object : V1_issuing_personalization_design_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.setup_intent.created"]: [make] sets it. *)
+Always ["v1.issuing_personalization_design.created"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -480,17 +880,17 @@ Always ["v1.setup_intent.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_setup_intent_created_related_object.t ->
+    related_object:V1_issuing_personalization_design_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a SetupIntent is in requires_action state.
+(** Occurs whenever a personalization design is deactivated following the deactivation of the physical bundle that belongs to it.
 
-@canonical Stripe_api.V1_setup_intent_requires_action *)
-module V1_setup_intent_requires_action : sig
+@canonical Stripe_api.V1_issuing_personalization_design_deactivated *)
+module V1_issuing_personalization_design_deactivated : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -508,14 +908,14 @@ module V1_setup_intent_requires_action : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_setup_intent_created_related_object.t;
+    related_object : V1_issuing_personalization_design_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.setup_intent.requires_action"]: [make] sets it. *)
+Always ["v1.issuing_personalization_design.deactivated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -529,17 +929,17 @@ Always ["v1.setup_intent.requires_action"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_setup_intent_created_related_object.t ->
+    related_object:V1_issuing_personalization_design_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a SetupIntent has failed the attempt to setup a payment method.
+(** Occurs whenever a personalization design is rejected by design review.
 
-@canonical Stripe_api.V1_setup_intent_setup_failed *)
-module V1_setup_intent_setup_failed : sig
+@canonical Stripe_api.V1_issuing_personalization_design_rejected *)
+module V1_issuing_personalization_design_rejected : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -557,14 +957,14 @@ module V1_setup_intent_setup_failed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_setup_intent_created_related_object.t;
+    related_object : V1_issuing_personalization_design_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.setup_intent.setup_failed"]: [make] sets it. *)
+Always ["v1.issuing_personalization_design.rejected"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -578,17 +978,17 @@ Always ["v1.setup_intent.setup_failed"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_setup_intent_created_related_object.t ->
+    related_object:V1_issuing_personalization_design_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a SetupIntent has successfully setup a payment method.
+(** Occurs whenever a personalization design is updated.
 
-@canonical Stripe_api.V1_setup_intent_succeeded *)
-module V1_setup_intent_succeeded : sig
+@canonical Stripe_api.V1_issuing_personalization_design_updated *)
+module V1_issuing_personalization_design_updated : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -606,14 +1006,14 @@ module V1_setup_intent_succeeded : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_setup_intent_created_related_object.t;
+    related_object : V1_issuing_personalization_design_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.setup_intent.succeeded"]: [make] sets it. *)
+Always ["v1.issuing_personalization_design.updated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -627,7 +1027,7 @@ Always ["v1.setup_intent.succeeded"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_setup_intent_created_related_object.t ->
+    related_object:V1_issuing_personalization_design_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -636,14 +1036,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_sigma_scheduled_query_run_created_related_object *)
-module V1_sigma_scheduled_query_run_created_related_object : sig
+@canonical Stripe_api.V1_issuing_token_created_related_object *)
+module V1_issuing_token_created_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["scheduled_query_run"]: [make] sets it. *)
+Always ["issuing.token"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -654,10 +1054,10 @@ Always ["scheduled_query_run"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a Sigma scheduled query run finishes.
+(** Occurs whenever a network token is activated.
 
-@canonical Stripe_api.V1_sigma_scheduled_query_run_created *)
-module V1_sigma_scheduled_query_run_created : sig
+@canonical Stripe_api.V1_issuing_token_activated *)
+module V1_issuing_token_activated : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -675,14 +1075,14 @@ module V1_sigma_scheduled_query_run_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_sigma_scheduled_query_run_created_related_object.t;
+    related_object : V1_issuing_token_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.sigma.scheduled_query_run.created"]: [make] sets it. *)
+Always ["v1.issuing_token.activated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -696,7 +1096,252 @@ Always ["v1.sigma.scheduled_query_run.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_sigma_scheduled_query_run_created_related_object.t ->
+    related_object:V1_issuing_token_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever an issuing digital wallet token is created.
+
+@canonical Stripe_api.V1_issuing_token_created *)
+module V1_issuing_token_created : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_token_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_token.created"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_token_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a network token is deleted.
+
+@canonical Stripe_api.V1_issuing_token_deleted *)
+module V1_issuing_token_deleted : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_token_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_token.deleted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_token_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a network token is migrated.
+
+@canonical Stripe_api.V1_issuing_token_migrated *)
+module V1_issuing_token_migrated : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_token_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_token.migrated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_token_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a network token is suspended.
+
+@canonical Stripe_api.V1_issuing_token_suspended *)
+module V1_issuing_token_suspended : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_token_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_token.suspended"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_token_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever an issuing digital wallet token is updated.
+
+@canonical Stripe_api.V1_issuing_token_updated *)
+module V1_issuing_token_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_token_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_token.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_token_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -705,14 +1350,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_source_failed_related_object *)
-module V1_source_failed_related_object : sig
+@canonical Stripe_api.V1_issuing_transaction_created_related_object *)
+module V1_issuing_transaction_created_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["source"]: [make] sets it. *)
+Always ["issuing.transaction"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -723,157 +1368,10 @@ Always ["source"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a source is canceled.
+(** Occurs whenever an issuing transaction is created.
 
-@canonical Stripe_api.V1_source_canceled *)
-module V1_source_canceled : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_source_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.source.canceled"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_source_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a source transitions to chargeable.
-
-@canonical Stripe_api.V1_source_chargeable *)
-module V1_source_chargeable : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_source_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.source.chargeable"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_source_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a source fails.
-
-@canonical Stripe_api.V1_source_failed *)
-module V1_source_failed : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_source_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.source.failed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_source_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever the refund attributes are required on a receiver source to process a refund or a mispayment.
-
-@canonical Stripe_api.V1_source_refund_attributes_required *)
-module V1_source_refund_attributes_required : sig
+@canonical Stripe_api.V1_issuing_transaction_created *)
+module V1_issuing_transaction_created : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -891,14 +1389,14 @@ module V1_source_refund_attributes_required : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_source_failed_related_object.t;
+    related_object : V1_issuing_transaction_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.source.refund_attributes_required"]: [make] sets it. *)
+Always ["v1.issuing_transaction.created"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -912,7 +1410,154 @@ Always ["v1.source.refund_attributes_required"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_source_failed_related_object.t ->
+    related_object:V1_issuing_transaction_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a dispute is linked to a transaction.
+
+@canonical Stripe_api.V1_issuing_transaction_dispute_linked *)
+module V1_issuing_transaction_dispute_linked : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_transaction_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_transaction.dispute_linked"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_transaction_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever an issuing transaction is updated with receipt data.
+
+@canonical Stripe_api.V1_issuing_transaction_purchase_details_receipt_updated *)
+module V1_issuing_transaction_purchase_details_receipt_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_transaction_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_transaction.purchase_details_receipt_updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_transaction_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever an issuing transaction is updated.
+
+@canonical Stripe_api.V1_issuing_transaction_updated *)
+module V1_issuing_transaction_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_issuing_transaction_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.issuing_transaction.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_issuing_transaction_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -921,14 +1566,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_subscription_schedule_aborted_related_object *)
-module V1_subscription_schedule_aborted_related_object : sig
+@canonical Stripe_api.V1_mandate_active_related_object *)
+module V1_mandate_active_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["subscription_schedule"]: [make] sets it. *)
+Always ["mandate"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -939,10 +1584,157 @@ Always ["subscription_schedule"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a subscription schedule is canceled due to the underlying subscription being canceled because of delinquency.
+(** Occurs whenever a mandate becomes active.
 
-@canonical Stripe_api.V1_subscription_schedule_aborted *)
-module V1_subscription_schedule_aborted : sig
+@canonical Stripe_api.V1_mandate_active *)
+module V1_mandate_active : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_mandate_active_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.mandate.active"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_mandate_active_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a mandate becomes inactive.
+
+@canonical Stripe_api.V1_mandate_inactive *)
+module V1_mandate_inactive : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_mandate_active_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.mandate.inactive"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_mandate_active_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a mandate becomes pending.
+
+@canonical Stripe_api.V1_mandate_pending *)
+module V1_mandate_pending : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_mandate_active_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.mandate.pending"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_mandate_active_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a Mandate is updated.
+
+@canonical Stripe_api.V1_mandate_updated *)
+module V1_mandate_updated : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -960,14 +1752,14 @@ module V1_subscription_schedule_aborted : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
+    related_object : V1_mandate_active_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.aborted"]: [make] sets it. *)
+Always ["v1.mandate.updated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -981,115 +1773,17 @@ Always ["v1.subscription_schedule.aborted"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
+    related_object:V1_mandate_active_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a subscription schedule is canceled.
+(** Occurs whenever a payment attempt is marked anomalously guaranteed.
 
-@canonical Stripe_api.V1_subscription_schedule_canceled *)
-module V1_subscription_schedule_canceled : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.subscription_schedule.canceled"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a new subscription schedule is completed.
-
-@canonical Stripe_api.V1_subscription_schedule_completed *)
-module V1_subscription_schedule_completed : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.subscription_schedule.completed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a new subscription schedule is created.
-
-@canonical Stripe_api.V1_subscription_schedule_created *)
-module V1_subscription_schedule_created : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_anomalous_guaranteed *)
+module V1_payment_attempt_record_entry_anomalous_guaranteed : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1107,14 +1801,12 @@ module V1_subscription_schedule_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.created"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.anomalous_guaranteed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1128,17 +1820,16 @@ Always ["v1.subscription_schedule.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs 7 days before a subscription schedule will expire.
+(** Occurs whenever a payment attempt is authenticated.
 
-@canonical Stripe_api.V1_subscription_schedule_expiring *)
-module V1_subscription_schedule_expiring : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_authenticated *)
+module V1_payment_attempt_record_entry_authenticated : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1156,14 +1847,12 @@ module V1_subscription_schedule_expiring : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.expiring"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.authenticated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1177,17 +1866,16 @@ Always ["v1.subscription_schedule.expiring"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a phase is added to a subscription schedule.
+(** Occurs whenever a payment attempt is authorized.
 
-@canonical Stripe_api.V1_subscription_schedule_phase_added *)
-module V1_subscription_schedule_phase_added : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_authorized *)
+module V1_payment_attempt_record_entry_authorized : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1205,14 +1893,12 @@ module V1_subscription_schedule_phase_added : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.phase_added"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.authorized"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1226,17 +1912,16 @@ Always ["v1.subscription_schedule.phase_added"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a subscription schedule phase's default tax rates change.
+(** Occurs whenever a payment attempt is canceled.
 
-@canonical Stripe_api.V1_subscription_schedule_phase_default_tax_rates_changed *)
-module V1_subscription_schedule_phase_default_tax_rates_changed : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_canceled *)
+module V1_payment_attempt_record_entry_canceled : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1254,14 +1939,12 @@ module V1_subscription_schedule_phase_default_tax_rates_changed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.phase_default_tax_rates_changed"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.canceled"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1275,17 +1958,16 @@ Always ["v1.subscription_schedule.phase_default_tax_rates_changed"]: [make] sets
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a subscription schedule phase's end date changes.
+(** Occurs whenever capture of a payment attempt is initiated.
 
-@canonical Stripe_api.V1_subscription_schedule_phase_end_date_changed *)
-module V1_subscription_schedule_phase_end_date_changed : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_capture_initiated *)
+module V1_payment_attempt_record_entry_capture_initiated : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1303,14 +1985,12 @@ module V1_subscription_schedule_phase_end_date_changed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.phase_end_date_changed"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.capture_initiated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1324,17 +2004,16 @@ Always ["v1.subscription_schedule.phase_end_date_changed"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a phase is removed from a subscription schedule.
+(** Occurs whenever a payment attempt's capture settles.
 
-@canonical Stripe_api.V1_subscription_schedule_phase_removed *)
-module V1_subscription_schedule_phase_removed : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_capture_settled *)
+module V1_payment_attempt_record_entry_capture_settled : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1352,14 +2031,12 @@ module V1_subscription_schedule_phase_removed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.phase_removed"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.capture_settled"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1373,17 +2050,16 @@ Always ["v1.subscription_schedule.phase_removed"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a subscription schedule phase's trial end changes.
+(** Occurs whenever a payment attempt fails.
 
-@canonical Stripe_api.V1_subscription_schedule_phase_trial_end_changed *)
-module V1_subscription_schedule_phase_trial_end_changed : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_failed *)
+module V1_payment_attempt_record_entry_failed : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1401,14 +2077,12 @@ module V1_subscription_schedule_phase_trial_end_changed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.phase_trial_end_changed"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.failed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1422,20 +2096,19 @@ Always ["v1.subscription_schedule.phase_trial_end_changed"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a new subscription schedule is released.
+(** Occurs whenever a payment attempt reaches guaranteed status.
 
-@canonical Stripe_api.V1_subscription_schedule_released *)
-module V1_subscription_schedule_released : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_guaranteed *)
+module V1_payment_attempt_record_entry_guaranteed : sig
   type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
@@ -1450,41 +2123,38 @@ module V1_subscription_schedule_released : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.released"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.guaranteed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?changes:Jsont.json ->
     ?context:string ->
     ?created:Ptime.t ->
     data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a subscription schedule is updated.
+(** Occurs whenever a payment attempt is initiated.
 
-@canonical Stripe_api.V1_subscription_schedule_updated *)
-module V1_subscription_schedule_updated : sig
+@canonical Stripe_api.V1_payment_attempt_record_entry_initiated *)
+module V1_payment_attempt_record_entry_initiated : sig
   type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
@@ -1499,28 +2169,163 @@ module V1_subscription_schedule_updated : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_subscription_schedule_aborted_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.subscription_schedule.updated"]: [make] sets it. *)
+Always ["v1.payment_attempt_record_entry.initiated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?changes:Jsont.json ->
     ?context:string ->
     ?created:Ptime.t ->
     data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_subscription_schedule_aborted_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a refund against a payment attempt fails.
+
+@canonical Stripe_api.V1_payment_attempt_record_entry_refund_failed *)
+module V1_payment_attempt_record_entry_refund_failed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_attempt_record_entry.refund_failed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a refund for a payment attempt is initiated.
+
+@canonical Stripe_api.V1_payment_attempt_record_entry_refund_initiated *)
+module V1_payment_attempt_record_entry_refund_initiated : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_attempt_record_entry.refund_initiated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payment attempt is refunded.
+
+@canonical Stripe_api.V1_payment_attempt_record_entry_refunded *)
+module V1_payment_attempt_record_entry_refunded : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_attempt_record_entry.refunded"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -1529,84 +2334,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_tax_settings_updated_related_object *)
-module V1_tax_settings_updated_related_object : sig
-  type t = {
-    id : string option;
-        (** Unique identifier for the object relevant to the event. *)
-    type_ : string;
-        (** Object tag of the resource relevant to the event.
-
-Always ["tax.settings"]: [make] sets it. *)
-    url : string;  (** URL to retrieve the resource. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?id:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever tax settings is updated.
-
-@canonical Stripe_api.V1_tax_settings_updated *)
-module V1_tax_settings_updated : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_tax_settings_updated_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.tax.settings.updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_tax_settings_updated_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Object containing the reference to API resource relevant to the event.
-
-@canonical Stripe_api.V1_tax_rate_created_related_object *)
-module V1_tax_rate_created_related_object : sig
+@canonical Stripe_api.V1_payment_intent_created_related_object *)
+module V1_payment_intent_created_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["tax_rate"]: [make] sets it. *)
+Always ["payment_intent"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -1617,10 +2352,108 @@ Always ["tax_rate"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a new tax rate is created.
+(** Occurs when a PaymentIntent has funds to be captured. Check the [amount_capturable] property on the PaymentIntent to determine the amount that can be captured. You may capture the PaymentIntent with an [amount_to_capture] value up to the specified amount. {{:https://docs.stripe.com/api/payment_intents/capture} Learn more about capturing PaymentIntents.}.
 
-@canonical Stripe_api.V1_tax_rate_created *)
-module V1_tax_rate_created : sig
+@canonical Stripe_api.V1_payment_intent_amount_capturable_updated *)
+module V1_payment_intent_amount_capturable_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_intent_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_intent.amount_capturable_updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs when a PaymentIntent is canceled.
+
+@canonical Stripe_api.V1_payment_intent_canceled *)
+module V1_payment_intent_canceled : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_intent_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_intent.canceled"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs when a new PaymentIntent is created.
+
+@canonical Stripe_api.V1_payment_intent_created *)
+module V1_payment_intent_created : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1638,14 +2471,14 @@ module V1_tax_rate_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_tax_rate_created_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.tax_rate.created"]: [make] sets it. *)
+Always ["v1.payment_intent.created"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1659,17 +2492,17 @@ Always ["v1.tax_rate.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_tax_rate_created_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a tax rate is updated.
+(** Occurs when funds are applied to a customer_balance PaymentIntent and the 'amount_remaining' changes.
 
-@canonical Stripe_api.V1_tax_rate_updated *)
-module V1_tax_rate_updated : sig
+@canonical Stripe_api.V1_payment_intent_partially_funded *)
+module V1_payment_intent_partially_funded : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -1687,14 +2520,14 @@ module V1_tax_rate_updated : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_tax_rate_created_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.tax_rate.updated"]: [make] sets it. *)
+Always ["v1.payment_intent.partially_funded"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1708,37 +2541,17 @@ Always ["v1.tax_rate.updated"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_tax_rate_created_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Object containing the reference to API resource relevant to the event.
+(** Occurs when a PaymentIntent has failed the attempt to create a payment method or a payment.
 
-@canonical Stripe_api.V1_terminal_reader_action_failed_related_object *)
-module V1_terminal_reader_action_failed_related_object : sig
-  type t = {
-    id : string;  (** Unique identifier for the object relevant to the event. *)
-    type_ : string;
-        (** Object tag of the resource relevant to the event.
-
-Always ["terminal.reader"]: [make] sets it. *)
-    url : string;  (** URL to retrieve the resource. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever an action sent to a Terminal reader failed.
-
-@canonical Stripe_api.V1_terminal_reader_action_failed *)
-module V1_terminal_reader_action_failed : sig
+@canonical Stripe_api.V1_payment_intent_payment_failed *)
+module V1_payment_intent_payment_failed : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -1756,14 +2569,14 @@ module V1_terminal_reader_action_failed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_terminal_reader_action_failed_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.terminal.reader.action_failed"]: [make] sets it. *)
+Always ["v1.payment_intent.payment_failed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1777,17 +2590,17 @@ Always ["v1.terminal.reader.action_failed"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_terminal_reader_action_failed_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever an action sent to a Terminal reader was successful.
+(** Occurs when a PaymentIntent has started processing.
 
-@canonical Stripe_api.V1_terminal_reader_action_succeeded *)
-module V1_terminal_reader_action_succeeded : sig
+@canonical Stripe_api.V1_payment_intent_processing *)
+module V1_payment_intent_processing : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -1805,14 +2618,14 @@ module V1_terminal_reader_action_succeeded : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_terminal_reader_action_failed_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.terminal.reader.action_succeeded"]: [make] sets it. *)
+Always ["v1.payment_intent.processing"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1826,17 +2639,17 @@ Always ["v1.terminal.reader.action_succeeded"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_terminal_reader_action_failed_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever an action sent to a Terminal reader is updated.
+(** Occurs when a PaymentIntent transitions to requires_action state.
 
-@canonical Stripe_api.V1_terminal_reader_action_updated *)
-module V1_terminal_reader_action_updated : sig
+@canonical Stripe_api.V1_payment_intent_requires_action *)
+module V1_payment_intent_requires_action : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -1854,14 +2667,14 @@ module V1_terminal_reader_action_updated : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_terminal_reader_action_failed_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.terminal.reader.action_updated"]: [make] sets it. *)
+Always ["v1.payment_intent.requires_action"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1875,86 +2688,17 @@ Always ["v1.terminal.reader.action_updated"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_terminal_reader_action_failed_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Object containing the reference to API resource relevant to the event.
+(** Occurs whenever a PaymentIntent has an authorization ready to capture.
 
-@canonical Stripe_api.V1_test_helpers_test_clock_ready_related_object *)
-module V1_test_helpers_test_clock_ready_related_object : sig
-  type t = {
-    id : string;  (** Unique identifier for the object relevant to the event. *)
-    type_ : string;
-        (** Object tag of the resource relevant to the event.
-
-Always ["test_helpers.test_clock"]: [make] sets it. *)
-    url : string;  (** URL to retrieve the resource. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a test clock starts advancing.
-
-@canonical Stripe_api.V1_test_helpers_test_clock_advancing *)
-module V1_test_helpers_test_clock_advancing : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_test_helpers_test_clock_ready_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.test_helpers.test_clock.advancing"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_test_helpers_test_clock_ready_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a test clock is created.
-
-@canonical Stripe_api.V1_test_helpers_test_clock_created *)
-module V1_test_helpers_test_clock_created : sig
+@canonical Stripe_api.V1_payment_intent_requires_capture *)
+module V1_payment_intent_requires_capture : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -1972,14 +2716,14 @@ module V1_test_helpers_test_clock_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_test_helpers_test_clock_ready_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.test_helpers.test_clock.created"]: [make] sets it. *)
+Always ["v1.payment_intent.requires_capture"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1993,17 +2737,17 @@ Always ["v1.test_helpers.test_clock.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_test_helpers_test_clock_ready_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a test clock is deleted.
+(** Occurs whenever a PaymentIntent needs its authorization renewed before it can be captured.
 
-@canonical Stripe_api.V1_test_helpers_test_clock_deleted *)
-module V1_test_helpers_test_clock_deleted : sig
+@canonical Stripe_api.V1_payment_intent_requires_reauthorization *)
+module V1_payment_intent_requires_reauthorization : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -2021,14 +2765,14 @@ module V1_test_helpers_test_clock_deleted : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_test_helpers_test_clock_ready_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.test_helpers.test_clock.deleted"]: [make] sets it. *)
+Always ["v1.payment_intent.requires_reauthorization"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2042,17 +2786,17 @@ Always ["v1.test_helpers.test_clock.deleted"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_test_helpers_test_clock_ready_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a test clock fails to advance its frozen time.
+(** Occurs when a PaymentIntent has successfully completed payment.
 
-@canonical Stripe_api.V1_test_helpers_test_clock_internal_failure *)
-module V1_test_helpers_test_clock_internal_failure : sig
+@canonical Stripe_api.V1_payment_intent_succeeded *)
+module V1_payment_intent_succeeded : sig
   type t = {
     changes : Schemas_events_4.V1_payout_paid_changes.t option;
         (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
@@ -2070,14 +2814,14 @@ module V1_test_helpers_test_clock_internal_failure : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_test_helpers_test_clock_ready_related_object.t;
+    related_object : V1_payment_intent_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.test_helpers.test_clock.internal_failure"]: [make] sets it. *)
+Always ["v1.payment_intent.succeeded"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2091,56 +2835,7 @@ Always ["v1.test_helpers.test_clock.internal_failure"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_test_helpers_test_clock_ready_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a test clock transitions to a ready status.
-
-@canonical Stripe_api.V1_test_helpers_test_clock_ready *)
-module V1_test_helpers_test_clock_ready : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_test_helpers_test_clock_ready_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.test_helpers.test_clock.ready"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_test_helpers_test_clock_ready_related_object.t ->
+    related_object:V1_payment_intent_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
@@ -2149,14 +2844,14 @@ end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V1_topup_failed_related_object *)
-module V1_topup_failed_related_object : sig
+@canonical Stripe_api.V1_payment_link_created_related_object *)
+module V1_payment_link_created_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["topup"]: [make] sets it. *)
+Always ["payment_link"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -2167,59 +2862,10 @@ Always ["topup"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a top-up is canceled.
+(** Occurs whenever a Payment Link is activated.
 
-@canonical Stripe_api.V1_topup_canceled *)
-module V1_topup_canceled : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_topup_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.topup.canceled"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_topup_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a top-up is created.
-
-@canonical Stripe_api.V1_topup_created *)
-module V1_topup_created : sig
+@canonical Stripe_api.V1_payment_link_activated *)
+module V1_payment_link_activated : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -2237,14 +2883,14 @@ module V1_topup_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_topup_failed_related_object.t;
+    related_object : V1_payment_link_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.topup.created"]: [make] sets it. *)
+Always ["v1.payment_link.activated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2258,184 +2904,17 @@ Always ["v1.topup.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_topup_failed_related_object.t ->
+    related_object:V1_payment_link_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a top-up fails.
+(** Occurs when a payment link is created.
 
-@canonical Stripe_api.V1_topup_failed *)
-module V1_topup_failed : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_topup_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.topup.failed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_topup_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a top-up is reversed.
-
-@canonical Stripe_api.V1_topup_reversed *)
-module V1_topup_reversed : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_topup_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.topup.reversed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_topup_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a top-up succeeds.
-
-@canonical Stripe_api.V1_topup_succeeded *)
-module V1_topup_succeeded : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_topup_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.topup.succeeded"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_topup_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Object containing the reference to API resource relevant to the event.
-
-@canonical Stripe_api.V1_transfer_created_related_object *)
-module V1_transfer_created_related_object : sig
-  type t = {
-    id : string;  (** Unique identifier for the object relevant to the event. *)
-    type_ : string;
-        (** Object tag of the resource relevant to the event.
-
-Always ["transfer"]: [make] sets it. *)
-    url : string;  (** URL to retrieve the resource. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a transfer is created.
-
-@canonical Stripe_api.V1_transfer_created *)
-module V1_transfer_created : sig
+@canonical Stripe_api.V1_payment_link_created *)
+module V1_payment_link_created : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
@@ -2453,14 +2932,14 @@ module V1_transfer_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V1_transfer_created_related_object.t;
+    related_object : V1_payment_link_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v1.transfer.created"]: [make] sets it. *)
+Always ["v1.payment_link.created"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2474,1220 +2953,24 @@ Always ["v1.transfer.created"]: [make] sets it. *)
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_transfer_created_related_object.t ->
+    related_object:V1_payment_link_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs whenever a transfer is reversed, including partial reversals.
+(** Occurs whenever a Payment Link is deactivated.
 
-@canonical Stripe_api.V1_transfer_reversed *)
-module V1_transfer_reversed : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_transfer_created_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.transfer.reversed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_transfer_created_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs whenever a transfer's description or metadata is updated.
-
-@canonical Stripe_api.V1_transfer_updated *)
-module V1_transfer_updated : sig
-  type t = {
-    changes : Schemas_events_4.V1_payout_paid_changes.t option;
-        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V1_transfer_created_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v1.transfer.updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V1_transfer_created_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/commerce/product-catalog-imports/object} Product Catalog Import} object for the structure of [before] and [after].
-
-@canonical Stripe_api.V2_commerce_product_catalog_imports_failed_changes *)
-module V2_commerce_product_catalog_imports_failed_changes : sig
-  type t = {
-    after : Jsont.json option;
-        (** Updated values of properties that the event changed. This is [null] for deletion events. *)
-    before : Jsont.json option;
-        (** Values of properties before the event changes. This is [null] for creation events. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?after:Jsont.json -> ?before:Jsont.json -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Object containing the reference to API resource relevant to the event.
-
-@canonical Stripe_api.V2_commerce_product_catalog_imports_failed_related_object *)
-module V2_commerce_product_catalog_imports_failed_related_object : sig
-  type t = {
-    id : string;  (** Unique identifier for the object relevant to the event. *)
-    type_ : string;
-        (** Object tag of the resource relevant to the event.
-
-Always ["v2.commerce.product_catalog_import"]: [make] sets it. *)
-    url : string;  (** URL to retrieve the resource. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a product catalog import cannot be processed or if processing fails unexpectedly.
-
-@canonical Stripe_api.V2_commerce_product_catalog_imports_failed *)
-module V2_commerce_product_catalog_imports_failed : sig
-  type t = {
-    changes : V2_commerce_product_catalog_imports_failed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/commerce/product-catalog-imports/object} Product Catalog Import} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object :
-      V2_commerce_product_catalog_imports_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.commerce.product_catalog.imports.failed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_commerce_product_catalog_imports_failed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_commerce_product_catalog_imports_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a product catalog import file has been uploaded and has started processing.
-
-@canonical Stripe_api.V2_commerce_product_catalog_imports_processing *)
-module V2_commerce_product_catalog_imports_processing : sig
-  type t = {
-    changes : V2_commerce_product_catalog_imports_failed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/commerce/product-catalog-imports/object} Product Catalog Import} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object :
-      V2_commerce_product_catalog_imports_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.commerce.product_catalog.imports.processing"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_commerce_product_catalog_imports_failed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_commerce_product_catalog_imports_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a product catalog file has been uploaded successfully and passed validation.
-
-@canonical Stripe_api.V2_commerce_product_catalog_imports_succeeded *)
-module V2_commerce_product_catalog_imports_succeeded : sig
-  type t = {
-    changes : V2_commerce_product_catalog_imports_failed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/commerce/product-catalog-imports/object} Product Catalog Import} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object :
-      V2_commerce_product_catalog_imports_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.commerce.product_catalog.imports.succeeded"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_commerce_product_catalog_imports_failed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_commerce_product_catalog_imports_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a product catalog file has been successfully processed but some rows failed validation.
-
-@canonical Stripe_api.V2_commerce_product_catalog_imports_succeeded_with_errors *)
-module V2_commerce_product_catalog_imports_succeeded_with_errors : sig
-  type t = {
-    changes : V2_commerce_product_catalog_imports_failed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/commerce/product-catalog-imports/object} Product Catalog Import} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object :
-      V2_commerce_product_catalog_imports_failed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.commerce.product_catalog.imports.succeeded_with_errors"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_commerce_product_catalog_imports_failed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_commerce_product_catalog_imports_failed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after].
-
-@canonical Stripe_api.V2_core_account_closed_changes *)
-module V2_core_account_closed_changes : sig
-  type t = {
-    after : Jsont.json option;
-        (** Updated values of properties that the event changed. This is [null] for deletion events. *)
-    before : Jsont.json option;
-        (** Values of properties before the event changes. This is [null] for creation events. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?after:Jsont.json -> ?before:Jsont.json -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Object containing the reference to API resource relevant to the event.
-
-@canonical Stripe_api.V2_core_account_closed_related_object *)
-module V2_core_account_closed_related_object : sig
-  type t = {
-    id : string;  (** Unique identifier for the object relevant to the event. *)
-    type_ : string;
-        (** Object tag of the resource relevant to the event.
-
-Always ["v2.core.account"]: [make] sets it. *)
-    url : string;  (** URL to retrieve the resource. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account is closed.
-
-@canonical Stripe_api.V2_core_account_closed *)
-module V2_core_account_closed : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account.closed"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account is created.
-
-@canonical Stripe_api.V2_core_account_created *)
-module V2_core_account_created : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account.created"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account is updated.
-
-@canonical Stripe_api.V2_core_account_updated *)
-module V2_core_account_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account.updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Additional data about the event.
-
-@canonical Stripe_api.V2_core_account_configuration_customer_capability_status_updated_data *)
-module V2_core_account_configuration_customer_capability_status_updated_data : sig
-  type t = {
-    updated_capability : string;
-        (** Open Enum. The capability which had its status updated.
-
-Always ["automatic_indirect_tax"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when the status of an Account's customer configuration capability is updated.
-
-@canonical Stripe_api.V2_core_account_configuration_customer_capability_status_updated *)
-module V2_core_account_configuration_customer_capability_status_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data :
-      V2_core_account_configuration_customer_capability_status_updated_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[configuration.customer].capability_status_updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:V2_core_account_configuration_customer_capability_status_updated_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account's customer configuration is updated.
-
-@canonical Stripe_api.V2_core_account_configuration_customer_updated *)
-module V2_core_account_configuration_customer_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[configuration.customer].updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Open Enum. The capability which had its status updated.
-
-@canonical Stripe_api.V2_core_account_configuration_merchant_capability_status_updated_data_updated_capability *)
-module
-  V2_core_account_configuration_merchant_capability_status_updated_data_updated_capability : sig
-  type t =
-    | Ach_debit_payments
-    | Acss_debit_payments
-    | Affirm_payments
-    | Afterpay_clearpay_payments
-    | Alma_payments
-    | Amazon_pay_payments
-    | Au_becs_debit_payments
-    | Bacs_debit_payments
-    | Bancontact_payments
-    | Billie_payments
-    | Blik_payments
-    | Blik_recurring_payments
-    | Boleto_payments
-    | Card_payments
-    | Cartes_bancaires_payments
-    | Cashapp_payments
-    | Eps_payments
-    | Fpx_payments
-    | Gb_bank_transfer_payments
-    | Grabpay_payments
-    | Ideal_payments
-    | Jcb_payments
-    | Jp_bank_transfer_payments
-    | Kakao_pay_payments
-    | Klarna_payments
-    | Konbini_payments
-    | Kr_card_payments
-    | Link_payments
-    | Mb_way_payments
-    | Mobilepay_payments
-    | Multibanco_payments
-    | Mx_bank_transfer_payments
-    | Naver_pay_payments
-    | Nz_bank_account_becs_debit_payments
-    | Oxxo_payments
-    | P24_payments
-    | Payco_payments
-    | Paynow_payments
-    | Stripe_balance_payouts
-    | Paypay_payments
-    | Pay_by_bank_payments
-    | Pix_payments
-    | Promptpay_payments
-    | Revolut_pay_payments
-    | Samsung_pay_payments
-    | Satispay_payments
-    | Sepa_bank_transfer_payments
-    | Sepa_debit_payments
-    | Sequra_payments
-    | Sunbit_payments
-    | Swish_payments
-    | Twint_payments
-    | Us_bank_transfer_payments
-    | Zip_payments
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Additional data about the event.
-
-@canonical Stripe_api.V2_core_account_configuration_merchant_capability_status_updated_data *)
-module V2_core_account_configuration_merchant_capability_status_updated_data : sig
-  type t = {
-    updated_capability :
-      V2_core_account_configuration_merchant_capability_status_updated_data_updated_capability
-      .t;
-        (** Open Enum. The capability which had its status updated. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    updated_capability:
-      V2_core_account_configuration_merchant_capability_status_updated_data_updated_capability
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when the status of an Account's merchant configuration capability is updated.
-
-@canonical Stripe_api.V2_core_account_configuration_merchant_capability_status_updated *)
-module V2_core_account_configuration_merchant_capability_status_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data :
-      V2_core_account_configuration_merchant_capability_status_updated_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[configuration.merchant].capability_status_updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:V2_core_account_configuration_merchant_capability_status_updated_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account's merchant configuration is updated.
-
-@canonical Stripe_api.V2_core_account_configuration_merchant_updated *)
-module V2_core_account_configuration_merchant_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[configuration.merchant].updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Open Enum. The capability which had its status updated.
-
-@canonical Stripe_api.V2_core_account_configuration_recipient_capability_status_updated_data_updated_capability *)
-module
-  V2_core_account_configuration_recipient_capability_status_updated_data_updated_capability : sig
-  type t =
-    | Bank_accounts_ach
-    | Bank_accounts_fedwire
-    | Bank_accounts_fps
-    | Bank_accounts_local
-    | Bank_accounts_rtp
-    | Bank_accounts_sepa
-    | Bank_accounts_swift
-    | Bank_accounts_wire
-    | Cards
-    | Stripe_balance_payouts
-    | Stripe_balance_stripe_transfers
-    | Stripe_transfers
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Additional data about the event.
-
-@canonical Stripe_api.V2_core_account_configuration_recipient_capability_status_updated_data *)
-module V2_core_account_configuration_recipient_capability_status_updated_data : sig
-  type t = {
-    updated_capability :
-      V2_core_account_configuration_recipient_capability_status_updated_data_updated_capability
-      .t;
-        (** Open Enum. The capability which had its status updated. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    updated_capability:
-      V2_core_account_configuration_recipient_capability_status_updated_data_updated_capability
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when the status of an Account's recipient configuration capability is updated.
-
-@canonical Stripe_api.V2_core_account_configuration_recipient_capability_status_updated *)
-module V2_core_account_configuration_recipient_capability_status_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data :
-      V2_core_account_configuration_recipient_capability_status_updated_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[configuration.recipient].capability_status_updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:
-      V2_core_account_configuration_recipient_capability_status_updated_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a Recipient's configuration is updated.
-
-@canonical Stripe_api.V2_core_account_configuration_recipient_updated *)
-module V2_core_account_configuration_recipient_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[configuration.recipient].updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account's defaults are created or updated.
-
-@canonical Stripe_api.V2_core_account_defaults_updated *)
-module V2_core_account_defaults_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[defaults].updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account's future requirements are updated.
-
-@canonical Stripe_api.V2_core_account_future_requirements_updated *)
-module V2_core_account_future_requirements_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[future_requirements].updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Identity is updated.
-
-@canonical Stripe_api.V2_core_account_identity_updated *)
-module V2_core_account_identity_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : Schemas_events_4.V1_payout_paid_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account[identity].updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_closed_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:Schemas_events_4.V1_payout_paid_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [configurations] member of {!Stripe_api.V2_core_account_link_returned_data.t}.
-
-@canonical Stripe_api.V2_core_account_link_returned_data_configurations_item *)
-module V2_core_account_link_returned_data_configurations_item : sig
-  type t =
-    | Customer
-    | Merchant
-    | Recipient
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Open Enum. The use case type of the account link that has been completed.
-
-@canonical Stripe_api.V2_core_account_link_returned_data_use_case *)
-module V2_core_account_link_returned_data_use_case : sig
-  type t =
-    | Account_onboarding
-    | Account_update
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Additional data about the event.
-
-@canonical Stripe_api.V2_core_account_link_returned_data *)
-module V2_core_account_link_returned_data : sig
-  type t = {
-    account_id : string;  (** The ID of the v2 account. *)
-    configurations :
-      V2_core_account_link_returned_data_configurations_item.t list;
-        (** Configurations on the Account that was onboarded via the account link. *)
-    use_case : V2_core_account_link_returned_data_use_case.t;
-        (** Open Enum. The use case type of the account link that has been completed. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    account_id:string ->
-    configurations:V2_core_account_link_returned_data_configurations_item.t list ->
-    use_case:V2_core_account_link_returned_data_use_case.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when the generated AccountLink is completed.
-
-@canonical Stripe_api.V2_core_account_link_returned *)
-module V2_core_account_link_returned : sig
+@canonical Stripe_api.V1_payment_link_deactivated *)
+module V1_payment_link_deactivated : sig
   type t = {
     changes : Jsont.json option;
         (** Always [null] because this event type doesn't track related object changes. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
-    data : V2_core_account_link_returned_data.t;
+    data : Schemas_events_4.V1_payout_paid_data.t;
         (** Additional data about the event. *)
     id : string;  (** Unique identifier for the event. *)
     livemode : bool;
@@ -3698,12 +2981,14 @@ module V2_core_account_link_returned : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
+    related_object : V1_payment_link_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v2.core.account_link.returned"]: [make] sets it. *)
+Always ["v1.payment_link.deactivated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -3713,57 +2998,76 @@ Always ["v2.core.account_link.returned"]: [make] sets it. *)
     ?changes:Jsont.json ->
     ?context:string ->
     ?created:Ptime.t ->
-    data:V2_core_account_link_returned_data.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_link_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/persons/object} Person} object for the structure of [before] and [after].
+(** Occurs when a payment link is updated.
 
-@canonical Stripe_api.V2_core_account_person_created_changes *)
-module V2_core_account_person_created_changes : sig
+@canonical Stripe_api.V1_payment_link_updated *)
+module V1_payment_link_updated : sig
   type t = {
-    after : Jsont.json option;
-        (** Updated values of properties that the event changed. This is [null] for deletion events. *)
-    before : Jsont.json option;
-        (** Values of properties before the event changes. This is [null] for creation events. *)
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_link_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_link.updated"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?after:Jsont.json -> ?before:Jsont.json -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Additional data about the event.
-
-@canonical Stripe_api.V2_core_account_person_created_data *)
-module V2_core_account_person_created_data : sig
-  type t = { account_id : string  (** The ID of the v2 account. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : account_id:string -> unit -> t
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_link_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V2_core_account_person_created_related_object *)
-module V2_core_account_person_created_related_object : sig
+@canonical Stripe_api.V1_payment_method_created_related_object *)
+module V1_payment_method_created_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["v2.core.account_person"]: [make] sets it. *)
+Always ["payment_method"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -3774,160 +3078,13 @@ Always ["v2.core.account_person"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a Person is created.
+(** Occurs whenever a payment method's allow_redisplay value changes.
 
-@canonical Stripe_api.V2_core_account_person_created *)
-module V2_core_account_person_created : sig
+@canonical Stripe_api.V1_payment_method_allow_redisplay_changed *)
+module V1_payment_method_allow_redisplay_changed : sig
   type t = {
-    changes : V2_core_account_person_created_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/persons/object} Person} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : V2_core_account_person_created_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_person_created_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account_person.created"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_person_created_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:V2_core_account_person_created_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_person_created_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a Person is deleted.
-
-@canonical Stripe_api.V2_core_account_person_deleted *)
-module V2_core_account_person_deleted : sig
-  type t = {
-    changes : V2_core_account_person_created_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/persons/object} Person} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : V2_core_account_person_created_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_person_created_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account_person.deleted"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_person_created_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:V2_core_account_person_created_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_person_created_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when a Person is updated.
-
-@canonical Stripe_api.V2_core_account_person_updated *)
-module V2_core_account_person_updated : sig
-  type t = {
-    changes : V2_core_account_person_created_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/persons/object} Person} object for the structure of [before] and [after]. *)
-    context : string option;
-        (** Authentication context needed to fetch the event or related object. *)
-    created : Ptime.t option;  (** Time at which the object was created. *)
-    data : V2_core_account_person_created_data.t;
-        (** Additional data about the event. *)
-    id : string;  (** Unique identifier for the event. *)
-    livemode : bool;
-        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
-    object_ : string;
-        (** String representing the object's type. Objects of the same type share the same value of the object field.
-
-Always ["v2.core.event"]: [make] sets it. *)
-    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
-        (** Reason for the event. *)
-    related_object : V2_core_account_person_created_related_object.t;
-        (** Object containing the reference to API resource relevant to the event. *)
-    snapshot_event : string option;
-        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
-    type_ : string;
-        (** The type of the event.
-
-Always ["v2.core.account_person.updated"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    changes:V2_core_account_person_created_changes.t ->
-    ?context:string ->
-    ?created:Ptime.t ->
-    data:V2_core_account_person_created_data.t ->
-    id:string ->
-    livemode:bool ->
-    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_person_created_related_object.t ->
-    ?snapshot_event:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Occurs when an Account's requirements are updated.
-
-@canonical Stripe_api.V2_core_account_requirements_updated *)
-module V2_core_account_requirements_updated : sig
-  type t = {
-    changes : V2_core_account_closed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/accounts/object} Account} object for the structure of [before] and [after]. *)
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
@@ -3942,62 +3099,289 @@ module V2_core_account_requirements_updated : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V2_core_account_closed_related_object.t;
+    related_object : V1_payment_method_created_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v2.core.account[requirements].updated"]: [make] sets it. *)
+Always ["v1.payment_method.allow_redisplay_changed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    changes:V2_core_account_closed_changes.t ->
+    ?changes:Jsont.json ->
     ?context:string ->
     ?created:Ptime.t ->
     data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_account_closed_related_object.t ->
+    related_object:V1_payment_method_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/claimable-sandboxes/object} Claimable Sandbox} object for the structure of [before] and [after].
+(** Occurs whenever a new payment method is attached to a customer.
 
-@canonical Stripe_api.V2_core_claimable_sandbox_claimed_changes *)
-module V2_core_claimable_sandbox_claimed_changes : sig
+@canonical Stripe_api.V1_payment_method_attached *)
+module V1_payment_method_attached : sig
   type t = {
-    after : Jsont.json option;
-        (** Updated values of properties that the event changed. This is [null] for deletion events. *)
-    before : Jsont.json option;
-        (** Values of properties before the event changes. This is [null] for creation events. *)
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_method_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_method.attached"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?after:Jsont.json -> ?before:Jsont.json -> unit -> t
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_method_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payment method's details are automatically updated by the network.
+
+@canonical Stripe_api.V1_payment_method_automatically_updated *)
+module V1_payment_method_automatically_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_method_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_method.automatically_updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_method_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payment method is created.
+
+@canonical Stripe_api.V1_payment_method_created *)
+module V1_payment_method_created : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_method_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_method.created"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_method_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payment method is detached from a customer.
+
+@canonical Stripe_api.V1_payment_method_detached *)
+module V1_payment_method_detached : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_method_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_method.detached"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_method_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payment method is updated via the {{:https://docs.stripe.com/api/payment_methods/update} PaymentMethod update API}.
+
+@canonical Stripe_api.V1_payment_method_updated *)
+module V1_payment_method_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payment_method_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payment_method.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payment_method_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Object containing the reference to API resource relevant to the event.
 
-@canonical Stripe_api.V2_core_claimable_sandbox_claimed_related_object *)
-module V2_core_claimable_sandbox_claimed_related_object : sig
+@canonical Stripe_api.V1_payout_paid_related_object *)
+module V1_payout_paid_related_object : sig
   type t = {
     id : string;  (** Unique identifier for the object relevant to the event. *)
     type_ : string;
         (** Object tag of the resource relevant to the event.
 
-Always ["v2.core.claimable_sandbox"]: [make] sets it. *)
+Always ["payout"]: [make] sets it. *)
     url : string;  (** URL to retrieve the resource. *)
   }
 
@@ -4008,13 +3392,13 @@ Always ["v2.core.claimable_sandbox"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a claimable sandbox is claimed.
+(** Occurs whenever a payout is canceled.
 
-@canonical Stripe_api.V2_core_claimable_sandbox_claimed *)
-module V2_core_claimable_sandbox_claimed : sig
+@canonical Stripe_api.V1_payout_canceled *)
+module V1_payout_canceled : sig
   type t = {
-    changes : V2_core_claimable_sandbox_claimed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/claimable-sandboxes/object} Claimable Sandbox} object for the structure of [before] and [after]. *)
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
@@ -4029,41 +3413,41 @@ module V2_core_claimable_sandbox_claimed : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V2_core_claimable_sandbox_claimed_related_object.t;
+    related_object : V1_payout_paid_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v2.core.claimable_sandbox.claimed"]: [make] sets it. *)
+Always ["v1.payout.canceled"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    changes:V2_core_claimable_sandbox_claimed_changes.t ->
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
     ?context:string ->
     ?created:Ptime.t ->
     data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_claimable_sandbox_claimed_related_object.t ->
+    related_object:V1_payout_paid_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a claimable sandbox is created.
+(** Occurs whenever a payout is created.
 
-@canonical Stripe_api.V2_core_claimable_sandbox_created *)
-module V2_core_claimable_sandbox_created : sig
+@canonical Stripe_api.V1_payout_created *)
+module V1_payout_created : sig
   type t = {
-    changes : V2_core_claimable_sandbox_claimed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/claimable-sandboxes/object} Claimable Sandbox} object for the structure of [before] and [after]. *)
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
@@ -4078,41 +3462,41 @@ module V2_core_claimable_sandbox_created : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V2_core_claimable_sandbox_claimed_related_object.t;
+    related_object : V1_payout_paid_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v2.core.claimable_sandbox.created"]: [make] sets it. *)
+Always ["v1.payout.created"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    changes:V2_core_claimable_sandbox_claimed_changes.t ->
+    ?changes:Jsont.json ->
     ?context:string ->
     ?created:Ptime.t ->
     data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_claimable_sandbox_claimed_related_object.t ->
+    related_object:V1_payout_paid_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Occurs when a claimable sandbox expires.
+(** Occurs whenever a payout attempt fails.
 
-@canonical Stripe_api.V2_core_claimable_sandbox_expired *)
-module V2_core_claimable_sandbox_expired : sig
+@canonical Stripe_api.V1_payout_failed *)
+module V1_payout_failed : sig
   type t = {
-    changes : V2_core_claimable_sandbox_claimed_changes.t;
-        (** Changes that the event makes to properties in the related object. See the {{:https://docs.stripe.com/api/v2/core/claimable-sandboxes/object} Claimable Sandbox} object for the structure of [before] and [after]. *)
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
     context : string option;
         (** Authentication context needed to fetch the event or related object. *)
     created : Ptime.t option;  (** Time at which the object was created. *)
@@ -4127,28 +3511,1019 @@ module V2_core_claimable_sandbox_expired : sig
 Always ["v2.core.event"]: [make] sets it. *)
     reason : Schemas_c6782bc6.V2_core_event_reason.t option;
         (** Reason for the event. *)
-    related_object : V2_core_claimable_sandbox_claimed_related_object.t;
+    related_object : V1_payout_paid_related_object.t;
         (** Object containing the reference to API resource relevant to the event. *)
     snapshot_event : string option;
         (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
     type_ : string;
         (** The type of the event.
 
-Always ["v2.core.claimable_sandbox.expired"]: [make] sets it. *)
+Always ["v1.payout.failed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    changes:V2_core_claimable_sandbox_claimed_changes.t ->
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
     ?context:string ->
     ?created:Ptime.t ->
     data:Schemas_events_4.V1_payout_paid_data.t ->
     id:string ->
     livemode:bool ->
     ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
-    related_object:V2_core_claimable_sandbox_claimed_related_object.t ->
+    related_object:V1_payout_paid_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs when a payout is submitted to the bank and is in transit.
+
+@canonical Stripe_api.V1_payout_in_transit *)
+module V1_payout_in_transit : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payout_paid_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payout.in_transit"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payout_paid_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payout is {e expected} to be available in the destination account. If the payout fails, a [payout.failed] notification is also sent, at a later time.
+
+@canonical Stripe_api.V1_payout_paid *)
+module V1_payout_paid : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payout_paid_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payout.paid"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payout_paid_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever balance transactions paid out in an automatic payout can be queried.
+
+@canonical Stripe_api.V1_payout_reconciliation_completed *)
+module V1_payout_reconciliation_completed : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payout_paid_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payout.reconciliation_completed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payout_paid_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a payout is updated.
+
+@canonical Stripe_api.V1_payout_updated *)
+module V1_payout_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_payout_paid_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.payout.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_payout_paid_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Object containing the reference to API resource relevant to the event.
+
+@canonical Stripe_api.V1_person_created_related_object *)
+module V1_person_created_related_object : sig
+  type t = {
+    id : string;  (** Unique identifier for the object relevant to the event. *)
+    type_ : string;
+        (** Object tag of the resource relevant to the event.
+
+Always ["person"]: [make] sets it. *)
+    url : string;  (** URL to retrieve the resource. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a person's address changes.
+
+@canonical Stripe_api.V1_person_address_changed *)
+module V1_person_address_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.address_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a person associated with an account is created.
+
+@canonical Stripe_api.V1_person_created *)
+module V1_person_created : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.created"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a person associated with an account is deleted.
+
+@canonical Stripe_api.V1_person_deleted *)
+module V1_person_deleted : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.deleted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever the ID number for an account's person changes.
+
+@canonical Stripe_api.V1_person_id_number_changed *)
+module V1_person_id_number_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.id_number_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a person's relationship to the account changes.
+
+@canonical Stripe_api.V1_person_relationship_changed *)
+module V1_person_relationship_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.relationship_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a person's requirements change.
+
+@canonical Stripe_api.V1_person_requirements_changed *)
+module V1_person_requirements_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.requirements_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a person associated with an account is updated.
+
+@canonical Stripe_api.V1_person_updated *)
+module V1_person_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_person_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.person.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_person_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Object containing the reference to API resource relevant to the event.
+
+@canonical Stripe_api.V1_plan_created_related_object *)
+module V1_plan_created_related_object : sig
+  type t = {
+    id : string;  (** Unique identifier for the object relevant to the event. *)
+    type_ : string;
+        (** Object tag of the resource relevant to the event.
+
+Always ["plan"]: [make] sets it. *)
+    url : string;  (** URL to retrieve the resource. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a plan is created.
+
+@canonical Stripe_api.V1_plan_created *)
+module V1_plan_created : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_plan_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.plan.created"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_plan_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a plan is deleted.
+
+@canonical Stripe_api.V1_plan_deleted *)
+module V1_plan_deleted : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_plan_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.plan.deleted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_plan_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a plan is updated.
+
+@canonical Stripe_api.V1_plan_updated *)
+module V1_plan_updated : sig
+  type t = {
+    changes : Schemas_events_4.V1_payout_paid_changes.t option;
+        (** Changes that the event makes to properties in the related object. This is empty when no changes are available. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_plan_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.plan.updated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Schemas_events_4.V1_payout_paid_changes.t ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_plan_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Object containing the reference to API resource relevant to the event.
+
+@canonical Stripe_api.V1_price_created_related_object *)
+module V1_price_created_related_object : sig
+  type t = {
+    id : string;  (** Unique identifier for the object relevant to the event. *)
+    type_ : string;
+        (** Object tag of the resource relevant to the event.
+
+Always ["price"]: [make] sets it. *)
+    url : string;  (** URL to retrieve the resource. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a price is activated.
+
+@canonical Stripe_api.V1_price_activated *)
+module V1_price_activated : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_price_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.price.activated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_price_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a price is created.
+
+@canonical Stripe_api.V1_price_created *)
+module V1_price_created : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_price_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.price.created"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_price_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a price is deactivated.
+
+@canonical Stripe_api.V1_price_deactivated *)
+module V1_price_deactivated : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_price_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.price.deactivated"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_price_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a price is deleted.
+
+@canonical Stripe_api.V1_price_deleted *)
+module V1_price_deleted : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_price_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.price.deleted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_price_created_related_object.t ->
+    ?snapshot_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Occurs whenever a price's lookup key changes.
+
+@canonical Stripe_api.V1_price_lookup_key_changed *)
+module V1_price_lookup_key_changed : sig
+  type t = {
+    changes : Jsont.json option;
+        (** Always [null] because this event type doesn't track related object changes. *)
+    context : string option;
+        (** Authentication context needed to fetch the event or related object. *)
+    created : Ptime.t option;  (** Time at which the object was created. *)
+    data : Schemas_events_4.V1_payout_paid_data.t;
+        (** Additional data about the event. *)
+    id : string;  (** Unique identifier for the event. *)
+    livemode : bool;
+        (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    object_ : string;
+        (** String representing the object's type. Objects of the same type share the same value of the object field.
+
+Always ["v2.core.event"]: [make] sets it. *)
+    reason : Schemas_c6782bc6.V2_core_event_reason.t option;
+        (** Reason for the event. *)
+    related_object : V1_price_created_related_object.t;
+        (** Object containing the reference to API resource relevant to the event. *)
+    snapshot_event : string option;
+        (** For thin events with a corresponding snapshot event, this is the snapshot event ID. *)
+    type_ : string;
+        (** The type of the event.
+
+Always ["v1.price.lookup_key_changed"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?changes:Jsont.json ->
+    ?context:string ->
+    ?created:Ptime.t ->
+    data:Schemas_events_4.V1_payout_paid_data.t ->
+    id:string ->
+    livemode:bool ->
+    ?reason:Schemas_c6782bc6.V2_core_event_reason.t ->
+    related_object:V1_price_created_related_object.t ->
     ?snapshot_event:string ->
     unit ->
     t

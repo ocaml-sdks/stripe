@@ -482,12 +482,24 @@ type t =
     (** [tax_rate.created]: Occurs whenever a new tax rate is created. *)
   | `Tax_rate_updated of Stripe_api.Tax_rate.t
     (** [tax_rate.updated]: Occurs whenever a tax rate is updated. *)
+  | `Terminal_device_asset_version_app_review_approved of
+    Stripe_api.Terminal_device_asset_version.t
+    (** [terminal.device_asset_version.app_review_approved]: Occurs whenever a device asset version has been reviewed and approved. *)
+  | `Terminal_device_asset_version_app_review_rejected of
+    Stripe_api.Terminal_device_asset_version.t
+    (** [terminal.device_asset_version.app_review_rejected]: Occurs whenever a device asset version has been reviewed and rejected. *)
   | `Terminal_reader_action_failed of Stripe_api.Terminal_reader.t
     (** [terminal.reader.action_failed]: Occurs whenever an action sent to a Terminal reader failed. *)
   | `Terminal_reader_action_succeeded of Stripe_api.Terminal_reader.t
     (** [terminal.reader.action_succeeded]: Occurs whenever an action sent to a Terminal reader was successful. *)
   | `Terminal_reader_action_updated of Stripe_api.Terminal_reader.t
     (** [terminal.reader.action_updated]: Occurs whenever an action sent to a Terminal reader is updated. *)
+  | `Terminal_reader_deployment_deferred of Stripe_api.Terminal_reader.t
+    (** [terminal.reader.deployment_deferred]: Occurs whenever a reader's asset deployment has deferred *)
+  | `Terminal_reader_deployment_failed of Stripe_api.Terminal_reader.t
+    (** [terminal.reader.deployment_failed]: Occurs whenever a reader's asset deployment has failed. *)
+  | `Terminal_reader_deployment_succeeded of Stripe_api.Terminal_reader.t
+    (** [terminal.reader.deployment_succeeded]: Occurs whenever a reader's asset deployment has succeeded. *)
   | `Test_helpers_test_clock_advancing of Stripe_api.Test_helpers_test_clock.t
     (** [test_helpers.test_clock.advancing]: Occurs whenever a test clock starts advancing. *)
   | `Test_helpers_test_clock_created of Stripe_api.Test_helpers_test_clock.t

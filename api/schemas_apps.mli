@@ -59,7 +59,7 @@ module Apps_secret : sig
         (** The Unix timestamp for the expiry time of the secret, after which the secret deletes. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     name : string;  (** A name for the secret that's unique within the scope. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value.

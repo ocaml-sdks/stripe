@@ -2,6 +2,35 @@
 
 (** Part of the schemas of the Stripe API: see {!Stripe_api}. *)
 
+(** Type of the [payto] member of {!Stripe_api.Checkout_session_payment_method_options.t}.
+
+@canonical Stripe_api.Checkout_payto_payment_method_options *)
+module Checkout_payto_payment_method_options : sig
+  type t = {
+    mandate_options : Schemas_85cf5f99.Mandate_options_payto.t option;
+    setup_future_usage :
+      Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t option;
+        (** Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+If you provide a Customer with the PaymentIntent, you can use this parameter to {{:https://docs.stripe.com/payments/save-during-payment} attach the payment method} to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still {{:https://docs.stripe.com/api/payment_methods/attach} attach} the payment method to a Customer after the transaction completes.
+
+If the payment method is [card_present] and isn't a digital wallet, Stripe creates and attaches a {{:https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card} generated_card} payment method representing the card to the Customer instead.
+
+When processing card payments, Stripe uses [setup_future_usage] to help you comply with regional legislation and network rules, such as {{:https://docs.stripe.com/strong-customer-authentication} SCA}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?mandate_options:Schemas_85cf5f99.Mandate_options_payto.t ->
+    ?setup_future_usage:
+      Schemas_20d14b1e_8.Payment_method_options_pix_setup_future_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [pix] member of {!Stripe_api.Checkout_session_payment_method_options.t}.
 
 @canonical Stripe_api.Checkout_pix_payment_method_options *)
@@ -562,7 +591,7 @@ module Checkout_session_payment_method_options : sig
     payco : Schemas_85cf5f99.Checkout_payco_payment_method_options.t option;
     paynow : Schemas_85cf5f99.Checkout_paynow_payment_method_options.t option;
     paypal : Schemas_85cf5f99.Checkout_paypal_payment_method_options.t option;
-    payto : Schemas_85cf5f99.Checkout_payto_payment_method_options.t option;
+    payto : Checkout_payto_payment_method_options.t option;
     pix : Checkout_pix_payment_method_options.t option;
     revolut_pay : Checkout_revolut_pay_payment_method_options.t option;
     samsung_pay : Checkout_samsung_pay_payment_method_options.t option;
@@ -618,7 +647,7 @@ module Checkout_session_payment_method_options : sig
     ?payco:Schemas_85cf5f99.Checkout_payco_payment_method_options.t ->
     ?paynow:Schemas_85cf5f99.Checkout_paynow_payment_method_options.t ->
     ?paypal:Schemas_85cf5f99.Checkout_paypal_payment_method_options.t ->
-    ?payto:Schemas_85cf5f99.Checkout_payto_payment_method_options.t ->
+    ?payto:Checkout_payto_payment_method_options.t ->
     ?pix:Checkout_pix_payment_method_options.t ->
     ?revolut_pay:Checkout_revolut_pay_payment_method_options.t ->
     ?samsung_pay:Checkout_samsung_pay_payment_method_options.t ->
@@ -836,7 +865,7 @@ module Checkout_session_setup_intent : sig
     | Setup_intent of Schemas_20d14b1e_13.Setup_intent.t
         (** A SetupIntent guides you through the process of setting up and saving a customer's payment credentials for future payments. For example, you can use a SetupIntent to set up and save your customer's card without immediately collecting a payment. Later, you can use {{:https://docs.stripe.com/api#payment_intents} PaymentIntents} to drive the payment flow.
 
-Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent transitions through multiple {{:https://docs.stripe.com/payments/intents#intent-statuses} statuses} as it guides you through the setup process.
+Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent transitions through multiple {{:https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle} statuses} as it guides you through the setup process.
 
 Successful SetupIntents result in payment credentials that are optimized for future payments. For example, cardholders in {{:https://stripe.com/guides/strong-customer-authentication} certain regions} might need to be run through {{:https://docs.stripe.com/strong-customer-authentication} Strong Customer Authentication} during payment method collection to streamline later {{:https://docs.stripe.com/payments/setup-intents} off-session payments}. If you use the SetupIntent with a {{:https://docs.stripe.com/api#setup_intent_object-customer} Customer}, it automatically attaches the resulting payment method to that Customer after successful setup. We recommend using SetupIntents or {{:https://docs.stripe.com/api#payment_intent_object-setup_future_usage} setup_future_usage} on PaymentIntents to save payment methods to prevent saving invalid or unoptimized payment methods.
 
@@ -979,7 +1008,7 @@ module Checkout_session_status : sig
   (** JSON codec. *)
 end
 
-(** Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] mode. If blank or [auto], [pay] is used.
+(** Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] or [subscription] mode. If blank or [auto], [pay] is used for [payment] mode sessions and [subscribe] for [subscription] mode sessions.
 
 @canonical Stripe_api.Checkout_session_submit_type *)
 module Checkout_session_submit_type : sig
@@ -1265,11 +1294,11 @@ module Checkout_session : sig
     line_items : Schemas_85cf5f99.Checkout_session_line_items.t option;
         (** The line items purchased by the customer. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     locale : Schemas_85cf5f99.Checkout_session_locale.t option;
         (** The IETF language tag of the locale Checkout is displayed in. If blank or [auto], the browser's locale is used. *)
     managed_payments :
-      Schemas_9dd5bb72.Payment_pages_checkout_session_managed_payments.t option;
+      Schemas_85cf5f99.Payment_pages_checkout_session_managed_payments.t option;
         (** Settings for Managed Payments for this Checkout Session and resulting {{:https://docs.stripe.com/api/payment_intents/object} PaymentIntents}, {{:https://docs.stripe.com/api/invoices/object} Invoices}, and {{:https://docs.stripe.com/api/subscriptions/object} Subscriptions}. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
@@ -1336,7 +1365,7 @@ For specific permissions, please refer to their dedicated subsections, such as [
     status : Checkout_session_status.t option;
         (** The status of the Checkout Session, one of [open], [complete], or [expired]. *)
     submit_type : Checkout_session_submit_type.t option;
-        (** Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] mode. If blank or [auto], [pay] is used. *)
+        (** Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. [submit_type] can only be specified on Checkout Sessions in [payment] or [subscription] mode. If blank or [auto], [pay] is used for [payment] mode sessions and [subscribe] for [subscription] mode sessions. *)
     subscription : Checkout_session_subscription.t option;
         (** The ID of the {{:https://docs.stripe.com/api/subscriptions} Subscription} for Checkout Sessions in [subscription] mode. *)
     success_url : string option;
@@ -1404,7 +1433,7 @@ For specific permissions, please refer to their dedicated subsections, such as [
     livemode:bool ->
     ?locale:Schemas_85cf5f99.Checkout_session_locale.t ->
     ?managed_payments:
-      Schemas_9dd5bb72.Payment_pages_checkout_session_managed_payments.t ->
+      Schemas_85cf5f99.Payment_pages_checkout_session_managed_payments.t ->
     ?metadata:string Openapi_runtime.String_map.t ->
     mode:Schemas_85cf5f99.Checkout_session_mode.t ->
     ?name_collection:

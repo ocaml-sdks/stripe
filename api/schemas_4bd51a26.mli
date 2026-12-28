@@ -99,7 +99,7 @@ module Quote_on_behalf_of : sig
     | Account of Schemas_20d14b1e_13.Account.t
         (** For new integrations, we recommend using the {{:https://docs.stripe.com/api/v2/core/accounts} Accounts v2 API}, in place of /v1/accounts and /v1/customers to represent a user.
 
-This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts.
+This is an object representing a Stripe account. You can retrieve it to see properties on the account like whether the account is enabled to make live charges or receive payouts. Connect platforms can also retrieve a connected account to see its current requirements.
 
 For accounts where {{:https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection} controller.requirement_collection} is [application], which includes Custom accounts, the properties below are always returned.
 

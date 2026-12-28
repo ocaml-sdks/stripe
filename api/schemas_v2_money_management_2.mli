@@ -287,9 +287,11 @@ end
 module V2_money_management_payout_intent_to_credited : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -617,9 +619,11 @@ end
 module V2_money_management_received_credit_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -635,9 +639,11 @@ end
 module V2_money_management_received_credit_amount_received : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -768,7 +774,9 @@ module
     bic : string option;
         (** The BIC/SWIFT code of the account that originated the transfer. *)
     country : string option;
-        (** The origination country of the bank transfer. *)
+        (** The origination country of the bank transfer.
+
+Example: [US]. *)
     iban : string option;  (** The IBAN that originated the transfer. *)
   }
 
@@ -1129,9 +1137,11 @@ end
 module V2_money_management_transaction_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1147,9 +1157,11 @@ end
 module V2_money_management_transaction_balance_impact_available : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1165,9 +1177,11 @@ end
 module V2_money_management_transaction_balance_impact_inbound_pending : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1183,9 +1197,11 @@ end
 module V2_money_management_transaction_balance_impact_outbound_pending : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t

@@ -743,9 +743,13 @@ val list_source_transactions :
   ?starting_after:string ->
   unit ->
   Source_transaction.t Openapi_runtime.page Openapi_runtime.op
-(** List source transactions for a given source.
+(** List source transactions.
+
+List source transactions for a given source.
 
 {b Request:} [GET /v1/sources/{source}/source_transactions]
+
+@param source The ID of the source.
 
 @param ending_before A cursor for use in pagination. [ending_before] is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with [obj_bar], your subsequent call can include [ending_before=obj_bar] in order to fetch the previous page of the list.
 

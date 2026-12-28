@@ -441,7 +441,7 @@ module Issuing_authorization_pending_request : sig
     currency : string;
         (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
     is_amount_controllable : bool;
-        (** If set [true], you may provide {{:https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount} amount} to control how much to hold for the authorization. *)
+        (** If set [true], you may provide {{:https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount} amount} to approve a lower amount than requested. You can't approve more than the requested amount, except for {{:https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations} fuel dispenser status checks}. *)
     merchant_amount : int64;
         (** The amount the merchant is requesting to be authorized in the [merchant_currency]. The amount is in the {{:https://docs.stripe.com/currencies#zero-decimal} smallest currency unit}. *)
     merchant_currency : string;
@@ -973,7 +973,7 @@ module Issuing_token : sig
     id : string;  (** Unique identifier for the object. *)
     last4 : string option;  (** The last four digits of the token. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     network : Issuing_token_network.t;
         (** The token service provider / card network associated with the token. *)
     network_data : Issuing_network_token_network_data.t option;

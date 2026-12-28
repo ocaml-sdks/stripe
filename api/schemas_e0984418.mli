@@ -9,6 +9,7 @@ module Billing_portal_configuration_application : sig
   type t =
     | String of string
     | Application of Schemas_d504134a.Application.t
+        (** A Connect platform application. *)
     | Deleted_application of Schemas_d504134a.Deleted_application.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -38,6 +39,19 @@ module Portal_business_profile : sig
     ?terms_of_service_url:string ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [browser_binding] member of {!Stripe_api.Portal_features.t}.
+
+@canonical Stripe_api.Portal_browser_binding *)
+module Portal_browser_binding : sig
+  type t = { enabled : bool  (** Whether the feature is enabled. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -395,7 +409,7 @@ end
 module Portal_subscription_update_product_adjustable_quantity : sig
   type t = {
     enabled : bool;
-        (** If true, the quantity can be adjusted to any non-negative integer. *)
+        (** If true, the quantity can be adjusted to any integer between [minimum] and [maximum]. *)
     maximum : int64 option;
         (** The maximum quantity that can be set for the product. *)
     minimum : int64;
@@ -572,6 +586,7 @@ end
 @canonical Stripe_api.Portal_features *)
 module Portal_features : sig
   type t = {
+    browser_binding : Portal_browser_binding.t option;
     customer_update : Portal_customer_update.t;
     invoice_history : Portal_invoice_list.t;
     payment_method_update : Portal_payment_method_update.t;
@@ -584,6 +599,7 @@ module Portal_features : sig
   (** JSON codec. *)
 
   val make :
+    ?browser_binding:Portal_browser_binding.t ->
     customer_update:Portal_customer_update.t ->
     invoice_history:Portal_invoice_list.t ->
     payment_method_update:Portal_payment_method_update.t ->
@@ -634,7 +650,7 @@ module Billing_portal_configuration : sig
     is_default : bool;
         (** Whether the configuration is the default. If [true], this configuration can be managed in the Dashboard and portal sessions will use this configuration unless it is overriden when creating the session. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     login_page : Portal_login_page.t;
     metadata : string Openapi_runtime.String_map.t option;
         (** Set of {{:https://docs.stripe.com/api/metadata} key-value pairs} that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
@@ -1100,7 +1116,7 @@ module Billing_portal_session : sig
         (** Information about a specific flow for the customer to go through. See the {{:https://docs.stripe.com/customer-management/portal-deep-links} docs} to learn more about using customer portal deep links and flows. *)
     id : string;  (** Unique identifier for the object. *)
     livemode : bool;
-        (** If the object exists in live mode, the value is [true]. If the object exists in test mode, the value is [false]. *)
+        (** If the object exists in live mode, the value is [true]. Otherwise, the value is [false], including for objects in a sandbox. *)
     locale : Billing_portal_session_locale.t option;
         (** The IETF language tag of the locale Customer Portal is displayed in. If blank or auto, the customer’s [preferred_locales] or browser’s locale is used. *)
     object_ : string;

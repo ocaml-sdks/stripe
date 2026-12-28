@@ -68,9 +68,11 @@ end
 module V2_money_management_adjustment_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -126,9 +128,11 @@ end
 module V2_money_management_financial_account_balance_available_value : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -318,7 +322,9 @@ module V2_money_management_financial_account : sig
     balance : V2_money_management_financial_account_balance.t;
         (** The FinancialAccount's balance, split into [available], [inbound_pending], and [outbound_pending] balances. Each balance is a hash keyed by lowercase currency codes, with an amount for each currency. *)
     country : string;
-        (** Open Enum. The country where the LegalEntity associated with the FinancialAccount is based, represented as a two-letter country code. *)
+        (** Open Enum. The country where the LegalEntity associated with the FinancialAccount is based, represented as a two-letter country code.
+
+Example: [US]. *)
     created : Ptime.t option;
         (** Time at which the object was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example [2022-09-18T13:22:18.123Z]. *)
     display_name : string option;
@@ -368,7 +374,9 @@ end
 module V2_money_management_financial_address_bank_account_aba_address : sig
   type t = {
     city : string;  (** City. *)
-    country : string;  (** Country. *)
+    country : string;  (** Country.
+
+Example: [US]. *)
     line1 : string;  (** Address line 1. *)
     line2 : string;  (** Address line 2. *)
     postal_code : string;  (** Postal code. *)
@@ -491,8 +499,13 @@ module V2_money_management_financial_address_bank_account : sig
     aba : V2_money_management_financial_address_bank_account_aba.t option;
         (** ABA bank account details (US). *)
     country : string option;
-        (** The country of the bank account. Always included in the response, but null while the bank account is pending and its country is not yet known. *)
-    currency : string;  (** Open Enum. The currency of the bank account. *)
+        (** The country of the bank account. Always included in the response, but null while the bank account is pending and its country is not yet known.
+
+Example: [US]. *)
+    currency : string;
+        (** Open Enum. The currency of the bank account.
+
+Example: [usd]. *)
     iban : V2_money_management_financial_address_bank_account_iban.t option;
         (** IBAN bank account details. *)
     sort_code :
@@ -556,7 +569,7 @@ module V2_money_management_financial_address : sig
         (** String representing the object's type. Objects of the same type share the same value of the object field.
 
 Always ["v2.money_management.financial_address"]: [make] sets it. *)
-    settlement_currency : string;
+    settlement_currency : string;  (** Example: [usd]. *)
     status : V2_money_management_financial_address_status.t;
         (** Closed Enum. The status of the FinancialAddress. *)
     type_ : string;
@@ -609,9 +622,11 @@ end
 module V2_money_management_inbound_transfer_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -627,9 +642,11 @@ end
 module V2_money_management_inbound_transfer_from_debited : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -685,9 +702,11 @@ end
 module V2_money_management_inbound_transfer_to_credited : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -954,6 +973,8 @@ module V2_money_management_inbound_transfer : sig
     id : string;  (** Unique identifier for the InboundTransfer. *)
     livemode : bool;
         (** Has the value [true] if the object exists in live mode or the value [false] if the object exists in test mode. *)
+    metadata : string Openapi_runtime.String_map.t option;
+        (** Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. *)
     object_ : string;
         (** String representing the object's type. Objects of the same type share the same value of the object field.
 
@@ -975,6 +996,7 @@ Always ["v2.money_management.inbound_transfer"]: [make] sets it. *)
     from:V2_money_management_inbound_transfer_from.t ->
     id:string ->
     livemode:bool ->
+    ?metadata:string Openapi_runtime.String_map.t ->
     to_:V2_money_management_inbound_transfer_to.t ->
     transfer_history:
       V2_money_management_inbound_transfer_transfer_history_item.t list ->
@@ -989,9 +1011,11 @@ end
 module V2_money_management_outbound_payment_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1007,9 +1031,11 @@ end
 module V2_money_management_outbound_payment_from_debited : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1268,15 +1294,17 @@ module V2_money_management_outbound_payment_status_transitions : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The monetary amount being credited to the destination.
+(** The monetary amount being credited to the payout method.
 
 @canonical Stripe_api.V2_money_management_outbound_payment_to_credited *)
 module V2_money_management_outbound_payment_to_credited : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1370,6 +1398,7 @@ module
     | Fps
     | Rtp
     | Sepa
+    | Sepa_instant
     | Swift
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -1448,7 +1477,7 @@ end
 module V2_money_management_outbound_payment_to : sig
   type t = {
     credited : V2_money_management_outbound_payment_to_credited.t;
-        (** The monetary amount being credited to the destination. *)
+        (** The monetary amount being credited to the payout method. *)
     payout_method : string option;
         (** The payout method which the OutboundPayment uses to send payout. *)
     payout_method_options :
@@ -1652,7 +1681,7 @@ Always ["v2.money_management.outbound_payment"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** The type of bank account (checking or savings).
+(** The type of bank account. [futsu] and [toza] are Japan-specific types.
 
 @canonical Stripe_api.V2_money_management_payout_method_bank_account_bank_account_type *)
 module V2_money_management_payout_method_bank_account_bank_account_type : sig
@@ -1680,7 +1709,7 @@ module V2_money_management_payout_method_bank_account : sig
   type t = {
     bank_account_type :
       V2_money_management_payout_method_bank_account_bank_account_type.t;
-        (** The type of bank account (checking or savings). *)
+        (** The type of bank account. [futsu] and [toza] are Japan-specific types. *)
     bank_name : string;
         (** The name of the bank this bank account is in. This field is populated automatically by Stripe. *)
     branch_number : string option;
@@ -1959,9 +1988,11 @@ end
 module V2_money_management_payout_intent_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -1996,9 +2027,11 @@ end
 module V2_money_management_payout_intent_estimated_fees_item_amount : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -2020,6 +2053,7 @@ module
     | Local
     | Rtp
     | Sepa
+    | Sepa_instant
     | Swift
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -2216,9 +2250,11 @@ end
 module V2_money_management_payout_intent_from_debited : sig
   type t = {
     currency : string;
-        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}. *)
+        (** Three-letter {{:https://www.iso.org/iso-4217-currency-codes.html} ISO currency code}, in lowercase. Must be a {{:https://stripe.com/docs/currencies} supported currency}.
+
+Example: [usd]. *)
     value : int64;
-        (** A non-negative integer representing how much to charge in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
+        (** An integer amount in the {{:https://docs.stripe.com/currencies#minor-units} smallest currency unit}. *)
   }
 
   val jsont : t Jsont.t
@@ -2482,6 +2518,7 @@ module
     | Recalled
     | Recipient_capability_not_active
     | Review_rejected
+    | Transaction_limit_exceeded
     | Unknown_failure
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -2500,6 +2537,8 @@ end
 @canonical Stripe_api.V2_money_management_payout_intent_next_action_handle_failure *)
 module V2_money_management_payout_intent_next_action_handle_failure : sig
   type t = {
+    failure_message : string option;
+        (** A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it. *)
     failure_reason :
       V2_money_management_payout_intent_next_action_handle_failure_failure_reason
       .t;
@@ -2510,6 +2549,7 @@ module V2_money_management_payout_intent_next_action_handle_failure : sig
   (** JSON codec. *)
 
   val make :
+    ?failure_message:string ->
     failure_reason:
       V2_money_management_payout_intent_next_action_handle_failure_failure_reason
       .t ->
